@@ -1,0 +1,141 @@
+[
+  {
+    "id": "s1_lembur_kantor_lama",
+    "name": "Scene 1 - Kantor Lama Lembur: Giliran Lole Jadi Tameng",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 10,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Tense, demanding, impatient Indonesian corporate manager barking overnight overtime instructions sharply yet keeping voice contained",
+        "text": "Le, revisi proposal buat PT Nusantara harus beres malam ini. Besok pagi kita presentasi ulang.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Exhausted yet polite Indonesian office worker pushing back gently",
+        "text": "Pak, ini aslinya bukan bagian kerjaan saya. Data dari divisi lain juga belum dikirim.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dismissive, guilt-tripping corporate boss shutting down pushback before walking out",
+        "text": "Ya jangan alasan terus. Raka juga lagi beresin angkanya. Kalau tender ini gagal, satu divisi kena evaluasi semua.",
+        "pause_after_ms": 950
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Quiet, tired, wry cynical tone talking to his coworker right after the boss closes the door",
+        "text": "Lihat kan, Rak? Sekarang giliran gua yang jadi Ijal dulu.",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dry bitter laugh delivering a devastatingly relatable Indonesian office punchline",
+        "text": "Dulu katanya kita keluarga. Pas lembur dadakan begini baru kerasa... keluarga, tapi bagian cuci piring doang.",
+        "pause_after_ms": 360
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Quiet, humbled, genuinely remorseful young Indonesian senior admitting he cannot carry everything alone",
+        "text": "Sori, Le. Gua juga baru kerasa sekarang. Pas Ijal nggak ada, ternyata gua nggak bisa nutup semua lubang sendiri.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_lole_curhat_ijal",
+    "name": "Scene 2 - Telepon Malam 22:10: Lole Curhat ke Ijal",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 10,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Drained, burned out close friend speaking late at night over the phone",
+        "text": "Jal... gua kayaknya udah mentok banget.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, concerned, calm friend picking up the call from his bedroom",
+        "text": "Kenapa, Le? Masih disuruh lembur lagi?",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Frustrated, exhausted tone spilling office chaos late at night",
+        "text": "Parah. Proposal tender besok dilempar ke gua sama Raka. Mana dua anak di tim kita juga udah ngajuin resign minggu ini... orang pusat mulai nanya kenapa banyak yang keluar.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Gentle, steady, knowing friend reminding him gently",
+        "text": "Lu inget nggak obrolan kita di parkiran dulu?",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Soft self-deprecating chuckle mixed with exhaustion",
+        "text": "Inget. Gua terlalu lama takut keluar.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Grounded, wise, supportive friend giving realistic advice without preaching",
+        "text": "Nggak usah buru-buru resign besok pagi kalau belum siap, Le. Tapi mulai sekarang, catat semua kerjaan tambahan lu. Berhenti nunggu kantor itu berubah sendiri.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Quietly relieved, grateful friend ready to take the first small step",
+        "text": "Iya, Jal. Besok gua mulai rapihin portofolio deh. Makasih ya udah dengerin.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_chat_raka_cliffhanger",
+    "name": "Scene 3 - Kamar Ijal: Chat Raka & Cliffhanger Ep 3",
+    "vo_delay_frames": 220,
+    "tail_padding_frames": 210,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Low, startled, tense whisper reading a shocking confession text late at night",
+        "text": "Dipaksa pasang angka yang belum tercapai?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

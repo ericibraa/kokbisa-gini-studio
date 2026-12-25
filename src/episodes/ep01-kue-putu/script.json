@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "Hook — Suara Kue Putu",
+    "text": "Pernah dengar suara ini malam-malam? Kamu tahu nggak, ternyata bikin kue putu itu simpel banget... dan ada rahasia di balik bunyinya.",
+    "style": "Curious, friendly, engaging 28-year-old Jakarta Indonesian storyteller on Instagram Reels, warm smile, conversational pacing",
+    "vo_delay_frames": 38,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene2",
+    "name": "4 Bahan Utama",
+    "text": "Kamu cuma butuh empat bahan. Tepung beras yang dicampur air pandan sampai lembap, potongan gula merah, dan kelapa parut kukus.",
+    "style": "Clear, upbeat, helpful Indonesian storyteller explaining ingredients naturally, conversational tone",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene3",
+    "name": "Trik 3 Lapis Bambu",
+    "text": "Nah, ini kuncinya. Isi tabung bambu setengah tepung dulu, masukin gula merah di tengah, lalu tutup tepung lagi. Jangan ditekan keras, biar nanti kuenya empuk.",
+    "style": "Helpful, engaging Indonesian creator sharing a cooking trick, clear natural emphasis on jangan ditekan keras, conversational rhythm",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene4",
+    "name": "Kukus & Rahasia Bunyi",
+    "text": "Taruh tabungnya di atas lubang uap panas. Kok bisa bunyi ngiing? Karena uap air bertekanan keluar lewat lubang kecil di dandang, jadi kayak peluit alami.",
+    "style": "Playful, curious, enthusiastic Indonesian explainer asking Kok bisa bunyi ngiing with rising curiosity, then explaining clearly",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene5",
+    "name": "Matang & Lumer",
+    "text": "Cuma sekitar dua menit, dorong keluar dari bambunya, taburin kelapa parut, dan gula merah di dalamnya langsung lumer pas kamu gigit.",
+    "style": "Warm, appetizing, satisfied Indonesian storyteller describing warm delicious street food, smooth conversational delivery",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene6",
+    "name": "Berhasil & CTA",
+    "text": "Selamat, kamu berhasil buat kue putu sendiri! Gampang kan? Next, kamu mau kita bongkar cara bikin jajanan apa lagi? Klepon atau kue cubit? Komen di bawah!",
+    "style": "Warm, congratulatory, cheerful Indonesian creator celebrating success then asking an engaging question, friendly upbeat close",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 38,
+    "transition_after_frames": 0
+  }
+]

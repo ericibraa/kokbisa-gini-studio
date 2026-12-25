@@ -1,0 +1,52 @@
+[
+  {
+    "id": "s1_story_curhat_weekend",
+    "name": "Story - Ajakan Curhat Penonton Edisi Spesial Weekend",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 51,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "beat_id": "beat1_hook",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, casual, relaxed, slightly amused and intimate Jakarta Gen-Z guy talking directly to his Instagram Story front camera like chatting with close followers before the weekend",
+        "tts_text": "Guys, jujur baca kolom komen kalian tuh kadang lebih plot twist daripada naskah gua sendiri.",
+        "text": "Guys, jujur baca kolom komen kalian tuh kadang lebih plot twist daripada naskah gua sendiri.",
+        "pause_after_ms": 100,
+        "max_end_ms": 4720
+      },
+      {
+        "beat_id": "beat2_ide_weekend",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Upbeat, warm, enthusiastic and friendly Jakarta Gen-Z friend sharing an exciting weekend video idea on Instagram Story",
+        "tts_text": "Jadi gua kepikiran nih, bikin edisi spesial weekend buat ngangkat curhatan kantor kalian jadi animasi tiga D!",
+        "text": "Jadi gua kepikiran nih, bikin edisi spesial weekend buat ngangkat curhatan kantor kalian jadi animasi 3D!",
+        "pause_after_ms": 120
+      },
+      {
+        "beat_id": "beat3_dm_anonim",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Playful, warm, reassuring and inviting Jakarta Gen-Z voice speaking casually and confidentially to followers on IG Story",
+        "tts_text": "Punya cerita bos ajaib atau drama resign yang bikin ngakak? Langsung DM aja ya. Tenang, nama sama kantor kalian pasti disamarkan!",
+        "text": "Punya cerita bos ajaib atau drama resign yang bikin ngakak? Langsung DM aja ya. Tenang, nama sama kantor kalian pasti disamarkan!",
+        "pause_after_ms": 120
+      },
+      {
+        "beat_id": "beat4_penutup_cta",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Cheerful, crisp, encouraging Jakarta Gen-Z closer with an inviting smile",
+        "tts_text": "Siapa tau akhir pekan ini langsung naik!",
+        "text": "Siapa tau akhir pekan ini langsung naik!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

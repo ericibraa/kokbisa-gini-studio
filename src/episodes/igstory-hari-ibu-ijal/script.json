@@ -1,0 +1,36 @@
+[
+  {
+    "id": "line1_kamar",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "tts_model": "gemini-3.8-flash-tts",
+    "target_start_sec": 0.8,
+    "target_end_sec": 6.2,
+    "style": "Bicara tenang, hangat, intim, jujur seperti monolog malam di kamar sepi. Sedikit lelah namun tulus dan lembut. Tidak dramatis, tidak ceria, tempo santai alami (~5 detik total, tidak diseret terlalu lambat). Ucapkan dua kata pertama dengan jelas: 'Aneh... ya.'",
+    "text": "Aneh ya... pas kerjaan akhirnya nggak seberisik dulu, yang paling kenceng kedengeran di kepala malah suara rumah.",
+    "tts_text": "Aneh, ya... pas kerjaan akhirnya nggak seberisik dulu, yang paling kenceng kedengeran di kepala malah suara rumah.",
+    "cache_v": 3
+  },
+  {
+    "id": "line2_hapus",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "tts_model": "gemini-3.8-flash-tts",
+    "target_start_sec": 12.5,
+    "target_end_sec": 19.0,
+    "style": "Bicara tenang, hangat, intim, mengalir natural seperti monolog malam di kamar sepi. Sedikit lelah namun tulus dan lembut, tidak dramatis, tidak diseret terlalu lambat (durasi sekitar 6 detik, jeda singkat alami sebelum 'terus ganti jadi').",
+    "text": "Padahal dulu pas lagi berat-beratnya, tangan ini selalu otomatis hapus kalimat jujur... terus ganti jadi 'aman kok, Bu'.",
+    "tts_text": "Padahal dulu pas lagi berat-beratnya, tangan ini selalu otomatis hapus kalimat jujur, terus ganti jadi 'aman kok, Bu'.",
+    "cache_v": 2
+  },
+  {
+    "id": "line3_penutup",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "tts_model": "gemini-3.8-flash-tts",
+    "target_start_sec": 21.2,
+    "target_end_sec": 24.8,
+    "style": "Bicara pelan, tenang, hangat, intim seperti monolog malam di kamar sepi. Sangat tulus, lembut, penuh sayang, tidak dibuat-buat dramatis atau menangis, tempo santai sekitar 0.92x dengan jeda lembut sebelum 'Selamat Hari Ibu'.",
+    "text": "Sehat-sehat terus ya, Bu... Selamat Hari Ibu."
+  }
+]

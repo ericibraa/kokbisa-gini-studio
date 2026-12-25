@@ -1,0 +1,165 @@
+[
+  {
+    "id": "s1_pembukaan_final",
+    "name": "Scene 1 - Pembukaan Meeting Final & Jurus Nostalgia",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Overconfident, smooth, persuasive Indonesian corporate manager pitching final revised tender metrics with slight forced polish",
+        "text": "Setelah kami revisi semalam, kami jamin es el a operasional kami stabil di angka sembilan puluh sembilan persen. Efisiensinya naik hampir empat puluh persen dari tahun lalu.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Smug, subtly condescending corporate boss playing the alumni nostalgia card to intimidate his former staff",
+        "text": "Lagian Mas Dimas kan pernah satu tim sama saya. Ijal juga yang dulu bantu susun standar kami. Masa ragu sama kerjaan sendiri?",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, steady, sharp yet polite young Indonesian analyst shutting down manipulation instantly with facts",
+        "text": "Justru karena saya pernah pegang datanya, Pak. Standarnya beda sama angka yang Bapak tampilkan sekarang.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, composed, sharp Indonesian team lead asking for verification politely without raising voice",
+        "text": "Menarik, Pak. Sebelum tim pengadaan ambil keputusan, ada tiga hal yang perlu dikonfirmasi biar datanya klir ya.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite corporate smile turning slightly stiff and guarded",
+        "text": "Oh, silakan.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_tiga_pertanyaan",
+    "name": "Scene 2 - Tiga Pertanyaan & Gaslight vs SOP",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Flat, calm, objective young Indonesian analyst reading technical meeting notes politely",
+        "text": "Pertama, Pak. Angka efisiensi naik tiga puluh delapan persen ini dihitung dari periode mana?",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Slightly evasive, vague, rushing past a tough data question while keeping smooth tone",
+        "text": "Ya... rata-rata kinerja tim tahun ini.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Steady, polite, matter-of-fact Indonesian analyst asking the second concrete question",
+        "text": "Kedua, di dokumen tertulis dukungan teknis tersedia dua puluh empat jam penuh. Saat ini ada berapa personel aktif yang pegang sistemnya?",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Defensive, dismissive, subtly gaslighting older manager trying to pull rank on a junior former employee",
+        "text": "Jal, kamu kan baru dua minggu di sana. Kalau cuma mau cari celah angka, di lapangan itu nggak sesederhana di kertas.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Protective, firm, calm Indonesian team lead cutting in smoothly to defend his analyst using official procedure",
+        "text": "Bukan cari celah, Pak. Yang nanya barusan prosedur resmi pe te Nusantara, bukan Ijal pribadi. Jadi tetap kami tunggu angkanya.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Defensive, subtly nervous corporate manager giving a generic hand-waving reassurance",
+        "text": "Cukup kok, tim kami sudah siap semua.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Firm, crisp, unshakeable corporate lead delivering the final procurement checkmate politely and clearly",
+        "text": "Ketiga, Pak. Karena tadi malam ada catatan komunikasi pribadi di luar forum, tim pengadaan butuh bukti log aktual bulan terakhir. Boleh dibuka lampirannya, Mas Raka?",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_raka_meledak_cliffhanger",
+    "name": "Scene 3 - Pak Hendra Lempar Salah & Raka Meledak (Cliffhanger)",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 150,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Panicked, sharp, scapegoating Indonesian boss snapping at his subordinate while trying to contain volume in a client room",
+        "text": "Raka, lampiran data yang saya minta semalam mana? Kenapa di sini cuma angka ringkasan? Masa file sepenting ini masih aja berantakan?",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Quickly switching back to a forced oily apologetic smile toward the client while throwing his staff under the bus",
+        "text": "Mohon maaf, Mas Dimas. Ini staf saya kurang teliti waktu menyusun angka revisinya semalam.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Harsh, humiliating, commanding manager ordering his junior to apologize in front of clients",
+        "text": "Ayo, Rak, jelasin ke Mas Dimas! Jangan bikin nama perusahaan malu cuma gara-gara kamu kurang teliti. Minta maaf sekarang.",
+        "pause_after_ms": 2760
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Dignified, quietly intense, slightly trembling young Indonesian senior refusing to apologize for someone else's lie",
+        "text": "Maaf, Pak Hendra. Saya nggak bisa minta maaf buat hal yang bukan salah saya. Kali ini saya nggak bisa diem aja.",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Clear, steady, uncompromising truth spoken calmly to the client across the table, devastating honesty",
+        "text": "Angka itu bukan salah ketik saya. Datanya memang belum tercapai, tapi Bapak tetap nyuruh saya tulis di slide.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

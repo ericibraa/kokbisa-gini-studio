@@ -1,0 +1,143 @@
+[
+  {
+    "id": "s0_klarifikasi_sabotase",
+    "name": "Pembuka - Skakmat Tuduhan Sabotase #REF!",
+    "vo_delay_frames": 48,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, composed, matter-of-fact Indonesian young professional pointing cleanly at laptop screen",
+        "text": "Ini version history file-nya, Pak. Terakhir saya simpan sebelum saya cuti, semua rumusnya masih utuh sebelum diedit ulang oleh Raka.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Caught off-guard, awkward, reluctant Indonesian manager clearing his throat and brushing it off",
+        "text": "Oh... ya sudah. Lain kali koordinasi lagi.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s1_pulang_teng_go",
+    "name": "Scene 1 - Jebakan 17:55 & Seni Pulang Teng-Go",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 48,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, reflective, conversational Indonesian storyteller observing Ijal's quiet growth",
+        "text": "Dulu, jam pulang buat Ijal cuma angka di dinding. Sekarang, dia mulai sadar: pulang tepat waktu itu bukan males... tapi tahu batas.",
+        "pause_after_ms": 680
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Brisk, entitled Indonesian boss dropping last-minute work right before clocking out",
+        "text": "Ijal, sebelum pulang, tolong beresin rekap ini dulu ya. Besok pagi mau saya pakai.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Polite, steady, calm Jakarta professional setting clear schedule boundary",
+        "text": "Kerjaan hari ini sudah beres semua, Pak. Untuk rekap baru ini, saya kerjakan besok pagi jam sembilan.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Pressuring, passive-aggressive gaslighting Indonesian manager questioning loyalty",
+        "text": "Ini harus selesai malam ini. Dulu kamu nggak pernah hitung-hitungan begini. Baru mau resign aja udah berubah, nggak loyal.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Slightly nervous inside yet polite, firm, measured Indonesian professional",
+        "text": "Bukan nggak loyal, Pak. Saya tetap kerja penuh sesuai jam kontrak. Kalau memang harus lembur malam ini, boleh diinformasikan mekanisme dan form lemburnya? Kalau nggak ada, saya izin pulang dulu ya, Pak.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_ruang_hendra",
+    "name": "Scene 2 - Ruangan Pak Hendra Chat HRD",
+    "silent": true,
+    "duration_frames": 360,
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 360,
+    "transition_after_frames": 0,
+    "lines": []
+  },
+  {
+    "id": "s3_parkiran_motor",
+    "name": "Scene 3 - Area Parkir Motor & Cliffhanger HRD",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 270,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Impressed, amused, slightly amazed Jakarta office coworker shaking his head walking to motorbike",
+        "text": "Gila lu, Jal. Berani banget pulang teng-go di depan Pak Hendra!",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Honest, slightly exhaling tension, relatable Jakarta friend",
+        "text": "Aslinya masih deg-degan banget, Le.",
+        "pause_after_ms": 200
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Curious, casual coworker asking honestly",
+        "text": "Lah, kok tetap nekat?",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, candid, lightly reassuring Jakarta friend reflecting on boundary-setting",
+        "text": "Dulu gw takut dibilang nggak loyal, akhirnya lembur gratis terus. Ternyata pas kita berani pulang teng-go, dunia nggak kiamat kok, Le.",
+        "pause_after_ms": 360
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Slower, vulnerable, quietly honest coworker confiding his fear",
+        "text": "Gw malah masih takut buat resign, Jal. Takut nggak dapat kerjaan lagi, takut salah langkah.",
+        "pause_after_ms": 300
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Sincere, empathetic, quietly resolute friend looking at Lole",
+        "text": "Gw juga takut, Le. Tapi gw lebih takut lima tahun lagi masih lembur gratis di tempat yang sama, sambil berharap keadaan berubah sendiri.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

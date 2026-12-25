@@ -1,0 +1,75 @@
+{
+  "skills": {
+    "copy-editing": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "f419f842fb99de48fbc60d5b0105608c44e1f5a0cd7bff6e13785055bc1a4c30",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "hook-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058",
+      "skillPath": "skills/hook-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+      "computedHash": "5b1f74c933f91161808a82179bbd2b93b2d352c7275ca04e74bd4d691651a6ab",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "instagram-growth": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "5a38bd26d67f0846544fb56d83ce3569ba1f25dbf15e9bee15c83ca3efcb4b4f",
+      "skillPath": "skills/instagram-growth/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "reels-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "86b79cd2c5bfc5787b685750ab5724fc523c4393680b2594ac9d4fdbf96358b7",
+      "skillPath": "skills/reels-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "short-form-video-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
+      "skillPath": "skills/short-form-video-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "social": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "04a090089fa5f39d2ddbe1ae1db0548a66101c8a541f8b3874769643bfcef7ad",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "tiktok-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "1777369c358bc61463eac150cbba96406c4c241495b949a9eb556c403be6fe06",
+      "skillPath": "skills/tiktok-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "youtube": {
+      "commit": "6b4b9d94c3b2c0f07058610a7d241fb2cea53c1e",
+      "computedHash": "5b53ebf623767803685747e6e6ed511d84af90cb7ac07e42898fdef129f3d60b",
+      "skillPath": "skills/claude-youtube/SKILL.md",
+      "source": "AgriciDaniel/claude-youtube",
+      "sourceType": "github"
+    },
+    "youtube-shorts": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "849e8368eed3cc704c37e3bdab72c8dde5244189999dc8ae542db6a79401d9e2",
+      "skillPath": "skills/youtube-shorts/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

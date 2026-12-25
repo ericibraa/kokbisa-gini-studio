@@ -1,0 +1,119 @@
+[
+  {
+    "id": "s1_hook",
+    "name": "Scene 1 - Hook",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 10,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "style": "Casual, slightly cheeky and knowing Indonesian storyteller, brisk upbeat hook pace",
+        "text": "Pernah gak sih kamu dipuji habis-habisan sama bos... padahal itu awal dari musibah?",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_pujian",
+    "name": "Scene 2 - Pujian",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 8,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "style": "Warm, proud, friendly Indonesian corporate manager speaking in natural Indonesian",
+        "text": "Tim, kasih apresiasi buat Ijal ya. Sejak Mas Dimas resign, jujur... cuma Ijal yang paling bisa diandelin di sini.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "style": "Humble, slightly shy and flattered young Indonesian coworker laughing softly",
+        "text": "Hehe, makasih Pak. Kebetulan aja kok...",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_janji",
+    "name": "Scene 3 - Janji",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 12,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "style": "Smooth, soft-spoken, reassuring yet subtly persuasive corporate boss in natural Indonesian",
+        "text": "Jal, sementara pegang dulu ya kerjaan Mas Dimas. Anggap aja pemanasan. Akhir kuartal nanti... kita evaluasi.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "style": "Energetic, eager, proud young Indonesian employee responding enthusiastically",
+        "text": "Siap, Pak! Aman, serahin ke saya!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_meja",
+    "name": "Scene 4 - Meja",
+    "vo_delay_frames": 14,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 8,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "style": "Casual, upbeat Indonesian narrator with slight amused irony",
+        "text": "Ijal pulang ke mejanya dengan dada membusung. Di kepalanya, jabatan baru udah di depan mata.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_lole",
+    "name": "Scene 5 - Lole",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "style": "Deadpan, relaxed, low-key Jakarta coworker talking casually",
+        "text": "Jal... lo seneng banget kayaknya.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "style": "Upbeat, proud, chuckling lightly with naive confidence",
+        "text": "Ya iyalah Le, tanda-tanda naik level nih. Akhir kuartal evaluasi!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s6_cliffhanger",
+    "name": "Scene 6 - Cliffhanger",
+    "vo_delay_frames": 16,
+    "tail_padding_frames": 34,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "style": "Hushed, intense, serious low whisper, slow deliberate pacing leaning in closely",
+        "text": "Jal... lo beneran gak tau ya, kenapa Mas Dimas kemarin cabut?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

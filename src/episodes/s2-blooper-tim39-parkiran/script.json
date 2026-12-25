@@ -1,0 +1,128 @@
+[
+  {
+    "id": "s1_setup_tripod",
+    "name": "Scene 1 - Setup Tripod & Ngomong ke Kamera",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 12,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Upbeat, brisk, playful stage-whisper conspiratorially to phone camera, crisp clear Indonesian pronunciation, lively comedic pace",
+        "tts_text": "Oke guys! Mumpung polling-nya masih jalan dan tim gelut makin rame, kita turutin! Lole lagi manggilin Pak Hendra nih.",
+        "text": "Oke guys, mumpung polling-nya masih jalan dan tim gelud makin rame... kita turutin! Lole lagi manggilin Pak Hendra nih.",
+        "pause_after_ms": 120
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Energetic, loud, brisk casual Jakarta coworker shouting excitedly from off-screen",
+        "tts_text": "Ijal! Udah dapet nih!",
+        "text": "Jal! Udah dapet!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_kuda_kuda_sop",
+    "name": "Scene 2 - Pak Hendra Datang & Kuda-Kuda SOP",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 34,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Fast, bewildered, crisp Indonesian office manager walking in confusedly, clear articulation",
+        "tts_text": "Ada apa, Ijal? Jangan minta form lembur ya!",
+        "text": "Ada apa, Jal? Jangan minta form lembur ya!",
+        "pause_after_ms": 100
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Snappy, mock-serious, brisk cheerful Jakarta young man speaking fast and clearly",
+        "tts_text": "Tenang Pak, nggak pake form. Pake helm dulu Pak, biar sesuai SOP!",
+        "text": "Tenang Pak, nggak pake form. Pake helm dulu Pak, biar sesuai SOP!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_awan_debu_tripod",
+    "name": "Scene 3 - Awan Debu Gelud Komedi + Tripod Kesenggol",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 38,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Fast, frantic, comical panicked shout inside a cartoon scuffle, clear Indonesian words",
+        "tts_text": "Woi, kacamata gue! Ini buat uang cuti empat hari!",
+        "text": "Woi kacamata gw! Ini buat uang cuti empat hari!",
+        "pause_after_ms": 60
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Fast, flustered, panicked comedic manager shouting inside a cartoon scuffle, crisp clear pronunciation",
+        "tts_text": "Aduh! Jangan tarik lanyard!",
+        "text": "Aduh! Jangan tarik lanyard!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_terciduk_bu_sinta",
+    "name": "Scene 4 - Twist Terciduk Bu Sinta",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 15,
+    "transition_after_frames": 0,
+    "bu_sinta_line": {
+      "speaker": "Bu Sinta",
+      "voice": "voice_hrda1aespbf7",
+      "tts_model": "gemini-3.8-flash-tts",
+      "style": "Cold, icy calm, stern Indonesian female HR manager clearing her throat clearly and asking sharply",
+      "tts_text": "Ehem! Katanya diskusi transisi?",
+      "text": "Ehem... katanya diskusi transisi?"
+    },
+    "pause_before_overlap_ms": 180,
+    "overlap_offset_frames": 2,
+    "overlap_lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Fast, startled, nervous apologetic young Indonesian man caught red-handed speaking briskly",
+        "tts_text": "Eh, Bu Sinta! Lagi briefing helm, Bu!",
+        "text": "Eh Bu Sinta! Lagi briefing helm, Bu!"
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Fast, startled, guilty apologetic Indonesian manager caught red-handed speaking briskly",
+        "tts_text": "Eh, Bu Sinta! Lagi briefing helm, Bu!",
+        "text": "Eh Bu Sinta! Lagi briefing helm, Bu!"
+      }
+    ]
+  },
+  {
+    "id": "s5_outro_rec",
+    "name": "Scene 5 - Panik Matiin REC & Outro",
+    "silent": true,
+    "duration_frames": 75,
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 75,
+    "transition_after_frames": 0,
+    "lines": []
+  }
+]

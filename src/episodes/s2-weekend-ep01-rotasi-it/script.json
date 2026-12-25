@@ -1,0 +1,190 @@
+[
+  {
+    "id": "s1_hook_kondisi_awal",
+    "name": "Scene 1 - Hook Opsi A & Kondisi IT Awal",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "beat_id": "b1_hook",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Punchy, amused, curious Jakarta Gen-Z storyteller hooking viewers immediately in the first 3 seconds",
+        "tts_text": "Ada orang rese ngusulin anak ai ti dipindah divisi biar rotasi... eh, satu kantor malah mati total! Seperti janji gua, nama sama kantornya kita samarin ya.",
+        "text": "Ada orang rese ngusulin anak IT dipindah divisi biar 'rotasi'... eh, satu kantor malah mati total! Seperti janji gua, nama sama kantornya kita samarin ya.",
+        "pause_after_ms": 220
+      },
+      {
+        "beat_id": "b2_chaos_awal",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Conversational, slightly wry Indonesian storyteller describing messy legacy IT work",
+        "tts_text": "Jadi ada penonton gua, sebut aja Bayu, masuk ke divisi ai ti yang kondisinya udah ancur lebur. Yang pegang sebelumnya asal-asalan banget.",
+        "text": "Jadi ada penonton gua, sebut aja Bayu, masuk ke divisi IT yang kondisinya udah ancur lebur. Yang pegang sebelumnya asal-asalan banget.",
+        "pause_after_ms": 200
+      },
+      {
+        "beat_id": "b3_dibenahin",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Upbeat, satisfied storytelling rhythm checking off smooth IT fixes",
+        "tts_text": "Pelan-pelan dibenahin satu per satu sama si Bayu. Jaringan lancar, waifai aman, web jalan, sampe mulai bikin sistem digitalisasi sendiri.",
+        "text": "Pelan-pelan dibenahin satu per satu sama si Bayu. Jaringan lancar, WiFi aman, web jalan, sampe mulai bikin sistem digitalisasi sendiri.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_usul_rotasi",
+    "name": "Scene 2 - Rekan Rese Usul Rotasi",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 6,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "beat_id": "b1_doni_usul",
+        "speaker": "Doni",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Smug, manipulative Indonesian coworker pretending to give helpful advice to the manager",
+        "tts_text": "Pak, si Bayu udah kelamaan di ai ti. Mending dirotasi ke divisi lain aja, biar dia bisa belajar skill baru juga.",
+        "text": "Pak, si Bayu udah kelamaan di IT. Mending dirotasi ke divisi lain aja, biar dia bisa belajar skill baru juga.",
+        "pause_after_ms": 180
+      },
+      {
+        "beat_id": "b2_bima_setuju",
+        "speaker": "Pak Bima",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual, oblivious Indonesian office manager agreeing lightly without thinking",
+        "tts_text": "Eh, bener juga tuh. Boleh, mulai minggu depan kamu pindah divisi dulu ya, Bayu.",
+        "text": "Eh, bener juga tuh. Boleh, mulai minggu depan kamu pindah divisi dulu ya, Bayu.",
+        "pause_after_ms": 180
+      },
+      {
+        "beat_id": "b3_bayu_protes",
+        "speaker": "Bayu",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, polite yet concerned Indonesian IT specialist explaining politely",
+        "tts_text": "Pak, kerjaan ai ti itu butuh spesialisasi. Ini sistem kantor baru aja stabil...",
+        "text": "Pak, kerjaan IT itu butuh spesialisasi. Ini sistem kantor baru aja stabil...",
+        "pause_after_ms": 160
+      },
+      {
+        "beat_id": "b4_bima_enteng",
+        "speaker": "Pak Bima",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dismissive, overly optimistic manager waving off technical warning",
+        "tts_text": "Tenang aja, yang lain pasti bisa lanjutin. Sekalian nambah pengalaman.",
+        "text": "Tenang aja, yang lain pasti bisa lanjutin. Sekalian nambah pengalaman.",
+        "pause_after_ms": 220
+      },
+      {
+        "beat_id": "b5_ijal_homelab",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Wry, amused aside to viewers with light disbelief",
+        "tts_text": "Padahal aslinya, si Bayu emang jago dari jaringan sampe server gara-gara hobi ngoprek dan punya homelab sendiri di rumah. Eh... malah disuruh rotasi.",
+        "text": "Padahal aslinya, si Bayu emang jago dari jaringan sampe server gara-gara hobi ngoprek dan punya homelab sendiri di rumah. Eh... malah disuruh rotasi.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_efek_domino",
+    "name": "Scene 3 - Minggu 1 Error sampai Bulan 3 Mati Total",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 1,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "beat_id": "b1_domino_vo",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Escalating comedic tension, brisk clear pacing",
+        "tts_text": "Baru satu minggu si Bayu dipindah... sistem mulai error, waifai ngadat, web kantor ikut macet. Masuk bulan ketiga, waifai satu kantor beneran mati total, sampe si si ti vi pun ikutan off!",
+        "text": "Baru satu minggu si Bayu dipindah... sistem mulai error, WiFi ngadat, web kantor ikut macet. Masuk bulan ketiga, WiFi satu kantor beneran mati total, sampe CCTV pun ikutan off!",
+        "pause_after_ms": 240
+      },
+      {
+        "beat_id": "b2_doni_panik",
+        "speaker": "Doni",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Panicked, flustered Indonesian coworker realizing everything just broke at once",
+        "tts_text": "Lah, ini... kok waifai, web, sama si si ti vi mati semua sih?!",
+        "text": "Lah, ini... kok WiFi, web, sama CCTV mati semua sih?!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_ditarik_balik_dan_punchline",
+    "name": "Scene 4 - Balik ke IT, Gebrakan Prod & Sensor Beep",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "beat_id": "b1_bima_panik",
+        "speaker": "Pak Bima",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Hurried, slightly embarrassed Indonesian manager reversing his decision immediately",
+        "tts_text": "Bayu... kamu balik ke divisi ai ti lagi aja ya sekarang. Udah, fokus di ai ti aja, nggak usah rotasi-rotasi lagi!",
+        "text": "Bayu... kamu balik ke divisi IT lagi aja ya sekarang. Udah, fokus di IT aja, nggak usah rotasi-rotasi lagi!",
+        "pause_after_ms": 180
+      },
+      {
+        "beat_id": "b2_bayu_siap",
+        "speaker": "Bayu",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Cool, composed, calm Indonesian affirmation, clear pronunciation of Siap Pak",
+        "tts_text": "Siap, Pak. Langsung saya bereskan.",
+        "text": "Siap, Pak. Langsung saya bereskan.",
+        "pause_after_ms": 260
+      },
+      {
+        "beat_id": "b3_punchline_sensor",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Cheerful, ironic storytelling delivery building to a sharp punchline, crisp articulation",
+        "tts_text": "Dan gebrakan terbarunya, dia bikin aplikasi kantor lagi, langsung dites di production tanpa kendala sama sekali. Padahal dulu pas dipegang developer sebelumnya banyak drama melulu... ya gimana nggak error, orang duitnya dikorup!",
+        "text": "Dan gebrakan terbarunya, dia bikin aplikasi kantor lagi, langsung dites di production tanpa kendala sama sekali. Padahal dulu pas dipegang developer sebelumnya banyak drama melulu... ya gimana nggak error, orang duitnya—",
+        "censor_target_word": "dikorup",
+        "censor_cut_ratio": 0.0,
+        "censor_beep_ms": 420,
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_closing_cta",
+    "name": "Scene 5 - Closing & Ajakan DM Spesial Weekend",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "beat_id": "b1_closing",
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, playful, punchy Jakarta friend wrapping up with an inviting grin",
+        "tts_text": "Moral ceritanya? Jangan pernah ngide rotasi orang ai ti yang selama ini diem-diem jadi tulang punggung waifai kantor lu. Punya cerita kantor yang lebih ajaib? Di em aja buat Spesial Weekend minggu depan!",
+        "text": "Moral ceritanya? Jangan pernah ngide rotasi orang IT yang selama ini diem-diem jadi tulang punggung WiFi kantor lu. Punya cerita kantor yang lebih ajaib? DM aja buat Spesial Weekend minggu depan!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

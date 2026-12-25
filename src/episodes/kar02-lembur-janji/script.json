@@ -1,0 +1,135 @@
+[
+  {
+    "id": "s1_rekap",
+    "name": "Scene 1 - Jawaban Lole",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "style": "Serious, grounded, slightly cynical Indonesian coworker speaking deliberately",
+        "text": "Mas Dimas dulu persis kayak lo, Jal. Dipuji andalan tim, pegang kerjaan dua orang, dijanjin evaluasi. Pas hari H? Cuma dibilang belum waktunya. Dia cabut bukan karena gak kuat... tapi karena sadar tenaganya cuma diperas.",
+        "pause_after_ms": 360
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "style": "Naive, lighthearted, optimistic young Indonesian coworker chuckling gently",
+        "text": "Ah, lo suudzon aja, Le. Mungkin Mas Dimas kemarin kurang maksimal. Kalau gue kasih seratus persen, Pak Hendra pasti liat kok.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_montase",
+    "name": "Scene 2 - Montase Lembur",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 45,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "style": "Warm, empathetic yet slightly bittersweet Indonesian narrator",
+        "text": "Ijal beneran nepatin omongannya. Dari minggu pertama... sampai masuk bulan kedua. Kantor udah sepi, temen-temen udah pulang, cuma suara keyboard Ijal yang masih kedengeran.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_hendra",
+    "name": "Scene 3 - Manipulasi Pak Hendra",
+    "vo_delay_frames": 72,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 8,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "style": "Warm, gentle, flattering corporate boss speaking softly late at night",
+        "text": "Lho, masih di sini, Jal? Keren banget dedikasi kamu. Tahan sebentar ya... akhir kuartal ini pasti ada kabar baik buat kamu.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "style": "Quiet, empathetic, slightly rueful Indonesian narrator",
+        "text": "Satu kalimat itu cukup buat bikin rasa capek Ijal langsung ilang.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_harapan",
+    "name": "Scene 4 - Pagi Penuh Harapan",
+    "vo_delay_frames": 16,
+    "tail_padding_frames": 22,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "style": "Bright, upbeat, hopeful Indonesian storyteller",
+        "text": "Akhir kuartal akhirnya tiba. Ijal datang paling pagi, rapi, siap dipanggil buat kabar baik yang selama ini dia tunggu.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_raka",
+    "name": "Scene 5 - Masuknya Raka",
+    "vo_delay_frames": 16,
+    "tail_padding_frames": 20,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "style": "Cheerful, loud, proud charismatic boss announcing warmly to the office; pronounce 'Senior Lead' clearly",
+        "text": "Pagi semuanya! Kenalin, ini Raka... Senior Lead, baru kita, yang bakal ngisi posisi Mas Dimas!",
+        "pause_after_ms": 950
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "style": "Smooth, smiling, casual manager delegating cleanly without guilt",
+        "text": "Nah, Ijal, kamu bantu ajarin Raka dari nol ya. Kamu kan yang paling paham sistemnya!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s6a_raka_laptop",
+    "name": "Scene 6A - Laptop Raka & Chat Om Hendra",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 255,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "style": "Polite, friendly, upbeat young Indonesian coworker",
+        "text": "Mas Ijal, aku izin ke toilet sebentar ya. Itu file yang mau aku pelajari udah kubuka, sekalian Mas cek dulu.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s6b_shock_cut",
+    "name": "Scene 6B - Shock Cut Cliffhanger",
+    "vo_delay_frames": 48,
+    "tail_padding_frames": 1,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "style": "Slow, cold, suspenseful Indonesian narrator stopping abruptly mid-thought",
+        "text": "Dan di detik itu juga...",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

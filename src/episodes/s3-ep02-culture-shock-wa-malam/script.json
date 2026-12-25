@@ -1,0 +1,150 @@
+[
+  {
+    "id": "s0_ngeles_pak_hendra",
+    "name": "Scene 0 - Cold Open: Jawaban Ngeles Pak Hendra",
+    "vo_delay_frames": 4,
+    "tail_padding_frames": 12,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Nervous, forced awkward laugh, scrambling Indonesian corporate manager immediately making an excuse and subtly blaming his subordinate",
+        "text": "Ah, haha... maaf, Mas Dimas! Ini kayaknya Raka salah masukin draft lama ke folder presentasi. Biasa, anak baru masih adaptasi.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Startled, hurt, hesitant young Indonesian employee trying to speak up before getting cut off",
+        "text": "Lho, Pak... bukannya tadi malam Bapak yang nyuruh...",
+        "pause_after_ms": 100
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Sharp abrupt interruption masking panic with fake calm corporate authority toward Mas Dimas",
+        "text": "Udah Rak, catat aja revisinya. Mas Dimas, besok pagi kami kirim versi revisi final yang jauh lebih rapi. Janji.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, cool, unbothered Indonesian team lead who completely sees through the excuse",
+        "text": "Oke, Pak. Kami tunggu besok pagi. Tapi pastikan datanya kali ini sudah terverifikasi ya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s1_kantor_sehat_jam_5",
+    "name": "Scene 1 - PT Nusantara Jam 17:00: Culture Shock Kantor Sehat",
+    "vo_delay_frames": 4,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, witty, slightly amused Indonesian storyteller opening an episode casually",
+        "text": "Pindah dari kantor lama itu lucunya di sini. Ternyata kerja normal nggak harus bikin deg-degan.",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, friendly Indonesian team lead heading home right at five pm",
+        "text": "Eh Jal, belum pulang? Udah jam lima lewat tuh.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Reflexively startled, eager-to-please former overworked employee sitting straight up",
+        "text": "Eh, iya Mas! Bentar, saya lagi rapihin rekap besok. Kalau Mas Dimas perlu revisi malam ini, saya siap standby kok.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Light amused chuckle, calm healthy Indonesian manager gently dismissing overtime",
+        "text": "Ngapain standby? Besok pagi kan masih ada waktu. Tutup aja, istirahat.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Hesitant, disbelieving young Indonesian employee blinking in genuine confusion",
+        "text": "Oh... beneran aman nih, Mas?",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, appreciative, straightforward manager offering sincere praise",
+        "text": "Aman. Oh iya, catatan teknis yang kamu kirim tadi rapi banget. Makasih ya.",
+        "pause_after_ms": 580
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Soft wry smile, talking softly to himself in disbelief and quiet relief",
+        "text": "Dipuji nggak pakai kata tapi... kok malah kerasa aneh ya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_hendra_malam",
+    "name": "Scene 2 - Ruangan Pak Hendra Malam: Target Kuartal Kritis",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 20,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Stressed, bitter, quietly panicking Indonesian corporate manager muttering alone at night in his dark office",
+        "text": "Gara-gara si Raka teledor pakai file lama... kalau tender ini lepas, habis saya sama direksi.",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calculating, slightly manipulative whisper convincing himself to text his former subordinate after hours",
+        "text": "Mas Dimas pasti nggak bakal mau bantu. Coba deh chat Ijal aja... siapa tahu dia masih sungkan sama mantan bosnya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_wa_malam_cliffhanger",
+    "name": "Scene 3 - Kamar Ijal: WA Malam & Berita Acara Tender",
+    "vo_delay_frames": 125,
+    "tail_padding_frames": 444,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Dry, grounded, unimpressed young Indonesian professional shaking his head calmly reading an unethical late-night WhatsApp message",
+        "text": "Bocor kriteria tender? Nggak deh, Pak.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

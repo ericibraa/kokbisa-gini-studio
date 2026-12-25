@@ -1,0 +1,176 @@
+[
+  {
+    "id": "s1_realization",
+    "name": "Scene 1 - Hook & Kesadaran",
+    "vo_delay_frames": 110,
+    "tail_padding_frames": 10,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite, slightly casual young Indonesian colleague returning from restroom",
+        "text": "Sori lama, Mas. File-nya aman?",
+        "pause_after_ms": 180
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, steady, flatly composed Indonesian office worker without anger, subtle polite smile hiding detachment",
+        "text": "Aman, Ka. Jelas banget.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, cool, understated Indonesian storyteller",
+        "text": "Ijal gak marah. Gak ngamuk. Dia cuma... berhenti jadi anak rajin.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_batas_jam",
+    "name": "Scene 2 - Batas Jam Kerja",
+    "vo_delay_frames": 48,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Surprised, mildly anxious young team lead asking politely",
+        "text": "Lho Mas, mau pulang? Laporan buat Direktur besok kan belum kelar!",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Relaxed, cheerful, polite yet firmly boundaried Jakarta office coworker packing up smoothly",
+        "text": "Data mentahnya udah gue kirim lewat email jam empat tadi, Ka. Sisanya kan tugas Senior Lead. Besok jam sembilan kita lanjut ya. Duluan!",
+        "pause_after_ms": 2300
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Light, grounded, gently ironic Indonesian narrator",
+        "text": "Untuk pertama kalinya, Ijal memilih pulang tepat waktu. Dan ternyata... dunia gak langsung kiamat.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_sindiran",
+    "name": "Scene 3 - Sindiran Halus",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 52,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Amused, relieved, chuckling lightly in Jakarta Indonesian",
+        "text": "Gila... akhirnya lo waras juga, Jal.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Passive-aggressive, thinly veiled annoyance disguised in calm corporate tone",
+        "text": "Jal, semalam saya chat kok gak dibalas? Sekarang kamu mulai hitung-hitungan jam kerja?",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Polite, innocent, deadpan subtle sarcasm with steady calm composure; pronounce Senior Lead clearly",
+        "text": "Maaf, Pak. Saya takut kalau terlalu ikut campur, nanti malah ngelanggar wewenang Senior Lead yang baru.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_bukti",
+    "name": "Scene 4 - Bukti Berbicara",
+    "vo_delay_frames": 14,
+    "tail_padding_frames": 86,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Firm, sharp, authoritative Indonesian executive expressing dissatisfaction in a formal board meeting",
+        "text": "Pak Hendra! Angka laporan ini ngaco semua! Kalau ini dikirim ke klien, kita bisa rugi besar!",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Defensive, flustered corporate manager shifting blame briskly onto subordinate",
+        "text": "Ini pasti salah input tim teknis. Ijal, kok data yang kamu kasih ke Raka salah gini?!",
+        "pause_after_ms": 300
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Very calm, composed, polite yet crisp professional presenting proof smoothly",
+        "text": "Maaf, Pak. Data yang saya kirim ke Raka kemarin jam empat sore sudah benar. Kalau boleh saya tunjukkan, ini riwayat perubahannya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_sistem",
+    "name": "Scene 5 - Sistemnya Memang Begitu",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 15,
+    "transition_after_frames": 6,
+    "lines": [
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, casual yet casually dismissive executive smoothing things over like nothing happened",
+        "text": "Ya udah, gak usah saling salahin. Kita kan satu keluarga, yang penting klien jangan kabur. Ijal, kamu lembur malam ini beresin datanya.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, matter-of-fact, slightly warm family tone delivering the casual nepotism bomb",
+        "text": "Raka, nanti kamu belajar lagi sama Om kamu.",
+        "pause_after_ms": 2300
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Quiet, reflective, bitter-sweet emotional Indonesian narrator delivering the final realization quote",
+        "text": "Dan akhirnya Ijal paham... masalahnya bukan karena dia kurang rajin. Tapi karena dia terlalu lama berharap keadilan dari tempat yang salah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s6_ending",
+    "name": "Scene 6 - Pesan Terakhir",
+    "silent": true,
+    "duration_frames": 145,
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 145,
+    "transition_after_frames": 0
+  }
+]

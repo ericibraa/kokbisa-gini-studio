@@ -1,0 +1,143 @@
+[
+  {
+    "id": "s1_hook",
+    "name": "Scene 1 - Hook & Pegangan",
+    "silent": true,
+    "duration_frames": 420,
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 420,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "s2_bom_berjalan",
+    "name": "Scene 2 - Bom Berjalan",
+    "vo_delay_frames": 14,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual, observant, cheeky Jakarta coworker leaning near desk",
+        "text": "Jal, beneran lo lepas tuh proyek PT Nusantara ke Raka? Minggu ini kan presentasi final.",
+        "pause_after_ms": 460
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, grounded, deadpan unbothered Jakarta coworker typing calmly",
+        "text": "Kan kemarin udah disuruh belajar sama Om-nya, Le. Masa gue ikut campur kerjaan Senior Lead?",
+        "pause_after_ms": 2300
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Cheeky, amused Jakarta coworker anticipating incoming chaos",
+        "text": "Waduh... siap-siap nonton kembang api nih.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_zoom_meledak",
+    "name": "Scene 3 - Zoom Meledak",
+    "vo_delay_frames": 54,
+    "tail_padding_frames": 54,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Klien",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Sharp, loud, furious Indonesian corporate executive snapping over an online Zoom presentation call",
+        "text": "Pak Hendra! Slide apa ini yang tim Bapak presentasiin?! Datanya salah semua, strateginya gak nyambung! Kalau sampai besok gak beres, PT Nusantara BATALIN kontrak sekarang juga!",
+        "pause_after_ms": 1400
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Clueless, overly relaxed, innocent young nephew scratching his head gently",
+        "text": "Lho, kemarin kan aku udah rapihin warna slide-nya, Om...",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_panik_lembur",
+    "name": "Scene 4 - Panik Lembur",
+    "vo_delay_frames": 22,
+    "tail_padding_frames": 48,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Desperate, panicked, breathless Indonesian manager begging subordinate urgently",
+        "text": "Jal! Tolongin saya, Jal! Klien Nusantara ngamuk, mau batalin kontrak! Kamu lembur malam ini ya, beresin semua datanya Raka! Cuma kamu yang paham sistemnya!",
+        "pause_after_ms": 500
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Ice-calm, composed, polite yet firmly detached flat Indonesian delivery",
+        "text": "Maaf, Pak. Kerjaan saya hari ini udah beres semua. Untuk presentasi klien, kan memang wewenang Senior Lead.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_jebakan_meeting",
+    "name": "Scene 5 - Jebakan Meeting",
+    "vo_delay_frames": 22,
+    "tail_padding_frames": 38,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Deep, booming, furious Indonesian corporate director slamming table in emergency meeting",
+        "text": "Pak Hendra! Ini kontrak terbesar kita tahun ini! Kenapa bisa sampai meledak di depan klien?!",
+        "pause_after_ms": 400
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Flustered, defensive, snaky manager shifting blame briskly onto Ijal",
+        "text": "Maaf, Pak... ini gara-gara Ijal. Belakangan dia kerja hitung-hitungan, gak mau backup Raka...",
+        "pause_after_ms": 360
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Oblivious, earnest young tattle-tale slipping casually saying Om then correcting to Pak Hendra",
+        "text": "Iya, Om—eh, Pak Hendra. Kemarin aku udah minta tolong, tapi Mas Ijalnya langsung pulang jam lima.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Sharp, angry, authoritative executive snapping directly at Ijal",
+        "text": "Ijal! Kemarin kan sudah saya bilang kita ini satu keluarga! Kenapa dibiarkan kacau begini?!",
+        "pause_after_ms": 620
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Quiet, steady, razor-sharp calm composure locking eyes without anger, chilling cliffhanger question",
+        "text": "Bapak masih mau nutup mata pakai alasan 'satu keluarga' lagi... atau mau dengar kenapa kontrak Bapak barusan hancur?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,36 @@
+[
+  {
+    "id": "s1_selfie_open",
+    "name": "Segmen 1 - Selfie Opening",
+    "vo_delay_frames": 14,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Speak slowly, calmly, and unhurried like a relaxed Indonesian young man casually chatting on an afternoon Instagram Story, clear deliberate Jakarta pronunciation with comfortable natural breathing pauses between phrases.",
+        "text": "Info aja nih... sekarang, series Kutukan Anak Rajin, udah ada full satu episodenya lho... di YouTube.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_selfie_close",
+    "name": "Segmen 3 - Selfie Closing",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 26,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Speak slowly, casually, and completely unhurried like talking to close friends on a chill Instagram Story, easygoing conversational pace with clear natural pauses, gesturing toward the link below and ending warmly on 'Dadah'.",
+        "text": "Langsung klik link di bawah... buat nonton full-nya sambil rebahan. Oh iya... jangan lupa subscribe juga ya. Dadah.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

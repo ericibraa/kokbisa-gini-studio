@@ -1,0 +1,91 @@
+[
+  {
+    "id": "s1_reels_qna",
+    "name": "Reels QnA - Ijal & Lole Menjawab",
+    "vo_delay_frames": 135,
+    "tail_padding_frames": 95,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, relieved, warm and friendly Indonesian young adult vlogging outdoors like chatting with a close friend, cheerful upbeat smile on opening greeting.",
+        "text": "Woi ges, akhirnya menghirup udara bebas juga nih! Mumpung lagi santai di luar setelah drama kantor kemarin tamat, gue jawabin lima pertanyaan paling seru dari Story ya.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual cheerful callout looking up from phone on 'Pertanyaan pertama dari Bang Herlambang...', then dry amused comedic timing chuckling lightly before 'ternyata'.",
+        "text": "Pertanyaan pertama dari Bang Herlambang... Dulu iya bang, kenyang banget sama kalimat 'kamu andalan tim'. Pas gue coba bayar kosan pakai pujian... ternyata ibu kosnya tetep minta transferan.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Playful upbeat transition 'Lanjut dari Kak Dita...', candid cheeky Indonesian friend tone; pronounce 'SP' cleanly as Indonesian letters 'es-pe'.",
+        "text": "Lanjut dari Kak Dita... Pengen banget sih, tapi kalau gue toyor, yang ada gue kena SP, mereka tetep aman. Ngeliat mereka panik sendiri depan klien kemarin udah jauh lebih sakit dari toyoran.",
+        "pause_after_ms": 620
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual deadpan amused Indonesian best friend walking out of office lobby holding coffee, lightly teasing; pronounce 'QnA' smoothly as natural Indonesian 'kyu-en-ei'.",
+        "text": "Weh Jal, bikin QnA kok gak ngajak? Sebentar... framing-nya sempit amat, gue mundurin dikit biar ikut masuk!",
+        "pause_after_ms": 1350
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm welcoming 'Nah sini Le...' scooting over to make room, then casual callout 'Dari Ifan soal gaji...' with crisp ironic delivery on 'nanti akhir kuartal kita evaluasi'.",
+        "text": "Nah sini Le... Dari Ifan soal gaji... Gajinya standar staf satu divisi, tapi kerjaannya paket komplit tiga divisi. Bonusnya? Ucapan 'nanti akhir kuartal kita evaluasi'.",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dry, flat-faced deadpan comedic timing chiming in beside Ijal while holding coffee cup, understated sarcasm.",
+        "text": "Padahal tiap akhir kuartal... yang dievaluasi bukan gaji, tapi seberapa kuat mental lo bertahan.",
+        "pause_after_ms": 460
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual callout 'Terus dari Egi soal Mas Dimas...', then knowing honest tone like spilling office tea casually to friends.",
+        "text": "Terus dari Egi soal Mas Dimas... Bukan dipecat sih, tapi dibikin gak betah sampai cabut sendiri—biar kursinya kosong dan gampang diisi 'keluarga' baru.",
+        "pause_after_ms": 300
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Mischievous knowing office-gossip whisper-tone leaning closer beside Ijal, dry smirk on 'keponakannya si Bos'.",
+        "text": "Dan bener aja kan... gak lama kursinya langsung diisi keponakannya si Bos!",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm empathetic big-brother vibe calling out 'Nah terakhir dari Kak Sekar sama Kak Nurul...', speaking thoughtfully and reassuringly at steady calm pace.",
+        "text": "Nah terakhir dari Kak Sekar sama Kak Nurul... Soal resign udah terjawab di Part 5 kemarin ya. Buat Kak Nurul, gue paham banget... pelan-pelan aja siapin sekoci dulu sebelum lompat, jangan nekat.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm cheerful wrap-up alongside Lole, upbeat friendly invitation; pronounce 'QnA' smoothly as natural Indonesian 'kyu-en-ei'.",
+        "text": "Oke, QnA kita segini dulu yaa... menurut kalian, next enaknya kita bahas masalah apa lagi nih? Tulis curhatan atau ide kalian di komen ya!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

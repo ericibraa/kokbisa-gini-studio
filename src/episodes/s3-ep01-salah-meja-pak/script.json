@@ -1,0 +1,117 @@
+[
+  {
+    "id": "s1_ketemu_mantan_bos",
+    "name": "Scene 1 - Ruang Meeting PT Nusantara: Salah Meja",
+    "vo_delay_frames": 3,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male coworker stammering in extreme shock, clearly pronouncing 'Ja... Jal?' in Indonesian with a soft audible L at the end of Jal",
+        "text": "Ja... Jall?",
+        "pause_after_ms": 650
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Composed, subtly amused Indonesian team lead greeting his former boss calmly and introducing his former junior now on his team",
+        "text": "Oh, Pak Hendra. Lama nggak ketemu ya. Kenalin juga, sekarang Ijal satu tim sama saya. Silakan duduk, Pak Hendra, Mas Raka.",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Double shock masked by polite corporate pride, subtle condescending undertone in Indonesian",
+        "text": "Dimas... Jal... wah, dunia sempit banget ya. Nggak nyangka ketemu alumni di meja evaluasi. Hati-hati loh, Jal, baru dua minggu di sini, jangan sampai kewalahan.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, respectful, composed young Indonesian professional standing his ground smoothly",
+        "text": "Alhamdulillah aman, Pak. Mas Dimas, saya izin koordinasi sebentar di luar ya, biar nanti sesinya enak.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Forced stiff chuckle, confident executive pivoting quickly to pressure his subordinate",
+        "text": "Oh, silakan. Kami sudah siapkan proposal paling rapi buat PT Nusantara. Raka, buka materinya. Ini penting banget buat nutup target kuartal kita.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_lapor_coi",
+    "name": "Scene 2 - Koridor PT Nusantara: Lapor Konflik Kepentingan",
+    "vo_delay_frames": 14,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Sincere, honest, calm young Indonesian employee proactively reporting a conflict of interest to his former senior turned manager",
+        "text": "Mas, saya nggak nyangka yang masuk ternyata Pak Hendra. Biar nggak ada konflik kepentingan, penilaian hari ini Mas Dimas sama tim pengadaan aja ya yang pegang penuh.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Knowing, grounded Indonesian team lead connecting the dots with a calm slight chuckle",
+        "text": "Bagus kamu ingetin, Jal. Saya juga baru ngeh pas lihat Pak Hendra di pintu. Soalnya tender yang daftar kemarin pakai nama grup holdingnya.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Professional, grounded, clear boundary setting",
+        "text": "Iya, Mas. Saya cukup bantu catatan fakta teknis aja kalau nanti dibutuhin.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Respectful, supportive, decisive manager then lowering voice slightly with growing suspicion",
+        "text": "Setuju, bersih ya. Keputusan akhir tetap bareng tim pengadaan. Tapi jujur, Jal... pas lihat sekilas halaman depan file mereka tadi, kayak ada yang ganjil.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_slide_cliffhanger",
+    "name": "Scene 3 - Ruang Meeting: Metadata Lama & Cliffhanger",
+    "vo_delay_frames": 14,
+    "tail_padding_frames": 119,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Confident, slightly boastful Indonesian corporate manager pitching a polished slide deck",
+        "text": "Jadi ini gambaran efisiensi operasional kami tahun ini, Mas Dimas. Datanya sudah kami pastikan solid.",
+        "pause_after_ms": 1450
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, razor-sharp, polite yet devastatingly observant Indonesian team lead recognizing his old company's template mid-pitch",
+        "text": "Pak Hendra, maaf potong sebentar. Ini data kuartal tiganya kok persis sama kayak template kantor lama... dan di pojok bawah masih ada nama staf saya?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

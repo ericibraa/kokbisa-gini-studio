@@ -1,0 +1,135 @@
+[
+  {
+    "id": "s1_izin_bicara",
+    "name": "Scene 1 - Izin Bicara",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Deep, quiet, chillingly calm corporate director letting Ijal speak",
+        "text": "Bicara, Jal.",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Flustered, panicked manager hastily trying to silence Ijal",
+        "text": "Pak, jangan didengerin, dia cuma cari alasan—",
+        "pause_after_ms": 180
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Sharp, stern, commanding corporate director cutting Pak Hendra off",
+        "text": "Diam, Pak Hendra! Biar dia ngomong.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_membongkar_sistem",
+    "name": "Scene 2 - Membongkar Sistem",
+    "vo_delay_frames": 36,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, steady, composed, factual Jakarta engineer speaking clearly without anger",
+        "text": "Dari awal kuartal kemarin, semua data teknis PT Nusantara itu saya yang kerjain sambil lembur tiap malam, Pak.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Poised, firm, unemotional Indonesian engineer citing concrete meeting proof",
+        "text": "Di ruang ini juga kemarin saya udah tunjukin bukti Raka yang ngubah datanya—tapi Bapak sendiri yang nutup mata atas nama 'satu keluarga'.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Resolute, measured, incisive quiet authority delivering devastating systemic truth",
+        "text": "Di perusahaan yang sistemnya dinasti, anak rajin cuma dihukum pakai beban kerja, sementara jabatan dikasih berdasarkan hubungan keluarga. Sekarang Bapak rasain sendiri kan efeknya pas klien terbesar kita mau kabur?",
+        "pause_after_ms": 1050
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Shaken, coldly furious Indonesian director turning on Pak Hendra under crisis pressure",
+        "text": "Pak Hendra... kemarin saya masih bela kalian karena klien belum kena dampaknya. Kalau kontrak Nusantara ini beneran batal, siapa yang mau tanggung jawab?!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_counter_offer",
+    "name": "Scene 3 - Panik Counter-Offer",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Sighing heavily, softening pragmatically, earnest plea to save the contract",
+        "text": "Oke, Jal. Saya akui manajemen salah ambil sikap kemarin. Tolong bantu selamatkan kontrak Nusantara ini dulu...",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Desperate, overly sweet, rushing Indonesian manager begging with sudden promises",
+        "text": "...dan mulai bulan depan gaji kamu langsung kita naikin dua puluh lima persen, Jal! Posisi kamu juga kita evaluasi sekarang!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_mic_drop_resign",
+    "name": "Scene 4 - Mic Drop & Resign",
+    "vo_delay_frames": 20,
+    "tail_padding_frames": 150,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Polite, gently relieved, ice-calm quiet dignity rejecting counter-offer cleanly",
+        "text": "Terima kasih tawarannya, Pak. Tapi perusahaan yang baru menghargai karyawannya pas lagi kebakaran... gak akan pernah berubah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_melangkah_keluar",
+    "name": "Scene 5 - Melangkah Keluar",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 152,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Hyped, energetic, super excited and proudly cheering Indonesian best friend with big joy on 'Gokil lo, Jal!!' and crisp standard Indonesian vowels on 'Sukses di tempat baru!' so 'baru' is spoken cleanly with an open 'a' sound (like bah-roo, never 'beru').",
+        "text": "Gokil lo, Jal!! Sukses di tempat baru!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

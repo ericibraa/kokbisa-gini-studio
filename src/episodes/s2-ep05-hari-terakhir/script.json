@@ -1,0 +1,190 @@
+[
+  {
+    "id": "s1_momen_jujur_raka",
+    "name": "Scene 1 - Hari Terakhir & Momen Jujur Raka",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 75,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Quiet, awkward, slightly nervous Indonesian coworker hesitantly starting a sincere conversation",
+        "text": "Jal.",
+        "pause_after_ms": 150
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, warm, friendly young Indonesian office coworker without resentment",
+        "text": "Kenapa, Rak?",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Slightly stiff and embarrassed yet genuinely sincere, humble tone",
+        "text": "Ini... makasih ya selama ini udah bantuin gua.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, mature, gentle and reassuring",
+        "text": "Sama-sama, Rak. Yang penting sekarang lu udah mulai bisa ngerjain sendiri.",
+        "pause_after_ms": 180
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Humble, self-aware, apologetic light chuckle",
+        "text": "Masih banyak yang harus gua pelajari sih.",
+        "pause_after_ms": 180
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed yet subtly pointed advice with a warm friendly smile",
+        "text": "Ya belajar. Jangan nunggu ada orang yang ngerjain semuanya buat lu.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_pamit_lole",
+    "name": "Scene 2 - Meja Kerja Lole: Pamitan",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 50,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Half-joking yet genuinely touched and bittersweet saying goodbye to a close coworker",
+        "text": "Jadi ini beneran hari terakhir lu?",
+        "pause_after_ms": 150
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Steady, relieved, calm affirmation with a smile",
+        "text": "Iya, Le.",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Playfully satirical office buddy teasing warmly",
+        "text": "Jangan lupa sama orang-orang kecil di sini ya.",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, gently teasing back with affection",
+        "text": "Lu mah nggak kecil. Cuma belum berani keluar.",
+        "pause_after_ms": 180
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Light genuine laughter, hopeful and supportive friend",
+        "text": "Doain gua ya, Jal.",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Sincere, supportive, encouraging friend",
+        "text": "Pastilah. Lu juga jangan kelamaan nunggu keadaan berubah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_keluar_kantor",
+    "name": "Scene 3 - Pintu Kantor & Area Parkir (Outro VO)",
+    "vo_delay_frames": 28,
+    "tail_padding_frames": 176,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, warm, reflective Indonesian storyteller voice, unhurried documentary pacing",
+        "text": "Dulu, Ijal berpikir bahwa menjadi karyawan yang baik berarti selalu siap membantu, selalu bisa diandalkan, dan tidak pernah menolak.",
+        "pause_after_ms": 950
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, insightful, gentle clarity with emotional resonance",
+        "text": "Tapi ternyata, menjadi orang yang bertanggung jawab bukan berarti harus mengorbankan diri sendiri.",
+        "pause_after_ms": 1150
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Liberating, heartwarming, peaceful closing narration",
+        "text": "Karena pada akhirnya, setiap orang punya batas. Dan menghargai batas itu bukan berarti kita berhenti menjadi orang baik.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_post_credit",
+    "name": "Scene 5 - Post-Credit Dua Minggu Kemudian",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 91,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, professional, confident team lead delegating smoothly to a trusted teammate",
+        "text": "Oke, Jal. Sebentar lagi pihak vendor satunya datang. Kamu yang handle presentasinya ya.",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Crisp, confident, ready professional with a calm smile",
+        "text": "Siap, Mas.",
+        "pause_after_ms": 1100
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite formal greeting entering a client vendor meeting room before spotting someone unexpected",
+        "text": "Selamat pagi, semuanya.",
+        "pause_after_ms": 1350
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male coworker stammering in extreme shock, clearly pronouncing 'Ja... Jal?' in Indonesian with a soft audible L at the end of Jal",
+        "text": "Ja... Jall?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

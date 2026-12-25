@@ -1,0 +1,56 @@
+[
+  {
+    "id": "scene1",
+    "name": "Hook — Nggak Tidur 3 Hari",
+    "text": "Pernah mikir, gimana jadinya kalau kamu nggak tidur tiga hari berturut-turut? Awalnya mungkin cuma berasa capek biasa... tapi lewat dua puluh empat jam, otakmu mulai bertingkah aneh.",
+    "style": "Curious, slightly dramatic, engaging 28-year-old Jakarta Indonesian storyteller on Instagram Reels, conversational pacing, rising intrigue",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene2",
+    "name": "24 Jam Tanpa Tidur",
+    "text": "Di dua puluh empat jam pertama, fokus dan refleksmu turun drastis—setara orang mabuk ringan. Emosi juga jadi gampang meledak karena bagian otak pengendali logika mulai kewalahan.",
+    "style": "Clear, informative, conversational Indonesian explainer describing sleep deprivation effects naturally with emphasis on setara orang mabuk ringan",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene3",
+    "name": "48 Jam — Microsleep",
+    "text": "Masuk empat puluh delapan jam, tubuhmu memaksa masuk mode microsleep. Otakmu tiba-tiba mati beberapa detik meski matamu masih terbuka—bayangin bahayanya kalau kamu lagi nyetir.",
+    "style": "Slightly tense, vivid Indonesian storyteller emphasizing microsleep and the sudden danger of driving while awake",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene4",
+    "name": "Kok Bisa? — Cuci Bersih Otak",
+    "text": "Kok bisa separah itu? Karena saat tidur, otak kita punya mode cuci bersih buat buang limbah kimia seharian. Kalau kamu begadang terus, limbah itu menumpuk dan bikin sinyal otak jadi korslet.",
+    "style": "Curious, friendly Indonesian explainer asking Kok bisa separah itu with rising curiosity, then explaining brain cleanup clearly",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene5",
+    "name": "72 Jam — Halusinasi",
+    "text": "Dan di jam ketujuh puluh dua, batas antara mimpi dan nyata mulai kabur. Kamu bisa mengalami halusinasi—melihat bayangan bergerak atau mendengar suara yang sebenarnya nggak ada.",
+    "style": "Moody, suspenseful, intriguing Indonesian storyteller describing 72-hour sleep deprivation hallucinations with eerie calm pacing",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 12
+  },
+  {
+    "id": "scene6",
+    "name": "Pemulihan & CTA",
+    "text": "Kabar baiknya, otakmu bisa pulih lagi asal kamu balas dengan tidur yang cukup. Ngaku deh, kamu paling lama kuat melek berapa jam? Tulis pengalamanmu di komentar, plus saranin kita bahas apa lagi habis ini!",
+    "style": "Warm, relieved, cheerful 28-year-old Jakarta Indonesian storyteller speaking clearly, friendly playful tone on Ngaku deh",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 38,
+    "transition_after_frames": 0
+  }
+]

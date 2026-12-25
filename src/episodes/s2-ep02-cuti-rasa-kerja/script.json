@@ -1,0 +1,205 @@
+[
+  {
+    "id": "s1_meja_kerja_vlookup",
+    "name": "Scene 1 - Meja Kerja Excel VLOOKUP",
+    "vo_delay_frames": 16,
+    "tail_padding_frames": 28,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Confused, slightly helpless Indonesian young office coworker pointing at laptop screen",
+        "text": "Jal, ini file Excel kenapa hasilnya error?",
+        "pause_after_ms": 150
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, patient, matter-of-fact Jakarta young professional",
+        "text": "Rumusnya pakai apa?",
+        "pause_after_ms": 140
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Vague, sheepish coworker hedging awkwardly",
+        "text": "Ya... rumus yang biasa lu pakai.",
+        "pause_after_ms": 150
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dry, calm, deadpan question",
+        "text": "Lu tahu rumusnya?",
+        "pause_after_ms": 140
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Blunt, shameless, slightly defensive coworker",
+        "text": "Makanya gua nanya.",
+        "pause_after_ms": 180
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, instructive, patient coworker pointing at formula bar",
+        "text": "Rak, ini sebenarnya tinggal pakai VLOOKUP. Nih, gua ajarin.",
+        "pause_after_ms": 300
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Mildly surprised, clueless coworker nodding slowly",
+        "text": "Oh... jadi selama ini tinggal begitu?",
+        "pause_after_ms": 150
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, curious, deadpan follow-up question",
+        "text": "Iya. Lu selama ini ngapain?",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual, sheepish, admitting shortcut without shame",
+        "text": "Ya... biasanya gua tinggal terusin file yang udah jadi.",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Flat, incredulous yet calm realization",
+        "text": "Jadi selama ini yang ngerjain gua, yang presentasi lu?",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Awkward, deflecting with a nervous chuckle",
+        "text": "Ya jangan dibahas lah, Jal.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_minta_cuti",
+    "name": "Scene 2 - Drama Minta Cuti",
+    "vo_delay_frames": 16,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite, respectful, calm office employee addressing his boss",
+        "text": "Pak, maaf. Besok saya izin ambil satu hari sisa cuti tahunan ya, Pak.",
+        "pause_after_ms": 170
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Disapproving, passive-aggressive Indonesian manager raising eyebrows",
+        "text": "Cuti? Kamu kan lagi one month notice, Jal. Masa masih sempat-sempatnya cuti?",
+        "pause_after_ms": 170
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Composed, polite, well-prepared professional stating facts clearly",
+        "text": "Sisa cuti saya masih ada lima hari, Pak. Semua pekerjaan hari ini dan bahan handover buat besok juga sudah saya bereskan.",
+        "pause_after_ms": 190
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Sighing, reluctant, passive-aggressive manager trying to guilt-trip",
+        "text": "Ya tapi Raka kan belum seratus persen pegang kerjaan kamu. Kalau ada apa-apa gimana?",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, polite, subtly turning boss's own condition into logic",
+        "text": "Justru biar Raka sekalian latihan pegang sendiri sehari, Pak. Kan syarat dari Bapak dia harus bisa.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Cornered, grudgingly conceding with a veiled strings-attached condition",
+        "text": "Ya sudah, sehari aja. Tapi HP kamu tetap aktif ya, siapa tahu ada hal mendesak.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Dry, sarcastic, relatable Jakarta office coworker chiming in from next cubicle",
+        "text": "Cuti tapi disuruh standby, itu mah bukan cuti, Jal. Kerja tanpa uang transport.",
+        "pause_after_ms": 160
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Resigned light smile, relieved to just be away from spreadsheets",
+        "text": "Yang penting besok gua nggak usah lihat Excel seharian, Le.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_cuti_kasur",
+    "name": "Scene 3 - Hari Cuti di Kasur & Cliffhanger",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 450,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, relaxed, mildly amused Indonesian storyteller introducing Ijal's leave day",
+        "text": "Besoknya, Ijal memutuskan ambil satu hari sisa cuti. Niatnya cuma satu: jauh-jauh dari laptop kantor.",
+        "pause_after_ms": 8200
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Deadpan, weary, sarcastically resigned sigh staring at smartphone in bed",
+        "text": "Katanya cuti... tapi rasanya kayak kerja dari kasur.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Dry, knowing, slightly ominous storyteller pivoting back to the office",
+        "text": "Sementara Ijal pusing di kasur, di kantor... masalah baru lagi dimasak.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

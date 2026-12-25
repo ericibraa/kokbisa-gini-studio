@@ -1,0 +1,23 @@
+node_modules
+dist
+.DS_Store
+.env
+**/.env
+**/.env.local
+!**/.env.example
+
+# Ignore rendered videos, environments, and heavy caches/assets
+out
+.venv
+.audio-cache
+__pycache__
+*.pyc
+*.log
+
+# Keep repo lightweight: exclude generated episode audio/video, shared SFX, and rendered thumbnails/highlights
+public/episodes/
+public/shared/sfx/
+public/shared/models/
+branding/thumbnails/
+branding/highlights/
+branding/archive/

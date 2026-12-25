@@ -1,0 +1,190 @@
+[
+  {
+    "id": "s0_cold_open",
+    "name": "Scene 0 - Cold Open Depan Lobi Kantor",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, calm, relaxed Indonesian storyteller looking back on Ijal's decision",
+        "text": "Setelah sekian lama bertahan, akhirnya Ijal memutuskan untuk pergi...",
+        "pause_after_ms": 3400
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Slightly wry, measured satirical delivery after HRD notification drops the mood",
+        "text": "...sayangnya, di kantor lama, bahkan untuk pergi pun ada prosesnya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s1_kantor_pagi",
+    "name": "Scene 1 - Kantor Pagi",
+    "vo_delay_frames": 36,
+    "tail_padding_frames": 42,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Casual, relaxed, friendly Jakarta coworker holding morning coffee",
+        "text": "Jadi beneran, Jal? Bulan depan udah cabut?",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, relieved, mature Jakarta young professional smiling lightly",
+        "text": "Bener, Le. Akhirnya ada juga kehidupan setelah kantor ini.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Wistful, amused, envious coworker sighing playfully",
+        "text": "Enak banget. Gua kapan ya?",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, deadpan, casually teasing Indonesian young office worker speaking clear natural Indonesian",
+        "text": "Ya udah, resign lah.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dryly humorous, relatable tired office coworker laughing it off",
+        "text": "Kalau bisa mah dari kemarin.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_ruang_hendra",
+    "name": "Scene 2 - Ruangan Pak Hendra",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 54,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite yet passive-aggressive, calculating Indonesian office manager tapping contract paper",
+        "text": "Surat resign kamu kemarin sudah masuk ke HRD. Kamu tahu kan, di kontrak ada one month notice?",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Composure, respectful, steady professional answering clearly",
+        "text": "Iya, Pak. Saya siap menyelesaikan masa transisi selama tiga puluh hari.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Smoothly controlling manager subtly keeping full workload pinned on Ijal",
+        "text": "Bagus. Berarti selama sebulan ini semua pekerjaan tetap berjalan seperti biasa.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Polite, measured, carefully asserting handover boundaries",
+        "text": "Baik, Pak. Tapi saya juga akan fokus menyelesaikan handover pekerjaan.",
+        "pause_after_ms": 320
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Brush-off, subtly dismissive, firm passive-aggressive boss closing topic",
+        "text": "Ya, itu nanti. Yang penting pekerjaan jangan sampai terbengkalai.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_kantor_siang",
+    "name": "Scene 3 - Kantor Siang",
+    "vo_delay_frames": 230,
+    "tail_padding_frames": 102,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite, slightly entitled younger coworker awkwardly dumping revision task",
+        "text": "Jal, ini ada revisi dari Pak Hendra. Bisa bantu beresin?",
+        "pause_after_ms": 320
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, steady, direct question without sarcasm or anger",
+        "text": "Ini pekerjaan siapa, Rak?",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Hesitant, sheepish coworker shifting responsibility smoothly",
+        "text": "Ya... sebenarnya punya gua. Tapi lu kan lebih paham.",
+        "pause_after_ms": 320
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Firm, calm, polite adult setting a clear healthy boundary",
+        "text": "Gua bantu jelasin ya. Tapi untuk pengerjaannya, lu yang lanjut.",
+        "pause_after_ms": 300
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Surprised, mildly annoyed coworker expecting Ijal to cave as usual",
+        "text": "Lah, kok gitu?",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Grounded, calm, composed professional explaining transition responsibility",
+        "text": "Gua masih punya tanggung jawab sampai hari terakhir. Makanya gua mau pastiin semua bisa lu kerjain sendiri.",
+        "pause_after_ms": 1450
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Softly smiling, chillingly passive-aggressive Indonesian manager dropping a veiled threat while walking past",
+        "text": "Oh iya Jal, satu lagi. Paklaring kamu baru bisa saya tanda tanganin kalau Raka udah seratus persen bisa pegang semua kerjaan kamu ya.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

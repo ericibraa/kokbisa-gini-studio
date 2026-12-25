@@ -1,0 +1,1057 @@
+{
+  "fps": 30,
+  "totalDurationInFrames": 1792,
+  "totalDurationSec": 59.73,
+  "scenes": [
+    {
+      "id": "scene1",
+      "name": "Hook — Suara Kue Putu",
+      "audioFile": "episodes/ep01-kue-putu/audio/scene1.mp3",
+      "durationSec": 7.9412,
+      "spokenSec": 7.8,
+      "voDelayFrames": 38,
+      "voDurationFrames": 239,
+      "tailPaddingFrames": 18,
+      "durationInFrames": 295,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "pernah",
+          "startMs": 0,
+          "endMs": 300,
+          "timestampMs": 150,
+          "confidence": 1.0
+        },
+        {
+          "text": " dengar",
+          "startMs": 300,
+          "endMs": 500,
+          "timestampMs": 400,
+          "confidence": 1.0
+        },
+        {
+          "text": " suara",
+          "startMs": 500,
+          "endMs": 800,
+          "timestampMs": 650,
+          "confidence": 1.0
+        },
+        {
+          "text": " ini",
+          "startMs": 800,
+          "endMs": 900,
+          "timestampMs": 850,
+          "confidence": 1.0
+        },
+        {
+          "text": " malam-malam?",
+          "startMs": 900,
+          "endMs": 1400,
+          "timestampMs": 1150,
+          "confidence": 1.0
+        },
+        {
+          "text": " Kamu",
+          "startMs": 2200,
+          "endMs": 2400,
+          "timestampMs": 2300,
+          "confidence": 1.0
+        },
+        {
+          "text": " tahu",
+          "startMs": 2400,
+          "endMs": 2500,
+          "timestampMs": 2450,
+          "confidence": 1.0
+        },
+        {
+          "text": " enggak?",
+          "startMs": 2500,
+          "endMs": 2800,
+          "timestampMs": 2650,
+          "confidence": 1.0
+        },
+        {
+          "text": " Ternyata",
+          "startMs": 3000,
+          "endMs": 3700,
+          "timestampMs": 3350,
+          "confidence": 1.0
+        },
+        {
+          "text": " bikin",
+          "startMs": 3800,
+          "endMs": 4000,
+          "timestampMs": 3900,
+          "confidence": 1.0
+        },
+        {
+          "text": " kue",
+          "startMs": 4000,
+          "endMs": 4200,
+          "timestampMs": 4100,
+          "confidence": 1.0
+        },
+        {
+          "text": " putu",
+          "startMs": 4200,
+          "endMs": 4400,
+          "timestampMs": 4300,
+          "confidence": 1.0
+        },
+        {
+          "text": " itu",
+          "startMs": 4400,
+          "endMs": 4600,
+          "timestampMs": 4500,
+          "confidence": 1.0
+        },
+        {
+          "text": " simpel",
+          "startMs": 4600,
+          "endMs": 5100,
+          "timestampMs": 4850,
+          "confidence": 1.0
+        },
+        {
+          "text": " banget",
+          "startMs": 5100,
+          "endMs": 5400,
+          "timestampMs": 5250,
+          "confidence": 1.0
+        },
+        {
+          "text": " dan",
+          "startMs": 5800,
+          "endMs": 6200,
+          "timestampMs": 6000,
+          "confidence": 1.0
+        },
+        {
+          "text": " ada",
+          "startMs": 6500,
+          "endMs": 6600,
+          "timestampMs": 6550,
+          "confidence": 1.0
+        },
+        {
+          "text": " rahasia",
+          "startMs": 6600,
+          "endMs": 7100,
+          "timestampMs": 6850,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 7100,
+          "endMs": 7200,
+          "timestampMs": 7150,
+          "confidence": 1.0
+        },
+        {
+          "text": " balik",
+          "startMs": 7200,
+          "endMs": 7400,
+          "timestampMs": 7300,
+          "confidence": 1.0
+        },
+        {
+          "text": " bunyinya.",
+          "startMs": 7400,
+          "endMs": 7800,
+          "timestampMs": 7600,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "name": "4 Bahan Utama",
+      "audioFile": "episodes/ep01-kue-putu/audio/scene2.mp3",
+      "durationSec": 7.7322,
+      "spokenSec": 7.6,
+      "voDelayFrames": 10,
+      "voDurationFrames": 232,
+      "tailPaddingFrames": 16,
+      "durationInFrames": 258,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "kamu",
+          "startMs": 0,
+          "endMs": 300,
+          "timestampMs": 150,
+          "confidence": 1.0
+        },
+        {
+          "text": " cuma",
+          "startMs": 300,
+          "endMs": 400,
+          "timestampMs": 350,
+          "confidence": 1.0
+        },
+        {
+          "text": " butuh",
+          "startMs": 400,
+          "endMs": 700,
+          "timestampMs": 550,
+          "confidence": 1.0
+        },
+        {
+          "text": " empat",
+          "startMs": 700,
+          "endMs": 1000,
+          "timestampMs": 850,
+          "confidence": 1.0
+        },
+        {
+          "text": " bahan.",
+          "startMs": 1000,
+          "endMs": 1300,
+          "timestampMs": 1150,
+          "confidence": 1.0
+        },
+        {
+          "text": " Tepung",
+          "startMs": 2000,
+          "endMs": 2400,
+          "timestampMs": 2200,
+          "confidence": 1.0
+        },
+        {
+          "text": " beras",
+          "startMs": 2400,
+          "endMs": 2700,
+          "timestampMs": 2550,
+          "confidence": 1.0
+        },
+        {
+          "text": " yang",
+          "startMs": 2700,
+          "endMs": 2800,
+          "timestampMs": 2750,
+          "confidence": 1.0
+        },
+        {
+          "text": " dicampur",
+          "startMs": 2800,
+          "endMs": 3200,
+          "timestampMs": 3000,
+          "confidence": 1.0
+        },
+        {
+          "text": " air",
+          "startMs": 3200,
+          "endMs": 3400,
+          "timestampMs": 3300,
+          "confidence": 1.0
+        },
+        {
+          "text": " pandan",
+          "startMs": 3400,
+          "endMs": 3800,
+          "timestampMs": 3600,
+          "confidence": 1.0
+        },
+        {
+          "text": " sampai",
+          "startMs": 3800,
+          "endMs": 4000,
+          "timestampMs": 3900,
+          "confidence": 1.0
+        },
+        {
+          "text": " lembab,",
+          "startMs": 4000,
+          "endMs": 4400,
+          "timestampMs": 4200,
+          "confidence": 1.0
+        },
+        {
+          "text": " potongan",
+          "startMs": 5000,
+          "endMs": 5300,
+          "timestampMs": 5150,
+          "confidence": 1.0
+        },
+        {
+          "text": " gula",
+          "startMs": 5300,
+          "endMs": 5500,
+          "timestampMs": 5400,
+          "confidence": 1.0
+        },
+        {
+          "text": " merah,",
+          "startMs": 5500,
+          "endMs": 6100,
+          "timestampMs": 5800,
+          "confidence": 1.0
+        },
+        {
+          "text": " dan",
+          "startMs": 6500,
+          "endMs": 6600,
+          "timestampMs": 6550,
+          "confidence": 1.0
+        },
+        {
+          "text": " kelapa",
+          "startMs": 6600,
+          "endMs": 6900,
+          "timestampMs": 6750,
+          "confidence": 1.0
+        },
+        {
+          "text": " parut",
+          "startMs": 6900,
+          "endMs": 7200,
+          "timestampMs": 7050,
+          "confidence": 1.0
+        },
+        {
+          "text": " kukus.",
+          "startMs": 7200,
+          "endMs": 7600,
+          "timestampMs": 7400,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "name": "Trik 3 Lapis Bambu",
+      "audioFile": "episodes/ep01-kue-putu/audio/scene3.mp3",
+      "durationSec": 10.1878,
+      "spokenSec": 10.06,
+      "voDelayFrames": 10,
+      "voDurationFrames": 306,
+      "tailPaddingFrames": 16,
+      "durationInFrames": 332,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "Nah,",
+          "startMs": 60,
+          "endMs": 660,
+          "timestampMs": 360,
+          "confidence": 1.0
+        },
+        {
+          "text": " ini",
+          "startMs": 660,
+          "endMs": 860,
+          "timestampMs": 760,
+          "confidence": 1.0
+        },
+        {
+          "text": " kuncinya.",
+          "startMs": 860,
+          "endMs": 1260,
+          "timestampMs": 1060,
+          "confidence": 1.0
+        },
+        {
+          "text": " Isi",
+          "startMs": 1960,
+          "endMs": 2160,
+          "timestampMs": 2060,
+          "confidence": 1.0
+        },
+        {
+          "text": " tabung",
+          "startMs": 2160,
+          "endMs": 2460,
+          "timestampMs": 2310,
+          "confidence": 1.0
+        },
+        {
+          "text": " bambu",
+          "startMs": 2460,
+          "endMs": 2760,
+          "timestampMs": 2610,
+          "confidence": 1.0
+        },
+        {
+          "text": " setengah",
+          "startMs": 2760,
+          "endMs": 3060,
+          "timestampMs": 2910,
+          "confidence": 1.0
+        },
+        {
+          "text": " tepung",
+          "startMs": 3060,
+          "endMs": 3360,
+          "timestampMs": 3210,
+          "confidence": 1.0
+        },
+        {
+          "text": " dulu,",
+          "startMs": 3360,
+          "endMs": 3760,
+          "timestampMs": 3560,
+          "confidence": 1.0
+        },
+        {
+          "text": " masukin",
+          "startMs": 4160,
+          "endMs": 4660,
+          "timestampMs": 4410,
+          "confidence": 1.0
+        },
+        {
+          "text": " gula",
+          "startMs": 4660,
+          "endMs": 4860,
+          "timestampMs": 4760,
+          "confidence": 1.0
+        },
+        {
+          "text": " merah",
+          "startMs": 4860,
+          "endMs": 5160,
+          "timestampMs": 5010,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 5160,
+          "endMs": 5260,
+          "timestampMs": 5210,
+          "confidence": 1.0
+        },
+        {
+          "text": " tengah,",
+          "startMs": 5260,
+          "endMs": 5960,
+          "timestampMs": 5610,
+          "confidence": 1.0
+        },
+        {
+          "text": " lalu",
+          "startMs": 5960,
+          "endMs": 6460,
+          "timestampMs": 6210,
+          "confidence": 1.0
+        },
+        {
+          "text": " tutup",
+          "startMs": 6460,
+          "endMs": 6760,
+          "timestampMs": 6610,
+          "confidence": 1.0
+        },
+        {
+          "text": " tepung",
+          "startMs": 6760,
+          "endMs": 6960,
+          "timestampMs": 6860,
+          "confidence": 1.0
+        },
+        {
+          "text": " lagi.",
+          "startMs": 6960,
+          "endMs": 7160,
+          "timestampMs": 7060,
+          "confidence": 1.0
+        },
+        {
+          "text": " Jangan",
+          "startMs": 7860,
+          "endMs": 8060,
+          "timestampMs": 7960,
+          "confidence": 1.0
+        },
+        {
+          "text": " ditekan",
+          "startMs": 8060,
+          "endMs": 8260,
+          "timestampMs": 8160,
+          "confidence": 1.0
+        },
+        {
+          "text": " keras",
+          "startMs": 8260,
+          "endMs": 8960,
+          "timestampMs": 8610,
+          "confidence": 1.0
+        },
+        {
+          "text": " biar",
+          "startMs": 9060,
+          "endMs": 9260,
+          "timestampMs": 9160,
+          "confidence": 1.0
+        },
+        {
+          "text": " nanti",
+          "startMs": 9260,
+          "endMs": 9560,
+          "timestampMs": 9410,
+          "confidence": 1.0
+        },
+        {
+          "text": " kuenya",
+          "startMs": 9560,
+          "endMs": 9760,
+          "timestampMs": 9660,
+          "confidence": 1.0
+        },
+        {
+          "text": " empuk.",
+          "startMs": 9760,
+          "endMs": 10060,
+          "timestampMs": 9910,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene4",
+      "name": "Kukus & Rahasia Bunyi",
+      "audioFile": "episodes/ep01-kue-putu/audio/scene4.mp3",
+      "durationSec": 9.5347,
+      "spokenSec": 9.4,
+      "voDelayFrames": 10,
+      "voDurationFrames": 287,
+      "tailPaddingFrames": 18,
+      "durationInFrames": 315,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "taruh",
+          "startMs": 0,
+          "endMs": 300,
+          "timestampMs": 150,
+          "confidence": 1.0
+        },
+        {
+          "text": " tabungnya",
+          "startMs": 300,
+          "endMs": 1000,
+          "timestampMs": 650,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 1000,
+          "endMs": 1100,
+          "timestampMs": 1050,
+          "confidence": 1.0
+        },
+        {
+          "text": " atas",
+          "startMs": 1100,
+          "endMs": 1400,
+          "timestampMs": 1250,
+          "confidence": 1.0
+        },
+        {
+          "text": " lubang",
+          "startMs": 1400,
+          "endMs": 1700,
+          "timestampMs": 1550,
+          "confidence": 1.0
+        },
+        {
+          "text": " uap",
+          "startMs": 1700,
+          "endMs": 1800,
+          "timestampMs": 1750,
+          "confidence": 1.0
+        },
+        {
+          "text": " panas.",
+          "startMs": 1800,
+          "endMs": 2200,
+          "timestampMs": 2000,
+          "confidence": 1.0
+        },
+        {
+          "text": " Kok",
+          "startMs": 3000,
+          "endMs": 3200,
+          "timestampMs": 3100,
+          "confidence": 1.0
+        },
+        {
+          "text": " bisa",
+          "startMs": 3200,
+          "endMs": 3300,
+          "timestampMs": 3250,
+          "confidence": 1.0
+        },
+        {
+          "text": " bunyi",
+          "startMs": 3300,
+          "endMs": 3500,
+          "timestampMs": 3400,
+          "confidence": 1.0
+        },
+        {
+          "text": " nging?",
+          "startMs": 3500,
+          "endMs": 4000,
+          "timestampMs": 3750,
+          "confidence": 1.0
+        },
+        {
+          "text": " Karena",
+          "startMs": 4400,
+          "endMs": 5000,
+          "timestampMs": 4700,
+          "confidence": 1.0
+        },
+        {
+          "text": " uap",
+          "startMs": 5400,
+          "endMs": 5600,
+          "timestampMs": 5500,
+          "confidence": 1.0
+        },
+        {
+          "text": " air",
+          "startMs": 5600,
+          "endMs": 5900,
+          "timestampMs": 5750,
+          "confidence": 1.0
+        },
+        {
+          "text": " bertekanan",
+          "startMs": 5900,
+          "endMs": 6400,
+          "timestampMs": 6150,
+          "confidence": 1.0
+        },
+        {
+          "text": " keluar",
+          "startMs": 6400,
+          "endMs": 6800,
+          "timestampMs": 6600,
+          "confidence": 1.0
+        },
+        {
+          "text": " lewat",
+          "startMs": 6800,
+          "endMs": 7000,
+          "timestampMs": 6900,
+          "confidence": 1.0
+        },
+        {
+          "text": " lubang",
+          "startMs": 7000,
+          "endMs": 7200,
+          "timestampMs": 7100,
+          "confidence": 1.0
+        },
+        {
+          "text": " kecil",
+          "startMs": 7200,
+          "endMs": 7500,
+          "timestampMs": 7350,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 7500,
+          "endMs": 7600,
+          "timestampMs": 7550,
+          "confidence": 1.0
+        },
+        {
+          "text": " dandang,",
+          "startMs": 7600,
+          "endMs": 8200,
+          "timestampMs": 7900,
+          "confidence": 1.0
+        },
+        {
+          "text": " jadi",
+          "startMs": 8300,
+          "endMs": 8500,
+          "timestampMs": 8400,
+          "confidence": 1.0
+        },
+        {
+          "text": " kayak",
+          "startMs": 8500,
+          "endMs": 8700,
+          "timestampMs": 8600,
+          "confidence": 1.0
+        },
+        {
+          "text": " peluit",
+          "startMs": 8700,
+          "endMs": 8900,
+          "timestampMs": 8800,
+          "confidence": 1.0
+        },
+        {
+          "text": " alami.",
+          "startMs": 8900,
+          "endMs": 9400,
+          "timestampMs": 9150,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene5",
+      "name": "Matang & Lumer",
+      "audioFile": "episodes/ep01-kue-putu/audio/scene5.mp3",
+      "durationSec": 8.6204,
+      "spokenSec": 8.46,
+      "voDelayFrames": 10,
+      "voDurationFrames": 259,
+      "tailPaddingFrames": 16,
+      "durationInFrames": 285,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "cuma",
+          "startMs": 60,
+          "endMs": 560,
+          "timestampMs": 310,
+          "confidence": 1.0
+        },
+        {
+          "text": " sekitar",
+          "startMs": 560,
+          "endMs": 960,
+          "timestampMs": 760,
+          "confidence": 1.0
+        },
+        {
+          "text": " 2",
+          "startMs": 960,
+          "endMs": 1060,
+          "timestampMs": 1010,
+          "confidence": 1.0
+        },
+        {
+          "text": " menit,",
+          "startMs": 1060,
+          "endMs": 1660,
+          "timestampMs": 1360,
+          "confidence": 1.0
+        },
+        {
+          "text": " dorong",
+          "startMs": 1860,
+          "endMs": 2260,
+          "timestampMs": 2060,
+          "confidence": 1.0
+        },
+        {
+          "text": " keluar",
+          "startMs": 2260,
+          "endMs": 2560,
+          "timestampMs": 2410,
+          "confidence": 1.0
+        },
+        {
+          "text": " dari",
+          "startMs": 2560,
+          "endMs": 2760,
+          "timestampMs": 2660,
+          "confidence": 1.0
+        },
+        {
+          "text": " bambunya,",
+          "startMs": 2760,
+          "endMs": 3560,
+          "timestampMs": 3160,
+          "confidence": 1.0
+        },
+        {
+          "text": " taburin",
+          "startMs": 3760,
+          "endMs": 4260,
+          "timestampMs": 4010,
+          "confidence": 1.0
+        },
+        {
+          "text": " kelapa",
+          "startMs": 4260,
+          "endMs": 4460,
+          "timestampMs": 4360,
+          "confidence": 1.0
+        },
+        {
+          "text": " parut",
+          "startMs": 4460,
+          "endMs": 5160,
+          "timestampMs": 4810,
+          "confidence": 1.0
+        },
+        {
+          "text": " dan",
+          "startMs": 5160,
+          "endMs": 5460,
+          "timestampMs": 5310,
+          "confidence": 1.0
+        },
+        {
+          "text": " gula",
+          "startMs": 5460,
+          "endMs": 5760,
+          "timestampMs": 5610,
+          "confidence": 1.0
+        },
+        {
+          "text": " merah",
+          "startMs": 5760,
+          "endMs": 6060,
+          "timestampMs": 5910,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 6060,
+          "endMs": 6160,
+          "timestampMs": 6110,
+          "confidence": 1.0
+        },
+        {
+          "text": " dalamnya",
+          "startMs": 6160,
+          "endMs": 6660,
+          "timestampMs": 6410,
+          "confidence": 1.0
+        },
+        {
+          "text": " langsung",
+          "startMs": 6660,
+          "endMs": 7260,
+          "timestampMs": 6960,
+          "confidence": 1.0
+        },
+        {
+          "text": " lumer",
+          "startMs": 7260,
+          "endMs": 7860,
+          "timestampMs": 7560,
+          "confidence": 1.0
+        },
+        {
+          "text": " pas",
+          "startMs": 7860,
+          "endMs": 8060,
+          "timestampMs": 7960,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 8060,
+          "endMs": 8260,
+          "timestampMs": 8160,
+          "confidence": 1.0
+        },
+        {
+          "text": " gigit.",
+          "startMs": 8260,
+          "endMs": 8460,
+          "timestampMs": 8360,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene6",
+      "name": "Berhasil & CTA",
+      "audioFile": "episodes/ep01-kue-putu/audio/scene6.mp3",
+      "durationSec": 10.6318,
+      "spokenSec": 10.56,
+      "voDelayFrames": 10,
+      "voDurationFrames": 319,
+      "tailPaddingFrames": 38,
+      "durationInFrames": 367,
+      "transitionAfterFrames": 0,
+      "captions": [
+        {
+          "text": "Selamat,",
+          "startMs": 60,
+          "endMs": 960,
+          "timestampMs": 510,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 960,
+          "endMs": 1260,
+          "timestampMs": 1110,
+          "confidence": 1.0
+        },
+        {
+          "text": " berhasil",
+          "startMs": 1260,
+          "endMs": 1760,
+          "timestampMs": 1510,
+          "confidence": 1.0
+        },
+        {
+          "text": " buat",
+          "startMs": 1760,
+          "endMs": 1960,
+          "timestampMs": 1860,
+          "confidence": 1.0
+        },
+        {
+          "text": " kue",
+          "startMs": 1960,
+          "endMs": 2160,
+          "timestampMs": 2060,
+          "confidence": 1.0
+        },
+        {
+          "text": " putu",
+          "startMs": 2160,
+          "endMs": 2360,
+          "timestampMs": 2260,
+          "confidence": 1.0
+        },
+        {
+          "text": " sendiri.",
+          "startMs": 2360,
+          "endMs": 2860,
+          "timestampMs": 2610,
+          "confidence": 1.0
+        },
+        {
+          "text": " Gampang",
+          "startMs": 3260,
+          "endMs": 3660,
+          "timestampMs": 3460,
+          "confidence": 1.0
+        },
+        {
+          "text": " kan?",
+          "startMs": 3660,
+          "endMs": 4260,
+          "timestampMs": 3960,
+          "confidence": 1.0
+        },
+        {
+          "text": " Next,",
+          "startMs": 5360,
+          "endMs": 5660,
+          "timestampMs": 5510,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 5660,
+          "endMs": 5860,
+          "timestampMs": 5760,
+          "confidence": 1.0
+        },
+        {
+          "text": " mau",
+          "startMs": 5860,
+          "endMs": 5960,
+          "timestampMs": 5910,
+          "confidence": 1.0
+        },
+        {
+          "text": " kita",
+          "startMs": 5960,
+          "endMs": 6160,
+          "timestampMs": 6060,
+          "confidence": 1.0
+        },
+        {
+          "text": " bongkar",
+          "startMs": 6160,
+          "endMs": 6560,
+          "timestampMs": 6360,
+          "confidence": 1.0
+        },
+        {
+          "text": " cara",
+          "startMs": 6560,
+          "endMs": 6760,
+          "timestampMs": 6660,
+          "confidence": 1.0
+        },
+        {
+          "text": " bikin",
+          "startMs": 6760,
+          "endMs": 6960,
+          "timestampMs": 6860,
+          "confidence": 1.0
+        },
+        {
+          "text": " jajanan",
+          "startMs": 6960,
+          "endMs": 7260,
+          "timestampMs": 7110,
+          "confidence": 1.0
+        },
+        {
+          "text": " apa",
+          "startMs": 7260,
+          "endMs": 7460,
+          "timestampMs": 7360,
+          "confidence": 1.0
+        },
+        {
+          "text": " lagi?",
+          "startMs": 7460,
+          "endMs": 7660,
+          "timestampMs": 7560,
+          "confidence": 1.0
+        },
+        {
+          "text": " Klepon",
+          "startMs": 8260,
+          "endMs": 8760,
+          "timestampMs": 8510,
+          "confidence": 1.0
+        },
+        {
+          "text": " atau",
+          "startMs": 8960,
+          "endMs": 9360,
+          "timestampMs": 9160,
+          "confidence": 1.0
+        },
+        {
+          "text": " kue",
+          "startMs": 9360,
+          "endMs": 9460,
+          "timestampMs": 9410,
+          "confidence": 1.0
+        },
+        {
+          "text": " cubit?",
+          "startMs": 9460,
+          "endMs": 9660,
+          "timestampMs": 9560,
+          "confidence": 1.0
+        },
+        {
+          "text": " Komen",
+          "startMs": 10160,
+          "endMs": 10360,
+          "timestampMs": 10260,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 10360,
+          "endMs": 10440,
+          "timestampMs": 10400,
+          "confidence": 1.0
+        },
+        {
+          "text": " bawah.",
+          "startMs": 10360,
+          "endMs": 10560,
+          "timestampMs": 10460,
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

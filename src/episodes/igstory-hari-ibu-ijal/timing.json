@@ -1,0 +1,259 @@
+{
+  "fps": 30,
+  "totalDurationFrames": 840,
+  "totalDurationSec": 28.0,
+  "lines": [
+    {
+      "id": "line1_kamar",
+      "speaker": "Ijal",
+      "audioFile": "episodes/igstory-hari-ibu-ijal/audio/line1_kamar.mp3",
+      "text": "Aneh ya... pas kerjaan akhirnya nggak seberisik dulu, yang paling kenceng kedengeran di kepala malah suara rumah.",
+      "heard": "Nah, pas kerjaan akhirnya enggak seberisik dulu, yang paling kencang kedengaran di kepala malah suara rumah.",
+      "targetStartSec": 0.8,
+      "targetEndSec": 6.2,
+      "durationSec": 5.506,
+      "durationFrames": 165,
+      "appliedTempo": 1.0,
+      "words": [
+        {
+          "text": "Aneh",
+          "startMs": 100,
+          "endMs": 299
+        },
+        {
+          "text": "ya...",
+          "startMs": 316,
+          "endMs": 565
+        },
+        {
+          "text": "pas",
+          "startMs": 587,
+          "endMs": 736
+        },
+        {
+          "text": "kerjaan",
+          "startMs": 749,
+          "endMs": 1097
+        },
+        {
+          "text": "akhirnya",
+          "startMs": 1128,
+          "endMs": 1526
+        },
+        {
+          "text": "nggak",
+          "startMs": 1560,
+          "endMs": 1809
+        },
+        {
+          "text": "seberisik",
+          "startMs": 1831,
+          "endMs": 2278
+        },
+        {
+          "text": "dulu,",
+          "startMs": 2317,
+          "endMs": 2516
+        },
+        {
+          "text": "yang",
+          "startMs": 2534,
+          "endMs": 2733
+        },
+        {
+          "text": "paling",
+          "startMs": 2750,
+          "endMs": 3049
+        },
+        {
+          "text": "kenceng",
+          "startMs": 3074,
+          "endMs": 3423
+        },
+        {
+          "text": "kedengeran",
+          "startMs": 3453,
+          "endMs": 3951
+        },
+        {
+          "text": "di",
+          "startMs": 3994,
+          "endMs": 4093
+        },
+        {
+          "text": "kepala",
+          "startMs": 4102,
+          "endMs": 4401
+        },
+        {
+          "text": "malah",
+          "startMs": 4427,
+          "endMs": 4675
+        },
+        {
+          "text": "suara",
+          "startMs": 4697,
+          "endMs": 4946
+        },
+        {
+          "text": "rumah.",
+          "startMs": 4967,
+          "endMs": 5365
+        }
+      ]
+    },
+    {
+      "id": "line2_hapus",
+      "speaker": "Ijal",
+      "audioFile": "episodes/igstory-hari-ibu-ijal/audio/line2_hapus.mp3",
+      "text": "Padahal dulu pas lagi berat-beratnya, tangan ini selalu otomatis hapus kalimat jujur... terus ganti jadi 'aman kok, Bu'.",
+      "heard": "Padahal dulu pas lagi berat-beratnya, tangan ini selalu otomatis hapus kalimat jujur. Terus ganti jadi aman kok, Bu.",
+      "targetStartSec": 12.5,
+      "targetEndSec": 19.0,
+      "durationSec": 6.498,
+      "durationFrames": 195,
+      "appliedTempo": 1.069,
+      "words": [
+        {
+          "text": "Padahal",
+          "startMs": 100,
+          "endMs": 700
+        },
+        {
+          "text": "dulu",
+          "startMs": 800,
+          "endMs": 1100
+        },
+        {
+          "text": "pas",
+          "startMs": 1100,
+          "endMs": 1300
+        },
+        {
+          "text": "lagi",
+          "startMs": 1300,
+          "endMs": 1500
+        },
+        {
+          "text": "berat-beratnya,",
+          "startMs": 1500,
+          "endMs": 2400
+        },
+        {
+          "text": "tangan",
+          "startMs": 2500,
+          "endMs": 2800
+        },
+        {
+          "text": "ini",
+          "startMs": 2800,
+          "endMs": 3000
+        },
+        {
+          "text": "selalu",
+          "startMs": 3000,
+          "endMs": 3300
+        },
+        {
+          "text": "otomatis",
+          "startMs": 3300,
+          "endMs": 3700
+        },
+        {
+          "text": "hapus",
+          "startMs": 3700,
+          "endMs": 4000
+        },
+        {
+          "text": "kalimat",
+          "startMs": 4000,
+          "endMs": 4300
+        },
+        {
+          "text": "jujur...",
+          "startMs": 4300,
+          "endMs": 4700
+        },
+        {
+          "text": "terus",
+          "startMs": 4800,
+          "endMs": 5000
+        },
+        {
+          "text": "ganti",
+          "startMs": 5000,
+          "endMs": 5400
+        },
+        {
+          "text": "jadi",
+          "startMs": 5400,
+          "endMs": 5600
+        },
+        {
+          "text": "'aman",
+          "startMs": 5800,
+          "endMs": 6100
+        },
+        {
+          "text": "kok,",
+          "startMs": 6100,
+          "endMs": 6300
+        },
+        {
+          "text": "Bu'.",
+          "startMs": 6300,
+          "endMs": 6400
+        }
+      ]
+    },
+    {
+      "id": "line3_penutup",
+      "speaker": "Ijal",
+      "audioFile": "episodes/igstory-hari-ibu-ijal/audio/line3_penutup.mp3",
+      "text": "Sehat-sehat terus ya, Bu... Selamat Hari Ibu.",
+      "heard": "Sehat, sehat terus ya, Bu. Selamat hari Ibu.",
+      "targetStartSec": 21.2,
+      "targetEndSec": 24.8,
+      "durationSec": 3.12,
+      "durationFrames": 94,
+      "appliedTempo": 1.0,
+      "words": [
+        {
+          "text": "Sehat-sehat",
+          "startMs": 100,
+          "endMs": 834
+        },
+        {
+          "text": "terus",
+          "startMs": 898,
+          "endMs": 1231
+        },
+        {
+          "text": "ya,",
+          "startMs": 1260,
+          "endMs": 1393
+        },
+        {
+          "text": "Bu...",
+          "startMs": 1405,
+          "endMs": 1738
+        },
+        {
+          "text": "Selamat",
+          "startMs": 1768,
+          "endMs": 2234
+        },
+        {
+          "text": "Hari",
+          "startMs": 2275,
+          "endMs": 2542
+        },
+        {
+          "text": "Ibu.",
+          "startMs": 2565,
+          "endMs": 2965
+        }
+      ]
+    }
+  ]
+}

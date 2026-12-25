@@ -1,0 +1,19 @@
+[
+  {
+    "id": "s1_selfie_qna",
+    "name": "Story - Ijal Selfie POV Open QnA",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, casual, relaxed late-night Jakarta Gen-Z friend recording a friendly Instagram Story selfie vlog directly to camera",
+        "text": "Woi ges, belum pada tidur kan? Sambil nungguin Part 4 kelar digarap malem ini, mumpung gue lagi santai nih... coba tanya apa aja soal gue, Lole, atau Raka di bawah deh. Ntar yang paling seru gue jawabin langsung di Reels!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,189 @@
+[
+  {
+    "id": "s1_ruang_hrd",
+    "name": "Scene 1 - Ruangan HRD Exit Interview",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Formal, cool, neutral Indonesian female HR manager opening an exit meeting",
+        "text": "Jal, ada sedikit pembahasan terkait pencairan gaji terakhir dan penggantian sisa cuti kamu.",
+        "pause_after_ms": 70
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite, calm, controlled professional",
+        "text": "Baik, Bu. Ada apa ya?",
+        "pause_after_ms": 70
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Interrupting quickly, smoothly manipulative Indonesian manager pretending to offer a fair solution",
+        "text": "Begini. Gaji terakhir dan uang sisa cuti kamu tetap kita proses penuh, tapi setelah kamu resign, kami butuh kamu standby sekitar tiga bulan. Kalau ada masalah pekerjaan, kamu harus siap membantu.",
+        "pause_after_ms": 90
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Flat, sharp yet polite clarification",
+        "text": "Maaf, Pak. Maksudnya setelah tanggal terakhir bekerja, hak gaji saya ditahan kalau saya tidak standby?",
+        "pause_after_ms": 70
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Smoothly deflecting, defensive manager",
+        "text": "Bukan ditahan, cuma jaminan transisi. Kan kamu yang paling paham sistemnya.",
+        "pause_after_ms": 80
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Firm, direct, calm professional asking for written policy",
+        "text": "Kalau memang ada aturan bahwa pencairan gaji terakhir dan hak sisa cuti disyaratkan standby pasca-resign, boleh saya minta dasar kebijakan atau ketentuannya secara tertulis?",
+        "pause_after_ms": 760
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Slightly guarded, diplomatic HR manager hedging politely",
+        "text": "Ini sebenarnya lebih ke kebutuhan operasional tim.",
+        "pause_after_ms": 110
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, structured, confident professional presenting handover folder",
+        "text": "Saya paham, Bu. Makanya selama masa notice saya sudah menyiapkan dokumentasi, daftar akses, alur pekerjaan, dan sesi handover dengan tim.",
+        "pause_after_ms": 60
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Steady, clear, closing the handover point cleanly",
+        "text": "Semua sudah saya catat supaya pekerjaan bisa dilanjutkan tanpa bergantung pada satu orang.",
+        "pause_after_ms": 80
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Grudging, defensive manager grasping for an excuse",
+        "text": "Tapi kan tetap saja, belum tentu mereka bisa.",
+        "pause_after_ms": 80
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Respectful yet unwavering, drawing a clean professional boundary",
+        "text": "Saya sudah berusaha memastikan proses transisinya berjalan baik, Pak. Tapi untuk keberlanjutan operasional setelah saya tidak bekerja di sini, tentu perlu menjadi tanggung jawab tim dan perusahaan juga.",
+        "pause_after_ms": 700
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Formal, decisive, approving exit clearance",
+        "text": "Baik, Jal. Dokumen handover-nya sudah lengkap. Pencairan gaji terakhir, uang sisa cuti, dan seluruh administrasi exit kamu langsung kami proses sesuai jadwal.",
+        "pause_after_ms": 70
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Polite, relieved, respectful",
+        "text": "Terima kasih, Bu.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_koridor_kantor",
+    "name": "Scene 2 - Koridor Kantor",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Curious, supportive Jakarta coworker waiting outside HRD room",
+        "text": "Gimana, Jal?",
+        "pause_after_ms": 80
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, relieved, steady",
+        "text": "Aman. Tinggal dua hari lagi.",
+        "pause_after_ms": 80
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Playfully envious, impressed coworker",
+        "text": "Buset, udah mau bebas.",
+        "pause_after_ms": 90
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Grounded, measured, slight smile",
+        "text": "Jangan senang dulu. Masih ada dua hari.",
+        "pause_after_ms": 3150
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Amused, curious friend noticing Ijal smiling at his phone",
+        "text": "Kenapa senyum-senyum?",
+        "pause_after_ms": 80
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, hopeful, quietly excited",
+        "text": "Kayaknya babak baru mau dimulai, Le.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_h_min_1",
+    "name": "Scene 3 - Meja Kerja H-1 & Cliffhanger Raka",
+    "vo_delay_frames": 32,
+    "tail_padding_frames": 100,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Dead serious, pale, quiet, tense and stiff — zero smugness, genuinely nervous confession",
+        "text": "Jal... sebelum besok hari terakhir lu. Gua boleh jujur satu hal nggak?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

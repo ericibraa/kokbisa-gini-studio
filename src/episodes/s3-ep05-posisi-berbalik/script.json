@@ -1,0 +1,150 @@
+[
+  {
+    "id": "s1_keputusan_objektif",
+    "name": "Scene 1 - Keputusan Objektif & Raka Minta Maaf",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 20,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm, firm, dignified Indonesian corporate team lead delivering a final fair procurement rejection without arrogance or anger",
+        "text": "Terima kasih kejujurannya, Mas Raka. Berdasarkan fakta teknis dan verifikasi tadi, pe te Nusantara belum bisa melanjutkan kerja sama dengan perusahaan Bapak periode ini.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Shaken, strained, weakly pleading older Indonesian manager losing composure while trying to save face",
+        "text": "Mas Dimas, ini cuma kesalahpahaman internal...",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Composed, crisp, polite yet immovable Indonesian team lead shutting down excuses cleanly with official procedure",
+        "text": "Keputusan tim pengadaan sudah final, Pak. Catatan ketidaksesuaian data ini juga kami kirim resmi ke manajemen perusahaan Bapak.",
+        "pause_after_ms": 820
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Soft, humbled, genuinely remorseful young Indonesian coworker speaking quietly while walking past a former colleague",
+        "text": "Gua akhirnya ngerti rasanya berdiri di posisi lu dulu, Jal. Sori buat semuanya.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Gentle, sincere, quietly firm young Indonesian man offering calm forgiveness and respect",
+        "text": "Tenang, Rak. Yang penting hari ini lu udah berhenti bohong buat orang lain.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_nusantara_pagi",
+    "name": "Scene 2 - PT Nusantara Pagi Hari",
+    "vo_delay_frames": 36,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, appreciative, relaxed Indonesian team lead praising his analyst casually in a sunny morning office",
+        "text": "Mantap penutupan proyek kemarin, Jal. Makasih udah jaga standar dari awal.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Light, grateful, smiling young Indonesian analyst feeling genuinely valued at work",
+        "text": "Makasih juga udah percaya sama cara kerja saya, Mas.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Cheerful, warm, lightly joking healthy manager reminding his staff to go home on time",
+        "text": "Santai aja. Jam lima nanti jangan lupa pulang.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_sore_bersama_lole",
+    "name": "Scene 3 - Sore Bersama Lole & Narator Penutup",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 135,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, slightly amused, candid Indonesian best friend chatting over afternoon coffee outside the office",
+        "text": "Gila ya, Jal. Ternyata Pak Hendra beneran kalah tender.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Calm, grounded, zero-petty young Indonesian guy speaking honestly to his best friend",
+        "text": "Bukan karena gua, Le. Memang caranya dari awal udah nggak sehat.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Hopeful, genuinely relieved, quietly excited Indonesian friend finally taking a step toward a healthier job",
+        "text": "Gua akhirnya udah mulai kirim lamaran ke tiga tempat minggu ini. Rasanya lega banget ternyata.",
+        "pause_after_ms": 240
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, proud, encouraging smile between close Indonesian friends",
+        "text": "Nah, gitu dong. Pelan-pelan aja.",
+        "pause_after_ms": 620
+      },
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, reflective, comforting Indonesian storyteller closing a grounded workplace drama series gently without lecturing",
+        "text": "Ijal nggak pernah niat membalas apa pun. Tenaga yang tadinya habis buat bertahan, akhirnya balik ke tempat yang bener.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_post_credit",
+    "name": "Scene 5 - Post-Credit Panggilan Direksi Pusat",
+    "vo_delay_frames": 280,
+    "tail_padding_frames": 86,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Breathless, cold-sweat panicked whisper of an arrogant Indonesian manager whose house of cards just collapsed completely",
+        "text": "Tiga staf resign... catatan dari Nusantara... besok jam delapan pagi?!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

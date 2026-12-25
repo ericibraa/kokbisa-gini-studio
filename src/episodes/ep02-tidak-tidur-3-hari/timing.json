@@ -1,0 +1,1232 @@
+{
+  "fps": 30,
+  "totalDurationInFrames": 2281,
+  "totalDurationSec": 76.03,
+  "scenes": [
+    {
+      "id": "scene1",
+      "name": "Hook — Nggak Tidur 3 Hari",
+      "audioFile": "episodes/ep02-tidak-tidur-3-hari/audio/scene1.mp3",
+      "durationSec": 12.9045,
+      "spokenSec": 12.8,
+      "voDelayFrames": 24,
+      "voDurationFrames": 388,
+      "tailPaddingFrames": 16,
+      "durationInFrames": 428,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "Pernah",
+          "startMs": 0,
+          "endMs": 200,
+          "timestampMs": 100,
+          "confidence": 1.0
+        },
+        {
+          "text": " mikir",
+          "startMs": 200,
+          "endMs": 900,
+          "timestampMs": 550,
+          "confidence": 1.0
+        },
+        {
+          "text": " gimana",
+          "startMs": 1200,
+          "endMs": 1700,
+          "timestampMs": 1450,
+          "confidence": 1.0
+        },
+        {
+          "text": " jadinya",
+          "startMs": 1700,
+          "endMs": 2000,
+          "timestampMs": 1850,
+          "confidence": 1.0
+        },
+        {
+          "text": " kalau",
+          "startMs": 2000,
+          "endMs": 2200,
+          "timestampMs": 2100,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 2200,
+          "endMs": 2500,
+          "timestampMs": 2350,
+          "confidence": 1.0
+        },
+        {
+          "text": " enggak",
+          "startMs": 2500,
+          "endMs": 2900,
+          "timestampMs": 2700,
+          "confidence": 1.0
+        },
+        {
+          "text": " tidur",
+          "startMs": 2900,
+          "endMs": 3500,
+          "timestampMs": 3200,
+          "confidence": 1.0
+        },
+        {
+          "text": " 3",
+          "startMs": 3500,
+          "endMs": 3800,
+          "timestampMs": 3650,
+          "confidence": 1.0
+        },
+        {
+          "text": " hari",
+          "startMs": 3800,
+          "endMs": 4000,
+          "timestampMs": 3900,
+          "confidence": 1.0
+        },
+        {
+          "text": " berturut-turut?",
+          "startMs": 4000,
+          "endMs": 4400,
+          "timestampMs": 4200,
+          "confidence": 1.0
+        },
+        {
+          "text": " Awalnya",
+          "startMs": 5200,
+          "endMs": 5500,
+          "timestampMs": 5350,
+          "confidence": 1.0
+        },
+        {
+          "text": " mungkin",
+          "startMs": 5500,
+          "endMs": 6000,
+          "timestampMs": 5750,
+          "confidence": 1.0
+        },
+        {
+          "text": " cuma",
+          "startMs": 6200,
+          "endMs": 6400,
+          "timestampMs": 6300,
+          "confidence": 1.0
+        },
+        {
+          "text": " merasa",
+          "startMs": 6400,
+          "endMs": 6600,
+          "timestampMs": 6500,
+          "confidence": 1.0
+        },
+        {
+          "text": " capek",
+          "startMs": 6600,
+          "endMs": 6800,
+          "timestampMs": 6700,
+          "confidence": 1.0
+        },
+        {
+          "text": " biasa.",
+          "startMs": 6800,
+          "endMs": 7200,
+          "timestampMs": 7000,
+          "confidence": 1.0
+        },
+        {
+          "text": " Tapi",
+          "startMs": 7900,
+          "endMs": 8500,
+          "timestampMs": 8200,
+          "confidence": 1.0
+        },
+        {
+          "text": " lewat",
+          "startMs": 8900,
+          "endMs": 9200,
+          "timestampMs": 9050,
+          "confidence": 1.0
+        },
+        {
+          "text": " 24",
+          "startMs": 9200,
+          "endMs": 9900,
+          "timestampMs": 9550,
+          "confidence": 1.0
+        },
+        {
+          "text": " jam",
+          "startMs": 9900,
+          "endMs": 10200,
+          "timestampMs": 10050,
+          "confidence": 1.0
+        },
+        {
+          "text": " otakmu",
+          "startMs": 10800,
+          "endMs": 11400,
+          "timestampMs": 11100,
+          "confidence": 1.0
+        },
+        {
+          "text": " mulai",
+          "startMs": 11400,
+          "endMs": 11700,
+          "timestampMs": 11550,
+          "confidence": 1.0
+        },
+        {
+          "text": " bertingkah",
+          "startMs": 11700,
+          "endMs": 12500,
+          "timestampMs": 12100,
+          "confidence": 1.0
+        },
+        {
+          "text": " aneh.",
+          "startMs": 12500,
+          "endMs": 12800,
+          "timestampMs": 12650,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene2",
+      "name": "24 Jam Tanpa Tidur",
+      "audioFile": "episodes/ep02-tidak-tidur-3-hari/audio/scene2.mp3",
+      "durationSec": 10.5796,
+      "spokenSec": 10.46,
+      "voDelayFrames": 10,
+      "voDurationFrames": 318,
+      "tailPaddingFrames": 16,
+      "durationInFrames": 344,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "Di",
+          "startMs": 60,
+          "endMs": 360,
+          "timestampMs": 210,
+          "confidence": 1.0
+        },
+        {
+          "text": " 24",
+          "startMs": 360,
+          "endMs": 760,
+          "timestampMs": 560,
+          "confidence": 1.0
+        },
+        {
+          "text": " jam",
+          "startMs": 760,
+          "endMs": 860,
+          "timestampMs": 810,
+          "confidence": 1.0
+        },
+        {
+          "text": " pertama",
+          "startMs": 860,
+          "endMs": 1660,
+          "timestampMs": 1260,
+          "confidence": 1.0
+        },
+        {
+          "text": " fokus",
+          "startMs": 1860,
+          "endMs": 2360,
+          "timestampMs": 2110,
+          "confidence": 1.0
+        },
+        {
+          "text": " dan",
+          "startMs": 2360,
+          "endMs": 2560,
+          "timestampMs": 2460,
+          "confidence": 1.0
+        },
+        {
+          "text": " refleksmu",
+          "startMs": 2560,
+          "endMs": 3060,
+          "timestampMs": 2810,
+          "confidence": 1.0
+        },
+        {
+          "text": " turun",
+          "startMs": 3060,
+          "endMs": 3260,
+          "timestampMs": 3160,
+          "confidence": 1.0
+        },
+        {
+          "text": " drastis",
+          "startMs": 3260,
+          "endMs": 4160,
+          "timestampMs": 3710,
+          "confidence": 1.0
+        },
+        {
+          "text": " setara",
+          "startMs": 4160,
+          "endMs": 4560,
+          "timestampMs": 4360,
+          "confidence": 1.0
+        },
+        {
+          "text": " orang",
+          "startMs": 4560,
+          "endMs": 4760,
+          "timestampMs": 4660,
+          "confidence": 1.0
+        },
+        {
+          "text": " mabuk",
+          "startMs": 4760,
+          "endMs": 5060,
+          "timestampMs": 4910,
+          "confidence": 1.0
+        },
+        {
+          "text": " ringan.",
+          "startMs": 5060,
+          "endMs": 5360,
+          "timestampMs": 5210,
+          "confidence": 1.0
+        },
+        {
+          "text": " Emosi",
+          "startMs": 6060,
+          "endMs": 6460,
+          "timestampMs": 6260,
+          "confidence": 1.0
+        },
+        {
+          "text": " juga",
+          "startMs": 6460,
+          "endMs": 6560,
+          "timestampMs": 6510,
+          "confidence": 1.0
+        },
+        {
+          "text": " jadi",
+          "startMs": 6560,
+          "endMs": 6760,
+          "timestampMs": 6660,
+          "confidence": 1.0
+        },
+        {
+          "text": " gampang",
+          "startMs": 6760,
+          "endMs": 7060,
+          "timestampMs": 6910,
+          "confidence": 1.0
+        },
+        {
+          "text": " meledak",
+          "startMs": 7060,
+          "endMs": 7760,
+          "timestampMs": 7410,
+          "confidence": 1.0
+        },
+        {
+          "text": " karena",
+          "startMs": 7760,
+          "endMs": 7960,
+          "timestampMs": 7860,
+          "confidence": 1.0
+        },
+        {
+          "text": " bagian",
+          "startMs": 7960,
+          "endMs": 8360,
+          "timestampMs": 8160,
+          "confidence": 1.0
+        },
+        {
+          "text": " otak",
+          "startMs": 8360,
+          "endMs": 8660,
+          "timestampMs": 8510,
+          "confidence": 1.0
+        },
+        {
+          "text": " pengendali",
+          "startMs": 8660,
+          "endMs": 8960,
+          "timestampMs": 8810,
+          "confidence": 1.0
+        },
+        {
+          "text": " logika",
+          "startMs": 8960,
+          "endMs": 9660,
+          "timestampMs": 9310,
+          "confidence": 1.0
+        },
+        {
+          "text": " mulai",
+          "startMs": 9660,
+          "endMs": 9960,
+          "timestampMs": 9810,
+          "confidence": 1.0
+        },
+        {
+          "text": " kewalahan.",
+          "startMs": 9960,
+          "endMs": 10460,
+          "timestampMs": 10210,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene3",
+      "name": "48 Jam — Microsleep",
+      "audioFile": "episodes/ep02-tidak-tidur-3-hari/audio/scene3.mp3",
+      "durationSec": 10.6318,
+      "spokenSec": 10.5,
+      "voDelayFrames": 10,
+      "voDurationFrames": 319,
+      "tailPaddingFrames": 18,
+      "durationInFrames": 347,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "Masuk",
+          "startMs": 0,
+          "endMs": 400,
+          "timestampMs": 200,
+          "confidence": 1.0
+        },
+        {
+          "text": " 48",
+          "startMs": 400,
+          "endMs": 1200,
+          "timestampMs": 800,
+          "confidence": 1.0
+        },
+        {
+          "text": " jam,",
+          "startMs": 1200,
+          "endMs": 1400,
+          "timestampMs": 1300,
+          "confidence": 1.0
+        },
+        {
+          "text": " tubuhmu",
+          "startMs": 1900,
+          "endMs": 2400,
+          "timestampMs": 2150,
+          "confidence": 1.0
+        },
+        {
+          "text": " memaksa",
+          "startMs": 2400,
+          "endMs": 2800,
+          "timestampMs": 2600,
+          "confidence": 1.0
+        },
+        {
+          "text": " masuk",
+          "startMs": 2800,
+          "endMs": 3100,
+          "timestampMs": 2950,
+          "confidence": 1.0
+        },
+        {
+          "text": " mode",
+          "startMs": 3100,
+          "endMs": 3300,
+          "timestampMs": 3200,
+          "confidence": 1.0
+        },
+        {
+          "text": " microsleep.",
+          "startMs": 3300,
+          "endMs": 3800,
+          "timestampMs": 3550,
+          "confidence": 1.0
+        },
+        {
+          "text": " Otakmu",
+          "startMs": 4600,
+          "endMs": 4900,
+          "timestampMs": 4750,
+          "confidence": 1.0
+        },
+        {
+          "text": " tiba-tiba",
+          "startMs": 4900,
+          "endMs": 5200,
+          "timestampMs": 5050,
+          "confidence": 1.0
+        },
+        {
+          "text": " mati",
+          "startMs": 5200,
+          "endMs": 5600,
+          "timestampMs": 5400,
+          "confidence": 1.0
+        },
+        {
+          "text": " beberapa",
+          "startMs": 5600,
+          "endMs": 6000,
+          "timestampMs": 5800,
+          "confidence": 1.0
+        },
+        {
+          "text": " detik",
+          "startMs": 6000,
+          "endMs": 6400,
+          "timestampMs": 6200,
+          "confidence": 1.0
+        },
+        {
+          "text": " meski",
+          "startMs": 6500,
+          "endMs": 6700,
+          "timestampMs": 6600,
+          "confidence": 1.0
+        },
+        {
+          "text": " matamu",
+          "startMs": 6700,
+          "endMs": 7000,
+          "timestampMs": 6850,
+          "confidence": 1.0
+        },
+        {
+          "text": " masih",
+          "startMs": 7000,
+          "endMs": 7200,
+          "timestampMs": 7100,
+          "confidence": 1.0
+        },
+        {
+          "text": " terbuka.",
+          "startMs": 7200,
+          "endMs": 7600,
+          "timestampMs": 7400,
+          "confidence": 1.0
+        },
+        {
+          "text": " Bayangin",
+          "startMs": 8400,
+          "endMs": 9200,
+          "timestampMs": 8800,
+          "confidence": 1.0
+        },
+        {
+          "text": " bahayanya",
+          "startMs": 9200,
+          "endMs": 9700,
+          "timestampMs": 9450,
+          "confidence": 1.0
+        },
+        {
+          "text": " kalau",
+          "startMs": 9700,
+          "endMs": 9800,
+          "timestampMs": 9750,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 9800,
+          "endMs": 10000,
+          "timestampMs": 9900,
+          "confidence": 1.0
+        },
+        {
+          "text": " lagi",
+          "startMs": 10000,
+          "endMs": 10200,
+          "timestampMs": 10100,
+          "confidence": 1.0
+        },
+        {
+          "text": " nyetir.",
+          "startMs": 10200,
+          "endMs": 10500,
+          "timestampMs": 10350,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene4",
+      "name": "Kok Bisa? — Cuci Bersih Otak",
+      "audioFile": "episodes/ep02-tidak-tidur-3-hari/audio/scene4.mp3",
+      "durationSec": 10.8408,
+      "spokenSec": 10.76,
+      "voDelayFrames": 10,
+      "voDurationFrames": 326,
+      "tailPaddingFrames": 18,
+      "durationInFrames": 354,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "kok",
+          "startMs": 60,
+          "endMs": 160,
+          "timestampMs": 110,
+          "confidence": 1.0
+        },
+        {
+          "text": " bisa",
+          "startMs": 260,
+          "endMs": 460,
+          "timestampMs": 360,
+          "confidence": 1.0
+        },
+        {
+          "text": " separah",
+          "startMs": 460,
+          "endMs": 860,
+          "timestampMs": 660,
+          "confidence": 1.0
+        },
+        {
+          "text": " itu?",
+          "startMs": 860,
+          "endMs": 1160,
+          "timestampMs": 1010,
+          "confidence": 1.0
+        },
+        {
+          "text": " Karena",
+          "startMs": 1960,
+          "endMs": 2160,
+          "timestampMs": 2060,
+          "confidence": 1.0
+        },
+        {
+          "text": " saat",
+          "startMs": 2160,
+          "endMs": 2360,
+          "timestampMs": 2260,
+          "confidence": 1.0
+        },
+        {
+          "text": " tidur,",
+          "startMs": 2360,
+          "endMs": 2860,
+          "timestampMs": 2610,
+          "confidence": 1.0
+        },
+        {
+          "text": " otak",
+          "startMs": 2960,
+          "endMs": 3160,
+          "timestampMs": 3060,
+          "confidence": 1.0
+        },
+        {
+          "text": " kita",
+          "startMs": 3160,
+          "endMs": 3360,
+          "timestampMs": 3260,
+          "confidence": 1.0
+        },
+        {
+          "text": " punya",
+          "startMs": 3360,
+          "endMs": 3560,
+          "timestampMs": 3460,
+          "confidence": 1.0
+        },
+        {
+          "text": " mode",
+          "startMs": 3560,
+          "endMs": 3860,
+          "timestampMs": 3710,
+          "confidence": 1.0
+        },
+        {
+          "text": " cuci",
+          "startMs": 3860,
+          "endMs": 4060,
+          "timestampMs": 3960,
+          "confidence": 1.0
+        },
+        {
+          "text": " bersih",
+          "startMs": 4060,
+          "endMs": 4660,
+          "timestampMs": 4360,
+          "confidence": 1.0
+        },
+        {
+          "text": " buat",
+          "startMs": 4760,
+          "endMs": 5060,
+          "timestampMs": 4910,
+          "confidence": 1.0
+        },
+        {
+          "text": " buang",
+          "startMs": 5060,
+          "endMs": 5260,
+          "timestampMs": 5160,
+          "confidence": 1.0
+        },
+        {
+          "text": " limbah",
+          "startMs": 5260,
+          "endMs": 5460,
+          "timestampMs": 5360,
+          "confidence": 1.0
+        },
+        {
+          "text": " kimia",
+          "startMs": 5460,
+          "endMs": 5760,
+          "timestampMs": 5610,
+          "confidence": 1.0
+        },
+        {
+          "text": " seharian.",
+          "startMs": 5760,
+          "endMs": 6260,
+          "timestampMs": 6010,
+          "confidence": 1.0
+        },
+        {
+          "text": " Kalau",
+          "startMs": 6860,
+          "endMs": 7060,
+          "timestampMs": 6960,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 7060,
+          "endMs": 7260,
+          "timestampMs": 7160,
+          "confidence": 1.0
+        },
+        {
+          "text": " begadang",
+          "startMs": 7260,
+          "endMs": 7560,
+          "timestampMs": 7410,
+          "confidence": 1.0
+        },
+        {
+          "text": " terus,",
+          "startMs": 7560,
+          "endMs": 8160,
+          "timestampMs": 7860,
+          "confidence": 1.0
+        },
+        {
+          "text": " limbah",
+          "startMs": 8260,
+          "endMs": 8460,
+          "timestampMs": 8360,
+          "confidence": 1.0
+        },
+        {
+          "text": " itu",
+          "startMs": 8460,
+          "endMs": 8660,
+          "timestampMs": 8560,
+          "confidence": 1.0
+        },
+        {
+          "text": " menumpuk",
+          "startMs": 8660,
+          "endMs": 9360,
+          "timestampMs": 9010,
+          "confidence": 1.0
+        },
+        {
+          "text": " dan",
+          "startMs": 9460,
+          "endMs": 9560,
+          "timestampMs": 9510,
+          "confidence": 1.0
+        },
+        {
+          "text": " bikin",
+          "startMs": 9560,
+          "endMs": 9760,
+          "timestampMs": 9660,
+          "confidence": 1.0
+        },
+        {
+          "text": " sinyal",
+          "startMs": 9760,
+          "endMs": 9960,
+          "timestampMs": 9860,
+          "confidence": 1.0
+        },
+        {
+          "text": " otak",
+          "startMs": 9960,
+          "endMs": 10260,
+          "timestampMs": 10110,
+          "confidence": 1.0
+        },
+        {
+          "text": " jadi",
+          "startMs": 10260,
+          "endMs": 10360,
+          "timestampMs": 10310,
+          "confidence": 1.0
+        },
+        {
+          "text": " korslet.",
+          "startMs": 10360,
+          "endMs": 10760,
+          "timestampMs": 10560,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene5",
+      "name": "72 Jam — Halusinasi",
+      "audioFile": "episodes/ep02-tidak-tidur-3-hari/audio/scene5.mp3",
+      "durationSec": 13.0351,
+      "spokenSec": 12.96,
+      "voDelayFrames": 10,
+      "voDurationFrames": 392,
+      "tailPaddingFrames": 18,
+      "durationInFrames": 420,
+      "transitionAfterFrames": 12,
+      "captions": [
+        {
+          "text": "dan",
+          "startMs": 60,
+          "endMs": 260,
+          "timestampMs": 160,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 260,
+          "endMs": 360,
+          "timestampMs": 310,
+          "confidence": 1.0
+        },
+        {
+          "text": " jam",
+          "startMs": 360,
+          "endMs": 660,
+          "timestampMs": 510,
+          "confidence": 1.0
+        },
+        {
+          "text": " ke-72",
+          "startMs": 660,
+          "endMs": 1760,
+          "timestampMs": 1210,
+          "confidence": 1.0
+        },
+        {
+          "text": " batas",
+          "startMs": 2460,
+          "endMs": 3060,
+          "timestampMs": 2760,
+          "confidence": 1.0
+        },
+        {
+          "text": " antara",
+          "startMs": 3060,
+          "endMs": 3360,
+          "timestampMs": 3210,
+          "confidence": 1.0
+        },
+        {
+          "text": " mimpi",
+          "startMs": 3360,
+          "endMs": 3960,
+          "timestampMs": 3660,
+          "confidence": 1.0
+        },
+        {
+          "text": " dan",
+          "startMs": 3960,
+          "endMs": 4160,
+          "timestampMs": 4060,
+          "confidence": 1.0
+        },
+        {
+          "text": " nyata",
+          "startMs": 4160,
+          "endMs": 4560,
+          "timestampMs": 4360,
+          "confidence": 1.0
+        },
+        {
+          "text": " mulai",
+          "startMs": 4560,
+          "endMs": 4860,
+          "timestampMs": 4710,
+          "confidence": 1.0
+        },
+        {
+          "text": " kabur.",
+          "startMs": 4860,
+          "endMs": 5360,
+          "timestampMs": 5110,
+          "confidence": 1.0
+        },
+        {
+          "text": " Kamu",
+          "startMs": 6560,
+          "endMs": 6660,
+          "timestampMs": 6610,
+          "confidence": 1.0
+        },
+        {
+          "text": " bisa",
+          "startMs": 6660,
+          "endMs": 6960,
+          "timestampMs": 6810,
+          "confidence": 1.0
+        },
+        {
+          "text": " mengalami",
+          "startMs": 6960,
+          "endMs": 7360,
+          "timestampMs": 7160,
+          "confidence": 1.0
+        },
+        {
+          "text": " halusinasi,",
+          "startMs": 7360,
+          "endMs": 8060,
+          "timestampMs": 7710,
+          "confidence": 1.0
+        },
+        {
+          "text": " melihat",
+          "startMs": 8560,
+          "endMs": 8860,
+          "timestampMs": 8710,
+          "confidence": 1.0
+        },
+        {
+          "text": " bayangan",
+          "startMs": 8860,
+          "endMs": 9260,
+          "timestampMs": 9060,
+          "confidence": 1.0
+        },
+        {
+          "text": " bergerak",
+          "startMs": 9260,
+          "endMs": 9760,
+          "timestampMs": 9510,
+          "confidence": 1.0
+        },
+        {
+          "text": " atau",
+          "startMs": 9760,
+          "endMs": 10160,
+          "timestampMs": 9960,
+          "confidence": 1.0
+        },
+        {
+          "text": " mendengar",
+          "startMs": 10460,
+          "endMs": 10860,
+          "timestampMs": 10660,
+          "confidence": 1.0
+        },
+        {
+          "text": " suara",
+          "startMs": 10860,
+          "endMs": 11160,
+          "timestampMs": 11010,
+          "confidence": 1.0
+        },
+        {
+          "text": " yang",
+          "startMs": 11160,
+          "endMs": 11560,
+          "timestampMs": 11360,
+          "confidence": 1.0
+        },
+        {
+          "text": " sebenarnya",
+          "startMs": 11960,
+          "endMs": 12460,
+          "timestampMs": 12210,
+          "confidence": 1.0
+        },
+        {
+          "text": " enggak",
+          "startMs": 12460,
+          "endMs": 12660,
+          "timestampMs": 12560,
+          "confidence": 1.0
+        },
+        {
+          "text": " ada.",
+          "startMs": 12660,
+          "endMs": 12960,
+          "timestampMs": 12810,
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "id": "scene6",
+      "name": "Pemulihan & CTA",
+      "audioFile": "episodes/ep02-tidak-tidur-3-hari/audio/scene6.mp3",
+      "durationSec": 13.3224,
+      "spokenSec": 13.26,
+      "voDelayFrames": 10,
+      "voDurationFrames": 400,
+      "tailPaddingFrames": 38,
+      "durationInFrames": 448,
+      "transitionAfterFrames": 0,
+      "captions": [
+        {
+          "text": "Kabar",
+          "startMs": 60,
+          "endMs": 260,
+          "timestampMs": 160,
+          "confidence": 1.0
+        },
+        {
+          "text": " baiknya,",
+          "startMs": 260,
+          "endMs": 1060,
+          "timestampMs": 660,
+          "confidence": 1.0
+        },
+        {
+          "text": " otakmu",
+          "startMs": 1260,
+          "endMs": 1760,
+          "timestampMs": 1510,
+          "confidence": 1.0
+        },
+        {
+          "text": " bisa",
+          "startMs": 1760,
+          "endMs": 2060,
+          "timestampMs": 1910,
+          "confidence": 1.0
+        },
+        {
+          "text": " pulih",
+          "startMs": 2060,
+          "endMs": 2260,
+          "timestampMs": 2160,
+          "confidence": 1.0
+        },
+        {
+          "text": " lagi",
+          "startMs": 2260,
+          "endMs": 2960,
+          "timestampMs": 2610,
+          "confidence": 1.0
+        },
+        {
+          "text": " asal",
+          "startMs": 2960,
+          "endMs": 3260,
+          "timestampMs": 3110,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 3260,
+          "endMs": 3460,
+          "timestampMs": 3360,
+          "confidence": 1.0
+        },
+        {
+          "text": " balas",
+          "startMs": 3460,
+          "endMs": 3860,
+          "timestampMs": 3660,
+          "confidence": 1.0
+        },
+        {
+          "text": " dengan",
+          "startMs": 3860,
+          "endMs": 4060,
+          "timestampMs": 3960,
+          "confidence": 1.0
+        },
+        {
+          "text": " tidur",
+          "startMs": 4060,
+          "endMs": 4260,
+          "timestampMs": 4160,
+          "confidence": 1.0
+        },
+        {
+          "text": " yang",
+          "startMs": 4260,
+          "endMs": 4460,
+          "timestampMs": 4360,
+          "confidence": 1.0
+        },
+        {
+          "text": " cukup.",
+          "startMs": 4460,
+          "endMs": 4860,
+          "timestampMs": 4660,
+          "confidence": 1.0
+        },
+        {
+          "text": " Ngaku",
+          "startMs": 5660,
+          "endMs": 5960,
+          "timestampMs": 5810,
+          "confidence": 1.0
+        },
+        {
+          "text": " deh,",
+          "startMs": 5960,
+          "endMs": 6160,
+          "timestampMs": 6060,
+          "confidence": 1.0
+        },
+        {
+          "text": " kamu",
+          "startMs": 6460,
+          "endMs": 6660,
+          "timestampMs": 6560,
+          "confidence": 1.0
+        },
+        {
+          "text": " paling",
+          "startMs": 6660,
+          "endMs": 6960,
+          "timestampMs": 6810,
+          "confidence": 1.0
+        },
+        {
+          "text": " lama",
+          "startMs": 6960,
+          "endMs": 7260,
+          "timestampMs": 7110,
+          "confidence": 1.0
+        },
+        {
+          "text": " kuat",
+          "startMs": 7260,
+          "endMs": 7660,
+          "timestampMs": 7460,
+          "confidence": 1.0
+        },
+        {
+          "text": " melek",
+          "startMs": 7660,
+          "endMs": 8160,
+          "timestampMs": 7910,
+          "confidence": 1.0
+        },
+        {
+          "text": " berapa",
+          "startMs": 8160,
+          "endMs": 8460,
+          "timestampMs": 8310,
+          "confidence": 1.0
+        },
+        {
+          "text": " jam?",
+          "startMs": 8460,
+          "endMs": 8560,
+          "timestampMs": 8510,
+          "confidence": 1.0
+        },
+        {
+          "text": " Tulis",
+          "startMs": 9460,
+          "endMs": 9660,
+          "timestampMs": 9560,
+          "confidence": 1.0
+        },
+        {
+          "text": " pengalamanmu",
+          "startMs": 9660,
+          "endMs": 10160,
+          "timestampMs": 9910,
+          "confidence": 1.0
+        },
+        {
+          "text": " di",
+          "startMs": 10160,
+          "endMs": 10260,
+          "timestampMs": 10210,
+          "confidence": 1.0
+        },
+        {
+          "text": " komentar",
+          "startMs": 10260,
+          "endMs": 10660,
+          "timestampMs": 10460,
+          "confidence": 1.0
+        },
+        {
+          "text": " plus",
+          "startMs": 11260,
+          "endMs": 11660,
+          "timestampMs": 11460,
+          "confidence": 1.0
+        },
+        {
+          "text": " saranin",
+          "startMs": 11860,
+          "endMs": 12160,
+          "timestampMs": 12010,
+          "confidence": 1.0
+        },
+        {
+          "text": " kita",
+          "startMs": 12160,
+          "endMs": 12360,
+          "timestampMs": 12260,
+          "confidence": 1.0
+        },
+        {
+          "text": " bahas",
+          "startMs": 12360,
+          "endMs": 12660,
+          "timestampMs": 12510,
+          "confidence": 1.0
+        },
+        {
+          "text": " apa",
+          "startMs": 12660,
+          "endMs": 12760,
+          "timestampMs": 12710,
+          "confidence": 1.0
+        },
+        {
+          "text": " lagi",
+          "startMs": 12760,
+          "endMs": 12960,
+          "timestampMs": 12860,
+          "confidence": 1.0
+        },
+        {
+          "text": " habis",
+          "startMs": 12960,
+          "endMs": 13160,
+          "timestampMs": 13060,
+          "confidence": 1.0
+        },
+        {
+          "text": " ini.",
+          "startMs": 13160,
+          "endMs": 13260,
+          "timestampMs": 13210,
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}
