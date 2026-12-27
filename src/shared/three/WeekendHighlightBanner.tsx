@@ -191,7 +191,7 @@ export const WeekendHighlightBanner: React.FC<{
           expression="curious"
           pose="thinking"
           holdingPhoneInHand
-          mouthPreset="smirk"
+          mouthPreset="neutral"
           season3Quality
         />
         <BuSintaCharacter3D

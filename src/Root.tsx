@@ -1,13 +1,5 @@
 import React from "react";
 import { Composition, Folder, Still } from "remotion";
-import { Scene01Hook } from "./episodes/ep01-kue-putu/scenes/Scene01Hook";
-import { Scene02Bahan } from "./episodes/ep01-kue-putu/scenes/Scene02Bahan";
-import { Scene03TrikLapis } from "./episodes/ep01-kue-putu/scenes/Scene03TrikLapis";
-import { Scene04KukusBunyi } from "./episodes/ep01-kue-putu/scenes/Scene04KukusBunyi";
-import { Scene05Matang } from "./episodes/ep01-kue-putu/scenes/Scene05Matang";
-import { Scene06Closing } from "./episodes/ep01-kue-putu/scenes/Scene06Closing";
-import { Ep01Thumbnail } from "./episodes/ep01-kue-putu/Thumbnail";
-import { Ep01Video } from "./episodes/ep01-kue-putu/Video";
 import { Scene01Hook as Ep02Scene01 } from "./episodes/ep02-tidak-tidur-3-hari/scenes/Scene01Hook";
 import { Scene02Day1 as Ep02Scene02 } from "./episodes/ep02-tidak-tidur-3-hari/scenes/Scene02Day1";
 import { Scene03Day2 as Ep02Scene03 } from "./episodes/ep02-tidak-tidur-3-hari/scenes/Scene03Day2";
@@ -169,10 +161,6 @@ import {
 } from "./data/s2_weekend_ep1";
 import { S2WeekendEp01Thumbnail } from "./episodes/s2-weekend-ep01-rotasi-it/Thumbnail";
 import { S2WeekendEp01Video } from "./episodes/s2-weekend-ep01-rotasi-it/Video";
-import {
-  SampleIjalBlenderOffice,
-  SampleIjalBlenderStudio,
-} from "./episodes/sample-ijal-blender/SampleIjalBlender";
 import { HARI_IBU_FPS, HARI_IBU_TOTAL_FRAMES } from "./episodes/igstory-hari-ibu-ijal/data";
 import { IGStoryHariIbuIjalThumbnail } from "./episodes/igstory-hari-ibu-ijal/Thumbnail";
 import { IGStoryHariIbuIjal } from "./episodes/igstory-hari-ibu-ijal/Video";
@@ -247,12 +235,10 @@ import { Scene02NusantaraPagi as S3Ep05Scene02 } from "./episodes/s3-ep05-posisi
 import { Scene03SoreBersamaLole as S3Ep05Scene03 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene03SoreBersamaLole";
 import { Scene05PostCredit as S3Ep05Scene05 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene05PostCredit";
 import { TimeSkipCard as S2TimeSkipCard } from "./shared/components/Season2Overlays";
-import { IjalPreview } from "./shared/three/IjalPreview";
 import { IjalPolishCompare } from "./shared/three/IjalPolishCompare";
 import { AllCastPolishPreview } from "./shared/three/AllCastPolishPreview";
 import { BrandCastCardS3, BrandCastLineupS3 } from "./shared/three/BrandCastSheetS3";
 import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
-import { OfficeContrastPreview } from "./shared/three/OfficeContrastPreview";
 import {
   OfficeDeskTensePreview,
   OfficeMeetingBasePreview,

@@ -33,3 +33,28 @@ npx --no-install remotion render S3Ep05-Scene03-SoreBersamaLole out/phase0-af659
 1. Pisahkan data shot dari timing dialog secara opt-in di atas rig lama (Scene03 L54–117). Periksa margin wajah, eye-line dan subtitle di kedua sisi cut.
 2. Uji wide → tracking → two-shot → CU silent 6 detik, Ijal/Lole `season3Quality`. Reuse fase langkah, kecepatan dan `sitProgress` dari `reels-ijal-qna/Video.tsx` L503–509, 665–705. Cek sliding dan kontak bangku (`ClayCharacterPrimitives.tsx` L446–487).
 3. Bandingkan render identik dan diagnostik awal. Profilkan draw call, shadow dan kurva wajah. Array baru alis/kacamata di `IjalCharacter3D.tsx` L1380–1393, 1491–1494 memicu hitung ulang memo `ClaySculptHelpers.tsx` L161–164. Biaya masing-masing belum terukur.
+
+## Phase 0.5 — Technical cleanup
+
+**27 Desember 2026 · `fix/studio-baseline-phase-0-5` dari `afb1dfa` · Gate lulus · Menunggu review Eric**
+
+Working tree bersih saat audit ulang di `main`. Cleanup menghapus 12 binding impor di `src/Root.tsx`, menambahkan `publisher` ke `exclude` di `tsconfig.json` studio, dan mengganti `smirk` dengan `neutral` di `WeekendHighlightBanner.tsx`. Kedua nilai memakai cabang geometri mulut yang sama pada banner. Pemeriksaan Publisher tetap memakai konfigurasi client dan server miliknya.
+
+| Pemeriksaan | Sebelum | Sesudah |
+|---|---|---|
+| `node_modules/.bin/eslint src` | Exit 1, 12 `@typescript-eslint/no-unused-vars` | Exit 0, nol error |
+| `node_modules/.bin/tsc --noEmit --pretty false` | Exit 2, 24 diagnostik | Exit 0, nol error |
+| `npm --prefix publisher run typecheck` | Exit 0, client dan server | Exit 0, client dan server |
+| `npm run lint` | Baseline diperiksa terpisah di atas | Exit 0, ESLint dan TSC |
+| `tsc --listFilesOnly` | 247 file studio, 21 file Publisher | 247 file studio yang sama, 0 file Publisher di pemeriksaan studio |
+| `npx --no-install remotion compositions` | 153 entri termasuk still | 153 entri identik dalam ID, urutan, dimensi, fps dan durasi |
+
+Diagnostik awal yang terselesaikan:
+
+- `src/Root.tsx` · ESLint melaporkan masing-masing binding sebagai “is defined but never used”. TS6133 melaporkan 10 binding sebagai “is declared but its value is never read”. TS6192 melaporkan satu deklarasi impor dengan dua binding sebagai “All imports in import declaration are unused.”
+- `publisher/src` · 12 TS5097 pada impor berakhiran `.ts` atau `.tsx` karena pemeriksaan studio memakai konfigurasi tanpa `allowImportingTsExtensions`. Pemeriksaan mandiri Publisher lulus sebelum pemisahan.
+- `src/shared/three/WeekendHighlightBanner.tsx` · TS2322, “Type '"smirk"' is not assignable to type 'MouthPreset | undefined'.”
+
+**Bukti visual.** Still `Brand-Weekend-Highlight-Banner` frame 0, PNG 1080×1920, menghasilkan **0 piksel berbeda** dan SHA-256 identik. Render ulang sesudah pendataan komposisi mengatasi konflik cache Rspack saat kedua perintah berjalan bersamaan. [Sebelum](../../out/phase0-5-C09LEmQL/banner-before.png) · [Sesudah](../../out/phase0-5-C09LEmQL/banner-after.png).
+
+**Handoff.** Studio dan Publisher siap menjadi baseline Phase 1 setelah review. Patch tersedia di branch cleanup untuk ditinjau sebelum commit.
