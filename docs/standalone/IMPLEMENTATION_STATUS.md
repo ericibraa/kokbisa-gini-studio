@@ -145,3 +145,54 @@ npx --no-install remotion render Universe-Street-Pilot out/ruko-repeat.mp4 --fra
 FFprobe dan dekode penuh mengonfirmasi dua MP4 H.264 yuv420p, 1080×1920, 30 fps, 210 frame per video, 7 detik, tanpa audio. [Pemeriksaan cut dan frame akhir](../../out/phase3-g7H0n8pE/cuts.jpg) menunjukkan arah layar konsisten dan wajah pemeran utama terbaca. Papan HALTE terbaca di two-shot dan OTS. Setang skuter melintas di latar tracking dan berada di luar close-up. OTS sengaja memotong sebagian kepala Ijal di foreground.
 
 **Handoff.** Kedua pilot siap direview Eric untuk tempo langkah, sapaan dan keterbacaan lokasi sebelum keputusan Phase 4.
+
+## Phase 3.5 — Location Identity & Art Direction
+
+**Checkpoint 1 · 27 Desember 2026 · `feat/ijal-universe-foundation` dari `bbf755e`**
+
+Working tree awal bersih. Arah desain dipilih berdasarkan siluet dan fungsi ruang. Halte berupa shelter terbuka dengan akses naik bus. Ruko berupa toko roti bertingkat dengan etalase. Rumah memakai halaman berpagar dan teras beratap pelana. Nama dan fungsi toko adalah contoh visual. Tahap ini mencakup still untuk review desain. Dua render pilot gerak menunggu persetujuan atau kuota berikutnya.
+
+Rencana file meliputi `src/shared/three/sets/locations/`, `src/shared/three/universe/LocationPreview.tsx`, registrasi di `src/Root.tsx` dan catatan ini. Tersisa pemodelan, pengecekan sembilan sudut, iterasi, lint, typecheck dan benchmark still.
+
+**Checkpoint 2** · Model awal `Clay.tsx`, `TransitShelter.tsx` dan `Bakery.tsx` sudah ada di `src/shared/three/sets/locations/`. Shelter memakai kanopi lengkung, bangku, peta rute dan akses tepi jalan. Ruko memakai balkon, etalase bertingkat, produk roti, keranjang dan kanopi bergelombang. Tersisa rumah, komposisi review, validasi visual dan teknis.
+
+**Checkpoint 3** · Rumah di `Courtyard.tsx`, pemilih set di `LocationSet.tsx`, `LocationPreview.tsx` dan registrasi `Universe-Location-Review` di `src/Root.tsx` sudah tersedia. [Sembilan still awal](../../out/phase35-gMAsMOeB/draft.jpg) berhasil dirender pada skala 0,4. Temuan awal meliputi tiang yang segaris dengan kepala Lole dan close-up produk yang belum menampilkan pemeran di ruko. Tersisa iterasi, uji tanpa nama, still final dan pemeriksaan teknis.
+
+**Checkpoint 4** · [Iterasi kedua](../../out/phase35-gMAsMOeB/study.jpg) memperlihatkan ikon bus dan deretan bangunan di balik kaca halte, area masuk ruko lebih lapang, close-up Ijal di depan etalase, serta tambahan atap teras rumah. Render sembilan PNG skala 0,4 memerlukan 13,41 detik setelah percobaan pertama 13,04 detik. Typecheck pertama menandai empat default import React yang tak terpakai. Import tersebut sudah dihapus. Sudut kamera dan posisi elemen vertikal disesuaikan lagi untuk mengurangi garis yang berimpit dengan rambut dan potongan kacamata di tepi frame. Tersisa verifikasi final dan handoff.
+
+### Checkpoint 5 · Siap untuk review visual
+
+[Lembar sembilan still](../../out/phase35-gMAsMOeB/contact.jpg) · [Tiga wide tanpa penanda](../../out/phase35-gMAsMOeB/no-signs.jpg) · [PNG asli](../../out/phase35-gMAsMOeB/review/)
+
+| Lokasi dan still | Frame wide / medium / close-up | Ciri ruang dan hasil pemeriksaan |
+| --- | --- | --- |
+| [Halte](../../out/phase35-gMAsMOeB/halte.jpg) | 0 / 30 / 60 | Kanopi lengkung bertumpu di belakang, panel kaca, bangku memanjang, lampu di bawah atap, jalur pemandu, ramp dan marka area naik bus. Lole terlihat utuh dalam two-shot. Pada close-up, kacamata Ijal sudah keluar dari tepi kiri. |
+| [Ruko](../../out/phase35-gMAsMOeB/ruko.jpg) | 90 / 120 / 150 | Ruko dua lantai dengan balkon, kanopi kain, etalase berlampu, rak kue dan keranjang roti. Pot digeser ke samping agar ada akses menuju pintu dari kanan bangku. Close-up menempatkan Ijal di depan produk saat sore. Nama “Roti Sore” sementara untuk review. |
+| [Rumah](../../out/phase35-gMAsMOeB/rumah.jpg) | 180 / 210 / 240 | Atap pelana bergenteng, halaman berpagar, kotak surat, jalur ke teras bertangga, tanaman gantung, sandal dan paket. Ijal berdiri di antara pagar dan teras. Siluet kepala dan cangkir terlihat jelas. |
+
+**Pemeriksaan visual.** Dengan `showName=false`, ikon bus, peta rute dan papan nama toko hilang. Bentuk ruang tunggu yang terbuka ke arah jalan, deretan produk di fasad komersial dan halaman privat tetap bisa dibedakan pada wide. Pemeriksaan manual still 9:16 tidak memperlihatkan properti menembus tubuh, kepala terpotong atau kaki melayang pada sudut yang menampilkan telapak. Satu garis rangka kaca masih berada di belakang rambut Lole pada wide. Belum ada uji pengenalan oleh penonton atau pemeriksaan tabrakan sepanjang gerak.
+
+**File dan kontrak**
+- `src/shared/three/sets/locations/LocationSet.tsx` menerima `location: "halte" | "ruko" | "rumah"` dan `showName?: boolean` (default true). Set menyertakan pencahayaan dan latar. Kamera serta karakter dipasang oleh komposisi.
+- `Clay.tsx` di direktori yang sama menyediakan geometri bersama, cache material per warna, kaca, pohon, tanaman dan latar. `TransitShelter.tsx`, `Bakery.tsx` dan `Courtyard.tsx` memodelkan tiga tata ruang terpisah. Halte dan ruko memakai jalan dan bangku lama dengan transform bangku dari `streetLayouts.shopfront`.
+- `src/shared/three/universe/LocationPreview.tsx` memakai `ShotCamera`, rig `season3Quality` dan posisi akhir `pilotAnchors` pada halte dan ruko. `src/Root.tsx` menambahkan satu registrasi `Shared / Universe-Location-Review`, 270 frame, 30 fps, 1080×1920. Tiap sudut menempati 30 frame. Tidak ada audio.
+- Catatan dan handoff ada di `docs/standalone/IMPLEMENTATION_STATUS.md`. Artefak lokal di `out/phase35-gMAsMOeB/` diabaikan Git.
+
+**Benchmark still headless** · Durasi dinding per perintah dari GNU time termasuk bundling dan startup Remotion. Masing-masing satu pengukuran, concurrency 2, PNG, skala 1, 1080×1920. Hasil ini hanya berlaku untuk sampel still.
+
+| Input | Frame | Durasi | Max RSS GNU time |
+| --- | --- | --- | --- |
+| `showName=true` | 0,30,60,90,120,150,180,210,240 | 13,57 detik | 653396 KiB |
+| `showName=false` | 0,90,180 | 7,70 detik | 639628 KiB |
+
+Untuk mengulang dari root proyek gunakan direktori output baru.
+
+```bash
+P=$(mktemp -d out/phase35-XXXXXXXX)
+npx --no-install remotion render Universe-Location-Review "$P/review" --frames=0,30,60,90,120,150,180,210,240 --scale=1 --image-format=png --concurrency=2 --is-production=false --muted --props='{"showName":true}'
+npx --no-install remotion render Universe-Location-Review "$P/anonymous" --frames=0,90,180 --scale=1 --image-format=png --concurrency=2 --is-production=false --muted --props='{"showName":false}'
+```
+
+**Validasi teknis.** `npm run lint` menjalankan `eslint src && tsc`, exit 0 tanpa error. `git diff --check` bersih. Semua 12 PNG final terverifikasi berukuran 1080×1920. Perbandingan daftar Remotion sebelum dan sesudah menunjukkan 156 entri lama tetap identik dalam urutan, ID, fps, dimensi dan durasi. Total kini 157. Source episode, S4, SW02, pilot Phase 3, kamera, rig, renderer global dan dependency tetap utuh. Episode lama tidak dirender ulang.
+
+**Titik berhenti.** Menunggu review desain. Setelah persetujuan atau kuota berikutnya, pasang set halte dan ruko pada dua uji gerak dengan blocking dan kamera Phase 3. Periksa jalur masuk, kontak kaki, collision, keterbacaan saat tracking dan cut, lalu render serta ukur kedua pilot. Belum ada video pilot baru, publikasi maupun pekerjaan Phase 4.
