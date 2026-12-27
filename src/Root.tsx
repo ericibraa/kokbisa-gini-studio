@@ -185,6 +185,16 @@ import { Scene02UsulRotasi as S2WkEp01Scene02 } from "./episodes/s2-weekend-ep01
 import { Scene03EfekDomino as S2WkEp01Scene03 } from "./episodes/s2-weekend-ep01-rotasi-it/scenes/Scene03EfekDomino";
 import { Scene04BalikDanPunchline as S2WkEp01Scene04 } from "./episodes/s2-weekend-ep01-rotasi-it/scenes/Scene04BalikDanPunchline";
 import { Scene05ClosingCta as S2WkEp01Scene05 } from "./episodes/s2-weekend-ep01-rotasi-it/scenes/Scene05ClosingCta";
+import { getSw02SceneTiming, SW02_TOTAL_FRAMES } from "./episodes/sw02-jebakan-odp-150jt/data";
+import { Sw02Thumbnail } from "./episodes/sw02-jebakan-odp-150jt/Thumbnail";
+import { Sw02JebakanOdpVideo } from "./episodes/sw02-jebakan-odp-150jt/Video";
+import { Scene01HookIntro as Sw02Scene01 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene01HookIntro";
+import { Scene02OdpProbation as Sw02Scene02 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene02OdpProbation";
+import { Scene03LemburIjazah as Sw02Scene03 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene03LemburIjazah";
+import { Scene04ResignPulang as Sw02Scene04 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene04ResignPulang";
+import { Scene05PlotTwistHrd as Sw02Scene05 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene05PlotTwistHrd";
+import { Scene06DeadpanStreisand as Sw02Scene06 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene06DeadpanStreisand";
+import { Scene07EndingCta as Sw02Scene07 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene07EndingCta";
 import {
   getS3Ep01SceneTiming,
   S3_EP01_TIMESKIP_FRAMES,
@@ -306,6 +316,13 @@ const S2E5_S3 = getS2Ep05SceneTiming("s3_keluar_kantor");
 const S2E5_S5 = getS2Ep05SceneTiming("s5_post_credit");
 
 const S2WK1_S1 = getS2WeekendEp01SceneTiming("s1_hook_kondisi_awal");
+const SW02_S1 = getSw02SceneTiming("s1_hook_intro");
+const SW02_S2 = getSw02SceneTiming("s2_odp_probation");
+const SW02_S3 = getSw02SceneTiming("s3_lembur_ijazah");
+const SW02_S4 = getSw02SceneTiming("s4_resign_pulang");
+const SW02_S5 = getSw02SceneTiming("s5_plot_twist_hrd");
+const SW02_S6 = getSw02SceneTiming("s6_deadpan_streisand");
+const SW02_S7 = getSw02SceneTiming("s7_ending_cta");
 const S2WK1_S2 = getS2WeekendEp01SceneTiming("s2_usul_rotasi");
 const S2WK1_S3 = getS2WeekendEp01SceneTiming("s3_efek_domino");
 const S2WK1_S4 = getS2WeekendEp01SceneTiming("s4_ditarik_balik_dan_punchline");
@@ -1548,6 +1565,31 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+      </Folder>
+      <Folder name="SW02-JebakanOdp150jt">
+        <Composition
+          id="SW02-JebakanOdp150jt"
+          component={Sw02JebakanOdpVideo}
+          durationInFrames={SW02_TOTAL_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="SW02-Thumbnail"
+          component={Sw02Thumbnail}
+          width={1080}
+          height={1920}
+        />
+        <Folder name="Scenes">
+          <Composition id="SW02-Scene01-HookIntro" component={Sw02Scene01} durationInFrames={SW02_S1.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW02-Scene02-OdpProbation" component={Sw02Scene02} durationInFrames={SW02_S2.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW02-Scene03-LemburIjazah" component={Sw02Scene03} durationInFrames={SW02_S3.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW02-Scene04-ResignPulang" component={Sw02Scene04} durationInFrames={SW02_S4.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW02-Scene05-PlotTwistHrd" component={Sw02Scene05} durationInFrames={SW02_S5.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW02-Scene06-DeadpanStreisand" component={Sw02Scene06} durationInFrames={SW02_S6.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW02-Scene07-EndingCta" component={Sw02Scene07} durationInFrames={SW02_S7.durationInFrames} fps={30} width={1080} height={1920} />
+        </Folder>
       </Folder>
     </Folder>
     </>

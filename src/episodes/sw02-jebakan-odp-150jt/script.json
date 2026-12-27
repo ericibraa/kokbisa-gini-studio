@@ -1,0 +1,161 @@
+[
+  {
+    "id": "s1_hook_intro",
+    "name": "Scene 1 - Hook 150 Juta & Intro Spesial Weekend #02",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 16,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Energetic, incredulous, sharp Jakarta Gen-Z storyteller opening with a punchy hook in the first 3 seconds",
+        "text": "Gaji lima koma sembilan juta, denda resign seratus lima puluh juta. Kontrak kerja apa uang tebusan?",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed, wry, confident Indonesian host introducing a weekend anonymous confession",
+        "text": "Spesial Weekend dua! Curhat anonim dari Fajar. Sini kita bedah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_odp_probation",
+    "name": "Scene 2 - Jebakan ODP & Loncatan Denda Probation",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 12,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Fast-paced, satirical Indonesian storyteller breaking down stacked contract numbers clearly",
+        "text": "Awal dua ribu dua satu, Fajar masuk o de pe bank besar. Janji pendidikan enam bulan, molor tujuh bulan. Gaji lima koma empat juta, tapi denda seratus juta.",
+        "pause_after_ms": 220
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Emphatic, sharp, slightly amused disbelief highlighting the absurd jump in penalty versus raise",
+        "text": "Masuk probation tujuh sampai dua belas bulan, gaji naik lima ratus ribu. Tapi tanda tangan kontrak baru? Denda loncat seratus lima puluh juta flat. Parahnya, ikatan tiga tahun baru dihitung setelah lolos probation. Total terkunci lebih dari empat tahun, setara dua puluh lima bulan gaji!",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_lembur_ijazah",
+    "name": "Scene 3 - Lembur 25 Ribu & Penahanan Ijazah",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 12,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Dry, tired-funny Indonesian storyteller pointing out unpaid overtime and locked diploma",
+        "text": "Pulang setengah lima, cabut jam tujuh dianggap wajib. Lembur tarif dua puluh lima ribu per jam, maksimal tiga jam sehari. Sisanya? Ya sedekah. Ditambah, ijazah asli ditahan.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_resign_pulang",
+    "name": "Scene 4 - Nekat Resign ke Luar Negeri & Pulang Oktober",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 12,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Building momentum, brisk conversational storytelling pacing moving forward in time",
+        "text": "Pertengahan dua ribu dua empat, sisa setahun, Fajar nekat resign buat kuliah ke luar negeri. Ijazah masih nyangkut, dia tetap cabut. Lulus dan dapet kerja di sana, bulan Oktober dia pulang buat beresin paklaring dan ambil ijazah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_plot_twist_hrd",
+    "name": "Scene 5 - Plot Twist di Ruang HRD",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 75,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Short, suspenseful setup dropping the voice slightly before the HR twist",
+        "text": "Di ruang ha er de...",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Pak Anton",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Smooth, stiffly polite, eerily unbothered older Indonesian HR manager sliding a massive bill without guilt",
+        "text": "Ijazah kami balikin, Mas... plus tagihan seratus lima puluh juta. Rekeningnya ada di bawah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s6_deadpan_streisand",
+    "name": "Scene 6 - Di-Read Doang & Streisand Effect",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 14,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Crisp, deadpan, ultra-satisfying comedic delivery for the DM share punchline",
+        "text": "Ijazah udah di tangan. Amplop seratus lima puluh jutanya? Di-read doang.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Light analytical Indonesian explainer, sharp and calm, clearly framing it as an assumption",
+        "text": "Sampai sekarang nggak ada tagihan aktif. Dugaannya simpel, kantor kayaknya ogah viral. Istilahnya straisand efek. Kalau dikejar agresif, aturan kontrak berlapis dan tahan ijazah mereka malah ikut meledak di internet.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s7_ending_cta",
+    "name": "Scene 7 - Ending Lega & CTA DM Anonim",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 85,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, satisfied, crisp closing wrap-up",
+        "text": "Diam aman, ribut rugi reputasi. Hasilnya, Fajar tenang berkarir di luar negeri, bebas dari beban yang setara enam ribu jam lembur.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Friendly, upbeat, natural unhurried call to action inviting comments and anonymous DMs with a clean final breath",
+        "text": "Denda resign paling gede yang pernah lu denger berapa? Tulis di bawah, atau de em anonim cerita lo!",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]
