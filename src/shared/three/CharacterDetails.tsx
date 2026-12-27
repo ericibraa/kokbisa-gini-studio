@@ -10,7 +10,7 @@ export type BodyActing = {
   eyeOpen?: number;
 };
 
-export function IjalKnit({ outfit }: { outfit: Outfit }) {
+export function IjalKnit({ outfit, fittedHoodie = false }: { outfit: Outfit; fittedHoodie?: boolean }) {
   return (
     <>
       {outfit === "casual" && (
@@ -19,8 +19,12 @@ export function IjalKnit({ outfit }: { outfit: Outfit }) {
             <sphereGeometry args={[0.178, 32, 16]} />
             <meshStandardMaterial color="#5533b8" />
           </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0.45, 0]} scale={[1, 0.88, 1]}>
-            <torusGeometry args={[0.131, 0.031, 12, 36]} />
+          <mesh
+            rotation={[Math.PI / 2, 0, 0]}
+            position={[0, fittedHoodie ? 0.483 : 0.45, 0]}
+            scale={[1, 0.88, 1]}
+          >
+            <torusGeometry args={fittedHoodie ? [0.133, 0.022, 16, 64] : [0.131, 0.031, 12, 36]} />
             <meshStandardMaterial color="#9576ff" />
           </mesh>
           {[-1, 1].map((side) => (
@@ -35,12 +39,19 @@ export function IjalKnit({ outfit }: { outfit: Outfit }) {
               </mesh>
             </group>
           ))}
-          <RoundedBoxMesh
-            args={[0.25, 0.105, 0.069]}
-            radius={0.03}
-            position={[0, 0.185, 0.149]}
-            color="#5937cb"
-          />
+          {fittedHoodie ? (
+            <mesh position={[0, 0.207, 0.164]} scale={[0.124, 0.057, 0.044]}>
+              <sphereGeometry args={[1, 40, 24]} />
+              <meshStandardMaterial color="#6040cb" roughness={0.9} />
+            </mesh>
+          ) : (
+            <RoundedBoxMesh
+              args={[0.25, 0.105, 0.069]}
+              radius={0.03}
+              position={[0, 0.185, 0.149]}
+              color="#5937cb"
+            />
+          )}
         </>
       )}
       {outfit === "work" && (

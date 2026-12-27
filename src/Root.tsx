@@ -242,6 +242,7 @@ import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
 import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
 import { StreetPreview } from "./shared/three/universe/StreetPreview";
 import { StreetPilot } from "./shared/three/universe/StreetPilot";
+import { draftFrames as parcelDraftFrames } from "./standalone/paket-salah-alamat/staging";
 import { ParcelDraft, ParcelPayoff } from "./standalone/paket-salah-alamat/Preview";
 import { LanePreview } from "./shared/three/universe/LanePreview";
 import { ActingPreview } from "./shared/three/universe/ActingPreview";
@@ -352,7 +353,7 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           fps={30}
-          durationInFrames={450}
+          durationInFrames={parcelDraftFrames}
         />
         <Still id="Paket-Salah-Alamat-Payoff" component={ParcelPayoff} width={1080} height={1920} />
       </Folder>

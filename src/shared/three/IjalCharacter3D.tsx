@@ -104,6 +104,8 @@ export type IjalCharacterProps = {
   /** Extra upper-body forward slump in radians. */
   readonly torsoPitch?: number;
   readonly outfit?: Outfit;
+  /** Fit the casual hoodie details to the Season 3 torso. */
+  readonly fittedHoodie?: boolean;
   readonly acting?: BodyActing;
   /** Subtle upward eyebrow expressiveness lift (meters). */
   readonly browLift?: number;
@@ -392,6 +394,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   headYaw = 0,
   torsoPitch = 0,
   outfit,
+  fittedHoodie = false,
   acting,
   browLift = 0,
   walkPhaseOverride,
@@ -424,6 +427,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   const useS3 = season3Quality;
   const knitBumpTex = useKnitFabricBumpTexture(6, 5);
   // Smooth barrel-profile knit sweater torso (LatheGeometry) that flows straight down into the ribbed hem with ZERO shelf/ledge!
+  const useFittedHoodie = fittedHoodie && season3Quality && outfit === "casual" && !onBed;
   const sweaterTorsoGeom = useMemo(() => {
     const pts: THREE.Vector2[] = [];
     const steps = 20;
@@ -833,17 +837,19 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
               position={[0, 0.072, 0]}
             />
             {/* Soft ribbed crewneck rim */}
-            <mesh position={[0, 0.478, 0.008]} rotation={[Math.PI / 2 + 0.14, 0, 0]} scale={[1.08, 0.96, 1]} castShadow>
-              <torusGeometry args={[0.106, 0.02, 12, 32]} />
-              <meshPhysicalMaterial
-                color={topCuffColor}
-                bumpMap={knitBumpTex}
-                bumpScale={0.003}
-                roughness={0.86}
-                sheen={0.44}
-                sheenColor="#ddd6fe"
-              />
-            </mesh>
+            {!useFittedHoodie && (
+              <mesh position={[0, 0.478, 0.008]} rotation={[Math.PI / 2 + 0.14, 0, 0]} scale={[1.08, 0.96, 1]} castShadow>
+                <torusGeometry args={[0.106, 0.02, 12, 32]} />
+                <meshPhysicalMaterial
+                  color={topCuffColor}
+                  bumpMap={knitBumpTex}
+                  bumpScale={0.003}
+                  roughness={0.86}
+                  sheen={0.44}
+                  sheenColor="#ddd6fe"
+                />
+              </mesh>
+            )}
           </>
         ) : (
           <mesh position={[0, 0.07, 0]} scale={[1.08, 1, 0.84]} castShadow receiveShadow>
@@ -864,7 +870,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         )}
 
         {/* Crisp Cream Shirt Collar (hidden in casual home tee mode) */}
-        {outfit && !onBed && <IjalKnit outfit={outfit} />}
+        {outfit && !onBed && <IjalKnit outfit={outfit} fittedHoodie={useFittedHoodie} />}
         {!onBed && outfit !== "casual" &&
           (useS3 ? (
             <>

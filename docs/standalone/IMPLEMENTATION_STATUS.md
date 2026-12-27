@@ -363,3 +363,29 @@ npx --no-install remotion render Paket-Salah-Alamat-Draft "$p/Draft.mp4" \
 GNU time mencatat 4,96 detik untuk still PNG 1080×1920 dan 339,96 detik untuk draft (0,755 detik/frame termasuk startup dan encoding, Max RSS 649224 KiB). Angka draft dari satu render berhasil dengan sebagian waktu beririsan dengan QA. Percobaan awal terhenti di f165 dan tidak dihitung. FFprobe dan dekode penuh mengonfirmasi satu stream video H.264 yuv420p 540×960, 30 fps, 450 frame, 15,000 detik, tanpa audio. Contact sheet diambil dari MP4 pada f000, 052, 101, 154, 192, 240, 286, 315, 347, 373, 419 dan 449.
 
 **Batas review.** Di two-shot, wajah Ijal lebih banyak terlihat dari belakang agar garis pandang ke ibu terjaga. Pada sudut belakang, badan sesekali menutupi label. F450–528 baru diuji numerik. Perpindahan paket dari tangan ke meja, langkah ke posisi still, reveal, tawa, VO dan sinkronisasi akhir menunggu persetujuan. Tidak ada TTS, render episode penuh atau publikasi.
+
+## Phase 6A.1 — Editorial & Visual Polish
+
+Basis `bfb0c14` di `feat/ijal-universe-foundation`. PRD direvisi menjadi 35 detik (1.050 frame pada 30 fps), dengan reveal kedua sekitar 22,4 detik (f672) dan waktu untuk reaksi serta punchline. Pemilik warung tetap bersuara dari balik konter. Draft pembuka meliputi 13 detik (f000–389). [PRD Paket Salah Alamat](prd_paket_salah_alamat.md)
+
+- `staging.ts` dan `Preview.tsx` menyelaraskan subtitle “Bu, ini paket warung ujung, ya?” (f174–241) dan “Iya, Jal. Dekat belokan.” (f246–295) dengan gerak mulut sementara, tatapan, tangan ibu dan anggukan Ijal. Subtitle turun hingga batas Y≈1478 di kanvas 1080×1920. `Root.tsx` membaca durasi dari staging.
+- Cut f120 melompati 48 frame perjalanan saat kamera beralih dari teras ke gang. Cut f326 melompati 33 frame perjalanan ketika kamera berpindah dari reaksi Ijal ke arah warung. Kedua cut memakai laju langkah Phase 6A. Uji numerik deterministik f000–430 menemukan posisi diam di stop tetangga f204–299, langkah kontinu maksimal 0,0481 satuan/frame di luar cut, dan tiba di konter pada f430 dengan fase langkah nol.
+- Di `IjalCharacter3D.tsx` dan `CharacterDetails.tsx`, opsi `fittedHoodie` khusus Ijal casual S3 di pilot merapikan dua detail. Rim crewneck dan rim hoodie sebelumnya saling memotong di leher. Opsi ini memakai satu rim hoodie yang mengikuti bukaan torso. Saku lama tenggelam ke permukaan torso dan memperlihatkan fragmen gelap. Menaikkan permukaan saku kotak dan mematikan receiveShadow pada sampel belum menghilangkannya. Saku cembung yang menutupi area tersebut menghasilkan tepi bersih pada PNG final tanpa mengubah pencahayaan.
+- Kamera pembuka mempertahankan insert label pada f000 lalu mundur sedikit selama close-up agar jambul, wajah dan paket masuk frame pada f087. Transform paket di tangan dan geometri segel dipertahankan. Still konter menggeser pusat kamera dan kedua kardus sehingga label kanan berakhir sekitar X=830, menyisakan sekitar 250 px di sisi kanan kanvas.
+- Lint, TypeScript terpisah dan `git diff --check` lulus. Registrasi Remotion tetap 163 entri. Metadata 161 entri legacy dan still payoff identik. Perubahan metadata hanya durasi draft. RGB `Universe-Connected-Neighborhood` f089/199/260 identik pada PNG skala 0,4, termasuk jalur hoodie lama.
+
+### Artefak dan render
+
+[Draft silent](../../out/phase6a1/Draft.mp4) • [Contact sheet](../../out/phase6a1/contact.jpg) • [Konter sebelum](../../out/phase6a1/Konter-before.png) • [Konter sesudah](../../out/phase6a1/Konter-after.png) • [Detail hoodie](../../out/phase6a1/Hoodie-detail.png). Kedua still asli 1080×1920. Detail disandingkan dari crop PNG asli. Durasi render still sesudah 9,67 detik.
+
+```bash
+mkdir -p out/phase6a1
+npx --no-install remotion still Paket-Salah-Alamat-Payoff out/phase6a1/Konter-after.png --is-production=false
+npx --no-install remotion render Paket-Salah-Alamat-Draft out/phase6a1/Draft.mp4 \
+  --frames=0-389 --codec=h264 --pixel-format=yuv420p --gl=swangle --image-format=jpeg \
+  --concurrency=4 --scale=0.5 --is-production=false --muted
+```
+
+Review berfokus pada tempo pembuka, hoodie dan keterbacaan still. Aksi setelah detik ke-13, penyerahan paket, reveal bergerak dan timing VO masih berupa rancangan. Draft memperlihatkan prop di tangan hingga cut terakhir. Pemeriksaan pijakan memakai sampel visual dan jalur numerik, tanpa simulasi tabrakan mesh.
+
+GNU time mencatat 292,70 detik untuk draft (0,751 detik/frame termasuk startup dan encode, Max RSS 684840 KiB). FFprobe dan dekode penuh memverifikasi satu stream H.264 yuv420p 540×960, 30 fps, 390 frame, tepat 13 detik dan tanpa audio. Contact sheet final diambil dari frame MP4 000, 087, 119, 120, 173, 204, 256, 275, 288, 325, 326 dan 389.

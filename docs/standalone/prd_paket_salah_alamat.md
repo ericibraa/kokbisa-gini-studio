@@ -1,10 +1,10 @@
 # Paket Salah Alamat
 
-PRD standalone • Komedi keseharian • Dunia Ijal • 40 detik • vertikal 1080 × 1920 • 30 fps
+PRD standalone • Komedi keseharian • Dunia Ijal • 35 detik • vertikal 1080 × 1920 • 30 fps
 
 **Janji cerita.** Ijal mau mengembalikan paket orang. Begitu sampai, dia malah bisa sekalian mengambil paketnya sendiri. Penonton tahu nama penerima pertama sejak gambar pertama. Nama di paket kedua disimpan sampai pemilik warung selesai bicara.
 
-**Batas review 6A.** Draft bisu f000–449 memakai teks dan gerak mulut sementara. Satu still menilai komposisi setelah kedua paket ada di meja. Sisa durasi di bawah adalah rancangan produksi. Semua rentang frame inklusif.
+**Batas review 6A.1.** Draft bisu f000–389 memakai teks dan gerak mulut sementara. Satu still menilai komposisi setelah kedua paket ada di meja. Sisa durasi di bawah adalah rancangan produksi. Semua rentang frame inklusif.
 
 ## Karakter dan nada
 
@@ -16,21 +16,20 @@ PRD standalone • Komedi keseharian • Dunia Ijal • 40 detik • vertikal 10
 
 | Frame | Detik | Gambar dan aksi | Dialog |
 |---|---|---|---|
-| 000–034 | 0–1,17 | Insert label hijau WARUNG PAGI. Mata Ijal di atas kardus. Dorong kamera sedikit, tanpa kartu judul. | Ijal mulai f012, “Lah, kok paket warung…” |
-| 035–087 | 1,17–2,93 | Cut ke wajah dan pintu rumah. Alis terangkat, pandangan pindah dari label ke gang. Langkah pertama f070. | “…sampai di rumah saya?” mulai f046. |
-| 088–152 | 2,93–5,10 | Ikuti dari depan melewati pagar yang sudah terbuka. Ijal berbelok ke kanan layar, paket ditopang telapak kanan. | Jeda. |
-| 153–202 | 5,10–6,77 | Wide menghubungkan pagar dengan halaman tetangga. Air masih mengalir saat Ijal memanggil. | Ijal f185–210, “Bu, permisi.” |
-| 203–276 | 6,77–9,23 | Two-shot. Ibu mengangkat kepala dan menghentikan siraman. Ijal mengerem, telapak kiri terbuka. | Ijal f213–271, “Warung Pagi yang mana, ya?” |
-| 277–356 | 9,23–11,90 | Medium ibu. Ia menatap Ijal, lalu menoleh dan menunjukkan arah dengan tangan terbuka. | Ibu f280–318, “Ujung situ, Jal.” f319–361, “Dekat belokan.” |
-| 357–397 | 11,90–13,27 | Balik ke Ijal. Angguk, lihat ujung gang, lanjut jalan. | Ujung jawaban ibu melintasi cut. |
-| 398–449 | 13,27–15 | Ikuti dari belakang tiga perempat. Motor di pinggir, papan warung dan jalan silang terlihat. | Jeda untuk membaca tujuan. |
-| 450–528 | 15–17,63 | Teruskan lengkung menuju konter. Perlambat saat berhadapan dengan penjual. | Bunyi sandal dari dalam warung. |
-| 529–659 | 17,63–22 | Medium samping. Ijal memutar paket agar nama menghadap jalan, menurunkannya di kiri meja, lalu melepas tangan. | Ijal f540–636, “Pak, paket warung nyasar ke rumah saya.” |
-| 660–749 | 22–25 | Tahan wajah Ijal sambil ia menarik tangan. Ada bunyi kardus bergeser dari balik meja. | Bapak f674–729, “Lah, pas banget!” |
-| 750–899 | 25–30 | Ijal mengikuti bunyi dengan mata. Geser ke sisi kiri konter untuk membuka ruang di kanan. Tahan label kedua di luar frame. | Bapak f754–873, “Paket kamu tadi malah nyasar ke sini.” |
-| 900–974 | 30–32,50 | Insert IJAL dengan pita ungu, lalu kedua paket sejajar. Mata Ijal bolak-balik sekali. Beri jeda agar penonton lebih dulu menangkap lelucon. | Hening singkat. |
-| 975–1139 | 32,50–38 | Medium seperti still konter. Ijal menahan senyum, melirik ke arah Bapak dan sedikit mengangkat tangan. | Ijal f984–1128, “Ini kurirnya ngajak kita tukeran kado, apa gimana, Pak?” |
-| 1140–1199 | 38–40 | Bahu Ijal naik saat tertawa. Bapak menyusul. Tahan dua nama dalam gambar sampai cut. | Tawa pendek bersama. |
+| 000–034 | 0–1,17 | Insert label hijau WARUNG PAGI. Mata Ijal di atas kardus. Dorong kamera sedikit. | Ijal mulai f012, “Lah, kok paket warung…” |
+| 035–087 | 1,17–2,93 | Cut ke wajah, jambul dan pintu rumah. Ijal mengangkat alis lalu melihat ke gang. | Mulai f046, “…sampai di rumah saya?” |
+| 088–119 | 2,93–4 | Kamera mengikuti langkah dari teras menuju pagar yang terbuka. Tangan kanan menopang paket. | Jeda. |
+| 120–170 | 4–5,70 | Cut ke wide setelah melewati pagar. Rumah dan teras tetangga masuk satu gambar. Air masih mengalir. | Jeda. |
+| 171–243 | 5,70–8,13 | Two-shot. Ijal bertanya sambil mengerem dan membuka telapak kiri. Ibu menoleh dan berhenti menyiram. | Ijal f174–241, “Bu, ini paket warung ujung, ya?” |
+| 244–287 | 8,13–9,60 | Medium ibu. Ia menjawab sambil menunjukkan arah dengan tangan bebas. | Ibu f246–295, “Iya, Jal. Dekat belokan.” |
+| 288–325 | 9,60–10,87 | Balik ke Ijal saat ibu selesai. Ijal mengangguk dan mulai melangkah f300. | Ujung jawaban ibu melintasi cut. |
+| 326–389 | 10,87–13 | Cut ke belakang Ijal setelah melewati sebagian gang. Papan warung dan jalan silang terlihat. | Langkah. |
+| 390–429 | 13–14,33 | Sambung lengkung terakhir hingga Ijal berhenti di konter pada f430. | Suasana warung. |
+| 430–569 | 14,33–19 | Medium samping. Ijal menurunkan paket kiri dengan label menghadap jalan. | Ijal f448–550, “Pak, paket warung nyasar ke rumah saya.” |
+| 570–671 | 19–22,40 | Tahan wajah Ijal. Dari balik meja, Bapak menggeser kardus kedua. Mata Ijal mengikuti bunyinya. | Bapak f572–668, “Lah, pas banget. Paket kamu nyasar ke sini.” |
+| 672–767 | 22,40–25,60 | Reveal IJAL dengan pita ungu, lalu perlihatkan kedua nama sejajar. Mata Ijal berpindah dari paket pertama ke kedua. | Jeda reaksi. |
+| 768–935 | 25,60–31,20 | Medium konter. Ijal menahan senyum, melirik Bapak dan mengangkat tangan sedikit. | Ijal f779–919, “Ini kurirnya ngajak kita tukeran kado, apa gimana, Pak?” |
+| 936–1049 | 31,20–35 | Bahu Ijal naik saat tertawa. Tawa Bapak menyusul. Kedua paket tetap di meja. | Tawa pendek bersama. |
 
 ## Kontinuitas dan aset
 
@@ -41,10 +40,10 @@ Dua kardus berukuran sama dengan lakban utuh, stiker nama fiktif depan dan atas.
 ## Suara dan teks
 
 - 0–5 detik, desis pita saat jari menggesek kardus, suasana gang pelan dan langkah di semen. Segel tetap utuh.
-- 5–15 detik, percikan air mereda saat ibu berhenti. Turunkan ambience di bawah dialog, sisakan langkah sesudah anggukan.
-- 15–30 detik, sandal, ketukan kardus pertama, gesekan kardus kedua. Bedakan suara Bapak lewat arah dari dalam kios. Jangan mendahului reveal dengan efek komedi.
-- 30–40 detik, ketukan pelan, jeda, punchline dan tawa. Potong setelah tawa mereda. Tidak perlu musik atau CTA.
-- Draft memakai satu baris putih untuk Ijal dan kuning untuk ibu, alas gelap, tepi bawah 18% dari dasar. Pecah punchline mengikuti napas. Hindari penempatan teks di atas nama penerima, mata atau tangan penunjuk. Kunci timing akhir setelah rekaman disetujui.
+- 4–13 detik, percikan air mereda saat ibu berhenti. Turunkan ambience di bawah dialog, sisakan langkah sesudah anggukan.
+- 13–22,4 detik, sandal, ketukan kardus pertama, gesekan kardus kedua. Bedakan suara Bapak lewat arah dari dalam kios. Jangan mendahului reveal dengan efek komedi.
+- 22,4–35 detik, ketukan pelan, jeda, punchline dan tawa. Potong setelah tawa mereda. Tidak perlu musik atau CTA.
+- Draft memakai satu baris putih untuk Ijal dan kuning untuk ibu, alas gelap, tepi bawah 23% dari dasar. Pecah punchline mengikuti napas. Hindari penempatan teks di atas nama penerima, mata atau tangan penunjuk. Kunci timing akhir setelah rekaman disetujui.
 
 ## Checklist review
 
@@ -53,4 +52,4 @@ Dua kardus berukuran sama dengan lakban utuh, stiker nama fiktif depan dan atas.
 - [x] Periksa pose konter dengan dua label dalam satu gambar.
 - [ ] Persetujuan cerita, tempo, keterbacaan pada ponsel dan still.
 - [ ] Setelah persetujuan, uji perpindahan paket ke meja, kemunculan paket kedua, tatapan ke penjual dan timing tawa.
-- [ ] Verifikasi dialog final, sinkronisasi mulut, SFX dan subtitle sepanjang 1.200 frame sebelum master.
+- [ ] Verifikasi dialog final, sinkronisasi mulut, SFX dan subtitle sepanjang 1.050 frame sebelum master.
