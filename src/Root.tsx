@@ -242,6 +242,7 @@ import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
 import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
 import { StreetPreview } from "./shared/three/universe/StreetPreview";
 import { StreetPilot } from "./shared/three/universe/StreetPilot";
+import { LocationPilot } from "./shared/three/universe/LocationPilot";
 import { LocationPreview } from "./shared/three/universe/LocationPreview";
 import {
   OfficeDeskTensePreview,
@@ -350,6 +351,15 @@ export const RemotionRoot: React.FC = () => {
           height={1920}
           fps={30}
           defaultProps={{ showName: true }}
+        />
+        <Composition
+          id="Universe-Location-Pilot"
+          component={LocationPilot}
+          durationInFrames={210}
+          width={1080}
+          height={1920}
+          fps={30}
+          defaultProps={{ preset: "halte-pagi" }}
         />
         <Composition
           id="Universe-Street-Pilot"

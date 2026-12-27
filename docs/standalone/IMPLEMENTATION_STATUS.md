@@ -196,3 +196,42 @@ npx --no-install remotion render Universe-Location-Review "$P/anonymous" --frame
 **Validasi teknis.** `npm run lint` menjalankan `eslint src && tsc`, exit 0 tanpa error. `git diff --check` bersih. Semua 12 PNG final terverifikasi berukuran 1080×1920. Perbandingan daftar Remotion sebelum dan sesudah menunjukkan 156 entri lama tetap identik dalam urutan, ID, fps, dimensi dan durasi. Total kini 157. Source episode, S4, SW02, pilot Phase 3, kamera, rig, renderer global dan dependency tetap utuh. Episode lama tidak dirender ulang.
 
 **Titik berhenti.** Menunggu review desain. Setelah persetujuan atau kuota berikutnya, pasang set halte dan ruko pada dua uji gerak dengan blocking dan kamera Phase 3. Periksa jalur masuk, kontak kaki, collision, keterbacaan saat tracking dan cut, lalu render serta ukur kedua pilot. Belum ada video pilot baru, publikasi maupun pekerjaan Phase 4.
+
+## Phase 3.5 — Motion Integration
+
+**Checkpoint integrasi.** Art direction disetujui. Mulai dari branch bersih `feat/ijal-universe-foundation` di `bc0e1e7`. `Universe-Location-Pilot` memakai `LocationSet` untuk kedua preset dan memiliki 210 frame. Staging kaki dan blocking Phase 3 dipakai kembali lewat `pilotMotion.ts`. `PilotPerformers.tsx` menampung koreografi yang dipakai bersama. `StreetPilot.tsx` memanggilnya dengan perilaku Phase 3, sedangkan pilot lokasi baru memilih putaran saat memperlambat dan tatapan lebih langsung ke Lole. Kamera dan environment referensi Phase 3 tetap tersedia di `Universe-Street-Pilot`.
+
+**Checkpoint sampel.** Uji awal mengambil 0, 24, 39/40, 62, 81/82, 107/108, 119/120, 138, 158/159, 179 dan 209 untuk masing-masing preset. Revisi memberi ruang di tepi kiri wide halte, menyesuaikan sudut dan tinggi kamera ruko serta memakai close-up Lole pada frame 159 agar potongan kacamata Ijal tidak masuk di tepi. Uji ulang frame 0, 39, 107/108, 138, 159, 179 dan 209 selesai untuk kedua lokasi. Render video penuh berjalan dengan pengaturan yang sama per preset.
+
+### Hasil motion siap direview
+
+[Halte pagi MP4](../../out/phase35-motion-xK1gLVgo/halte-pagi.mp4) · [Ruko sore MP4](../../out/phase35-motion-xK1gLVgo/ruko-sore.mp4) · [Contact sheet kedua lokasi](../../out/phase35-motion-xK1gLVgo/contact.jpg). Artefak tersimpan lokal di `out/`.
+
+- [Contact sheet halte](../../out/phase35-motion-xK1gLVgo/contact-halte-pagi.jpg) dan [contact sheet ruko](../../out/phase35-motion-xK1gLVgo/contact-ruko-sore.jpg) memakai 16 frame dari MP4 final dengan indeks pada checkpoint sampel. Ijal terbaca sejak frame 0. Tracking memperlihatkan langkah utuh sebelum cut. Two-shot mempertahankan arah layar saat Ijal berhenti, lalu close-up memperlihatkan lambaian dan balasan lewat cangkir. Peta rute masuk di belakang Ijal pada close-up halte. Etalase dan kanopi tetap terbaca di close-up ruko.
+- [Detail kaki halte](../../out/phase35-motion-xK1gLVgo/steps-halte-pagi.jpg) dan [detail kaki ruko](../../out/phase35-motion-xK1gLVgo/steps-ruko-sore.jpg) mencakup setiap frame 96–113. Telapak terlihat menapak saat berhenti. Ada sedikit putaran dan pergeseran sol saat perubahan arah badan menjelang dan sesudah frame 108. Jalur pusat Ijal berada di Z 0,54–1,032 dan berhenti berpindah di frame 108. Jarak horizontal minimum ke pusat Lole 1,107 unit.
+- Pemeriksaan visual di entrance, belokan, sapaan dan akhir tidak memperlihatkan penetrasi dengan tiang shelter, rak etalase atau keranjang roti. Jarak badan, arah lawan bicara dan keterbacaan wajah diperiksa dari shot final. Pemeriksaan tabrakan bersifat visual dan memakai lintasan pusat, tanpa simulasi collider atau pengukuran geser sol dalam koordinat dunia.
+- `npm run lint` lulus, termasuk `eslint src` dan `tsc`. `git diff --check` bersih. Daftar komposisi 157 → 158 dan semua entri lama cocok dalam urutan, ID, fps, dimensi dan durasi. Kamera, environment dan props akting pada jalur pemanggilan referensi Phase 3 juga cocok melalui perbandingan source. S4 dan SW02 diverifikasi lewat daftar komposisi dan cakupan diff.
+- Source yang berubah adalah `src/Root.tsx`, `src/shared/three/universe/StreetPilot.tsx`, serta file baru `LocationPilot.tsx` dan `PilotPerformers.tsx` di direktori yang sama. `Universe-Location-Pilot` menerima `preset` bernilai `halte-pagi` atau `ruko-sore`.
+
+### Benchmark MP4
+
+Kedua MP4 terverifikasi lewat FFprobe dan dekode penuh. H.264 yuv420p, 1080×1920, 30 fps, 210 frame, 7,000 detik dan tanpa stream audio. Render headless berurutan, swangle, gambar JPEG, concurrency 2, skala 1. Durasi GNU time mencakup bundling, startup dan encode. Max RSS adalah puncak proses yang dilaporkan GNU time.
+
+| Preset | Durasi render | Detik/frame | Max RSS |
+| --- | ---: | ---: | ---: |
+| `halte-pagi` | 148,07 dtk | 0,705 | 832360 KiB |
+| `ruko-sore` | 158,23 dtk | 0,753 | 831808 KiB |
+
+Ruko menggunakan waktu percobaan penuh yang berhasil. Percobaan sebelumnya berhenti di frame 83 dengan exit 143.
+
+```sh
+p=$(mktemp -d out/phase35-motion-XXXXXXXX)
+for preset in halte-pagi ruko-sore; do
+  npx --no-install remotion render Universe-Location-Pilot "$p/$preset.mp4" \
+    --frames=0-209 --codec=h264 --pixel-format=yuv420p --image-format=jpeg \
+    --gl=swangle --concurrency=2 --is-production=false --muted \
+    --props="{\"preset\":\"$preset\"}"
+done
+```
+
+Checkpoint berhenti di review dua pilot Phase 3.5.
