@@ -58,3 +58,30 @@ Diagnostik awal yang terselesaikan:
 **Bukti visual.** Still `Brand-Weekend-Highlight-Banner` frame 0, PNG 1080×1920, menghasilkan **0 piksel berbeda** dan SHA-256 identik. Render ulang sesudah pendataan komposisi mengatasi konflik cache Rspack saat kedua perintah berjalan bersamaan. [Sebelum](../../out/phase0-5-C09LEmQL/banner-before.png) · [Sesudah](../../out/phase0-5-C09LEmQL/banner-after.png).
 
 **Handoff.** Studio dan Publisher siap menjadi baseline Phase 1 setelah review. Patch tersedia di branch cleanup untuk ditinjau sebelum commit.
+
+## Phase 1 — Camera & Character Motion Foundation
+
+**27 Desember 2026 · `feat/ijal-universe-foundation` · Preview terverifikasi, menunggu review Eric**
+
+Branch aktif dan `main` sama-sama di `5fb55ef` (cleanup Phase 0.5), working tree awal bersih. [Video silent 7 detik](../../out/phase1-x6lIMYj2/meeting.mp4) · [15 frame dari MP4](../../out/phase1-x6lIMYj2/frames.jpg) · [Frame berhenti](../../out/phase1-x6lIMYj2/frames/096.png) · [Sapaan Lole](../../out/phase1-x6lIMYj2/frames/140.png) · [Respons Ijal](../../out/phase1-x6lIMYj2/frames/181.png).
+
+### Perubahan
+
+- `src/Root.tsx` menambahkan `Shared/Universe-Meeting-Preview`. Tiga file baru berada di `src/shared/three/universe/`.
+- `ShotCamera.tsx` memilih `CameraRig` untuk shot tetap dan `CinematicCameraRig` untuk interpolasi. Urutkan `Shot` menurut frame lokal `start`. Cut berikutnya mengakhiri shot satu frame sebelumnya. Target bisa mengikuti posisi aktor atau properti. Offset `from` dan `to` memakai sumbu dunia relatif terhadap target. Preset wide, medium, twoShot, tracking, ots, closeUp menyediakan FOV vertikal awal. Push-in mendekatkan kamera ke target dengan FOV tetap.
+- `blocking.ts` menyediakan `walkToStop` dan `progress`. Jarak menggerakkan fase langkah, kecepatan ayun dan perlambatan. Koreksi tinggi mengikuti dimensi sol dan penurunan pinggul Ijal S3.
+- `MeetingPreview.tsx` memakai OfficeExteriorStreetSet senja dan dua rig `season3Quality`. Wide 0–35 → tracking 36–73 → two-shot 74–116 (berhenti di 96) → OTS 117–159 saat Lole mengangkat kopi → close-up dengan push-in 160–209 ketika Ijal tersenyum, mengangguk dan mengangkat tangan. Lole duduk sepanjang adegan dengan `sitProgress={1}`.
+
+### Verifikasi dan baseline gerak
+
+- `npm run lint` (ESLint dan TSC) lulus sebelum dan sesudah. Daftar Remotion 153 → 154 entri. Seluruh ID lama, urutan, fps, dimensi dan durasi cocok.
+- Render lokal ThinkPad E14 Gen 6, Ryzen 5 7535U, swangle, JPEG, concurrency 2. **141,97 detik** termasuk startup, bundle dan encoding, **0,676 detik/frame**. GNU time max RSS 824,6 MiB per proses. FFprobe dan dekode penuh mengonfirmasi H.264 yuv420p, 1080×1920, 30 fps, 210 frame, 7 detik, tanpa audio. Satu pengukuran khusus preview ini.
+
+```sh
+npx --no-install remotion render Universe-Meeting-Preview out/meeting-repeat.mp4 --frames=0-209 --concurrency=2 --muted --is-production=false
+```
+
+- Uji lokal 210 frame menghasilkan data pose dan kamera identik saat urutan akses berubah. Batas cut, target kosong, FOV invalid, lintasan nol dan posisi akhir lulus. Pada 15 sampel termasuk kedua sisi tiap cut, wajah utama, telinga dan jambul terbaca. Ijal tetap di kiri Lole saat keduanya terlihat bersama. OTS sengaja memotong Ijal di foreground. Gelas tetap di tangan kiri Lole. Tidak terlihat benturan dengan bangku atau antartokoh.
+- **Batas pengujian.** Model geometri sol Ijal memberi selisih vertikal maksimum 0,00008 unit dari tanah dan perpindahan horizontal pusat sol penopang hingga 0,012 unit antar-frame pada kaki yang sama. Sisa geser kecil masih mungkin saat berputar. Kalibrasi berlaku untuk Ijal S3 skala 1 di trotoar datar. Pemeriksaan safe zone memakai proyeksi kepala dan inspeksi visual. Overlay platform, subtitle aktual dan transisi duduk belum diuji.
+
+**Handoff.** Tinjau tempo langkah dan arah tatapan saat sapaan di MP4. Phase 1 berhenti di review ini.

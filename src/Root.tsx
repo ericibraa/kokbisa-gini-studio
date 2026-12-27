@@ -239,6 +239,7 @@ import { IjalPolishCompare } from "./shared/three/IjalPolishCompare";
 import { AllCastPolishPreview } from "./shared/three/AllCastPolishPreview";
 import { BrandCastCardS3, BrandCastLineupS3 } from "./shared/three/BrandCastSheetS3";
 import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
+import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
 import {
   OfficeDeskTensePreview,
   OfficeMeetingBasePreview,
@@ -338,6 +339,14 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Shared">
+        <Composition
+          id="Universe-Meeting-Preview"
+          component={MeetingPreview}
+          durationInFrames={210}
+          width={1080}
+          height={1920}
+          fps={30}
+        />
         <Still
           id="Shared-Ijal-Polish-Compare"
           component={IjalPolishCompare}
