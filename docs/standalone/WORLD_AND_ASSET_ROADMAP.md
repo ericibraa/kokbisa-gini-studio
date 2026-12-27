@@ -1,6 +1,6 @@
 # Dunia Ijal — Panduan Cerita & Roadmap Aset Standalone
 
-**Keputusan arah kreatif (27 Desember 2026):** Setelah saga kantor lama tamat di S4, format reguler adalah *episodic shared universe*: cerita utuh per video, karakter dan dunia yang konsisten. Ini bukan S5, bukan Curhat Anonim, dan bukan salinan IP kreator lain. Tidak mengubah PRD S4. Semua aset baru di bawah merupakan **spesifikasi kandidat**, belum dibuat atau dirender.
+**Keputusan arah kreatif (27 Desember 2026):** Setelah saga kantor lama tamat di S4, format reguler adalah *episodic shared universe*: cerita utuh per video, karakter dan dunia yang konsisten. Ini bukan S5, bukan Curhat Anonim, dan bukan salinan IP kreator lain. Tidak mengubah PRD S4. Status aset dan bukti render tercatat di [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
 ## 1. Audience promise
 
@@ -38,22 +38,31 @@ Bentuk dasar: **satu masalah kecil yang jelas → pilihan tokoh → komplikasi a
 
 **Kesimpulan:** lima lokasi utama tersedia, tetapi kebanyakan berputar di kantor. Target bukan bikin set khusus tiap ide, melainkan memperluas pustaka modular sehingga lokasi sehari-hari punya identitas sendiri dan bisa diulang dalam puluhan cerita.
 
-## 3. Roadmap prioritas (rencana, belum implementasi)
+## 3. Roadmap resmi
 
-| Urutan | Aset/keluarga set | Minimum viable layout dan kegunaan |
+| Tahap | Tujuan | Hasil atau batas |
 |---|---|---|
-| P0-A | **Neighborhood street** (baru modular) | Jalan/gang, trotoar, fasad rumah/ruko, pagar, tiang, bangku, pepohonan, drainase tertutup, motor/parkir. Mode gang perumahan, jalan niaga, halte pinggir jalan. Variasi siang/sore/malam/hujan ringan; reuse bentuk motor/bench yang valid dari set existing. Cerita komuter, tetangga, warung, pertemanan. |
+| Phase 0–3.5 | Fondasi produksi | Audit, cleanup, kamera, blocking, street kit, pilot gerak serta tiga lokasi clay |
+| Phase 4 | Character Life & Acting | Selesai. Wardrobe, gestur, kontak kaki dan akting Ijal–Lole |
+| Phase 5 | Connected Neighborhood | Satu peta rumah Ijal, tetangga, gang dan warung di ujung gang. Warga punya aktivitas dan identitas visual sementara |
+| Phase 6 | Standalone Pilot | Setelah review kawasan, pilih satu PRD dan uji hook sebelum produksi. Polish kelopak Lole masuk pemeriksaan awal |
+
+### Backlog aset opsional
+
+Kode prioritas lama dipertahankan untuk melacak usulan. Pilih perluasan berdasarkan kebutuhan cerita.
+
+| Prioritas lama | Aset | Pengembangan |
+|---|---|---|
+| P0-A | Jalan | Varian malam dan hujan, lampu serta parkir bila diperlukan |
 | P0-B | **Warung / minimarket kecil** (varian dari kit ruko) | Satu fasad + interior kasir sederhana; meja kursi, kanopi, display botol/kemasan generik, menu, antrean 2–3 ekstra. Preset warung kopi, tempat makan, minimarket. Tidak gunakan logo merek aktual. |
 | P1 | **Rumah/kos modular** | Ruang tengah, pintu, sofa, meja makan, kitchenette sederhana dan kamar existing. Keuangan keluarga, paket belanja, kebiasaan penghuni, keluarga datang. Reuse material hangat; hindari rumah semua tokoh identik. |
 | P2 | **Transit hub / kendaraan interior** | Mulai halte/peron dan papan jadwal; setelah diperlukan bangun satu interior kendaraan modular, kursi, pegangan, jendela dengan parallax sederhana. Tidak perlu simulasi lalu lintas kompleks. |
 | P2 | **Karakter warga recurring** | Tambah dua siluet baru secara bertahap (pilih berdasarkan cerita): tetangga/penjaga warung/rekan baru. Gunakan primitives lama dan layer rambut, outfit, warna, prop; TTS voice kandidat harus diuji dan dicatat dalam cast bible setelah keputusan. |
 | P3 | **Tempat umum lain** | Taman, klinik generik, laundry, tempat olahraga atau mall kecil hanya jika ada minimal 2–3 ide yang membutuhkan; tidak perlu membangun seluruh kota sekaligus. |
 
-**Pilihan gue:** mulai P0-A. Sekali punya set jalan yang generik, banyak kamera dan lokasi bisa dibikin dari paket yang sama. P0-B bikin karakter punya ruang bertemu tanpa harus menyatukan mereka dalam satu kantor. Bukan 100% reuse forever, tapi investasi aset yang terukur. Selesaikan S4 dengan aset/PRD yang sudah disepakati; bangun set baru paralel hanya bila kapasitas memungkinkan.
+## 4. Spesifikasi kit modular untuk developer
 
-## 4. Spesifikasi kit modular untuk developer (nama usulan, bukan export yang sudah ada)
-
-- File kandidat `src/shared/three/sets/NeighborhoodStreetSet3D.tsx`, lalu `WarungSet3D.tsx`. Ekspor props terpisah: preset layout, palette/material bundle, time/mood, density extras, signage text, seed deterministic, visible modules, prop placement. Contoh preset `residential_lane`, `shopfront`, `bus_stop` hanyalah kontrak desain usulan; gunakan enum aktual saat kode dibuat.
+- `NeighborhoodStreetSet3D` dan `LocationSet` tetap melayani preview terdahulu. Kawasan terhubung memakai satu pemilik ground, fog, lighting dan latar. Bangunan ditempatkan dengan transform lokal yang juga dipakai anchor aktor, interaksi dan kamera.
 - Modul: RoadSegment, SidewalkSegment, facade blocks interchangeable, storefront shell, bench, street lamp, plant, power pole, crate, signage; tiap modul punya transform sederhana dan ukuran konsisten. Buat satu ground plane yang bersih, lokasi kamera dan jalur karakter teruji. Tidak harus open-world; satu cuplikan jalan modular diulang dari sisi berbeda.
 - Pertahankan clay matte, siluet empuk, palet brand amber/purple/cream pada elemen UI dan Ijal, tapi dunia boleh hangat pagi, biru hujan, neon senja. Tekstur prosedural original; tidak memakai layout, visual signature, nama, suara, rig atau plot Kacaurus.
 - Character reuse: season3Quality true untuk cast lama; buat outfit casual tambahan secara modular hanya setelah cek struktur rig dan kontak tangan/pose. Role baru jangan sekadar recolor muka lama; uji silhouette sheet, voice differentiation, lipsync dan gesture. Jangan merombak rig S1–S4 supaya render lama tidak rusak.
@@ -64,7 +73,7 @@ Bentuk dasar: **satu masalah kecil yang jelas → pilihan tokoh → komplikasi a
 ## 5. Rotasi konten awal
 
 - Mulai sesudah finale (jadwal bukan keputusan tayang): 2 cerita kantor/pekerjaan, 2 luar kantor/sehari-hari, 1 finansial/keluarga atau komedi absurd sebagai mix riset, bukan kuota wajib setiap saat. Minimal setengah ide punya konflik yang bisa dipahami orang non-kantoran. Khusus Curhat Anonim tetap lane weekend.
-- Bank PRD punya status kandidat dan kebutuhan aset. Jika belum build P0, pilih kandidat yang bisa dieksekusi dengan aset existing; jangan diam-diam mengubah lokasi cerita menjadi kantor untuk semua episode.
+- Bank PRD punya status kandidat dan kebutuhan aset. Pilih kandidat yang bisa dieksekusi dengan aset teruji, jangan diam-diam mengubah lokasi cerita menjadi kantor untuk semua episode.
 - Rotasi POV: Ijal, Lole, Raka, Mas Dimas, dan tokoh baru jika telah disetujui. Ada komedi ringan, cerita hangat, cerita kritis. Cek kesinambungan setiap kandidat baru terhadap S4 dan PRD yang benar-benar diproduksi/ditayangkan.
 - Ukur hipotesis meluaskan audiens dengan perbandingan 24 jam/72 jam/7 hari setara, share/reach non-follower, retention/completion bila ada, jenis komentar. Jangan menyimpulkan sebab dari perbandingan yang tidak terkontrol.
 

@@ -52,12 +52,14 @@ function Gable() {
   );
 }
 
-function Fence({ side: s }: { side: number }) {
+function Fence({ side: s, compact }: { side: number; compact: boolean }) {
+  const width = compact ? 2.78 : 4.85;
+  const center = compact ? 1.42 : 2.46;
   return (
     <group position={[s * 1.17, 0, 1.83]}>
-      <Form at={[s * 2.46, 0.18, 0]} size={[4.85, 0.36, 0.24]} color="#bd9070" />
-      <Form at={[s * 2.46, 0.69, 0]} size={[4.85, 0.075, 0.075]} color={dark} />
-      {range(25).map((i) => (
+      <Form at={[s * center, 0.18, 0]} size={[width, 0.36, 0.24]} color="#bd9070" />
+      <Form at={[s * center, 0.69, 0]} size={[width, 0.075, 0.075]} color={dark} />
+      {range(compact ? 14 : 25).map((i) => (
         <Form
           key={i}
           at={[s * (0.23 + 0.19 * i), 0.69, 0.052]}
@@ -98,6 +100,15 @@ export function Courtyard() {
     <>
       <Form at={[0, -0.12, -0.46]} size={[23, 0.22, 6]} color="#7caa4c" shadow={false} />
       <Form at={[0, -0.1, 5.8]} size={[23, 0.2, 7.48]} color="#bfaa93" />
+      <CourtyardHouse />
+      <Contact x={0} z={0.75} w={0.74} d={0.41} />
+    </>
+  );
+}
+
+export function CourtyardHouse({ compact = false }: { compact?: boolean }) {
+  return (
+    <>
       {range(5).map((i) => (
         <Form
           key={i}
@@ -154,8 +165,8 @@ export function Courtyard() {
             turn={[0, 0, -s * 0.8]}
             color={ivory}
           />
-          <Fence side={s} />
-          <Tree at={[s * 3.32, 0, -0.41]} scale={s === 1 ? 1.43 : 1.1} />
+          <Fence side={s} compact={compact} />
+          <Tree at={[s * 3.32, 0, -0.41]} scale={compact && s === 1 ? 0.78 : s === 1 ? 1.43 : 1.1} />
           {range(4).map((i) => (
             <GardenPot
               key={i}
@@ -201,7 +212,6 @@ export function Courtyard() {
         <Form at={[0, 0.55, 0]} size={[0.46, 0.29, 0.32]} color="#d59c58" />
         <Form at={[0, 0.56, 0]} size={[0.09, 0.3, 0.328]} color="#ffe0a2" />
       </group>
-      <Contact x={0} z={0.75} w={0.74} d={0.41} />
     </>
   );
 }

@@ -275,3 +275,65 @@ done
 ```
 
 Titik berhenti untuk review Phase 4. Perhatikan kontak mata saat sapaan, tempo balasan Lole dan langkah terakhir.
+
+## Phase 5 — Connected Neighborhood
+
+Basis bersih `12c5890`, branch `feat/ijal-universe-foundation`. [Urutan fase](IMPLEMENTATION_PHASES.md) dan [roadmap aset](WORLD_AND_ASSET_ROADMAP.md) mencatat Phase 4 selesai, Phase 5 untuk kawasan dan Phase 6 untuk Standalone Pilot. Interior rumah/kos, transit dan cast berulang masuk backlog sesuai PRD. **Polish kecil sebelum pilot** · Periksa bentuk dan transisi kelopak mata Lole saat berkedip di close-up.
+
+[Barat, frame 75](../../out/phase5-n2dLqcUU/West/element-75.png) · [Timur, frame 75](../../out/phase5-n2dLqcUU/East/element-75.png) · [Dua arah berdampingan](../../out/phase5-n2dLqcUU/overview.jpg)
+
+### Peta dan struktur aset
+
+Koordinat berikut memakai satuan dunia X dan Z. Sumbu +X mengarah ke jalan niaga, +Z keluar dari pintu. Permukaan utama gang dan pelat penyeberangan berada di Y 0.
+
+| Titik | X | Z | Fungsi |
+|---|---:|---:|---|
+| Pintu dan awal jalan Ijal | 0 | −1,50 / 0,61 | Teras Y 0,30, awal di jalur halaman |
+| Pagar / awal belok | 0 | 1,83 / 1,97 | Dua pilar di X ±1,17 |
+| Selokan | sepanjang gang | 2,076–2,40 | Kisi dan pelat penyeberangan di gerbang dan depan teras |
+| Gang | sampai 11,75 | 2,40–6 | Belokan berjari-jari 1,36 lalu lurus ke timur |
+| Titik sapa Ijal / tetangga | 4,065 / 5,635 | 3,33 / 1,99 | Anggukan dan balasan dari depan teras |
+| Pintu tetangga / depan konter | 7,035 / 10 | −0,39 / 1,38 | Rumah beratap datar dan warung buah di sudut |
+| Jalan melintang | 11,75–16,25 | sepanjang jalan | Simpang T dengan rumah di seberang |
+
+File di bawah relatif terhadap `src/shared/three/`.
+
+- `sets/lane/map.ts` memuat transform kavling, konversi anchor lokal, batas jalan dan kamera. `sets/lane/Neighborhood.tsx` memiliki satu lingkungan, termasuk material bersama, ground, selokan, langit, fog, lampu dan bayangan. `areas` memilih `home`, `terrace` dan `corner`. Frame 26–221 memakai dua area hunian. Jalan, utilitas dan latar jauh tetap tersedia.
+- `sets/locations/Courtyard.tsx` memisahkan `CourtyardHouse` dari apron lama yang mencapai Z 9,54. Pagar pendek dipilih untuk kavling ini. `sets/lane/Frontages.tsx` memuat teras dengan roster, toren, jemuran, warung dan rumah beranda. Skuter memakai `ClayMotorScooter3D`. `sets/lane/Gardener.tsx` memakai tungkai dan lengan clay, wajah dan siluet tersendiri, tunik hijau, kerudung kuning dan gembor. Identitas warga masih terbuka.
+- `universe/leaveHome.ts` menghitung posisi dan yaw dari panjang lintasan dan `walkToStop`. `universe/LanePreview.tsx` memakai hoodie santai, rig S3 dan `greetingArm`. Komposisi terdaftar di `src/Root.tsx`. Shot dimulai pada 0 (dua rumah), 26 (tracking), 86 (menyiram), 116 (dua tokoh), 163 (Ijal), 190 (balasan) dan 222 (simpang).
+
+### Hasil pemeriksaan
+
+Iterasi sampel memperbaiki bangunan latar yang menutup warung di sudut timur, posisi pagar terhadap siluet Ijal, ruang kepala saat menyiram dan tiang di belakang jambul. Kedua sudut kawasan memperlihatkan posisi yang sama pada waktu yang sama. Air dan kain menggunakan bentuk clay sederhana. Tetes air mengikuti kurva analitis.
+
+Uji lintasan 261 frame menghasilkan pose yang sama saat dihitung mundur. Pusat Ijal melewati gerbang pada frame 31, mencapai tepi gang pada 45 dan berhenti pada 164. Jarak horizontal minimum ke pusat pilar 1,17 unit dan ke tetangga 2,064 unit. Model geometri sol S3 terhadap bidang Y 0 memberi galat vertikal < 0,000001 unit dan perpindahan maksimum pusat sol penopang yang sama 0,00676 unit per frame. Geser kecil masih mungkin di belokan. Jarak tersebut mengukur pusat objek. Inspeksi visual melengkapi pemeriksaan untuk telapak, celah ubin, badan, gembor dan pot.
+
+`npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. Daftar Remotion 160 → 161 dengan urutan relatif dan metadata lama identik. RGB PNG skala 0,4 cocok piksel demi piksel pada `Universe-Location-Review` frame 180, 210 dan 240 serta `SW02-JebakanOdp150jt` frame 15. S4 hanya tersedia sebagai PRD di checkout ini. Diff S4 kosong.
+
+### Artefak dan benchmark
+
+[Gang Pagi, MP4](../../out/phase5-n2dLqcUU/Gang-Pagi.mp4) · [Contact sheet dari video](../../out/phase5-n2dLqcUU/contact.jpg) · [Sampel dua sisi cut](../../out/phase5-n2dLqcUU/cuts.jpg) · [Validasi revisi tiang](../../out/phase5-n2dLqcUU/validate.jpg)
+
+FFprobe dan dekode penuh mengonfirmasi satu stream video H.264 yuv420p, 1080×1920, 30 fps, 261 frame, 8,7 detik, tanpa audio. Waktu GNU time untuk satu eksekusi per output mencakup startup dan bundle. MP4 termasuk encoding. Max RSS adalah puncak per proses.
+
+| Output | Durasi | Max RSS |
+|---|---:|---:|
+| PNG barat, frame 75 | 5,71 dtk | 627592 KiB |
+| PNG timur, frame 75 | 5,84 dtk | 635252 KiB |
+| MP4, JPEG per frame, swangle | 204,45 dtk (0,783 dtk/frame) | 837608 KiB |
+
+Render ulang dari root proyek. Artefak disimpan lokal di `out/`.
+
+```bash
+p=$(mktemp -d out/phase5-XXXXXXXX)
+for view in west east; do
+  npx --no-install remotion render Universe-Connected-Neighborhood "$p/$view" \
+    --frames=75 --scale=1 --image-format=png --muted --is-production=false \
+    --concurrency=2 --props="{\"view\":\"$view\"}"
+done
+npx --no-install remotion render Universe-Connected-Neighborhood "$p/Gang-Pagi.mp4" \
+  --codec=h264 --pixel-format=yuv420p --gl=swangle --image-format=jpeg \
+  --concurrency=2 --is-production=false --muted
+```
+
+Titik berhenti untuk review kawasan, kontinuitas jalur dan interaksi tetangga.

@@ -1,6 +1,6 @@
 # Implementation Phases — Fondasi Dunia Ijal
 
-**Owner:** Eric | **Status:** Rencana implementasi (27 Desember 2026), belum ada perubahan source code.  
+**Owner:** Eric | **Status:** Phase 4 selesai, Phase 5 dalam review. Lihat [hasil implementasi](IMPLEMENTATION_STATUS.md).
 **Tujuan:** Fondasi reusable Three.js/Remotion untuk mini-film episodik, konsisten dengan [Dunia Ijal & Roadmap Aset](./WORLD_AND_ASSET_ROADMAP.md). Jalankan **satu phase per sesi Codex IDE**, bukan prompt besar membangun semua aset. S4 tetap prioritas; eksperimen fondasi di branch terpisah setelah working tree aman. Jangan membuat episode produksi sebelum fondasi yang dibutuhkan lolos gate.
 
 ## Prinsip teknis dan menghemat kuota
@@ -30,12 +30,10 @@
 | 1 | Kamera + blocking frame-driven | Astra High | Toolkit opt-in, test composition silent |
 | 2 | Modular 3D set foundation | Astra High | Kontrak dan satu street corner, bukan kota penuh |
 | 3 | Walkable street pilot (P0-A) | Astra High / Sol Medium | Dua preset, 6–8 detik, gerak & kamera terverifikasi |
-| 4 | Warung/ruko/halte variants (P0-B) | Sol Medium | Aset kecil reusable, satu perubahan per varian |
-| 5 | Rumah/kos + interior sosial (P1) | Sol Medium | Satu interior modular, reuse props |
-| 6 | Transit & cast expansion (P2) | Astra/Sol sesuai kompleksitas | Satu lokasi atau satu tokoh per subphase |
-| 7 | Production template & first standalone | Sol Medium + Astra review | Satu episode pilot dari bank PRD; release tetap persetujuan Eric |
-
-Phase 0–3 (termasuk cleanup 0.5) adalah fondasi inti. **Jangan mulai 4 sebelum hasil gerak/kamera/material/renderer di 3 disetujui.** Tidak perlu menunggu phase 5–6 untuk membuat episode yang hanya membutuhkan lokasi existing/P0.
+| 3.5 | Location Identity & Art Direction + Motion Integration | Astra | Halte, ruko, rumah dan dua pilot gerak selesai |
+| 4 | Character Life & Acting | Astra | Selesai dan direview, commit `12c5890` |
+| 5 | Connected Neighborhood | Astra | Satu kawasan terhubung, dua sudut dan preview berjalan |
+| 6 | Standalone Pilot | Sol Medium + Astra review | Satu episode dari PRD terpilih setelah review Phase 5 |
 
 ## Phase 0 — Audit & baseline repo (read-only source)
 
@@ -108,35 +106,34 @@ Phase 0–3 (termasuk cleanup 0.5) adalah fondasi inti. **Jangan mulai 4 sebelum
 **Prompt:**
 > Eksekusi Phase 3 saja. Bikin dua preview silent 180–240 frame di NeighborhoodStreetSet dari Phase 2 dengan aktor Ijal/Lole, kamera dan walk helper Phase 1. Variasi tempat dibaca sebagai halte siang vs ruko sore tanpa dua model seluruh dunia. Uji crop, contact, occlusion, lompatan shot, deterministic frame, waktu render dibanding baseline. Perbaiki hanya blocker lokal; simpan hasil clip out/ (jangan commit) dan handoff. Stop setelah review.
 
-## Phase 4 — Warung, ruko, halte (P0-B)
+## Phase 3.5 — Location Identity & Art Direction dan Motion Integration
 
-- Satu subphase per asset family. Mulai warung depan dengan fasad/kanopi, meja, dua kursi, gelas dan menu generik; interior sederhana hanya saat shot butuh. Setelah lulus, varian minimarket/papan antre dan halte, bukan tiga set beda total.
-- Gunakan anchor posisi meja/bench; action shot ngobrol atau bayar sederhana, aman. Dekor memiliki fungsi cerita, jangan mengisi ruang dengan mesh tanpa tujuan. Uji varian material, waktu, kamera.
-- **Gate:** satu kit dipakai dua lokasi, preview 2–3 shot/lint, budget render tercatat. Setiap varian terpisah commit.
-**Prompt:** 
-> Phase 4 subphase warung saja. Pakai kit P0-A, buat satu area nongkrong dengan facades/props modular. Preview Ijal dan Lole duduk/berinteraksi di 3 shot, cek pose tangan dan collision, lint serta benchmark. Jangan bikin semua ruko/minimarket sekaligus; lapor status & pilihan subphase berikutnya.
+Tiga lokasi memperoleh identitas ruang sendiri. Halte dan toko roti diuji dalam dua pilot 7 detik. Lihat `bc0e1e7` dan `0f8f942`.
 
-## Phase 5 — Rumah/kos + interior sosial (P1)
+## Phase 4 — Character Life & Acting (selesai)
 
-- Satu ruang tengah/corner meja makan modular, pintu/jendela/sofa/meja, pakai ulang bentuk/material valid dari BedroomSet3D. Dapur sebagai modul kemudian. Preset rumah/kos berbeda melalui layout dan pencahayaan, tidak asal mengganti warna.
-- **Gate:** blocking masuk rumah, duduk, ngobrol, render 3 shot; tidak ada identitas keluarga/rumah canon permanen sebelum cerita dipilih. Preview dan lint.
-**Prompt:**
-> Phase 5 saja. Buat satu kit ruang tengah/kos modular yang berbeda dari kantor. Reuse material/props aman, test pintu, duduk, meja, posisi camera portrait. Jangan menambah semua ruang/dapur/karakter. Lint, sample render, handoff.
+`12c5890` menambahkan pakaian kerja dan santai, langkah akhir Ijal, gestur sapaan, gerak mata dan respons Lole dengan cangkir. Pembanding halte dan preview reaksi telah direview. Sebelum produksi pilot, periksa transisi kelopak Lole saat berkedip dalam close-up.
 
-## Phase 6 — Transit & cast expansion (P2, opsional berdasarkan PRD)
+## Phase 5 — Connected Neighborhood
 
-- Pilih **satu**: kit transit (interior kendaraan generik atau peron) atau satu karakter recurring. Transit: jendela parallax frame-driven, kursi/pegangan, tanpa simulasi lalu lintas; new cast: silhouette berbeda dari existing, wajah, pakaian, suara kandidat dengan izin, expressions/walk/sit, test sheet portrait. No voice clone tanpa izin.
-- **Gate:** cocok kebutuhan cerita terpilih, memanfaatkan fondasi, QA gerak + pose + kamera + benchmark. Tidak ada kebutuhan membuat semua set/karakter sekarang.
-**Prompt:**
-> Phase 6, hanya subphase [pilih transit / satu karakter]. Rujuk PRD yang dipilih dan handoff. Spesifikasikan satu asset, reuse modul/rig primitives, uji di 3 shot. Jangan overhaul aktor canon atau membangun semua lokasi. Lint dan catat gate.
+Satu peta menghubungkan halaman Ijal, gerbang, gang, rumah tetangga, warung dan jalan. Pisahkan bangunan dari lahan, latar dan pencahayaan. Muat hanya area yang diperlukan. Buktikan kontinuitas lewat dua pandangan, tracking keluar pagar dan interaksi dengan warga beraktivitas. Uji pijakan, prop, siluet dan regresi, lalu catat benchmark MP4 di status. Keputusan berikutnya menunggu review kawasan.
 
-## Phase 7 — Pilot episode & production workflow
+## Backlog aset opsional
+
+Rencana lama P0-B, P1 dan P2 berikut dapat diambil sesuai kebutuhan PRD. Prioritaskan satu aset per iterasi dan uji tiga sudut, blocking, lint dan performa.
+
+- Warung makan atau minimarket. Tambah kanopi, meja dan dua kursi, menu, kasir atau antrean jika cerita memerlukan interaksi di dalam. Gunakan anchor dan prop yang sudah tersedia.
+- Rumah atau kos. Ruang tengah, pintu, jendela, sofa dan meja makan modular. Uji masuk, duduk dan berbincang. Pakai ulang material BedroomSet3D. Dapur bisa menyusul.
+- Transportasi. Peron atau satu interior dengan kursi, pegangan dan paralaks jendela berbasis frame.
+- Cast berulang. Pilih siluet, ekspresi, pakaian dan suara berizin berdasarkan cerita. Uji berjalan, duduk dan portrait. Warga latar Phase 5 belum memiliki identitas canon.
+
+## Phase 6 — Standalone Pilot
 
 - Pilih satu dari bank PRD (mis. Lole komuter, atau Ijal/Dimas reimburse). Handoff set/kamera/gerak sudah stabil. Buat komposisi scene dan data-driven shot list, generate audio hanya untuk episode itu bila Eric setuju. Gunakan workflow existing; pertahankan TTS voice/style per baris, subtitle dan frame safe-zone. Jangan generate seluruh bank.
 - QA hook frame 0–89, VO, visual, emosi, transisi, posisi karakter/props, audio, thumbnail, metadata; iterasi animatic pendek sebelum full render. Lint dan render preview tepat composition ID, cek status. Full render setelah preview disetujui. Publikasi tidak otomatis.
 - **Gate:** satu episode selesai, dokumentasi reusable aktual dan performa baseline/hasil; keputusan produksi berikutnya berdasarkan hasil, bukan janji viral.
 **Prompt:**
-> Phase 7. Baca satu PRD terpilih + handoff dan reuse kontrak foundation. Implementasi satu pilot, jangan episode lain. Preview potongan hook/scene sebelum full render; uji lint, motion, subtitle dan audio dengan workflow repo. Jangan upload/publish. Laporkan diff, bukti QA dan pekerjaan tersisa.
+> Phase 6. Baca satu PRD terpilih + handoff dan reuse kontrak foundation. Implementasi satu pilot, jangan episode lain. Preview potongan hook/scene sebelum full render; uji lint, motion, subtitle dan audio dengan workflow repo. Jangan upload/publish. Laporkan diff, bukti QA dan pekerjaan tersisa.
 
 ## Handoff template (untuk diisi per phase, tidak perlu copy konteks panjang)
 
