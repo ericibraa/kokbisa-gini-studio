@@ -62,7 +62,7 @@ function WateringCan({ frame }: { frame: number }) {
   );
 }
 
-function Face({ frame }: { frame: number }) {
+function Face({ frame, direction, speech }: { frame: number; direction: number; speech: number }) {
   const notice = progress(frame, 124, 144);
   const nod = beat(frame, 169, 177, 178, 191);
   const blink = beat(frame, 64, 66, 67, 71) + beat(frame, 144, 146, 147, 151);
@@ -71,7 +71,7 @@ function Face({ frame }: { frame: number }) {
       position={[0, 1.319, 0]}
       rotation={[
         0.51 * (1 - notice) + 0.18 * nod,
-        -0.59 * (1 - notice) - 0.06 * notice,
+        -0.59 * (1 - notice) - 0.06 * notice + 1.42 * direction,
         0.08 * (1 - notice) - 0.062 * nod,
       ]}
     >
@@ -116,18 +116,24 @@ function Face({ frame }: { frame: number }) {
         </group>
       ))}
       <Form at={[0, -0.042, 0.364]} kind="orb" size={[0.036, 0.029, 0.025]} color="#b45b39" />
-      <group position={[0, -0.088, 0.358]} scale={[1, 0.18 + 0.82 * notice, 1]}>
-        <mesh rotation={[0, 0, Math.PI + 0.55]}>
-          <torusGeometry args={[0.049, 0.008, 8, 18, Math.PI - 1.1]} />
-          <meshStandardMaterial color={ink} />
-        </mesh>
-      </group>
+      {speech > 0.1 ? (
+        <Form kind="orb" at={[0, -0.118, 0.353]} size={[0.041, 0.032 * speech, 0.012]} color={ink} />
+      ) : (
+        <group position={[0, -0.088, 0.358]} scale={[1, 0.18 + 0.82 * notice, 1]}>
+          <mesh rotation={[0, 0, Math.PI + 0.55]}>
+            <torusGeometry args={[0.049, 0.008, 8, 18, Math.PI - 1.1]} />
+            <meshStandardMaterial color={ink} />
+          </mesh>
+        </group>
+      )}
     </group>
   );
 }
 
-export function Gardener() {
-  const frame = useCurrentFrame();
+export function Gardener({ cue }: { cue?: { frame: number; direction: number; speech: number } }) {
+  const current = useCurrentFrame();
+  const frame = cue?.frame ?? current;
+  const direction = cue?.direction ?? 0;
   const pause = progress(frame, 130, 153);
   const wave = greetingArm(frame, 178);
   const lift = beat(frame, 178, 196, 212, 235);
@@ -182,18 +188,26 @@ export function Gardener() {
           color={saffron}
         />
         <Form at={[0.149, 0.927, 0.193]} kind="orb" size={[0.031, 0.031, 0.018]} color={ivory} />
-        <Face frame={frame} />
+        <Face frame={frame} direction={direction} speech={cue?.speech ?? 0} />
         <group position={[0, 0.509, 0]}>
           <ClayArm3D
             side={1}
             shoulderX={0.225}
             sculpted
-            config={{
-              shoulder: [wave.shoulder[0], -wave.shoulder[1], -wave.shoulder[2]],
-              elbowPitch: wave.elbowPitch,
-              elbowRoll: 0.16 * lift - (wave.elbowRoll ?? 0),
-              handOpen: wave.handOpen,
-            }}
+            config={
+              cue
+                ? {
+                    shoulder: [-0.31 - 1.1 * direction, 0.13 * direction, 0.18 + 1.03 * direction],
+                    elbowPitch: -0.52 + 0.38 * direction,
+                    handOpen: direction,
+                  }
+                : {
+                    shoulder: [wave.shoulder[0], -wave.shoulder[1], -wave.shoulder[2]],
+                    elbowPitch: wave.elbowPitch,
+                    elbowRoll: 0.16 * lift - (wave.elbowRoll ?? 0),
+                    handOpen: wave.handOpen,
+                  }
+            }
             upperColor={dress}
             cuffColor="#073f45"
             skinColor={skin}

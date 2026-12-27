@@ -133,7 +133,7 @@ function KioskSign() {
   );
 }
 
-export function CornerShop() {
+export function CornerShop({ clearCounter = false }: { clearCounter?: boolean }) {
   return (
     <>
       <Form at={[0, 1.59, -2]} size={[3.43, 3.18, 3.16]} color="#8f4231" />
@@ -173,7 +173,7 @@ export function CornerShop() {
           ))}
         </group>
       ))}
-      {range(3).map((i) => (
+      {(clearCounter ? [0, 2] : range(3)).map((i) => (
         <group key={i} position={[-1 + i, 0.82, 0.54]}>
           <Form at={[0, 0.08, 0]} size={[0.92, 0.16, 0.49]} color={teak} />
           {range(8).map((j) => (

@@ -277,7 +277,13 @@ function Morning() {
 
 export type Area = "home" | "terrace" | "corner";
 const all: Area[] = ["home", "terrace", "corner"];
-const Block = memo(function Block({ areas }: { areas: readonly Area[] }) {
+const Block = memo(function Block({
+  areas,
+  clearCounter,
+}: {
+  areas: readonly Area[];
+  clearCounter?: boolean;
+}) {
   return (
     <>
       <Morning />
@@ -295,7 +301,7 @@ const Block = memo(function Block({ areas }: { areas: readonly Area[] }) {
       {areas.includes("corner") && (
         <>
           <Parcel lot={lots.shop}>
-            <CornerShop />
+            <CornerShop clearCounter={clearCounter} />
           </Parcel>
           <Parcel lot={lots.opposite}>
             <Veranda color="#78aaa6" />
@@ -319,10 +325,14 @@ const Block = memo(function Block({ areas }: { areas: readonly Area[] }) {
   );
 });
 
-export function Neighborhood({ areas = all, children }: PropsWithChildren<{ areas?: readonly Area[] }>) {
+export function Neighborhood({
+  areas = all,
+  children,
+  clearCounter,
+}: PropsWithChildren<{ areas?: readonly Area[]; clearCounter?: boolean }>) {
   return (
     <ClayLibrary>
-      <Block areas={areas} />
+      <Block areas={areas} clearCounter={clearCounter} />
       {children}
     </ClayLibrary>
   );

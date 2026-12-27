@@ -242,6 +242,7 @@ import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
 import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
 import { StreetPreview } from "./shared/three/universe/StreetPreview";
 import { StreetPilot } from "./shared/three/universe/StreetPilot";
+import { ParcelDraft, ParcelPayoff } from "./standalone/paket-salah-alamat/Preview";
 import { LanePreview } from "./shared/three/universe/LanePreview";
 import { ActingPreview } from "./shared/three/universe/ActingPreview";
 import { LocationPilot } from "./shared/three/universe/LocationPilot";
@@ -344,6 +345,17 @@ const S3E5_S5 = getS3Ep05SceneTiming("s5_post_credit");
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Standalone">
+        <Composition
+          id="Paket-Salah-Alamat-Draft"
+          component={ParcelDraft}
+          width={1080}
+          height={1920}
+          fps={30}
+          durationInFrames={450}
+        />
+        <Still id="Paket-Salah-Alamat-Payoff" component={ParcelPayoff} width={1080} height={1920} />
+      </Folder>
       <Folder name="Shared">
         <Composition
           id="Universe-Connected-Neighborhood"

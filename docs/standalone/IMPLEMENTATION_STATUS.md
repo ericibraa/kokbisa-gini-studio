@@ -337,3 +337,29 @@ npx --no-install remotion render Universe-Connected-Neighborhood "$p/Gang-Pagi.m
 ```
 
 Titik berhenti untuk review kawasan, kontinuitas jalur dan interaksi tetangga.
+
+## Phase 6A — Paket Salah Alamat
+
+Basis `c055e32` di `feat/ijal-universe-foundation`. [PRD 40 detik](prd_paket_salah_alamat.md) memuat dialog, shot, kebutuhan aset, suara dan checklist. Review ini terbatas pada delapan shot pembuka (f000–449) dan satu still sesudah kedua paket ditaruh. Bapak pemilik warung direncanakan bersuara dari balik konter.
+
+- `src/Root.tsx` mendaftarkan draft dan still di folder Standalone. `src/standalone/paket-salah-alamat/` berisi `Preview.tsx` untuk staging dan subtitle sementara, `staging.ts` untuk jalur, shot dan cue dialog, serta `Parcel.tsx` untuk kardus tersegel dengan dua label fiktif.
+- Di `src/shared/three/sets/lane/`, `Gardener.tsx` menerima `cue` opsional untuk waktu siraman, arah tangan dan gerak mulut. `Neighborhood.tsx` meneruskan `clearCounter` ke `Frontages.tsx` untuk melepas peti tengah. Default lama dipertahankan.
+- Label WARUNG PAGI terbaca sejak f000, cut wajah f035 dan pertanyaan pembuka selesai f087. Teks sementara berakhir 18% di atas dasar layar. Ijal berhoodie membawa paket di tangan kanan dan bertanya dengan tangan kiri. Ibu berhenti menyiram, menatap Ijal dan menunjukkan arah. Kamera f398 dipindah dari balik atap seberang ke belakang Ijal agar warung dan belokan terbaca. Still memisahkan pita hijau dan ungu di kedua sisi tengah meja.
+- Uji numerik f000–528 dalam urutan maju dan mundur menghasilkan pose identik. Jalur melewati pagar f099, berhenti f232–365, lalu melengkung ke `marks.counter` di X=10, Z=1,38 pada f528. Jarak minimum pusat Ijal ke tiang, ibu dan motor masing-masing 1,17 / 1,34 / 1,81 satuan. Model telapak rig memberi selisih vertikal tumpuan < 1e-15 terhadap Y=0. Pergeseran horizontal antarframe saat kaki tumpu sama mencapai 0,0423 satuan (batas atas dibulatkan). Ini estimasi analitis, tanpa simulasi tabrakan mesh atau penguncian kaki penuh.
+- `npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --check` lulus. `npx --no-install remotion compositions --is-production=false` menghasilkan 161 → 163 entri. Urutan relatif dan metadata semua komposisi lama identik. RGB PNG `Universe-Connected-Neighborhood` f089, 199 dan 260 pada skala 0,4 identik sebelum dan sesudah, termasuk gesture default ibu dan konter lama.
+
+### Artefak lokal dan reproduksi
+
+Folder `out/phase6a-eQ5kJ5Td/` diabaikan Git. [Draft silent](../../out/phase6a-eQ5kJ5Td/Draft.mp4) • [Contact sheet 12 frame](../../out/phase6a-eQ5kJ5Td/contact.jpg) • [Still konter](../../out/phase6a-eQ5kJ5Td/Konter.png).
+
+```bash
+p=$(mktemp -d out/phase6a-XXXXXXXX)
+npx --no-install remotion still Paket-Salah-Alamat-Payoff "$p/Konter.png" --is-production=false
+npx --no-install remotion render Paket-Salah-Alamat-Draft "$p/Draft.mp4" \
+  --frames=0-449 --codec=h264 --pixel-format=yuv420p --gl=swangle --image-format=jpeg \
+  --concurrency=3 --scale=0.5 --is-production=false --muted
+```
+
+GNU time mencatat 4,96 detik untuk still PNG 1080×1920 dan 339,96 detik untuk draft (0,755 detik/frame termasuk startup dan encoding, Max RSS 649224 KiB). Angka draft dari satu render berhasil dengan sebagian waktu beririsan dengan QA. Percobaan awal terhenti di f165 dan tidak dihitung. FFprobe dan dekode penuh mengonfirmasi satu stream video H.264 yuv420p 540×960, 30 fps, 450 frame, 15,000 detik, tanpa audio. Contact sheet diambil dari MP4 pada f000, 052, 101, 154, 192, 240, 286, 315, 347, 373, 419 dan 449.
+
+**Batas review.** Di two-shot, wajah Ijal lebih banyak terlihat dari belakang agar garis pandang ke ibu terjaga. Pada sudut belakang, badan sesekali menutupi label. F450–528 baru diuji numerik. Perpindahan paket dari tangan ke meja, langkah ke posisi still, reveal, tawa, VO dan sinkronisasi akhir menunggu persetujuan. Tidak ada TTS, render episode penuh atau publikasi.
