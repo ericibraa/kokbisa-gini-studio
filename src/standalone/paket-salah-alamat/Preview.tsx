@@ -11,6 +11,10 @@ import { Parcel } from "./Parcel";
 import { delivery, isWalking, lines, shots, speech } from "./staging";
 
 export function ParcelDraft() {
+  return <Opening />;
+}
+
+export function Opening({ voice }: { voice?: { ijal: number; ibu: number } }) {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
   const { position, yaw, walkPhaseOverride: phase, walkVelocityOverride: velocity } = delivery(frame);
@@ -24,13 +28,13 @@ export function ParcelDraft() {
   return (
     <AbsoluteFill>
       <StudioCanvas3D width={width} height={height} cinematicToneMapping toneMappingExposure={1.17}>
-        <ShotCamera duration={durationInFrames} shots={shots(position)} />
+        <ShotCamera duration={voice ? 390 : durationInFrames} shots={shots(position)} />
         <Neighborhood clearCounter>
           <Gardener
             cue={{
               frame: Math.max(0, frame - 41),
               direction: beat(frame, 251, 267, 278, 299),
-              speech: line?.speaker === "ibu" ? talking : 0,
+              speech: voice?.ibu ?? (line?.speaker === "ibu" ? talking : 0),
             }}
           />
           <IjalCharacter3D
@@ -59,7 +63,7 @@ export function ParcelDraft() {
             }}
             expression="neutral"
             mouthPreset={frame < 244 ? "neutral" : "smile"}
-            mouthOpen={line?.speaker === "ijal" ? talking : 0}
+            mouthOpen={voice?.ijal ?? (line?.speaker === "ijal" ? talking : 0)}
             leftArmOverride={{
               shoulder: [-0.36 * Math.sin((phase * Math.PI) / 2) - 0.43 * ask, 0, -0.16 - 0.36 * ask],
               elbowPitch: -0.24 - 0.83 * ask,
@@ -75,7 +79,7 @@ export function ParcelDraft() {
           />
         </Neighborhood>
       </StudioCanvas3D>
-      {line && (
+      {!voice && line && (
         <div
           style={{
             position: "absolute",

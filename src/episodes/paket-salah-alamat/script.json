@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "name": "hook",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "text": "Lah, kok paket warung sampai di rumah saya?",
+    "style": "Natural colloquial Indonesian. Puzzled, reading a label to yourself, quick conversational delivery, lift the last word.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "ask",
+    "name": "ask",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "text": "Bu, ini paket warung ujung, ya?",
+    "style": "Natural colloquial Indonesian. Politely checking with a neighbor a few steps away. Warm and casual.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "reply",
+    "name": "reply",
+    "speaker": "Ibu",
+    "voice": "voice_hrda1aespbf7",
+    "text": "Iya, Jal. Dekat belokan.",
+    "style": "Natural colloquial Indonesian. Friendly middle-aged Indonesian woman, briskly confirming and pointing down the street. Pronounce the name Jal distinctly with a short pause before and after the name.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "drop",
+    "name": "drop",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "text": "Pak, ini paket warung. Nyasar ke rumah saya.",
+    "style": "Natural colloquial Indonesian. Calling out to a friendly shopkeeper, matter of fact and slightly amused. Pause for a short breath between the two sentences. Speak clearly.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "twist",
+    "name": "twist",
+    "speaker": "Bapak",
+    "voice": "voice_r2coi3z0snvd",
+    "text": "Wah, pas banget! Paket kamu nyasar ke sini.",
+    "style": "Natural colloquial Indonesian. Warm mature Indonesian man. Surprise, small pause after banget, amused emphasis on kamu.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "joke",
+    "name": "joke",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "text": "Ini kurirnya ngajak kita tukeran kado, apa gimana, Pak?",
+    "style": "Indonesian playful dry humor. Take your time setting up a joke. Slow down on tukeran kado, pause to let it land, then finish with a questioning smile.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  }
+]

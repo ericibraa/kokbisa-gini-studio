@@ -1,0 +1,24 @@
+[
+  {
+    "id": "laugh",
+    "name": "laugh",
+    "speaker": "Bapak",
+    "voice": "voice_r2coi3z0snvd",
+    "text": "Hahaha, bisa aja, Jal!",
+    "style": "Indonesian man laughing heartily with a friend, then a short smiling response.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  },
+  {
+    "id": "chuckle",
+    "name": "chuckle",
+    "speaker": "Ijal",
+    "voice": "voice_8mhh7inxn16e",
+    "text": "Hahaha!",
+    "style": "Brief amused warm chuckle, laughing naturally in Indonesian.",
+    "vo_delay_frames": 0,
+    "tail_padding_frames": 0,
+    "transition_after_frames": 0
+  }
+]

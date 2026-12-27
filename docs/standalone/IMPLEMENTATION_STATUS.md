@@ -389,3 +389,47 @@ npx --no-install remotion render Paket-Salah-Alamat-Draft out/phase6a1/Draft.mp4
 Review berfokus pada tempo pembuka, hoodie dan keterbacaan still. Aksi setelah detik ke-13, penyerahan paket, reveal bergerak dan timing VO masih berupa rancangan. Draft memperlihatkan prop di tangan hingga cut terakhir. Pemeriksaan pijakan memakai sampel visual dan jalur numerik, tanpa simulasi tabrakan mesh.
 
 GNU time mencatat 292,70 detik untuk draft (0,751 detik/frame termasuk startup dan encode, Max RSS 684840 KiB). FFprobe dan dekode penuh memverifikasi satu stream H.264 yuv420p 540×960, 30 fps, 390 frame, tepat 13 detik dan tanpa audio. Contact sheet final diambil dari frame MP4 000, 087, 119, 120, 173, 204, 256, 275, 288, 325, 326 dan 389.
+
+## Phase 6B — Paket Salah Alamat
+
+Basis `3b83c06` di `feat/ijal-universe-foundation`. [PRD produksi, caption dan komentar pin draf](prd_paket_salah_alamat.md). `src/Root.tsx` mendaftarkan `Paket-Salah-Alamat` dan `Paket-Salah-Alamat-Cover` di folder Standalone. Draft 13 detik dan still payoff tetap tersedia.
+
+### Alur produksi V2
+
+- `src/standalone/paket-salah-alamat/Preview.tsx` mengekspor pembuka yang sama untuk draft dan master. Master memberi envelope suara serta mengunci interpolasi delapan shot pertama ke 390 frame. `Episode.tsx` menempatkan enam rekaman pada timeline, memakai waktu kata untuk batas frasa dan RMS suara tiap tokoh untuk gerak mulut. Waktu gabungan di `timing.json` hanya menjumlahkan klip. Durasi tayang mencakup perjalanan, jeda reaksi dan tawa.
+- `Counter.tsx` meneruskan jalur di f390 sampai berhenti f430. Prop di tangan mengikuti matriks tulang lengan bawah. Posisi dan orientasinya beralih ke koordinat meja selama gerakan menurunkan paket. Di f510 parent berpindah ke set pada titik tepi (9,755 / 0,9505 / 0,767). Kardus bergeser ke titik akhir di f523. Ijal bergeser ke samping f536–568. Paket IJAL muncul pertama kali di f672 (22,4 detik) dan berhenti f693. Sisakan ruang antara peti buah untuk label dan tangan.
+- `src/episodes/paket-salah-alamat/script.json` memakai Gemini 3.8 Flash Lite TTS dan transkripsi kata proyek. Mapping dari `kar-voices.json` memakai Ijal untuk Ijal, preset Bu Sinta untuk ibu dan Pak Hendra untuk Bapak. Nama karakter preset hanya referensi suara. Versi akhir memperjelas “Jal” dan memisah “Pak, ini paket warung” dari “Nyasar ke rumah saya”. Bapak menjawab “Wah, pas banget!” lalu memberi kabar tentang paket Ijal. Punchline dimulai f779.
+- Tawa tanpa kata sempat gagal di tahap transkripsi. `scripts/standalone_laughter.py` memakai `laughter.json`, voice proyek, model Gemini 3.8 Flash TTS, cache WAV per fingerprint dan envelope di `reactions.json`. Voice kustom terikat ke akses utama. Reaksi Ijal mulai f903, Bapak menyusul f922. Transkripsi terpisah Bapak menempatkan “Bisa aja, Jal” pada 600–1600 ms dari awal klip. Teks f940–977 memberi sedikit waktu baca ekstra.
+- `scripts/paket_foley.py` membuat ambience, motor jauh, burung, percikan air, langkah serta gesekan dan ketukan kardus secara deterministik dari noise dan osilator. Mix WAV sebelum encode terukur −18,1 LUFS terintegrasi, true peak −3,3 dBTP. Musik tidak digunakan.
+- Simpan audio di `public/episodes/paket-salah-alamat/audio/` serta cache di `src/episodes/paket-salah-alamat/.audio-cache/` secara lokal. Gunakan kembali file asli untuk reproduksi identik. Sintesis baru dapat mengubah pelafalan, panjang klip dan indeks kata. Periksa ulang cue serta batas potongan reaksi sesudah sintesis baru. Generator membaca semua scene dalam satu slug. `--only` memaksa regenerasi scene tertentu. Untuk revisi gunakan `--use-cache` dan ubah baris yang perlu saja.
+
+### Reproduksi dari root
+
+Jalankan tiga perintah audio bila audio lokal perlu disiapkan. Verifikasi hasil transkripsi dengan naskah sebelum render.
+
+```bash
+.venv/bin/python scripts/generate_audio.py --episode paket-salah-alamat --use-cache
+.venv/bin/python scripts/standalone_laughter.py --episode paket-salah-alamat
+python3 scripts/paket_foley.py
+mkdir -p out/phase6b
+npx --no-install remotion render Paket-Salah-Alamat out/phase6b/frames \
+  --frames=0,34,35,87,89,389,390,429,430,469,470,509,510,523,534,535,609,610,671,672,693,712,713,754,755,826,827,937,938,1019 \
+  --scale=0.4 --image-format=png --muted --concurrency=3 --is-production=false
+npx --no-install remotion render Paket-Salah-Alamat out/phase6b/audio.wav --codec=wav --is-production=false
+npx --no-install remotion still Paket-Salah-Alamat-Cover out/phase6b/Thumbnail.png --is-production=false
+npx --no-install remotion render Paket-Salah-Alamat out/phase6b/Paket-Salah-Alamat.mp4 \
+  --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k \
+  --image-format=png --gl=swangle --concurrency=4 --is-production=false
+```
+
+### Pemeriksaan
+
+Sampel awal memperlihatkan celah antara telapak dan paket saat mendekati meja. Sudut kamera baru memperlihatkan tangan kanan, gerak siku mengikuti sisi kardus dan tangan turun setelah kontak. Teks saat menyapa Bapak naik di atas wajah agar label terbaca. Pemeriksaan visual mencakup awal, kedua sisi setiap cut, pijakan, pergantian tumpuan, arah tatapan, gerakan tangan, hoodie dan kedua label. Handoff memakai interpolasi artistik tanpa solver fisika. Pemeriksaan audio menggunakan transkripsi, envelope dan meter. Dengarkan master di ponsel saat review untuk menilai intonasi, ritme tawa dan keseimbangan SFX.
+
+`npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --check` lulus. Registrasi 163 → 165, semua baris lama dan urutan relatifnya cocok. RGB still payoff 1080×1920 dan PNG `Universe-Connected-Neighborhood` skala 0,4 f089, 199 dan 260 identik dengan Phase 6A.1.
+
+### Master lokal untuk review
+
+[MP4 master](../../out/phase6b/Paket-Salah-Alamat.mp4) • [Contact sheet 20 frame dari MP4](../../out/phase6b/contact.jpg) • [Thumbnail PNG](../../out/phase6b/Thumbnail.png)
+
+Satu render penuh, 702,23 detik (11 menit 42 detik, 0,688 detik/frame termasuk startup dan encode). Max RSS GNU time 860856 KiB. Ukuran 22,3 MB menurut Remotion. FFprobe dan dekode penuh memverifikasi H.264 1080×1920 pada 30 fps, 1.020 frame, video 34,000 detik dan AAC 34,005 detik. Hasil EBU R128 pada MP4 terukur −18,1 LUFS terintegrasi, LRA 10,5 LU dan true peak −3,3 dBTP. Artefak dan audio lokal diabaikan Git. Status menunggu review master.
