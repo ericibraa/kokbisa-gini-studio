@@ -4,22 +4,25 @@
 
 ## Status preview 28 Desember
 
-Enam dari sembilan baris memiliki audio. Tiga giliran dengan `pendingTts` memakai jeda hening dan estimasi 420 ms per kata. Studio menandainya di label pembicara. Durasi sementara 1.935 frame (64,50 detik). Tunggu rekaman sebelum menilai tempo atau sinkronisasi akhir.
+Semua sembilan dialog sudah memiliki audio, timestamp kata dan envelope mulut. Durasi preview 1.960 frame (65,33 detik). Review suara karakter, ekspresi, kontinuitas gerak dan safe zone di Studio sebelum menyetujui render.
 
 | Frame episode | Isi |
 | --- | --- |
 | 0–7 | Jam, map dan headline |
 | 8 | Audit masuk lewat J-cut |
-| 675–814 | Hendra membahas tender, VO tertunda |
-| 1070 | Transisi ke PT Nusantara |
-| 1106–1244 | Mas Dimas, VO tertunda |
-| 1256–1444 | Ijal, VO tertunda |
-| 1467 | Kembali ke audit |
-| 1890–1934 | BERSAMBUNG... |
+| 701–856 | Hendra membahas tender |
+| 1137 | Transisi ke PT Nusantara |
+| 1173–1290 | Mas Dimas |
+| 1302–1450 | Ijal |
+| 1472 | Kembali ke audit |
+| 1816 / 1864 | Nama Lole / Raka |
+| 1915–1959 | BERSAMBUNG... |
 
 ## Audio dan pemeriksaan
 
-Kuota Flash Lite pada akun utama habis. Pertahankan model dan identitas suara di script. Periksa log untuk menghindari pergantian model atau preset suara. Cache baris generator hanya mengidentifikasi teks, gaya dan voice ID. Jika model berubah, pastikan gaya untuk rekaman baru juga berbeda.
+Kuota Flash Lite akun utama habis. Tiga baris memakai preset KAR yang sudah ada di akun cadangan sesuai pemetaan proyek. Key 2 untuk pembelaan Hendra tentang tender dan key 3 untuk Dimas dan Ijal. Periksa konsistensi timbre terhadap episode sebelumnya, khususnya kedua giliran Hendra. Model setiap baris tetap sesuai PRD. Di script, `voice` menunjukkan preset untuk rekaman tersebut dan `primary_voice` menyimpan ID akun utama untuk tiga baris itu. `preview_key_index` hanya catatan produksi. Generator standar tidak memilih akun berdasarkan kolom ini.
+
+Pertahankan aset audio lokal. Perintah berikut untuk reproduksi dengan cache lengkap. Generator mengembalikan transkripsi mentah, jadi cocokkan kapitalisasi, tanda baca dan ejaan subtitle dengan PRD sesudahnya.
 
 ```bash
 .venv/bin/python scripts/generate_audio.py --episode s4-ep01-delapan-pagi --use-cache
@@ -30,9 +33,9 @@ git diff --check
 npx --no-install remotion studio
 ```
 
-Periksa transkripsi terhadap PRD sebelum mix. Pertahankan tanda tanya pada hook, ejaan PT dan jeda setelah Lole. Transkripsi Hendra membaca “saja” untuk “aja”, cek bunyi di Studio. Awal rekaman Audit dipertahankan utuh agar konsonan pertama terdengar. Mix WAV di `public/episodes/s4-ep01-delapan-pagi/audio/` mencakup delay, EQ 300–3400 Hz khusus Audit, ambience, musik dan efek lokal S3. Peak sementara per scene −4,2 / −14,2 / −4,4 dBFS. Verifikasi ulang sesudah seluruh VO masuk.
+Periksa transkripsi terhadap PRD sebelum mix. Pertahankan tanda tanya pada hook, ejaan PT dan jeda setelah Lole. Transkripsi Hendra membaca “saja” untuk “aja”, cek bunyi di Studio. Awal rekaman Audit dipertahankan utuh agar konsonan pertama terdengar. Mix WAV di `public/episodes/s4-ep01-delapan-pagi/audio/` mencakup delay, EQ 300–3400 Hz khusus Audit, ambience, musik dan efek lokal S3. True peak per scene −4,0 / −6,5 / −4,4 dBTP. Semua mix memiliki jumlah sampel yang sesuai durasi scene dan cocok byte per byte dengan aset yang disajikan Studio.
 
-Studio memuat ketiga scene. Pemeriksaan teks melalui Studio mencakup hook, perubahan pembicara dan kartu transisi. Review visual kamera, tangan, ekspresi dan safe zone masih menunggu pemilik. Belum ada render atau publikasi.
+Lint, TypeScript dan git diff --check lulus. Registrasi bertambah dari 165 ke 170 tanpa perubahan pada daftar lama. Studio memuat ketiga scene. Pemeriksaan teks melalui Studio mencakup hook, perubahan pembicara dan kartu transisi. Review visual kamera, tangan, ekspresi dan safe zone masih menunggu pemilik. Belum ada render atau publikasi.
 
 ## Draf publikasi
 

@@ -54,13 +54,6 @@ function Subtitles({ scene }: { scene: Scene }) {
       stop++;
   }
   const color = colors[word.speaker];
-  const pending = scene.speakerTurns.some(
-    (turn) =>
-      "pendingTts" in turn &&
-      turn.pendingTts &&
-      ms >= turn.startMs &&
-      ms < turn.endMs,
-  );
   return (
     <div
       style={{
@@ -93,7 +86,6 @@ function Subtitles({ scene }: { scene: Scene }) {
           }}
         >
           {word.speaker}
-          {pending ? " • VO BELUM TERSEDIA" : ""}
         </span>
         <div style={{ fontWeight: 800, fontSize: 56, lineHeight: 1.26 }}>
           {words.slice(start, stop).map((w, i) => (
