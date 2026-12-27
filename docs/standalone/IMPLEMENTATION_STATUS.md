@@ -85,3 +85,27 @@ npx --no-install remotion render Universe-Meeting-Preview out/meeting-repeat.mp4
 - **Batas pengujian.** Model geometri sol Ijal memberi selisih vertikal maksimum 0,00008 unit dari tanah dan perpindahan horizontal pusat sol penopang hingga 0,012 unit antar-frame pada kaki yang sama. Sisa geser kecil masih mungkin saat berputar. Kalibrasi berlaku untuk Ijal S3 skala 1 di trotoar datar. Pemeriksaan safe zone memakai proyeksi kepala dan inspeksi visual. Overlay platform, subtitle aktual dan transisi duduk belum diuji.
 
 **Handoff.** Tinjau tempo langkah dan arah tatapan saat sapaan di MP4. Phase 1 berhenti di review ini.
+
+## Phase 2 — Modular Environment Foundation
+
+**27 Desember 2026 · `feat/ijal-universe-foundation` · Basis bersih `67b81bf` (Phase 1 disetujui) · Preview statis terverifikasi, menunggu review**
+
+[Tiga shot ruko pagi](../../out/phase2-mPjxhPvK/triptych.jpg) · [Sembilan frame uji](../../out/phase2-mPjxhPvK/final.jpg) · [Fasad rumah senja](../../out/phase2-mPjxhPvK/home.jpg). Bukti lokal tersimpan di `out/` yang diabaikan Git.
+
+### Aset dan kontrak
+
+- [NeighborhoodStreetSet3D.tsx](../../src/shared/three/sets/NeighborhoodStreetSet3D.tsx) menyusun satu sudut jalan dengan marka, trotoar, kerb, drainase, fasad, bangku, lampu, papan nama, pot, pohon dan `ClayMotorScooter3D` lama. Modul memakai `useStreetKit` untuk berbagi geometri dan material matte per mount. Tekstur kanvas untuk kaca, papan, langit dan bayangan kontak memakai `useCanvasTexture`. Kit melepas resource saat diganti atau dilepas.
+- [neighborhood.ts](../../src/shared/three/sets/neighborhood.ts) mengekspor `StreetProps`. Pilih `preset` (`shopfront` atau `residential`) atau berikan `layout` lengkap sebagai pengganti. `Placement` memakai `position` XYZ dan `yaw` radian, trotoar y=0, fasad menghadap +Z. Opsi lain mencakup `palette`, `material` (roughness dan bumpScale), `lighting` (morning_bright atau sunset_orange), `density` (full atau sparse untuk pot tambahan), `seed` untuk dedaunan, `showScooter`, `shopName` dan `streetName`. Toko Pagi dan Jl. Melati adalah label contoh.
+- `streetAnchors(layout)` menyediakan `standing`, `seat`, `walk`, `benchApproach`, `doorway`, `scooter` dan `cameras`. Posisi duduk dan pendekatan mengikuti transform bangku. [StreetPreview.tsx](../../src/shared/three/universe/StreetPreview.tsx) memakai Ijal dan Lole S3 skala 1 serta `ShotCamera` Phase 1. [Root.tsx](../../src/Root.tsx) mendaftarkan satu komposisi silent `Universe-Street-Preview` (120 frame, 30 fps). [Wide 0–39](../../out/phase2-mPjxhPvK/final/element-000.png) → [two-shot 40–79](../../out/phase2-mPjxhPvK/final/element-040.png) → [close-up 80–119](../../out/phase2-mPjxhPvK/final/element-080.png).
+
+### Pengujian dan benchmark
+
+- `npm run lint` (ESLint dan TSC) lulus sebelum dan sesudah. Daftar Remotion 154 → 155 entri. Semua ID, urutan relatif, fps, dimensi dan durasi lama cocok.
+- ThinkPad E14 Gen 6, Ryzen 5 7535U, swangle, 1080×1920, PNG headless, concurrency 2. Sembilan frame ruko pagi, seed 17, selesai dalam **10,87 detik** termasuk startup dan bundling (1,21 detik/sampel, GNU time max RSS 619,7 MiB). Kontrol `Universe-Meeting-Preview` Phase 1 dengan opsi dan indeks identik memerlukan 10,88 detik. Satu pengukuran per komposisi mencakup shot dan pose yang berbeda. Angka ini tidak mengisolasi biaya set.
+
+```sh
+npx --no-install remotion render Universe-Street-Preview out/street-repeat --frames=0,20,39,40,60,79,80,100,119 --concurrency=2 --image-format=png --muted --is-production=false
+```
+
+- PNG 0, 40 dan 80 identik byte demi byte pada render ulang. Fasad rumah diuji pada tiga frame yang sama dengan skala 0,5 (540×960), senja, sparse, seed 29. Inspeksi memperlihatkan wajah dan jambul utuh, kaca kontras dengan rambut, bangku dan gelas terbaca, tanpa tabrakan yang terlihat. Pada close-up rumah, setang motor tampak dekat siluet Ijal di latar.
+- Tinggi pintu 2,22 dan permukaan bangku 0,478 unit. Perhitungan sol S3 memberi selisih tanah Ijal ≈0 dan Lole 0,00024 unit. Jarak pusat aktor 1,107 unit. Garis jalan kaki z=1,02 menyisakan sekitar 0,47 unit atau lebih ke batas geometris sederhana bangku, pot pohon, skuter dan tepi trotoar. Ini pemeriksaan statis. Pergerakan, tabrakan sepanjang langkah dan framing dinamis menunggu review Phase 2.

@@ -240,6 +240,7 @@ import { AllCastPolishPreview } from "./shared/three/AllCastPolishPreview";
 import { BrandCastCardS3, BrandCastLineupS3 } from "./shared/three/BrandCastSheetS3";
 import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
 import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
+import { StreetPreview } from "./shared/three/universe/StreetPreview";
 import {
   OfficeDeskTensePreview,
   OfficeMeetingBasePreview,
@@ -339,6 +340,15 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Shared">
+        <Composition
+          id="Universe-Street-Preview"
+          component={StreetPreview}
+          durationInFrames={120}
+          width={1080}
+          height={1920}
+          fps={30}
+          defaultProps={{ preset: "shopfront", lighting: "morning_bright", seed: 17 }}
+        />
         <Composition
           id="Universe-Meeting-Preview"
           component={MeetingPreview}
