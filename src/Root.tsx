@@ -1,4 +1,6 @@
 import React from "react";
+import { episode as s4Ep1 } from "./data/s4_ep1";
+import * as DelapanPagi from "./episodes/s4-ep01-delapan-pagi/Video";
 import { Composition, Folder, Still } from "remotion";
 import { Scene01Hook as Ep02Scene01 } from "./episodes/ep02-tidak-tidur-3-hari/scenes/Scene01Hook";
 import { Scene02Day1 as Ep02Scene02 } from "./episodes/ep02-tidak-tidur-3-hari/scenes/Scene02Day1";
@@ -1206,6 +1208,50 @@ export const RemotionRoot: React.FC = () => {
             component={S2Ep05Scene05}
             durationInFrames={S2E5_S5.durationInFrames}
             fps={30}
+            width={1080}
+            height={1920}
+          />
+        </Folder>
+      </Folder>
+    </Folder>
+    <Folder name="S4-TutupBuku">
+      <Folder name="S4-Ep01-DelapanPagi">
+        <Composition
+          id="S4-Ep01-DelapanPagi"
+          component={DelapanPagi.Video}
+          durationInFrames={s4Ep1.totalDurationInFrames}
+          fps={s4Ep1.fps}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="S4-Ep01-Thumbnail"
+          component={DelapanPagi.Thumbnail}
+          width={1080}
+          height={1920}
+        />
+        <Folder name="Scenes">
+          <Composition
+            id="S4Ep01-Scene01-Audit"
+            component={DelapanPagi.Scene01}
+            durationInFrames={s4Ep1.scenes[0].durationInFrames}
+            fps={s4Ep1.fps}
+            width={1080}
+            height={1920}
+          />
+          <Composition
+            id="S4Ep01-Scene02-Nusantara"
+            component={DelapanPagi.Scene02}
+            durationInFrames={s4Ep1.scenes[1].durationInFrames}
+            fps={s4Ep1.fps}
+            width={1080}
+            height={1920}
+          />
+          <Composition
+            id="S4Ep01-Scene03-Saksi"
+            component={DelapanPagi.Scene03}
+            durationInFrames={s4Ep1.scenes[2].durationInFrames}
+            fps={s4Ep1.fps}
             width={1080}
             height={1920}
           />

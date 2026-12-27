@@ -1,0 +1,101 @@
+[
+  {
+    "id": "s1_audit",
+    "name": "Ruang Evaluasi",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 54,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian senior auditor, stern and deliberate. Speak slowly and clearly, emphasizing each word in the question, with a small pause between salah and mereka.",
+        "text": "Tiga orang resign dari divisi Bapak. Semua salah mereka?",
+        "pause_after_ms": 780
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Older Indonesian manager with a strained smile, dismissive and slightly defensive. Read exactly as written, informal aja, no laughter or extra sounds.",
+        "text": "Anak-anak sekarang gampang burnout, Pak. Masalah adaptasi aja.",
+        "pause_after_ms": 560
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Composed Indonesian HR manager opening a formal record. Clear measured delivery, slight pause before the second finding.",
+        "text": "Dalam dua bulan, tiga staf mengundurkan diri. Kami juga menerima catatan resmi dari pe te Nusantara soal data proposal yang tidak sesuai.",
+        "pause_after_ms": 500
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Older Indonesian manager on the defensive. A nervous breath, then quickly shift blame to Raka.",
+        "text": "Soal tender itu cuma miskomunikasi internal, Bu. Angkanya Raka yang pegang.",
+        "pause_after_ms": 720
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Firm senior Indonesian auditor. Measured, pressing the contradiction, stress the number three and let the question land.",
+        "text": "Kalau masalahnya cuma satu staf, kenapa tiga orang di divisi yang sama memilih pergi?",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_nusantara",
+    "name": "PT Nusantara",
+    "vo_delay_frames": 36,
+    "tail_padding_frames": 20,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Mas Dimas",
+        "voice": "voice_n7za1a7s4hqu",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Friendly Indonesian coworker casually sharing morning news over coffee.",
+        "text": "Catatan kita ke manajemen mereka udah masuk proses audit ternyata, Jal.",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relaxed young Indonesian professional, warm and unbothered. Gently turn back to the new project.",
+        "text": "Ya udah, Mas. Biar proses di sana yang jalan. Kita fokus ke proyek baru aja.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_saksi",
+    "name": "Dua Saksi",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 74,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian auditor, firm and deliberate. Emphasize hearing directly from staff.",
+        "text": "Besok kami verifikasi langsung ke staf. Kami perlu dengar dari mereka, bukan cuma dari Bapak.",
+        "pause_after_ms": 820
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Calm Indonesian HR manager looking straight at the listener. Name the witnesses distinctly, with a tense pause after Lole.",
+        "text": "Kami panggil dua staf aktif sebagai saksi. Lole... dan Raka.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]
