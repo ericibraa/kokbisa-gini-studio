@@ -1,22 +1,24 @@
-# Bank Naskah Standalone — @kokbisa.gini
+# Bank Naskah Standalone — Dunia Ijal
 
-Kumpulan PRD fiksi original berdasarkan riset harian Queenly. Pilih satu judul, buka dokumen, lalu produksi sesuai workflow repo. **Bukan jadwal tayang, bukan S5, dan bukan pengganti lane Curhat Anonim weekend.** Semua di bawah masih kandidat; jangan masuk ke komposisi produksi atau tayang otomatis.
+Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu cerita utuh per video, cast dan hubungan yang konsisten, topik kantor, keluarga, teman, uang, transportasi, lingkungan dan absurd keseharian. Bukan jadwal tayang, bukan S5, bukan pengganti Curhat Anonim weekend.
 
-## Pilihan awal (27 Desember 2026)
+**Mulai di sini:** [Panduan Dunia Ijal & Roadmap Aset](./WORLD_AND_ASSET_ROADMAP.md). Set jalan/gang/warung/rumah baru masih rencana, bukan komponen sudah dibangun.
 
-| Prioritas | Naskah (klik) | Durasi target | Skor /50 | Status |
-|---|---|---:|---:|---|
-| 1 | [Karyawan Jadi ATM Kantor](./prd_karyawan_jadi_atm_kantor.md) | 66s | 47 | Kandidat |
-| 2 | [Kerja 8 Jam, Hidup Habis 12 Jam](./prd_kerja_8_jam_hidup_habis_12_jam.md) | 72s | 45 | Kandidat |
-| 3 | [Kontrak Sampai Besok, Target Sampai Tahun Depan](./prd_kontrak_sampai_besok.md) | 69s | 44 | Kandidat |
-| 4 | [Gajian, Langsung Habis](./prd_gajian_langsung_habis.md) | 78s | 43 | Kandidat |
-| 5 | [Diterima Kerja, Disuruh Transfer](./prd_diterima_kerja_disuruh_transfer.md) | 57s | 41 | Kandidat |
+## 27 Desember 2026
 
-Skor: relatability, originality, emotional impact, discussion potential, production feasibility (masing-masing 1–10); penilaian editorial, bukan prediksi views. Dua prioritas awal: reimburse dan komuter. Pilih berdasarkan waktu produksi, aktualitas, aset serta insight terbaru; tidak perlu tunggu seri lain untuk memahami cerita.
+| Prioritas | Naskah | POV | Durasi | Skor awal /50 | Aset baru (opsional) | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [Karyawan Jadi ATM Kantor](./prd_karyawan_jadi_atm_kantor.md) | Ijal + Dimas | 66s | 47 | Warung P0-B (fallback existing) | Kandidat |
+| 2 | [Kerja 8 Jam, Hidup Habis 12 Jam](./prd_kerja_8_jam_hidup_habis_12_jam.md) | Lole | 72s | Jalan/halte P0-A (fallback existing) | Kandidat |
+| 3 | [Kontrak Sampai Besok](./prd_kontrak_sampai_besok.md) | Raka (masa depan) | 69s | Jalan/warung (fallback existing) | Kandidat |
+| 4 | [Gajian, Langsung Habis](./prd_gajian_langsung_habis.md) | Mas Dimas | 78s | Rumah P1/warung (fallback existing) | Kandidat |
+| 5 | [Diterima Kerja, Disuruh Transfer](./prd_diterima_kerja_disuruh_transfer.md) | Raka (fase cari kerja) | 57s | Jalan/warung (fallback existing) | Kandidat |
+
+Skor awal konsep (relatability, originality, emotional impact, discussion potential, production feasibility), bukan prediksi views. Produksi tidak harus urutan skor: jika cerita Raka dicampur waktu rilis, cue waktu memastikan fase pencarian kerja tidak tertukar dengan kontrak di masa depan. Kehidupan baru masih kandidat, baru dikunci saat dipilih dan diproduksi.
 
 ## Cara pakai
-1. Buka judul; naskah dialog lengkap, timeline, cast & reuse aset, hook, cue, cover, caption, pin, QA dan sumber tersedia di masing-masing PRD.
-2. Saat dipilih Eric, tandai **Dipilih**, lalu ikuti [Production Workflow](../PRODUCTION_WORKFLOW.md) dan [Brand Guide](../BRAND_AND_STYLE_GUIDE.md) dengan konteks storytelling S4 terbaru. Target timing di PRD bukan timing TTS aktual.
-3. Status **Diproduksi**/**Tayang** hanya jika ada bukti aktual; simpan link atau tanggal tayang saat tersedia.
-4. Riset 07.00 WIB berikutnya menambah dokumen per ide baru dan baris indeks; jangan mengganti naskah/keputusan Eric atau menduplikasi konflik yang sudah pernah ditulis.
-5. Prinsip: hook ramah non-follower, cerita tuntas satu video, konflik manusiawi, tidak selalu bos jahat, tanpa identitas Curhat Anonim. Ijal tetap karakter resmi bila tampil. Tidak perlu model/rig/set baru kecuali Eric memilih.
+1. Buka judul: dialog penuh, timeline, cast & aset, hook, shot, cue, cover, caption, pin, QA dan riset.
+2. Tandai **Dipilih** saat Eric memilih. Ikuti [Production Workflow](../PRODUCTION_WORKFLOW.md) dan [Brand Guide](../BRAND_AND_STYLE_GUIDE.md); prioritaskan roadmap baru untuk format standalone. Timing editorial bukan timing TTS.
+3. Status **Diproduksi**/**Tayang** hanya dengan bukti aktual; catat keputusan canon baru dan link tayang. Jangan menganggap semua kandidat sebagai fakta canon.
+4. Riset 07.00 WIB menambah dokumen per ide baru dan indeks bertanggal, cek deduplikasi terhadap bank/episode produksi.
+5. Pertahankan S4, lane SW, dan desain canon. Jangan menyatukan semua cast dalam satu kantor, jangan pakai narator host SW untuk semua cerita. Gunakan set baru setelah dibangun dan diperiksa.

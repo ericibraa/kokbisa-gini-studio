@@ -1,8 +1,8 @@
 # PRD Standalone — Diterima Kerja, Disuruh Transfer
 
 **Slug usulan:** `standalone-diterima-kerja-disuruh-transfer` | **Status:** Naskah lengkap, kandidat produksi (belum dijadwalkan/dirender)  
-**Riset:** 27 Desember 2026 | **Skor editorial:** 41/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 9/7/8/8/9)  
-**Format:** Fiksi original `@kokbisa.gini`, cerita tuntas satu video, bukan episode canon S4 dan bukan adaptasi kiriman Curhat Anonim.  
+**Riset:** 27 Desember 2026 | **Skor konsep awal (editorial):** 41/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 9/7/8/8/9)  
+**Format:** Fiksi original `@kokbisa.gini`, episodik dalam dunia Ijal pasca-finale S4. Cerita tuntas satu video, bukan S5 atau adaptasi Curhat Anonim; kejadian baru menjadi canon saat dipilih dan benar-benar diproduksi.  
 **Output:** 1080×1920, 9:16, 30 fps, target 57 detik (1710 frame). Timing di bawah adalah target editorial, bukan timing TTS aktual.
 
 ## 1. Creative brief
@@ -10,41 +10,41 @@
 Thriller ringan sudut pandang pencari kerja. Fokus langkah defensif, tidak meniru skenario modus detail, tautan palsu atau identitas perusahaan. Pelamar berdaya karena berhenti dan memeriksa sumber independen, bukan mempermalukan korban.
 
 **Hook frame 0:** `KETERIMA KERJA • KOK DIMINTA TRANSFER?`  
-**Konflik:** Rafi gembira mendapat kabar lolos, lalu diminta uang. Ia hampir percaya karena sudah lama mencari kerja.  
-**Twist:** Rafi mengonfirmasi lewat kanal resmi yang ia cari sendiri; pesan tersebut bukan proses rekrutmen perusahaan.  
+**Konflik:** Raka gembira mendapat kabar lolos, lalu diminta uang. Ia hampir percaya karena sudah lama mencari kerja.  
+**Twist:** Raka mengonfirmasi lewat kanal resmi yang ia cari sendiri; pesan tersebut bukan proses rekrutmen perusahaan.  
 **Ending/payoff:** Ia tidak mengirim uang/data, menutup pesan, melaporkan/memblokir akun dan memperingatkan temannya tanpa menyebar identitas pribadi.  
 **DM-share trigger:** “Yang gua cari kerja, bukan tagihan.”
 
-## 2. Cast dan aset (strict reuse)
+## 2. Cast dan aset
 
-- Rafi: `RakaCharacter3D`, `voice_e48gckywmef2`. Ijal (`IjalCharacter3D`, `voice_8mhh7inxn16e`): teman/observer, bukan bagian canon kantor S4. Kontak resmi (offscreen, jika diperlukan): `voice_hrda1aespbf7`.
+- Raka: `RakaCharacter3D`, `voice_e48gckywmef2`, sedang mencari kerja setelah mengajukan resign pada finale S4, belum menerima pekerjaan baru. Ijal (`IjalCharacter3D`, `voice_8mhh7inxn16e`): teman lama, bukan penentu nasib Raka. Kontak resmi hanya chat teks; jangan gunakan suara Bu Sinta sebagai orang baru.
 - `BedroomSet3D` `cozy_morning`, `OfficeExteriorStreetSet` `lightingPreset=daylight` opsional. Chat visual generik berupa kotak teks TANPA URL, nomor, QR, metode pembayaran, logo, atau template penipuan yang bisa digunakan ulang.
 
-Tidak ada set/rig baru. Nama pemeran baru adalah peran fiksi/aktor reuse, bukan perubahan riwayat karakter canon. Jangan memakai badge CERITA IJAL S4 atau SPESIAL WEEKEND. Jika perlu label, cukup kecil `CERITA FIKSI` setelah hook. Jangan tampilkan logo kantor/instansi atau merek yang bisa dikenali. Ijal tetap memakai desain resmi dan suara yang sama jika dipakai; tidak diposisikan sebagai penyelamat.
+Reuse karakter canon dan set existing; **ideal** P0-A/P0-B untuk ngobrol langsung di trotoar/warung bila aset sudah dibangun. Lihat [roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Jangan jadikan kisah ini bukti Raka sudah diterima kerja setelah S4, jangan pakai badge S4/SW atau logo kantor/merek asli.
 
 ## 3. Naskah produksi lengkap
 
 Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final editorial. Baris tanpa dialog berarti aksi/hold. Timing gerak mengikuti audio aktual, bukan memotong kalimat untuk mengejar tabel.
 
 ### S1 — s1_lolos (00:00–00:09 | 270f)
-- **00:00–00:03** Frame 0 panel `LOLOS SELEKSI!` langsung berubah `DIMINTA BAYAR`. Rafi: “Keterima kerja, kok malah disuruh transfer?” SFX notif.
-- **00:03–00:09** CU Rafi senyum lalu mengernyit. Rafi: “Udah dua bulan gua cari kerja. Masa iya gagal lagi cuma gara-gara ini?”
+- **00:00–00:03** Frame 0 panel `LOLOS SELEKSI!` langsung berubah `DIMINTA BAYAR`. Raka: “Keterima kerja, kok malah disuruh transfer?” SFX notif.
+- **00:03–00:09** CU Raka senyum lalu mengernyit. Raka: “Udah lama gua cari kerja. Masa iya gagal lagi cuma gara-gara ini?”
 
 ### S2 — s2_ragu (00:09–00:21 | 360f)
-- **00:09–00:15** Rafi menatap ponsel, ikon `JEDA` sebelum ada tindakan. Tidak tampilkan layar transfer. Rafi telepon teman: “Jal, gua baru dapet kabar lolos. Tapi disuruh bayar.”
-- **00:15–00:21** Cut CU Ijal: “Tahan dulu, Fi. Cek dari kanal resmi yang lu cari sendiri. Jangan lewat kontak di pesan itu.”
+- **00:09–00:15** Raka menatap ponsel, ikon `JEDA` sebelum ada tindakan. Tidak tampilkan layar transfer. Raka telepon teman: “Jal, gua baru dapet kabar lolos. Tapi disuruh bayar.”
+- **00:15–00:21** Cut CU Ijal: “Tahan dulu, Rak. Cek dari kanal resmi yang lu cari sendiri. Jangan lewat kontak di pesan itu.”
 
 ### S3 — s3_cek (00:21–00:36 | 450f)
-- **00:21–00:28** OTS HUD pencarian `KANAL RESMI PERUSAHAAN` tanpa alamat atau brand. Rafi: “Gua tanya langsung ke kontak resmi mereka, ya.”
-- **00:28–00:36** Panel jawaban fiksi `BUKAN PROSES REKRUTMEN KAMI`; kontak resmi (netral): “Kami tidak mengirim pesan tersebut.” Hold 4 detik, Rafi tarik napas. Tidak menjelaskan teknik penipu.
+- **00:21–00:28** OTS HUD pencarian `KANAL RESMI PERUSAHAAN` tanpa alamat atau brand. Raka: “Gua tanya langsung ke kontak resmi mereka, ya.”
+- **00:28–00:36** Panel jawaban fiksi `BUKAN PROSES REKRUTMEN KAMI`; teks jawaban: “Kami tidak mengirim pesan tersebut.” Hold 4 detik, Raka tarik napas. Tidak menjelaskan teknik penipu.
 
 ### S4 — s4_batal (00:36–00:47 | 330f)
-- **00:36–00:42** CU, Rafi menutup pesan, panel `TIDAK ADA UANG DIKIRIM`. Rafi: “Hampir aja. Yang gua cari kerja, bukan tagihan.”
-- **00:42–00:47** Ijal: “Wajar lu berharap. Yang penting lu cek dulu.” Rafi mengangguk. Tidak ada ejekan korban.
+- **00:36–00:42** CU, Raka menutup pesan, panel `TIDAK ADA UANG DIKIRIM`. Raka: “Hampir aja. Yang gua cari kerja, bukan tagihan.”
+- **00:42–00:47** Ijal: “Wajar lu berharap. Yang penting lu cek dulu.” Raka mengangguk. Tidak ada ejekan korban.
 
 ### S5 — s5_pulang (00:47–00:57 | 300f)
-- **00:47–00:53** Rafi laporkan/blokir seperti aksi generik, chat teman: “Kalau diminta bayar, verifikasi dulu lewat kanal resminya.”
-- **00:53–00:57** Rafi membuka kembali daftar lowongan, bukan tawaran baru yang menjamin hasil. Teks akhir `BERHENTI. CEK RESMI. JANGAN KIRIM UANG / DATA.` Cut akhir.
+- **00:47–00:53** Raka laporkan/blokir seperti aksi generik, chat teman: “Kalau diminta bayar, verifikasi dulu lewat kanal resminya.”
+- **00:53–00:57** Raka membuka kembali daftar lowongan, bukan tawaran baru yang menjamin hasil. Teks akhir `BERHENTI. CEK RESMI. JANGAN KIRIM UANG / DATA.` Cut akhir.
 
 ## 4. Implementasi Remotion & TTS
 
@@ -68,4 +68,4 @@ Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final edito
 
 - [BPSDM Komdigi Medan, 26 November 2026: imbauan waspada lowongan mencurigakan](https://bpsdm.komdigi.go.id/upt/medan/berita-gaji-fantastis-syarat-mudah-patut-curiga-sumut-go-digital-imbau-fresh-gradu-5-297): inspirasi literasi dan verifikasi. Tidak menyalin modus atau menuduh perusahaan tertentu.
 
-Semua nama, percakapan, nilai ilustratif dan kejadian dalam naskah adalah rekaan. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.
+Nama, percakapan, nilai ilustratif dan kejadian adalah fiksi. Hubungan yang sudah terjadi dalam S1–S4 dipertahankan; kejadian/relasi baru masih kandidat cerita. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.

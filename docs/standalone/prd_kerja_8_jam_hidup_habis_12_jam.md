@@ -1,50 +1,50 @@
 # PRD Standalone — Kerja 8 Jam, Hidup Habis 12 Jam
 
 **Slug usulan:** `standalone-kerja-8-jam-hidup-habis-12-jam` | **Status:** Naskah lengkap, kandidat produksi (belum dijadwalkan/dirender)  
-**Riset:** 27 Desember 2026 | **Skor editorial:** 45/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 10/8/10/9/8)  
-**Format:** Fiksi original `@kokbisa.gini`, cerita tuntas satu video, bukan episode canon S4 dan bukan adaptasi kiriman Curhat Anonim.  
+**Riset:** 27 Desember 2026 | **Skor konsep awal (editorial):** 45/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 10/8/10/9/8)  
+**Format:** Fiksi original `@kokbisa.gini`, episodik dalam dunia Ijal pasca-finale S4. Cerita tuntas satu video, bukan S5 atau adaptasi Curhat Anonim; kejadian baru menjadi canon saat dipilih dan benar-benar diproduksi.  
 **Output:** 1080×1920, 9:16, 30 fps, target 72 detik (2160 frame). Timing di bawah adalah target editorial, bukan timing TTS aktual.
 
 ## 1. Creative brief
 
-Drama reflektif tentang biaya tak terlihat dari perjalanan kerja. 8 jam berada di kantor (termasuk jeda) + 4 jam perjalanan pulang-pergi = 12 jam di luar rumah; ilustrasi, bukan norma jam kerja. Tidak menyalahkan pekerja yang belum mampu pindah atau menganggap remote pasti tersedia. Prioritas #2; waktu sebagai karakter visual, cukup kamar dan jalan.
+Slice of life Lole beberapa minggu setelah mulai kerja baru. Hari kerja yang wajar pun dapat melelahkan karena jarak rumah–kantor. Delapan jam di kantor (termasuk jeda) plus empat jam perjalanan sama dengan 12 jam di luar rumah. Prioritas #2; kesempatan visual kota (halte, trotoar, warung) bukan drama bos lagi.
 
 **Hook frame 0:** `KERJA 8 JAM • 4 JAM DI JALAN`  
-**Konflik:** Damar menerima sewa lebih murah jauh dari kantor, namun perjalanan 2 jam sekali jalan menghabiskan waktu bersama pasangan.  
-**Twist:** Saat mereka menghitung waktu, biaya transport dan sewa bersama, selisih harga saja ternyata bukan seluruh biaya.  
-**Ending/payoff:** Mereka tidak langsung pindah; Damar mencoba rute baru dan berkomitmen memeriksa opsi tempat tinggal/shift bersama pasangannya, memulihkan satu momen makan bersama.  
-**DM-share trigger:** “Kita hemat biaya kos, tapi waktu hidup kita juga ikut kepotong.”
+**Konflik:** Lole tak punya energi bertemu teman setelah jam kerja karena perjalanan dua jam sekali jalan.  
+**Twist:** Ijal tidak menyuruh resign/pindah mendadak; mereka menyadari waktu dan biaya perjalanan juga bagian dari biaya hidup.  
+**Ending/payoff:** Lole coba opsi rute, memilih satu malam untuk bertemu Ijal di lokasi dekat jalan pulang. Tidak memecahkan semua problem komuter.  
+**DM-share trigger:** “Jam kerja kelar, hari gua belum.”
 
-## 2. Cast dan aset (strict reuse)
+## 2. Cast dan aset
 
-- Damar (pekerja): `RakaCharacter3D`, `voice_e48gckywmef2`. Rekan (voice only): `LoleCharacter3D` bila perlu, `id-id-assistant-1`. Pasangan Damar (offscreen/telepon): `voice_hrda1aespbf7`, suara lembut, bukan karakter Bu Sinta.
-- `BedroomSet3D` (`preset=cozy_morning` untuk bangun; malam gunakan preset aktual dari tipe `BedroomLightingPreset`), `OfficeExteriorStreetSet` (`lightingPreset=daylight` atau `sunset_orange`), `OfficeDeskSet` (normal). Simulasikan perjalanan melalui jam, langkah kaki, ikon halte dan ambience, tanpa rig kereta/kendaraan baru. Tidak ada perjalanan berbahaya.
+- Lole: `LoleCharacter3D`, `id-id-assistant-1`; Ijal: `IjalCharacter3D`, `voice_8mhh7inxn16e`. Lole bekerja di tempat baru sesuai finale; tidak otomatis kantor Ijal. Tidak menetapkan pasangan/keluarga baru.
+- **Aset ideal (belum dibuat):** kit Neighborhood Street P0-A dengan preset gang, halte, jalan niaga, warung P0-B opsional. **Fallback existing:** `BedroomSet3D`, `OfficeExteriorStreetSet` daylight + sunset dengan framing netral dari trotoar (jangan menyiratkan fasad kantor sama), `OfficeDeskSet` untuk insert jam saja. HUD perjalanan via ikon, tidak perlu rig kereta. Jangan melihat ponsel saat berkendara.
 
-Tidak ada set/rig baru. Nama pemeran baru adalah peran fiksi/aktor reuse, bukan perubahan riwayat karakter canon. Jangan memakai badge CERITA IJAL S4 atau SPESIAL WEEKEND. Jika perlu label, cukup kecil `CERITA FIKSI` setelah hook. Jangan tampilkan logo kantor/instansi atau merek yang bisa dikenali. Ijal tetap memakai desain resmi dan suara yang sama jika dipakai; tidak diposisikan sebagai penyelamat.
+Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
 
 ## 3. Naskah produksi lengkap
 
-Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final editorial. Baris tanpa dialog berarti aksi/hold. Timing gerak mengikuti audio aktual, bukan memotong kalimat untuk mengejar tabel.
+Rentang scene [awal, akhir); timing editorial, sinkronkan ke VO aktual. Dialog final editorial, teks panel tidak perlu dibacakan. Tidak ada narator pembuka. 
 
 ### S1 — s1_jam (00:00–00:09 | 270f)
-- **00:00–00:03** Split jam 06:00 (berangkat) dan 08:00 (tiba). Damar (VO, dry): “Kerja delapan jam. Di jalan empat jam.” Bunyi alarm berhenti saat cut.
-- **00:03–00:09** OTS pasangan kirim chat: “Makan bareng nanti?” Damar: “Hari ini bisa, harusnya.” HUD `2 JAM SEKALI JALAN`.
+- **00:00–00:03** Split jam 06:00 berangkat / 08:00 tiba, Lole jalan membawa tas. Lole (VO): “Kerja delapan jam. Di jalan empat jam.” SFX alarm → ambience.
+- **00:03–00:09** Insert chat Ijal: “Ngopi pulang kerja?” Lole berdiri di trotoar, balas “Bisa harusnya.”
 
 ### S2 — s2_rutinitas (00:09–00:23 | 420f)
-- **00:09–00:15** Wide jalan pagi, match cut sepatu/ponsel; jam 08:00. Damar (VO): “Kos yang dekat mahal. Yang jauh lebih masuk anggaran.”
-- **00:15–00:23** Desk di akhir hari. Rekan: “Udah pulang, Mar?” Damar: “Udah. Tinggal dua jam lagi.” Jam 16:00 (8 jam di kantor termasuk jeda), cut jalan sore 18:00. SFX lalu lintas rendah.
+- **00:09–00:15** Match cut sepatu, jam 08:00, kaki meja kantor. Lole (VO): “Kos jauh biar murah. Ongkosnya ya... lumayan.”
+- **00:15–00:23** 16:00, laptop tutup. Cut halte/toh trotoar, jam 18:00. Lole: “Jam kerja kelar, hari gua belum.” SFX lalu lintas rendah, gerak wajar.
 
-### S3 — s3_makan (00:23–00:38 | 450f)
-- **00:23–00:29** CU chat pasangan: “Aku makan dulu ya. Udah lapar.” Damar baca, mengetik “Maaf”, hapus, kirim “Iya, sebentar lagi.”
-- **00:29–00:38** Bedroom malam, close-up kunci/ekspresi; pasangan (offscreen): “Kamu capek banget ya?” Damar: “Iya. Rasanya di rumah cuma numpang tidur.” Beat napas, musik turun.
+### S3 — s3_batal (00:23–00:38 | 450f)
+- **00:23–00:29** CU chat Ijal: “Gua udah di warung. Lu di mana?” Lole mengetik: “Udah hampir kos. Sorry, capek banget.”
+- **00:29–00:38** Kamar, tas ditaruh, Lole menelepon. Ijal: “Aman, Le. Besok aja.” Lole: “Rasanya gua di kos cuma numpang tidur.” Musik turun.
 
 ### S4 — s4_hitung (00:38–00:54 | 480f)
-- **00:38–00:46** HUD kalkulasi fiktif di atas meja: `SEWA + ONGKOS + WAKTU`, 4 jam × 5 hari = 20 jam/minggu (ilustrasi 5 hari kerja). Pasangan: “Coba kita hitung ulang? Ongkosnya juga enggak sedikit.”
-- **00:46–00:54** Medium Damar: “Kita hemat biaya kos, tapi waktu hidup kita juga ikut kepotong. Belum tentu bisa pindah sih.” Pasangan: “Enggak harus hari ini. Kita cari opsi bareng.”
+- **00:38–00:46** Panel `SEWA + ONGKOS + WAKTU`; 4 jam × 5 hari = 20 jam/minggu, ilustrasi. Ijal: “Kos lu murah. Tapi ongkos sama waktu lu juga dihitung, Le.”
+- **00:46–00:54** Lole: “Belum bisa pindah sih.” Ijal: “Enggak harus. Cek rute lain dulu, sama kita ngopi deket jalur pulang lu aja.” Lole mengangguk.
 
-### S5 — s5_satu_makan (00:54–01:12 | 540f)
-- **00:54–01:02** Time card `MINGGU BERIKUTNYA`. Damar cek opsi rute/shift di ponsel, chat pasangan “Hari ini jadwalnya lebih awal. Makan bareng?”
-- **01:02–01:12** Match cut pintu kamar dibuka; pasangan offscreen: “Aku udah siapin makan.” Damar: “Kali ini kita makan bareng, ya.” Senyum, ponsel ditaruh. HUD `BELUM SEMUA SELESAI. TAPI MALAM INI DIA PULANG.` Tidak klaim solusi semua komuter.
+### S5 — s5_ngopi (00:54–01:12 | 540f)
+- **00:54–01:02** Kartu `MINGGU BERIKUTNYA`. Lole coba opsi rute, mengirim chat setelah turun, bukan di jalan saat berkendara: “Jal, gua udah sampe.”
+- **01:02–01:12** Wide warung/bench jalan. Ijal: “Tumben jam segini masih punya tenaga.” Lole: “Dua puluh menit doang ya. Besok kerja.” Ijal ketawa; dua gelas kopi. Teks akhir “Waktu lu juga berharga.”
 
 ## 4. Implementasi Remotion & TTS
 
@@ -58,14 +58,14 @@ Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final edito
 
 ## 5. Paket distribusi (draft, tidak menjadwalkan/publikasi)
 
-- **Cover:** 8 JAM KERJA / 4 JAM DI JALAN, dua jam di kiri dan kanan Damar.
-- **Caption IG/TikTok/FB:** Jam kerja selesai. Perjalanan pulang belum. Buat yang setiap hari berangkat sebelum matahari naik dan sampai rumah ketika sudah gelap, ini buat kalian.
-- **Judul YouTube Shorts:** Kerja 8 Jam, Tapi 4 Jam Lagi Habis di Jalan
+- **Cover:** KERJA 8 JAM / 4 JAM DI JALAN, Lole di trotoar dengan jam.
+- **Caption IG/TikTok/FB:** Jam kerja selesai. Perjalanan pulang belum. Buat yang udah capek duluan sebelum sampai rumah.
+- **Judul YouTube Shorts:** Kerja 8 Jam, Tapi 4 Jam Habis di Jalan
 - **Pin comment:** Lu habis berapa jam di jalan tiap hari?
-- **Eksperimen:** Uji drama tanpa antagonis, fokus komentar pengalaman dan share rate; tidak simpulkan durasi atau tone sebagai sebab jika sampel kecil. Catat skip 3s bila tersedia, AVD relatif durasi, shares per 1.000 views, saves dan komentar; bandingkan pada usia publikasi setara 24 jam/72 jam/7 hari, bukan hasil akhir episode lama. Tidak menjamin viral.
+- **Eksperimen:** Pantau hook/skip 3s bila tersedia, AVD relatif durasi, shares per 1.000 views, saves dan jenis komentar, bandingkan umur publikasi 24 jam/72 jam/7 hari hanya bila tersedia; tidak menjamin viral.
 
 ## 6. Riset dan batas klaim
 
 - [KAI: Commuter Line layani 178 juta perjalanan pada semester I 2026](https://www.kai.id/publikasi/siaran-pers/commuter-line-layani-178-juta-perjalanan-mengantar-tulang-punggung-keluarga-menjemput-rezeki): konteks penggunaan angkutan komuter; jumlah perjalanan bukan jumlah individu. Empat jam waktu tempuh adalah ilustrasi rekaan, bukan rata-rata Indonesia.
 
-Semua nama, percakapan, nilai ilustratif dan kejadian dalam naskah adalah rekaan. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.
+Nama, percakapan, nilai ilustratif dan kejadian adalah fiksi. Hubungan yang sudah terjadi dalam S1–S4 dipertahankan; kejadian/relasi baru masih kandidat cerita. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.

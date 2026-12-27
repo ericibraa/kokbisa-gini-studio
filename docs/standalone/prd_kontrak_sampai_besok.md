@@ -1,50 +1,50 @@
 # PRD Standalone — Kontrak Sampai Besok, Target Sampai Tahun Depan
 
 **Slug usulan:** `standalone-kontrak-sampai-besok` | **Status:** Naskah lengkap, kandidat produksi (belum dijadwalkan/dirender)  
-**Riset:** 27 Desember 2026 | **Skor editorial:** 44/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 9/9/9/9/8)  
-**Format:** Fiksi original `@kokbisa.gini`, cerita tuntas satu video, bukan episode canon S4 dan bukan adaptasi kiriman Curhat Anonim.  
+**Riset:** 27 Desember 2026 | **Skor konsep awal (editorial):** 44/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 9/9/9/9/8)  
+**Format:** Fiksi original `@kokbisa.gini`, episodik dalam dunia Ijal pasca-finale S4. Cerita tuntas satu video, bukan S5 atau adaptasi Curhat Anonim; kejadian baru menjadi canon saat dipilih dan benar-benar diproduksi.  
 **Output:** 1080×1920, 9:16, 30 fps, target 69 detik (2070 frame). Timing di bawah adalah target editorial, bukan timing TTS aktual.
 
 ## 1. Creative brief
 
-Satire pekerja kontrak menghadapi target jangka panjang tanpa kepastian kerja. Konflik bukan resign atau penalti, tapi ketidakselarasan target bisnis dan kepastian. Manajer tidak punya keputusan anggaran, tetapi bisa menjanjikan komunikasi yang jujur.
+Kandidat masa depan Raka, sesudah fase pencarian kerja pasca S4 dan setelah ia menerima pekerjaan kontrak jangka pendek di tempat lain. Beri cue waktu “BEBERAPA BULAN KEMUDIAN”, agar tidak menganggap S4 berakhir dengan ia sudah diterima. Bukan plot balas dendam atau pengulangan paklaring/ODP. Keputusan kerja baru hanya dikunci kalau ide diproduksi.
 
 **Hook frame 0:** `KONTRAK BESOK HABIS • TARGET 12 BULAN`  
-**Konflik:** Nadim menerima target tahunan tetapi tidak tahu apakah dirinya masih bekerja lusa.  
-**Twist:** Manajer pun belum mendapat keputusan anggaran, sesuatu yang bisa diakui tanpa janji palsu.  
-**Ending/payoff:** Manajer memberi status tertulis bahwa kontrak tidak diperpanjang dan mengatur serah terima; Nadim kecewa tetapi dapat merencanakan langkah berikutnya daripada terus menunggu.  
+**Konflik:** Raka punya target kerja panjang tetapi kepastian kontraknya justru belum ada.  
+**Twist:** Alih-alih menunggu koneksi keluarga atau memanipulasi keadaan, dia bertanya terus terang; manajer belum mendapat anggaran.  
+**Ending/payoff:** Raka dapat status tertulis tidak diperpanjang, kecewa tetapi menentukan langkah selanjutnya. Ia tidak kembali memohon bantuan Pak Hendra.  
 **DM-share trigger:** “Target saya sampai Desember. Kontrak saya sampai besok.”
 
-## 2. Cast dan aset (strict reuse)
+## 2. Cast dan aset
 
-- Nadim: `MasDimasCharacter3D`, `voice_n7za1a7s4hqu`; Pak Beni: `PakHendraCharacter3D`, `voice_r2coi3z0snvd`; Seno: `LoleCharacter3D`, `id-id-assistant-1`.
-- `MeetingRoomSet` (preset meeting_room, `showResignationLetter=false`, `boardHighlight="TARGET 12 BULAN"`), `OfficeDeskSet`. Panel kalender dan dokumen kontrak tanpa nama perusahaan.
+- Raka: `RakaCharacter3D`, `voice_e48gckywmef2`; Ijal: `IjalCharacter3D`, `voice_8mhh7inxn16e` (teman, bukan manajer). Manajer baru offscreen berupa chat teks; tidak menggunakan rig/wajah/suara Pak Hendra. Status dari HR baru tertulis; Bu Sinta tidak ikut.
+- `BedroomSet3D`, `OfficeDeskSet` insert meja, `MeetingRoomSet` (`preset=meeting_room`, `showResignationLetter=false`, `boardHighlight=TARGET 12 BULAN`) bila perlu wide ruangan kosong. Crop netral dan re-skin kantor baru nanti jika modular variant sudah ada. Outdoor penutup ideal P0-A/P0-B, fallback `OfficeExteriorStreetSet` bangku. Jangan tampilkan identitas kantor lama/PT Nusantara sebagai tempat Raka bekerja.
 
-Tidak ada set/rig baru. Nama pemeran baru adalah peran fiksi/aktor reuse, bukan perubahan riwayat karakter canon. Jangan memakai badge CERITA IJAL S4 atau SPESIAL WEEKEND. Jika perlu label, cukup kecil `CERITA FIKSI` setelah hook. Jangan tampilkan logo kantor/instansi atau merek yang bisa dikenali. Ijal tetap memakai desain resmi dan suara yang sama jika dipakai; tidak diposisikan sebagai penyelamat.
+Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
 
 ## 3. Naskah produksi lengkap
 
-Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final editorial. Baris tanpa dialog berarti aksi/hold. Timing gerak mengikuti audio aktual, bukan memotong kalimat untuk mengejar tabel.
+Rentang scene [awal, akhir); timing editorial, sinkronkan ke VO aktual. Dialog final editorial, teks panel tidak perlu dibacakan. Tidak ada narator pembuka. 
 
 ### S1 — s1_target (00:00–00:09 | 270f)
-- **00:00–00:03** Split deadline BESOK vs target 12 BULAN, CU Nadim. Nadim: “Kontrak saya habis besok, Pak.” Pak Beni (cut-in): “Target setahun ini kamu pegang.”
-- **00:03–00:09** OTS presentasi. Nadim: “Berarti kontraknya udah diperpanjang?” Pak Beni: “Ehm. Nanti dibahas.”
+- **00:00–00:03** Split kontrak BESOK vs grafik target 12 BULAN. Raka: “Target setahun. Kontrak gua habis besok.” Teks kecil `BEBERAPA BULAN KEMUDIAN` muncul setelah hook.
+- **00:03–00:09** Raka membaca chat `Tolong susun target tahun ini`, mengetik “Perpanjangannya gimana, Pak?” Jawaban `Nanti kita bahas`. Reaksi kecut.
 
 ### S2 — s2_gantung (00:09–00:23 | 420f)
-- **00:09–00:15** Desk, Nadim scroll chat kosong. Seno: “Udah ada kabar, Dim?” Nadim: “Belum. Padahal targetnya udah turun.”
-- **00:15–00:23** CU kalender. Nadim: “Mau bayar kos juga bingung bulan depan gimana.” Seno: “Target bisa dibikin setahun. Kepastian buat orangnya kok enggak bisa?”
+- **00:09–00:15** Desk, jam bergerak, tab perencanaan. Raka: “Mau nyusun rencana setahun, hidup gua sendiri bulan depan belum jelas.”
+- **00:15–00:23** Chat Ijal: “Udah nanya langsung, Rak?” Raka voice note: “Dulu gua tinggal nanya orang dalam, Jal. Sekarang ya harus ngomong sendiri.” Ijal: “Ya udah. Lu boleh minta kabar yang jelas.”
 
 ### S3 — s3_tanya (00:23–00:38 | 450f)
-- **00:23–00:30** Meeting 2-shot, Nadim menahan napas. Nadim: “Pak, saya perlu tahu. Besok terakhir kontrak saya. Kalau belum ada keputusan, apa yang harus saya siapkan?”
-- **00:30–00:38** CU Pak Beni, turunkan laptop. Pak Beni: “Jujur, anggaran tim belum disetujui. Saya enggak mau asal janji.” Hold ekspresi, tanpa sting komedi.
+- **00:23–00:30** CU Raka menulis voice note formal: “Pak, saya perlu tahu. Besok kontrak saya habis. Kalau belum ada keputusan, apa yang perlu saya siapkan?”
+- **00:30–00:38** Panel jawaban: `Anggaran tim belum disetujui. Jangan anggap target sebagai konfirmasi perpanjangan.` Raka menahan napas, baca 4 detik.
 
 ### S4 — s4_batas (00:38–00:54 | 480f)
-- **00:38–00:45** OTS, Nadim: “Saya ngerti, Pak. Tapi target saya sampai Desember. Kontrak saya sampai besok.” Beat.
-- **00:45–00:54** Pak Beni: “Saya koordinasi sama HR sekarang. Paling lambat besok jam dua, saya kasih status tertulis. Kalau belum lanjut, kita atur serah terima yang jelas.” HUD `UPDATE STATUS: BESOK 14.00` hold 4 detik.
+- **00:38–00:45** Raka membalas (VO): “Saya ngerti, Pak. Tapi target saya sampai Desember. Kontrak saya sampai besok.”
+- **00:45–00:54** Chat manajer: `Saya koordinasi HR. Besok 14.00 saya beri status tertulis.` Raka simpan jadwal, bukan menyusun rencana jangka panjang sebelum status jelas.
 
 ### S5 — s5_jelas (00:54–01:09 | 450f)
-- **00:54–01:02** Desk esok hari, notifikasi jam 14.00: `KONTRAK TIDAK DIPERPANJANG — HR AKAN KOORDINASI ADMINISTRASI`. Seno: “Gimana?” Nadim: “Enggak lanjut, ternyata.”
-- **01:02–01:09** CU Nadim tutup laptop, menatap Seno. Nadim: “Gua kecewa. Tapi sekarang gua bisa rencanain langkah berikutnya.” Teks akhir: “Kepastian juga bagian dari menghargai pekerja.”
+- **00:54–01:02** Esok hari, notif jam 14:00 `KONTRAK TIDAK DIPERPANJANG • HR KOORDINASI ADMINISTRASI`. Raka menutup laptop.
+- **01:02–01:09** Bangku di luar/warung. Ijal: “Gimana?” Raka: “Enggak lanjut. Kecewa sih, tapi gua udah tahu harus ngapain.” Ijal mengangguk. Cut; tidak ada teaser kontrak berikutnya.
 
 ## 4. Implementasi Remotion & TTS
 
@@ -58,11 +58,11 @@ Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final edito
 
 ## 5. Paket distribusi (draft, tidak menjadwalkan/publikasi)
 
-- **Cover:** KONTRAK BESOK HABIS / TARGET SETAHUN
-- **Caption IG/TikTok/FB:** Target perusahaan bisa direncanakan jauh-jauh hari. Kabar kontrak pekerjanya kapan? Cerita fiksi tentang ketidakpastian yang sering terasa sangat nyata.
-- **Judul YouTube Shorts:** Kontrak Habis Besok, Malah Dikasih Target Setahun
+- **Cover:** KONTRAK BESOK HABIS / TARGET SETAHUN.
+- **Caption IG/TikTok/FB:** Target perusahaan sudah disusun setahun. Kabar kontrak pekerjanya kapan?
+- **Judul YouTube Shorts:** Kontrak Habis Besok, Dikasih Target Setahun
 - **Pin comment:** Biasa dikasih kabar perpanjangan H-berapa?
-- **Eksperimen:** Perhatikan komentar soal kontrak dan komunikasi, jangan mengejar debat hukum yang tidak didukung cerita. Catat skip 3s bila tersedia, AVD relatif durasi, shares per 1.000 views, saves dan komentar; bandingkan pada usia publikasi setara 24 jam/72 jam/7 hari, bukan hasil akhir episode lama. Tidak menjamin viral.
+- **Eksperimen:** Pantau hook/skip 3s bila tersedia, AVD relatif durasi, shares per 1.000 views, saves dan jenis komentar, bandingkan umur publikasi 24 jam/72 jam/7 hari hanya bila tersedia; tidak menjamin viral.
 
 ## 6. Riset dan batas klaim
 
@@ -70,4 +70,4 @@ Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final edito
 - [JDIH Sukoharjo, 5 Oktober 2026: pekerja harian lepas dan bulanan](https://jdih.sukoharjokab.go.id/berita/bedanya-pekerja-harian-lepas-dan-pekerja-bulanan): konteks perbedaan jenis hubungan kerja/pembayaran; tidak menyamakan interval gaji dengan masa kontrak. Cerita tidak membuat klaim legal tentang PKWT.
 - Satu komentar yang Eric perlihatkan saat SW02 menyinggung kontrak harian/bulanan; ini sinyal kualitatif kecil, bukan tren terukur.
 
-Semua nama, percakapan, nilai ilustratif dan kejadian dalam naskah adalah rekaan. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.
+Nama, percakapan, nilai ilustratif dan kejadian adalah fiksi. Hubungan yang sudah terjadi dalam S1–S4 dipertahankan; kejadian/relasi baru masih kandidat cerita. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.

@@ -1,50 +1,50 @@
 # PRD Standalone — Gajian, Langsung Habis
 
 **Slug usulan:** `standalone-gajian-langsung-habis` | **Status:** Naskah lengkap, kandidat produksi (belum dijadwalkan/dirender)  
-**Riset:** 27 Desember 2026 | **Skor editorial:** 43/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 10/8/10/9/6)  
-**Format:** Fiksi original `@kokbisa.gini`, cerita tuntas satu video, bukan episode canon S4 dan bukan adaptasi kiriman Curhat Anonim.  
+**Riset:** 27 Desember 2026 | **Skor konsep awal (editorial):** 43/50 (relatability/originality/emotional impact/discussion potential/production feasibility: 10/8/10/9/6)  
+**Format:** Fiksi original `@kokbisa.gini`, episodik dalam dunia Ijal pasca-finale S4. Cerita tuntas satu video, bukan S5 atau adaptasi Curhat Anonim; kejadian baru menjadi canon saat dipilih dan benar-benar diproduksi.  
 **Output:** 1080×1920, 9:16, 30 fps, target 78 detik (2340 frame). Timing di bawah adalah target editorial, bukan timing TTS aktual.
 
 ## 1. Creative brief
 
-Drama kecil generasi sandwich. Berangkat dari angka, payoff datang dari percakapan keluarga, bukan nasihat 'hemat saja'. Tokoh memiliki kebutuhan sendiri; orang tua bukan antagonis. Jangan menyiratkan semua keluarga mampu mengurangi biaya atau wajib menyisihkan angka tertentu.
+Sisi pribadi Mas Dimas, yang biasanya terlihat stabil dan suportif. Kandidat memperkenalkan fakta baru ia membantu kebutuhan keluarga; belum dikunci sampai episode dipilih. Tidak menyebut gaji pasti karena belum ada canon dan tak perlu. Uang, relasi keluarga dan rasa sungkan; bukan kantor toxic.
 
-**Hook frame 0:** `GAJI MASUK • SISA 150 RIBU`  
-**Konflik:** Mira membagi gaji untuk rumah, kos, transport dan tagihan, lalu menunda kebutuhan pribadinya.  
-**Twist:** Ibunya tidak tahu Mira menahan kebutuhan sendiri; setelah melihat bebannya, keluarga membicarakan pembagian yang lebih realistis.  
-**Ending/payoff:** Mira menyisakan dana untuk kebutuhan sendiri dan keluarga sepakat mengevaluasi ulang pembagian, meski masalah ekonomi belum berakhir.  
-**DM-share trigger:** “Gua seneng bisa bantu rumah. Cuma kadang gua lupa, gua juga perlu dibantu.”
+**Hook frame 0:** `GAJIAN • SISA 150 RIBU`  
+**Konflik:** Mas Dimas menyisakan Rp150 ribu setelah pos tanggungan dan menunda kebutuhan pribadi.  
+**Twist:** Keluarga sebelumnya mengira ia mampu; Dimas berani bicara terbuka dan ibu bersedia menyusun pembagian biaya bersama.  
+**Ending/payoff:** Tidak semua masalah selesai, tapi Dimas memasukkan satu pos kebutuhan sendiri dan merasa didengar.  
+**DM-share trigger:** “Gua juga perlu punya ruang buat diri sendiri.”
 
-## 2. Cast dan aset (strict reuse)
+## 2. Cast dan aset
 
-- Mira: `BuSintaCharacter3D`, `voice_hrda1aespbf7`; styling dan framing beda dari canon. Rekan (Dewi, offscreen): `id-id-assistant-1` dengan gaya lembut, tanpa penamaan Lole. Ibu (telepon offscreen): `id-id-podcaster-1`, style warm motherly; cek hasil TTS sebelum produksi, jangan kloning suara pribadi.
-- `OfficeDeskSet`, `BedroomSet3D` (`cozy_morning`/preset malam yang benar divalidasi saat implementasi). Panel transaksi fiktif dan tabel angka; tidak tampilkan nama bank atau data pribadi. Tidak ada rig keluarga baru.
+- Mas Dimas: `MasDimasCharacter3D`, `voice_n7za1a7s4hqu`, tetap ramah tapi sisi rapuh. Ijal: `IjalCharacter3D`, `voice_8mhh7inxn16e`, tetap sopan ke senior. Ibu Mas Dimas baru sebatas chat offscreen (tanpa menentukan nama, penampilan atau voice); jangan pakai rig Bu Sinta.
+- `OfficeDeskSet` PT Nusantara untuk satu beat saja, `BedroomSet3D` untuk suasana pribadi. **Aset ideal:** Rumah/kos modular P1 (ruang tengah, meja makan) dan Warung P0-B untuk Ijal ngobrol; fallback kamar + bangku existing. Aset baru belum tersedia.
 
-Tidak ada set/rig baru. Nama pemeran baru adalah peran fiksi/aktor reuse, bukan perubahan riwayat karakter canon. Jangan memakai badge CERITA IJAL S4 atau SPESIAL WEEKEND. Jika perlu label, cukup kecil `CERITA FIKSI` setelah hook. Jangan tampilkan logo kantor/instansi atau merek yang bisa dikenali. Ijal tetap memakai desain resmi dan suara yang sama jika dipakai; tidak diposisikan sebagai penyelamat.
+Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
 
 ## 3. Naskah produksi lengkap
 
-Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final editorial. Baris tanpa dialog berarti aksi/hold. Timing gerak mengikuti audio aktual, bukan memotong kalimat untuk mengejar tabel.
+Rentang scene [awal, akhir); timing editorial, sinkronkan ke VO aktual. Dialog final editorial, teks panel tidak perlu dibacakan. Tidak ada narator pembuka. 
 
 ### S1 — s1_gajian (00:00–00:10 | 300f)
-- **00:00–00:03** HUD `GAJI Rp5.000.000 → SISA Rp150.000`, bunyi notif. Mira: “Gajian. Sisa seratus lima puluh ribu.” CU senyum hilang pelan.
-- **00:03–00:10** Rincian rekaan: rumah Rp2.000.000, kos Rp1.500.000, transport/makan Rp1.100.000, tagihan Rp250.000, sisa Rp150.000. Tahan minimal 4 detik; tidak ada montase terlalu cepat.
+- **00:00–00:03** Notif “GAJI MASUK” lalu HUD `SISA Rp150.000`. Dimas (VO pelan): “Gajian. Sisa seratus lima puluh ribu.” CU napas.
+- **00:03–00:10** Pos anggaran: kebutuhan rumah, kos, transport/makan, tagihan, kebutuhan keluarga. Tidak tampilkan gaji atau detail medis/nomor rekening. Dimas tutup keranjang belanja sepatu.
 
 ### S2 — s2_diri (00:10–00:24 | 420f)
-- **00:10–00:17** Desk, Dewi (offscreen): “Mir, jadi beli sepatu kerja?” Mira (menutup tab): “Nanti aja. Yang lama masih bisa.”
-- **00:17–00:24** CU layar satu gambar ikon sepatu aus, tangan kembali ke keyboard. Dewi: “Lu selalu bilang nanti, deh.” Mira (ketawa kecil): “Nunggu gajian berikutnya.” Beat.
+- **00:10–00:17** Desk/cut outdoor. Ijal: “Mas, kemarin mau beli sepatu, jadi?” Dimas: “Belum, Jal. Nanti aja.”
+- **00:17–00:24** Ijal: “Mas juga bilang nanti bulan lalu.” Dimas ketawa kecil: “Iya. Kayaknya kata favorit saya sekarang nanti.” Cut sepatu lama.
 
-### S3 — s3_telepon (00:24–00:40 | 480f)
-- **00:24–00:32** Malam, chat keluarga “Uang sudah masuk, Nak. Makasih.” Mira: “Iya, Bu. Buat belanja dulu ya.” Ibu (telepon): “Kamu sendiri cukup?”
-- **00:32–00:40** CU Mira, jawaban tertahan. Mira: “Cukup kok... sebenernya, bulan ini agak mepet, Bu.” Musik tipis berhenti saat ia jujur.
+### S3 — s3_jujur (00:24–00:40 | 480f)
+- **00:24–00:32** Malam di ruang tengah/kamar. Pesan ibu “Uangnya sudah masuk, Nak. Makasih. Kamu cukup?” Dimas ketik “Cukup kok”, hapus.
+- **00:32–00:40** Dimas (voice note lembut): “Sebenernya bulan ini agak mepet, Bu. Ada kebutuhan yang belum bisa saya beli.” Hening singkat, kilap HP.
 
-### S4 — s4_berdua (00:40–00:58 | 540f)
-- **00:40–00:48** Ibu: “Kok baru bilang? Ibu kira kamu masih bisa nyisihin.” Mira: “Gua seneng bisa bantu rumah.” (VO batin, beda framing) “Cuma kadang gua lupa, gua juga perlu dibantu.”
-- **00:48–00:58** Mira (kembali telepon, sopan): “Kita coba hitung bareng ya, Bu? Saya juga ada kebutuhan.” Ibu: “Iya, Nak. Kita obrolin sama adik. Jangan kamu pikul sendiri.”
+### S4 — s4_bicara (00:40–00:58 | 540f)
+- **00:40–00:48** Balasan ibu “Kok baru bilang? Ibu kira masih bisa nyisihin.” Dimas (VO): “Saya seneng bisa bantu rumah. Cuma kadang lupa kalau saya juga perlu punya ruang buat diri sendiri.”
+- **00:48–00:58** Dimas: “Kita hitung bareng ya, Bu?” Chat ibu “Iya, Nak. Kita obrolin sama yang lain. Jangan dipikul sendiri.” Tahan 4 detik. Tidak menjanjikan uang tambahan.
 
 ### S5 — s5_anggaran (00:58–01:18 | 600f)
-- **00:58–01:08** Kalender `BULAN BERIKUTNYA`, HUD “Anggaran rumah — dibicarakan bersama / kebutuhan Mira — dicatat juga”. Tidak mengarang angka hasil penghematan. Dewi: “Jadi beli sepatu?”
-- **01:08–01:18** Mira melihat daftar: “Belum beli. Tapi udah gua masukin anggaran. Gua juga berhak punya kebutuhan, kan?” Dewi: “Ya iyalah.” Mira tersenyum lega. Hold layar rendah, teks akhir: “Bantu keluarga bukan berarti melupakan diri.”
+- **00:58–01:08** `BULAN BERIKUTNYA`. HUD anggaran “Kebutuhan pribadi — masuk daftar”. Ijal: “Mas, ngopi?” Dimas: “Boleh, tapi yang sesuai budget.” Senyum.
+- **01:08–01:18** Ijal: “Siap, Mas. Gua juga lagi hemat.” Dua gelas kopi, mereka ketawa. Dimas menatap sepatu lama tanpa malu. Teks akhir “Bantu keluarga, jangan lupa diri sendiri.”
 
 ## 4. Implementasi Remotion & TTS
 
@@ -58,14 +58,14 @@ Rentang scene bersifat [awal, akhir); semua dialog di sini adalah VO final edito
 
 ## 5. Paket distribusi (draft, tidak menjadwalkan/publikasi)
 
-- **Cover:** GAJIAN 5 JT / SISA 150 RB
-- **Caption IG/TikTok/FB:** Saat gaji bukan hanya buat diri sendiri, kata 'nanti' sering jadi kebiasaan. Buat yang lagi berusaha menopang keluarga sambil bertahan, semoga kalian juga punya ruang untuk diri sendiri. Fiksi.
-- **Judul YouTube Shorts:** Gajian Rp5 Juta, Kok Sisa Rp150 Ribu?
-- **Pin comment:** Apa hal buat diri sendiri yang paling sering lu tunda?
-- **Eksperimen:** Uji emotional payoff tanpa hukuman atau villain; baca komentar secara anonim dan hormati privasi. Catat skip 3s bila tersedia, AVD relatif durasi, shares per 1.000 views, saves dan komentar; bandingkan pada usia publikasi setara 24 jam/72 jam/7 hari, bukan hasil akhir episode lama. Tidak menjamin viral.
+- **Cover:** GAJIAN / SISA 150 RB, Mas Dimas dan HP.
+- **Caption IG/TikTok/FB:** Kadang orang yang paling terlihat mampu justru sering bilang 'nanti' untuk kebutuhannya sendiri.
+- **Judul YouTube Shorts:** Gajian, Kok Sisa Rp150 Ribu?
+- **Pin comment:** Hal buat diri sendiri apa yang paling sering lu tunda?
+- **Eksperimen:** Pantau hook/skip 3s bila tersedia, AVD relatif durasi, shares per 1.000 views, saves dan jenis komentar, bandingkan umur publikasi 24 jam/72 jam/7 hari hanya bila tersedia; tidak menjamin viral.
 
 ## 6. Riset dan batas klaim
 
 - [Media Keuangan Kemenkeu: Generasi sandwich, 15 November 2026](https://mediakeuangan.kemenkeu.go.id/article/show/generasi-sandwich-7-cara-mengelola-keuangan-agar-masa-depan-tetap-terjaga): inspirasi fenomena beban lintas generasi. Angka rekaan, bukan kisaran gaji umum, saran finansial personal atau formula universal.
 
-Semua nama, percakapan, nilai ilustratif dan kejadian dalam naskah adalah rekaan. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.
+Nama, percakapan, nilai ilustratif dan kejadian adalah fiksi. Hubungan yang sudah terjadi dalam S1–S4 dipertahankan; kejadian/relasi baru masih kandidat cerita. Sumber hanya inspirasi fenomena, bukan bukti bahwa cerita terjadi. Skor adalah penilaian editorial, bukan data prediksi performa.
