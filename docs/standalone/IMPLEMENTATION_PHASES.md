@@ -26,6 +26,7 @@
 | Phase | Fokus | Model saran | Deliverable / batas |
 |---|---|---|---|
 | 0 | Audit & baseline | Astra Medium/High | Findings dan baseline render saja, tanpa refactor |
+| 0.5 | Technical cleanup | Sol Medium / Astra Medium | Studio lint/typecheck, publisher boundary, satu mouthPreset lokal; tanpa visual refactor |
 | 1 | Kamera + blocking frame-driven | Astra High | Toolkit opt-in, test composition silent |
 | 2 | Modular 3D set foundation | Astra High | Kontrak dan satu street corner, bukan kota penuh |
 | 3 | Walkable street pilot (P0-A) | Astra High / Sol Medium | Dua preset, 6–8 detik, gerak & kamera terverifikasi |
@@ -34,7 +35,7 @@
 | 6 | Transit & cast expansion (P2) | Astra/Sol sesuai kompleksitas | Satu lokasi atau satu tokoh per subphase |
 | 7 | Production template & first standalone | Sol Medium + Astra review | Satu episode pilot dari bank PRD; release tetap persetujuan Eric |
 
-Phase 0–3 adalah fondasi inti. **Jangan mulai 4 sebelum hasil gerak/kamera/material/renderer di 3 disetujui.** Tidak perlu menunggu phase 5–6 untuk membuat episode yang hanya membutuhkan lokasi existing/P0.
+Phase 0–3 (termasuk cleanup 0.5) adalah fondasi inti. **Jangan mulai 4 sebelum hasil gerak/kamera/material/renderer di 3 disetujui.** Tidak perlu menunggu phase 5–6 untuk membuat episode yang hanya membutuhkan lokasi existing/P0.
 
 ## Phase 0 — Audit & baseline repo (read-only source)
 
@@ -48,18 +49,42 @@ Phase 0–3 adalah fondasi inti. **Jangan mulai 4 sebelum hasil gerak/kamera/mat
 **Prompt Codex IDE (copy):**
 > Baca docs/standalone/IMPLEMENTATION_PHASES.md hanya Phase 0 dan WORLD_AND_ASSET_ROADMAP.md. Audit repo aktual, git status, source Three.js/camera dan komposisi exterior yang sudah ada. Jalankan lint dan baseline render 180–240 frame atau rentang valid terpendek pada setting tetap. Catat fakta dan sumber file/line, hasil terukur, risiko untuk S4, 3 perbaikan prioritas. Jangan refactor kode, ubah dependency/renderer, generate TTS, atau render full episode. Tulis IMPLEMENTATION_STATUS.md singkat dan berhenti. Kalau working tree/renderer menghalangi, laporkan, jangan reset.
 
+## Phase 0.5 — Technical cleanup (baseline hygiene)
+
+**Status:** disetujui Eric 27 Des 2026 setelah audit Phase 0 di [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md). Rencana saja; jalankan di IDE. Gunakan **GPT-6.2 Sol Medium** untuk cleanup terarah, atau Astra Medium jika memerlukan tafsir konfigurasi/diagnostik yang lebih sulit. Jangan gunakan High hanya untuk menghapus import.
+
+**Baseline aktual dari audit Eric** (bukan hasil lint yang dijalankan ulang oleh Queenly): 12 ESLint unused imports di Root, 24 diagnostik TSC terpisah (11 unused, 12 TS5097 publisher, 1 TS2322 WeekendHighlightBanner). Render lama berhasil 180 frame dalam 126,73 detik termasuk bundle/start/encode. S4 belum terdaftar ketika audit. Commit 2987d50 mencakup status dan SW02 yang telah ada di working tree sebelumnya; jangan undo atau anggap sebagai perubahan foundation. Verifikasi ulang working tree, HEAD dan diagnostik aktual sebelum menyentuh file. Kerjakan di branch kecil, misalnya `fix/studio-baseline-phase-0-5`, dengan local changes Eric dijaga.
+
+### Lingkup yang boleh diubah setelah audit ulang
+
+1. **Unused imports** di `src/Root.tsx` (audit aktual, jangan bergantung nomor baris lama): hapus hanya import yang benar-benar tidak digunakan. Jangan menghapus komposisi, data, efek samping, episode registration atau file episode. Bandingkan daftar/ID komposisi sebelum dan sesudah (`npx --no-install remotion compositions`).
+2. **Studio dan Publisher typecheck boundary:** root `tsconfig.json` saat audit hanya mengecualikan `remotion.config.ts`, sehingga TSC studio mengambil file publisher yang memiliki konfigurasi sendiri. `publisher/tsconfig.json` sudah mempunyai `allowImportingTsExtensions: true` dan `include: ["src"]`; `publisher/package.json` mempunyai `typecheck` yang memeriksa client dan server. Persempit scope root untuk studio (mis. tambahkan `publisher` ke `exclude` sambil mempertahankan pengecualian lama, atau `include` studio yang terverifikasi). Uji `tsc --listFilesOnly` atau ekuivalen sebelum/sesudah, pastikan seluruh source studio tetap diperiksa. Jalankan `npm --prefix publisher run typecheck` secara terpisah jika dependensinya tersedia; jika belum, catat blocker. **Jangan menyembunyikan error publisher** dengan exclude tanpa typecheck mandiri, jangan ubah runtime publisher, endpoint, auth, atau mengaktifkan opsi TypeScript global untuk menutupi masalah.
+3. **MouthPreset invalid:** `src/shared/three/WeekendHighlightBanner.tsx` memakai `mouthPreset="smirk"` sedangkan `MouthPreset` di ClayCharacterPrimitives hanya neutral/smile/open_talk/shock_o. Telusuri runtime fallback saat ini; smirk yang tidak terdaftar mengikuti neutral branch saat mulut tertutup dan open branch ketika mouthOpen melewati threshold, maka evaluasi `neutral` sebagai kandidat pengganti lokal yang mempertahankan perilaku lama. Jangan menambah preset global atau pakai `as any` / ts-ignore. Ambil still sebelum/sesudah dari komposisi aktual (saat audit ID `Brand-Weekend-Highlight-Banner`) untuk memastikan wajah tidak berubah. Jika hasil terlihat berbeda, berhenti dan jelaskan pilihannya.
+4. **Jangan sentuh temuan kreatif S3:** cut empat frame sebelum giliran Ijal (frame 146) memang dirancang begitu, label mengikuti dialog; ini tidak otomatis bug. Crop telinga frame 145 berguna sebagai checklist margin Phase 1, bukan alasan mengubah episode lama. Tidak ada perubahan camera rig, render config, dependency, geometri, shader, PRD S4, audio, SW02, atau asset lama lain pada Phase 0.5.
+
+### Gate / testing
+
+- Rekam lint dan TSC **terpisah** sebelum/sesudah. Contoh `npx --no-install eslint src` dan `node_modules/.bin/tsc --noEmit --pretty false`, lalu `npm run lint`. Catat diagnostic file + code + pesan, bukan hanya jumlah atau line number (import berubah menggeser baris). Target nol error studio setelah cleanup; publisher punya hasil terpisah. Jika ada blocker yang butuh perubahan besar, laporkan dan berhenti, jangan longgar aturan atau menyamarkan error.
+- Verifikasi `npx --no-install remotion compositions` tidak menghilangkan registrasi yang ada; S4 bila sudah didaftarkan tidak boleh berubah. Render still/banner terbatas sebelum/sesudah untuk kasus mouthPreset, periksa sampel scene lama bila relevan. Jangan merender episode penuh, TTS, upgrade, atau benchmark panjang hanya untuk perubahan import/config.
+- Baseline 180 frame lama (`S3Ep05-Scene03-SoreBersamaLole`, frame 0–179, 1080×1920 30fps concurrency=2 swangle) adalah regression control dengan setting sama jika ada kebutuhan re-render; bukan pembanding langsung dengan preview jalan yang kompleksitasnya berbeda. Preview Phase 1 memiliki baseline sendiri.
+- Target satu commit kecil setelah review: hanya import unused, boundary typecheck, satu mouthPreset lokal, update status. Jika publisher typecheck gagal, laporkan output terpilih dan ruang lingkup, jangan perbaiki publisher sekaligus.
+- Tambahkan section Phase 0.5 ke `IMPLEMENTATION_STATUS.md` tanpa menimpa catatan Phase 0: HEAD, perubahan, diagnostik baseline dibanding akhir, bukti check/still, status siap lanjut Phase 1 atau blocker. Bila tidak bisa bersih tanpa mengubah perilaku lama, minta keputusan Eric; Phase 1 dapat memakai **zero new normalized diagnostics** dengan residual dicatat, bukan menganggap seluruh project hijau.
+
+**Prompt Codex IDE (copy):**
+> Baca docs/standalone/IMPLEMENTATION_PHASES.md hanya Phase 0.5, lalu IMPLEMENTATION_STATUS.md sebagai baseline. Jalankan cleanup teknis terkecil sebelum V2: pastikan git status/branch aman dan catat lint serta tsc terpisah sebelum perubahan, hapus hanya import Root yang terbukti unused, pisahkan scope TypeScript studio dan publisher (publisher tetap diperiksa dengan typecheck miliknya), dan perbaiki satu mouthPreset invalid di WeekendHighlightBanner secara lokal dengan mempertahankan perilaku fallback existing. Jangan gunakan any, ts-ignore, mematikan strict/lint rule, mengubah dependency, global rig/camera, renderer atau source episode S4/SW02. Jangan reset/stash perubahan user. Bandingkan diagnostics, jalankan npm run lint dan publisher typecheck terpisah, bandingkan daftar compositions, render still banner sebelum/sesudah jika tersedia. Target studio nol error; bila blocker butuh refactor besar, berhenti dan lapor, jangan menyembunyikan error. Catat Phase 0.5 di IMPLEMENTATION_STATUS.md, tunjukkan diff dan hasil. Jangan lanjut Phase 1, jangan generate TTS atau render episode penuh, jangan publish. Satu commit kecil untuk review owner.
+
 ## Phase 1 — Kamera & motion foundation
 
-**Scope:** shot grammar, blocking reusable; gunakan set lama sebagai test bed. Sebelum coding baca temuan phase 0. Pilih satu masalah (jika ada) yang terbukti dan perbaiki secara opt-in. Jangan modernisasi semua adegan.
+**Scope:** shot grammar, blocking reusable; gunakan set lama sebagai test bed. Sebelum coding baca temuan Phase 0 dan hasil cleanup 0.5. Ambil baseline lint/TSC baru yang hijau; jika masih ada blocker lama yang disepakati Eric, wajib zero new normalized diagnostics (file/code/message), tidak menyamarkan error. Pilih satu masalah (jika ada) yang terbukti dan perbaiki secara opt-in. Jangan modernisasi semua adegan.
 
 - Definisikan kontrak shot data (nama usulan): target aktor/benda atau koordinat, from/to, range frame lokal, fov, easing, optional drift, cut; safe default yang kompatibel dengan `CameraRig` / `CinematicCameraRig`. Uji input degenerat: frame sebelum/sesudah cut, target kosong, FOV valid. Perubahan kamera tidak boleh menyembunyikan aksi utama.
 - Shot grammar: establishing wide portrait → medium/two-shot → OTS → CU reaksi/insert; tracking saat aktor bergerak, jangan setiap 2 detik zoom acak. Visual continuity: screen direction, prop continuity, eye-line dan aturan posisi kamera. Gunakan local frame dan pure deterministic interpolation. Jangan mengikat motion ke wall-clock atau randomness yang tidak di-seed.
 - Reuse pose/velocity existing Ijal dan Lole dari Q&A referensi; target 6–8 detik silent: Ijal mendekat, Lole menyapa, mereka berhenti/balik/atau duduk. Jangan memperbaiki semua rig lawas; add helper opt-in hanya bila reuse membantu.
 - Tempatkan komponen baru di namespace folder foundation yang konsisten dengan struktur repo (usulan `src/shared/three/universe/`), register test composition terisolasi di Root; tidak mengganti registrasi S4.
-- **Gate:** lint/TypeScript, komposisi terdaftar, preview awal-tengah-akhir, kaki kontak tanah dan tidak sliding berlebihan, scale crop & safe-zone, eye-line, tidak ada clipping. Frame test render headless, perbandingan baseline, tidak ada perubahan file episode lama.
+- **Gate:** lint/TypeScript, komposisi terdaftar, preview awal-tengah-akhir, kaki kontak tanah dan tidak sliding berlebihan, scale crop & safe-zone, eye-line, tidak ada clipping. Frame test render headless, baseline preview gerak tersendiri, tidak ada perubahan file episode lama. Untuk klaim regresi performa, gunakan scene lama dengan frame range dan setting identik; jangan membandingkan walking preview langsung dengan seated baseline.
 
 **Prompt:**
-> Baca Phase 1 dan IMPLEMENTATION_STATUS.md. Implementasi satu toolkit shot/blocking opt-in dengan reuse CameraRig/CinematicCameraRig, dan satu komposisi silent 6–8 detik di set existing berdasarkan data frame. Gunakan 4 jenis shot yang koheren, walk/stop/sit bila prop mendukung. Jaga API dan default render old episode. Lint, render range pendek, inspeksi frame/clip, catat metrics dan status. Jangan pindah ke Phase 2 atau membangun lokasi baru.
+> Baca Phase 1 dan IMPLEMENTATION_STATUS.md termasuk hasil Phase 0.5. Pastikan diagnostics studio bersih atau nol temuan baru terhadap baseline yang disepakati. Implementasi satu toolkit shot/blocking opt-in dengan reuse CameraRig/CinematicCameraRig, dan satu komposisi silent 6–8 detik di set existing berdasarkan data frame. Gunakan 4 jenis shot yang koheren, walk/stop/sit bila prop mendukung. Jaga API dan default render old episode. Lint, render range pendek, inspeksi frame/clip, catat metrics dan status. Jangan pindah ke Phase 2 atau membangun lokasi baru.
 
 ## Phase 2 — Modular environment foundation (satu corner)
 
