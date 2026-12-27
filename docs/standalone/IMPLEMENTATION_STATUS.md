@@ -109,3 +109,39 @@ npx --no-install remotion render Universe-Street-Preview out/street-repeat --fra
 
 - PNG 0, 40 dan 80 identik byte demi byte pada render ulang. Fasad rumah diuji pada tiga frame yang sama dengan skala 0,5 (540×960), senja, sparse, seed 29. Inspeksi memperlihatkan wajah dan jambul utuh, kaca kontras dengan rambut, bangku dan gelas terbaca, tanpa tabrakan yang terlihat. Pada close-up rumah, setang motor tampak dekat siluet Ijal di latar.
 - Tinggi pintu 2,22 dan permukaan bangku 0,478 unit. Perhitungan sol S3 memberi selisih tanah Ijal ≈0 dan Lole 0,00024 unit. Jarak pusat aktor 1,107 unit. Garis jalan kaki z=1,02 menyisakan sekitar 0,47 unit atau lebih ke batas geometris sederhana bangku, pot pohon, skuter dan tepi trotoar. Ini pemeriksaan statis. Pergerakan, tabrakan sepanjang langkah dan framing dinamis menunggu review Phase 2.
+
+## Phase 3 — Walkable Street Pilot
+
+**27 Desember 2026 · `feat/ijal-universe-foundation` · Basis bersih `1cd81b1` (Phase 2 disetujui)**
+
+[Halte pagi](../../out/phase3-g7H0n8pE/halte-pagi.mp4) · [Ruko sore](../../out/phase3-g7H0n8pE/ruko-sore.mp4) · [Contact sheet kedua preset](../../out/phase3-g7H0n8pE/contact-sheet.jpg). Artefak lokal di `out/`.
+
+### Kontrak dan staging
+
+- [Root.tsx](../../src/Root.tsx) mendaftarkan satu komposisi `Universe-Street-Pilot`. [StreetPilot.tsx](../../src/shared/three/universe/StreetPilot.tsx) menerima `preset` bernilai `halte-pagi` (default) atau `ruko-sore`. Halte memakai fasad rumah, bangku lama dan papan bus baru. Ruko memakai fasad toko, cahaya senja dan skuter yang diparkir di belakang jalur. Keduanya memakai tapak, anchor aktor, rig S3 dan kamera yang sama.
+- [pilotMotion.ts](../../src/shared/three/universe/pilotMotion.ts) mengikuti trotoar dari `walk[0]` lalu membelok lewat dua busur bersambung ke `standing.position`. Ijal mengalihkan pandangan ke Lole, mengerem, berhenti di frame 108 lalu tersenyum, mengangguk dan melambaikan tangan. Lole membalas dengan mengangkat kopi. [blocking.ts](../../src/shared/three/universe/blocking.ts) menerima opsi `minimumSteps` agar pilot dapat memakai 12 langkah pendek.
+- Wide 0–39 memperlihatkan kedua tokoh sejak awal. Tracking 40–81 mengikuti langkah. Two-shot 82–119 menangkap pertemuan. Close-up 120–158 menampilkan sapaan Ijal. OTS 159–209 menahan reaksi Lole. Sampel headless diperiksa sebelum render MP4 pada frame awal, kedua sisi empat cut, pengereman, sapaan dan akhir.
+
+### Pemeriksaan
+
+- `npm run lint` (ESLint dan TypeScript) lulus sebelum dan sesudah. Daftar Remotion 155 → 156 entri. Seluruh ID, urutan relatif, fps, dimensi dan durasi lama cocok. Keluaran `walkToStop` Phase 1 sama dengan versi `1cd81b1` pada 210 frame.
+- Uji 210 frame menghasilkan data kamera dan pose identik antar-preset dan saat dicari ulang dalam urutan berbeda. Posisi akhir bertahan dari frame 108. Jarak terkecil pusat aktor 1,107 unit. Model sol S3 menunjukkan selisih vertikal kaki penopang ≤0,00008 unit terhadap tanah. Perpindahan maksimum pusat sol antar-frame pada kaki penopang yang sama turun dari 0,0340 (uji 10 langkah) ke 0,0074 unit (12 langkah).
+- **Batas uji** · Kontak kaki memakai model geometri sol, sedangkan jarak prop memakai batas sederhana dan inspeksi visual. Sedikit geser saat berbelok masih mungkin. Framing diperiksa pada gambar 9:16 tanpa overlay platform atau subtitle aktual.
+
+### Baseline pilot
+
+ThinkPad E14 Gen 6, Ryzen 5 7535U, swangle, JPEG, concurrency 2. Dua render berurutan dengan setting identik, satu pengukuran per preset. GNU time mencakup bundling, startup dan encoding. Max RSS merupakan puncak per proses.
+
+| Preset | Total | Detik/frame | Max RSS |
+|---|---:|---:|---:|
+| `halte-pagi` | 139,57 dtk | 0,665 | 811,1 MiB |
+| `ruko-sore` | 141,86 dtk | 0,676 | 822,9 MiB |
+
+```sh
+npx --no-install remotion render Universe-Street-Pilot out/halte-repeat.mp4 --frames=0-209 --concurrency=2 --muted --is-production=false --props='{"preset":"halte-pagi"}'
+npx --no-install remotion render Universe-Street-Pilot out/ruko-repeat.mp4 --frames=0-209 --concurrency=2 --muted --is-production=false --props='{"preset":"ruko-sore"}'
+```
+
+FFprobe dan dekode penuh mengonfirmasi dua MP4 H.264 yuv420p, 1080×1920, 30 fps, 210 frame per video, 7 detik, tanpa audio. [Pemeriksaan cut dan frame akhir](../../out/phase3-g7H0n8pE/cuts.jpg) menunjukkan arah layar konsisten dan wajah pemeran utama terbaca. Papan HALTE terbaca di two-shot dan OTS. Setang skuter melintas di latar tracking dan berada di luar close-up. OTS sengaja memotong sebagian kepala Ijal di foreground.
+
+**Handoff.** Kedua pilot siap direview Eric untuk tempo langkah, sapaan dan keterbacaan lokasi sebelum keputusan Phase 4.

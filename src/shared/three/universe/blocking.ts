@@ -11,6 +11,7 @@ type Walk = {
   readonly to: [number, number];
   readonly start: number;
   readonly stop: number;
+  readonly minimumSteps?: number;
 };
 
 // The S3 sneaker sole is a scaled capsule, offset forward of the hip.
@@ -35,7 +36,7 @@ export function walkToStop(frame: number, walk: Walk) {
   // Constant approach speed, then brake over the final fifth of the walk.
   const brake = Math.max(0, (t - 0.8) / 0.2);
   const travel = t === 1 ? 1 : (t - 0.1 * brake * brake) / 0.9;
-  const steps = Math.max(1, Math.ceil(length / 0.325));
+  const steps = Math.max(1, Math.ceil(length / 0.325), Math.ceil(walk.minimumSteps ?? 1));
   const cycle = Math.PI * travel * steps;
   // A triangular stroke keeps the supporting ankle moving backwards at ground speed.
   const stroke = travel === 1 ? 0 : Math.asin(Math.sin(cycle)) / Math.PI;

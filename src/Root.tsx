@@ -241,6 +241,7 @@ import { BrandCastCardS3, BrandCastLineupS3 } from "./shared/three/BrandCastShee
 import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
 import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
 import { StreetPreview } from "./shared/three/universe/StreetPreview";
+import { StreetPilot } from "./shared/three/universe/StreetPilot";
 import {
   OfficeDeskTensePreview,
   OfficeMeetingBasePreview,
@@ -340,6 +341,15 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Shared">
+        <Composition
+          id="Universe-Street-Pilot"
+          component={StreetPilot}
+          durationInFrames={210}
+          width={1080}
+          height={1920}
+          fps={30}
+          defaultProps={{ preset: "halte-pagi" }}
+        />
         <Composition
           id="Universe-Street-Preview"
           component={StreetPreview}
