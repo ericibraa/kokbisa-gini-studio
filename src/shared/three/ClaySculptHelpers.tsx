@@ -253,10 +253,11 @@ export const ClayRibbedBand3D: React.FC<{
  * Centered cleanly at `[0, -0.228, 0]` relative to elbow pivot to preserve prop alignment.
  */
 export const ClaySculptedHand3D: React.FC<{
+  readonly open?: number;
   readonly side: -1 | 1;
   readonly skinColor: string;
   readonly radiusScale?: number;
-}> = ({ side, skinColor, radiusScale = 1 }) => {
+}> = ({ side, skinColor, radiusScale = 1, open = 0 }) => {
   const s = radiusScale;
   return (
     <group position={[0, -0.21, 0]}>
@@ -288,8 +289,9 @@ export const ClaySculptedHand3D: React.FC<{
       ].map((f, i) => (
         <mesh
           key={i}
-          position={[f.x * -side * s, f.y * s, f.z * s]}
-          rotation={[f.curl, 0, -side * (i - 1.5) * 0.04]}
+          position={[f.x * -side * s * (1 + 0.43 * open), (f.y - 0.012 * open) * s, f.z * s]}
+          scale={[1, 1 + open * 0.35, 1]}
+          rotation={[f.curl * (1 - open), 0, -side * (i - 1.5) * (0.04 + 0.16 * open)]}
           castShadow
         >
           <capsuleGeometry args={[f.r * s, f.len * s, 8, 12]} />

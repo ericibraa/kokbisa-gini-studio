@@ -1,3 +1,4 @@
+import { IjalKnit, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useKnitFabricBumpTexture } from "./StudioBase3D";
@@ -102,6 +103,8 @@ export type IjalCharacterProps = {
   readonly headYaw?: number;
   /** Extra upper-body forward slump in radians. */
   readonly torsoPitch?: number;
+  readonly outfit?: Outfit;
+  readonly acting?: BodyActing;
   /** Subtle upward eyebrow expressiveness lift (meters). */
   readonly browLift?: number;
   /** Optional distance-synced walk phase (-1..1) overriding default idle sine to eliminate foot-sliding. */
@@ -379,7 +382,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   mouthPreset,
   mouthOpen,
   idleSeed = 0,
-  showLanyard = false,
+  showLanyard,
   carryBag = false,
   carryBackpack = false,
   phoneScreenLit = false,
@@ -388,6 +391,8 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   headPitch = 0,
   headYaw = 0,
   torsoPitch = 0,
+  outfit,
+  acting,
   browLift = 0,
   walkPhaseOverride,
   walkVelocityOverride,
@@ -748,7 +753,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         {/* Upper Body Group (pivots cleanly around hips for slump/nod/idle breathing) */}
         <group
           position={[0, torsoBaseY + 0.52, 0]}
-          rotation={[effectiveTorsoPitch + torsoIdlePitch + walkLeanPitch, walkTorsoTwist, 0]}
+          rotation={[effectiveTorsoPitch + torsoIdlePitch + walkLeanPitch, walkTorsoTwist + (acting?.torsoYaw ?? 0), acting?.torsoRoll ?? 0]}
         >
         {/* Cream Shirt Hem (oval-matched cleanly beneath barrel sweater rib hem when standing; tucked away when S3 seated so dark hips merge seamlessly with thighs) */}
         {!onBed &&
@@ -859,7 +864,8 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         )}
 
         {/* Crisp Cream Shirt Collar (hidden in casual home tee mode) */}
-        {!onBed &&
+        {outfit && !onBed && <IjalKnit outfit={outfit} />}
+        {!onBed && outfit !== "casual" &&
           (useS3 ? (
             <>
               {[-1, 1].map((side) => (
@@ -897,7 +903,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
             </>
           ))}
 
-        {showLanyard && !onBed && <ClayLanyardBadge3D strapColor="#475569" badgeZ={0.185} />}
+        {(showLanyard ?? outfit === "work") && !onBed && <ClayLanyardBadge3D strapColor="#475569" badgeZ={0.185} />}
 
         {/* Two-Handed Smartphone (Sitting or Standing Pocket Pull-Out) */}
         {pose === "sitting_holding_phone" && (
@@ -1035,7 +1041,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         {/* Head Group (Smooth Clay Squircle + ? Hair Tuft + Golden Round Glasses) */}
         <group
           position={[0, 0.8, 0]}
-          rotation={[headPitch + headTalkNod, headYaw, headExprTilt + headTiltIdleZ]}
+          rotation={[headPitch + headTalkNod, headYaw, headExprTilt + headTiltIdleZ + (acting?.headRoll ?? 0)]}
         >
           <mesh scale={[1.15, 0.95, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.305, 48, 36]} />
@@ -1221,7 +1227,8 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
 
           {/* Eyes (supports sleepy/tired drooping lids + shockFreeze stillness + smooth S3 skin eyelids) */}
           {[-0.11, 0.11].map((ex, idx) => {
-            const eyeScaleY = shockFreeze ? 1.04 : tiredEyes ? Math.min(blink, 0.64) : blink;
+            const opening = acting?.eyeOpen ?? blink;
+            const eyeScaleY = shockFreeze ? 1.04 : tiredEyes ? Math.min(opening, 0.64) : opening;
             const lidClose = Math.max(0, Math.min(1, 1 - eyeScaleY));
             const lidRotX = -0.68 + lidClose * 2.08;
             return (

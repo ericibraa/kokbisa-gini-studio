@@ -17,6 +17,7 @@ export type ArmJointConfig = {
   readonly elbowPitch: number;
   readonly elbowYaw?: number;
   readonly elbowRoll?: number;
+  readonly handOpen?: number;
 };
 
 export function useClayIdleMotion(
@@ -791,7 +792,7 @@ export const ClayArm3D: React.FC<{
         {/* Rounded Clay Hand + Thumb (sculpted 4-finger clay-toy hand when sculpted) */}
         {!hideDefaultHand &&
           (sculpted ? (
-            <ClaySculptedHand3D side={side} skinColor={skinColor} radiusScale={radiusScale} />
+            <ClaySculptedHand3D open={config.handOpen} side={side} skinColor={skinColor} radiusScale={radiusScale} />
           ) : (
             <group position={[0, -0.228, 0]}>
               <mesh castShadow receiveShadow>

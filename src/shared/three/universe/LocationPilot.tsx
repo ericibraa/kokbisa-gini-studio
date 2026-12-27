@@ -7,7 +7,7 @@ import { approach, pilotAnchors } from "./pilotMotion";
 
 type LocationPilotProps = { preset: "halte-pagi" | "ruko-sore" };
 
-function locationShots(morning: boolean, position: Point): [Shot, Shot, Shot, Shot, Shot] {
+export function locationShots(morning: boolean, position: Point): [Shot, Shot, Shot, Shot, Shot] {
   const [x, , z] = position;
   const [sx, , sz] = pilotAnchors.standing.position;
   return [

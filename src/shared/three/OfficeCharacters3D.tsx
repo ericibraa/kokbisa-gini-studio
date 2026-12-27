@@ -1,3 +1,4 @@
+import { CupGrip, cupRotation, FlannelDetails, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import {
@@ -281,6 +282,12 @@ export const LoleCharacter3D: React.FC<{
   readonly headPitch?: number;
   readonly headYaw?: number;
   readonly torsoPitch?: number;
+  readonly outfit?: Outfit;
+  readonly acting?: BodyActing & {
+    eyeGaze?: readonly [number, number];
+    browLift?: readonly [number, number];
+    gripCup?: boolean;
+  };
   readonly wearingHelmet?: boolean;
   readonly helmetVisorOpen?: boolean;
   readonly helmetPutOnProgress?: number;
@@ -315,6 +322,8 @@ export const LoleCharacter3D: React.FC<{
   headPitch = 0,
   headYaw = 0,
   torsoPitch = 0,
+  outfit,
+  acting,
   wearingHelmet = false,
   helmetVisorOpen = true,
   helmetPutOnProgress,
@@ -421,6 +430,9 @@ export const LoleCharacter3D: React.FC<{
             ? 0.66
             : 0.72;
   const useSleepyOffsets = useS3 && tiredEyes && expression !== "shocked";
+  const torso: [number, number, number] = [torsoPitch + torsoIdlePitch, acting?.torsoYaw ?? 0, acting?.torsoRoll ?? 0];
+  const [gazeX, gazeY] = acting?.eyeGaze ?? [0, 0];
+  const grip = useS3 && hasCup && acting?.gripCup;
   const resolvedMouth = resolveLoleMouth(expression, mouthPreset);
 
   return (
@@ -438,7 +450,7 @@ export const LoleCharacter3D: React.FC<{
         sculpted={useS3}
       />
 
-      <group position={[0, torsoBaseY + 0.52, 0]} rotation={[torsoPitch + torsoIdlePitch, 0, 0]}>
+      <group position={[0, torsoBaseY + 0.52, 0]} rotation={torso}>
         {useS3 && (
           <mesh
             position={[0, isSitting ? 0 : -0.032, 0]}
@@ -501,7 +513,8 @@ export const LoleCharacter3D: React.FC<{
           </mesh>
         ))}
 
-        <ClayLanyardBadge3D strapColor="#334155" badgeZ={0.182} />
+        {outfit && <FlannelDetails outfit={outfit} />}
+        {outfit !== "casual" && <ClayLanyardBadge3D strapColor="#334155" badgeZ={0.182} />}
 
         {/* Neck */}
         <mesh position={[0, 0.51, 0]} castShadow receiveShadow>
@@ -521,34 +534,38 @@ export const LoleCharacter3D: React.FC<{
           forearmColor={LOLE_SKIN}
           skinColor={LOLE_SKIN}
           sculpted={useS3}
+          hideDefaultHand={grip}
           prop={
             hasCup ? (
               <group
-                position={[0, useS3 ? -0.242 : -0.25, useS3 ? 0.024 : 0.036]}
-                rotation={[-(leftArm.shoulder[0] + leftArm.elbowPitch), 0, -leftArm.shoulder[2]]}
+                position={grip ? [0, -0.174, 0] : [0, useS3 ? -0.242 : -0.25, useS3 ? 0.024 : 0.036]}
+                rotation={grip ? cupRotation(torso, leftArm) : [-(leftArm.shoulder[0] + leftArm.elbowPitch), 0, -leftArm.shoulder[2]]}
               >
-                <mesh castShadow receiveShadow>
-                  <cylinderGeometry args={[0.056, 0.044, 0.13, 20]} />
-                  <meshStandardMaterial color="#f8fafc" roughness={0.82} metalness={0.0} />
-                </mesh>
-                {/* Brown Kraft Cardboard Sleeve (optional sponsor easter egg in S3 Ep 3 & Ep 5) */}
-                <mesh position={[0, -0.004, 0]} rotation={[0, -Math.PI * 0.5, 0]} castShadow>
-                  <cylinderGeometry args={[0.054, 0.048, 0.068, 24]} />
-                  <meshStandardMaterial
-                    color={coffeeSleeveLabel ? "#ffffff" : "#b47b4e"}
-                    map={coffeeSleeveLabel ? sleeveTex : undefined}
-                    emissive={coffeeSleeveLabel ? "#ffffff" : "#000000"}
-                    emissiveMap={coffeeSleeveLabel ? sleeveTex : undefined}
-                    emissiveIntensity={coffeeSleeveLabel ? 0.14 : 0}
-                    roughness={0.86}
-                    metalness={0.0}
-                  />
-                </mesh>
-                {/* White Snap Lid */}
-                <mesh position={[0, 0.068, 0]} castShadow>
-                  <cylinderGeometry args={[0.06, 0.058, 0.02, 20]} />
-                  <meshStandardMaterial color="#ffffff" roughness={0.8} metalness={0.0} />
-                </mesh>
+                <group position={[0, 0, grip ? 0.078 : 0]}>
+                  {grip && <CupGrip skin={LOLE_SKIN} />}
+                  <mesh castShadow receiveShadow>
+                    <cylinderGeometry args={[0.056, 0.044, 0.13, 20]} />
+                    <meshStandardMaterial color="#f8fafc" roughness={0.82} metalness={0.0} />
+                  </mesh>
+                  {/* Brown Kraft Cardboard Sleeve (optional sponsor easter egg in S3 Ep 3 & Ep 5) */}
+                  <mesh position={[0, -0.004, 0]} rotation={[0, -Math.PI * 0.5, 0]} castShadow>
+                    <cylinderGeometry args={[0.054, 0.048, 0.068, 24]} />
+                    <meshStandardMaterial
+                      color={coffeeSleeveLabel ? "#ffffff" : "#b47b4e"}
+                      map={coffeeSleeveLabel ? sleeveTex : undefined}
+                      emissive={coffeeSleeveLabel ? "#ffffff" : "#000000"}
+                      emissiveMap={coffeeSleeveLabel ? sleeveTex : undefined}
+                      emissiveIntensity={coffeeSleeveLabel ? 0.14 : 0}
+                      roughness={0.86}
+                      metalness={0.0}
+                    />
+                  </mesh>
+                  {/* White Snap Lid */}
+                  <mesh position={[0, 0.068, 0]} castShadow>
+                    <cylinderGeometry args={[0.06, 0.058, 0.02, 20]} />
+                    <meshStandardMaterial color="#ffffff" roughness={0.8} metalness={0.0} />
+                  </mesh>
+                </group>
               </group>
             ) : undefined
           }
@@ -578,7 +595,7 @@ export const LoleCharacter3D: React.FC<{
         />
 
         {/* Lole Head + Messy Spiky Hair */}
-        <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ]}>
+        <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ + (acting?.headRoll ?? 0)]}>
           <mesh scale={[1.13, 0.95, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.302, useS3 ? 52 : 44, useS3 ? 40 : 34]} />
             {useS3 ? (
@@ -665,8 +682,8 @@ export const LoleCharacter3D: React.FC<{
               </mesh>
               <mesh
                 position={[
-                  0,
-                  useSleepyOffsets ? -0.004 : 0,
+                  gazeX * 0.013,
+                  (useSleepyOffsets ? -0.004 : 0) + gazeY * 0.011,
                   useSleepyOffsets ? 0.017 : expression === "shocked" ? 0.024 : useS3 ? 0.018 : 0.019,
                 ]}
               >
@@ -675,8 +692,8 @@ export const LoleCharacter3D: React.FC<{
               </mesh>
               <mesh
                 position={[
-                  0.011,
-                  useSleepyOffsets ? 0.001 : useS3 && expression !== "shocked" ? 0.011 : 0.008,
+                  0.011 + gazeX * 0.013,
+                  (useSleepyOffsets ? 0.001 : useS3 && expression !== "shocked" ? 0.011 : 0.008) + gazeY * 0.011,
                   useSleepyOffsets ? 0.036 : expression === "shocked" ? 0.044 : useS3 ? 0.038 : 0.041,
                 ]}
                 scale={useS3 && expression !== "shocked" ? [1, 1, 0.6] : [1, 1, 1]}
@@ -685,7 +702,7 @@ export const LoleCharacter3D: React.FC<{
                 <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.52} />
               </mesh>
               {useS3 && expression !== "shocked" && (
-                <ClayEyelidCap3D eyeRadius={0.041} openScale={blink * eyelidDrop} skinColor={LOLE_SKIN} />
+                <ClayEyelidCap3D eyeRadius={0.041} openScale={(acting?.eyeOpen ?? blink) * eyelidDrop} skinColor={LOLE_SKIN} />
               )}
             </group>
           ))}
@@ -703,7 +720,7 @@ export const LoleCharacter3D: React.FC<{
                     : 0.14
                   : 0;
             const angle = Math.PI / 2 - tilt;
-            const by = expression === "shocked" ? 0.132 : 0.102;
+            const by = (expression === "shocked" ? 0.132 : 0.102) + (acting?.browLift?.[i] ?? 0);
             if (useS3) {
               return (
                 <ClaySurfaceBrow3D

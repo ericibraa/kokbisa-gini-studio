@@ -242,6 +242,7 @@ import { WeekendHighlightBanner } from "./shared/three/WeekendHighlightBanner";
 import { MeetingPreview } from "./shared/three/universe/MeetingPreview";
 import { StreetPreview } from "./shared/three/universe/StreetPreview";
 import { StreetPilot } from "./shared/three/universe/StreetPilot";
+import { ActingPreview } from "./shared/three/universe/ActingPreview";
 import { LocationPilot } from "./shared/three/universe/LocationPilot";
 import { LocationPreview } from "./shared/three/universe/LocationPreview";
 import {
@@ -343,6 +344,24 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Shared">
+        <Composition
+          id="Universe-Acting-Pilot"
+          component={ActingPreview}
+          durationInFrames={210}
+          width={1080}
+          height={1920}
+          fps={30}
+          defaultProps={{ outfit: "work", solo: false }}
+        />
+        <Composition
+          id="Universe-Acting-Reaction"
+          component={ActingPreview}
+          durationInFrames={120}
+          width={1080}
+          height={1920}
+          fps={30}
+          defaultProps={{ outfit: "casual", solo: true }}
+        />
         <Composition
           id="Universe-Location-Review"
           component={LocationPreview}

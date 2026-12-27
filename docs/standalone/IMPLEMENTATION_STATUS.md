@@ -235,3 +235,43 @@ done
 ```
 
 Checkpoint berhenti di review dua pilot Phase 3.5.
+
+## Phase 4 — Character Life & Acting
+
+**Basis** · `0f8f942` di `feat/ijal-universe-foundation`. Brief Phase 4 terbaru menetapkan Character Life & Acting. Dua komposisi di `src/Root.tsx` memakai halte yang sudah disetujui. Outfit untuk preview merupakan pilihan visual sementara.
+
+**Kontrak dan file** · Path berikut relatif terhadap `src/shared/three/`.
+
+- `universe/ActingPreview.tsx` memakai kamera `locationShots` yang diekspor dari `universe/LocationPilot.tsx`, timing cut dan exposure pilot lama untuk perbandingan. `Universe-Acting-Pilot` memakai `outfit="work"` dan `solo=false`. `Universe-Acting-Reaction` memakai `outfit="casual"` dan `solo=true` dengan medium dan close-up khusus Lole.
+- `universe/acting.ts` mengatur langkah, pengereman, jeda, tatapan, kedip, alis dan respons torso dari nomor frame. `greetingArm(frame, start, swing)` dan `coffeeToast(frame, start)` menghasilkan konfigurasi sendi untuk `leftArmOverride`. Ekspresi, `mouthPreset` dan lip sync bisa diatur oleh pemanggil. Pose pada 210 frame cocok saat dihitung ulang mundur.
+- `CharacterDetails.tsx`, `IjalCharacter3D.tsx` dan `OfficeCharacters3D.tsx` menyediakan `outfit` dan `acting` opsional. Ijal tetap memakai sweater ungu, dengan motif rajut dan badge saat kerja, hoodie bertali dan saku saat santai. Flanel Lole memakai saku dan kancing, dengan kaus bermotif untuk versi santai. Opsi `acting.gripCup` pada Lole S3 memasang jari dan gelas pada pivot pergelangan. Kompensasi rotasi bahu, siku dan torso menjaga gelas tegak. `ClayCharacterPrimitives.tsx` dan `ClaySculptHelpers.tsx` meneruskan `handOpen` ke jari saat melambai.
+
+**Hasil pemeriksaan** · Ijal mengawali sapaan dengan sedikit tarikan lengan, membuka jari, mengangguk dan melepas ayunan. Lole mengamati sekitar, melirik kopi, menoleh setelah matanya bergerak, mengangkat satu alis lalu menjawab dengan gelas. Revisi mengurangi putaran kepala saat lambaian agar kedua mata Ijal terbaca dan menggeser gelas mendekati badan Lole. Jari mengikuti sleeve saat gelas naik. Uji transform pada 330 frame menghasilkan galat panjang vektor sumbu gelas terhadap arah vertikal < 10⁻¹⁰, dengan rotasi root sebatas yaw.
+
+**Kontak kaki** · Pada frame 96–113, pergeseran horizontal kumulatif pusat sol penopang kiri dari model geometri S3 turun dari 0,08208 unit menjadi < 0,000001 unit. Putaran kaki selesai sebelum pijakan terakhir dan orientasi ke Lole diteruskan lewat torso serta leher. Pengukuran berlaku untuk pusat sol pada interval itu. Ujung sepatu tetap bergulir, dan geser di bagian belok lebih awal masih mungkin. Kontak jari, clipping dan tatapan dinilai visual tanpa simulasi fisika.
+
+### Review visual dan benchmark
+
+[Perbandingan sinkron](../../out/phase4-6Bs0kwwa/Comparison.mp4) · [Kontak sebelum/sesudah](../../out/phase4-6Bs0kwwa/contact.jpg) · [Sol 96–113, tiga baris atas sebelum dan tiga bawah sesudah](../../out/phase4-6Bs0kwwa/steps.jpg) · [Reaksi Lole](../../out/phase4-6Bs0kwwa/reaction-final.jpg) · [Sampel outfit santai](../../out/phase4-6Bs0kwwa/casual.jpg)
+
+| MP4 lokal | Frame | Durasi render | GNU time Max RSS |
+| --- | ---: | ---: | ---: |
+| [Halte Phase 3.5](../../out/phase4-6Bs0kwwa/Before.mp4), salinan master sebelumnya | 210 | 148,07 dtk pada pengukuran Phase 3.5 | 832360 KiB |
+| [Pilot Phase 4](../../out/phase4-6Bs0kwwa/Pilot.mp4) | 210 | 168,93 dtk | 842940 KiB |
+| [Lole menunggu](../../out/phase4-6Bs0kwwa/Reaction.mp4) | 120 | 94,25 dtk | 831664 KiB |
+
+Semua video lolos FFprobe dan dekode penuh, satu stream H.264 yuv420p, silent, 1080×1920, 30 fps. Perbandingan menampilkan master dengan nomor frame yang sama dan potongan detail dari area identik. Encode ulang perbandingan memerlukan 2,65 detik di luar waktu pembuatan panel. Waktu Remotion di tabel mencakup startup, bundling dan encode dari satu percobaan selesai per video. Percobaan pertama pilot terhenti di frame 121 dengan exit 143. Ini pengukuran lokal, beban mesin dapat berbeda antar-run.
+
+**Regresi** · `npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. Daftar komposisi 158 → 160. Urutan relatif dan metadata semua entri lama cocok. Perbandingan RGB PNG skala 0,5 di frame 40, 108, 138 dan 179 pada `Universe-Location-Pilot` dan `S3Ep05-Scene03-SoreBersamaLole` menghasilkan nol piksel berbeda untuk kedelapan pasangan. Cakupan S4 dan SW sebatas registrasi dan diff source.
+
+**Render ulang** · Jalankan dari root. Gunakan `--props='{"outfit":"casual"}'` untuk mencoba versi santai dengan blocking pilot. Artefak review lokal di `out/` diabaikan Git.
+
+```bash
+p=$(mktemp -d out/phase4-XXXXXXXX)
+for id in Universe-Location-Pilot Universe-Acting-Pilot Universe-Acting-Reaction; do
+  npx --no-install remotion render "$id" "$p/$id.mp4" --codec=h264 --pixel-format=yuv420p \
+    --image-format=jpeg --gl=swangle --concurrency=2 --is-production=false --muted
+done
+```
+
+Titik berhenti untuk review Phase 4. Perhatikan kontak mata saat sapaan, tempo balasan Lole dan langkah terakhir.
