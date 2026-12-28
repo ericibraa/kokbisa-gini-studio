@@ -38,12 +38,12 @@ export function Nusantara({ scene }: { scene: Scene }) {
           {
             start: 0,
             framing: "closeUp",
-            target: [0.015, 0.86, -0.24],
-            from: [0.24, 0.39, 1.06],
-            to: [0.21, 0.33, 0.97],
+            target: [0.19, 1.17, 0.08],
+            from: [0, 0.42, 4.58],
+            to: [0, 0.39, 4.4],
           },
           {
-            start: start + 25,
+            start: start + 65,
             framing: "medium",
             target: [-0.29, 1.28, 0.06],
             from: [0.76, 0.08, 2.34],

@@ -822,6 +822,7 @@ export const PakHendraCharacter3D: React.FC<{
   readonly rightHandProp?: React.ReactNode;
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows, sleek klimis hair curve, seamless limbs & 4-finger hands, loafers). */
   readonly season3Quality?: boolean;
+  readonly flatBlink?: boolean;
   /** Optional temple side (-1 = char right / viewer left, 1 = char left / viewer right) for panic sweat drop. */
   readonly sweatSide?: -1 | 1;
 }> = ({
@@ -855,6 +856,7 @@ export const PakHendraCharacter3D: React.FC<{
   leftHandProp,
   rightHandProp,
   season3Quality = false,
+  flatBlink = false,
   sweatSide = 1,
 }) => {
   const useS3 = season3Quality;
@@ -1207,7 +1209,7 @@ export const PakHendraCharacter3D: React.FC<{
             <group
               key={idx}
               position={[ex, 0.028, 0.27]}
-              scale={useS3 ? (expression === "shocked" ? [1.15, 1.15, 1] : [1, 1, 1]) : expression === "shocked" ? [1.22, 1.25, 1] : [1, blink, 1]}
+              scale={flatBlink ? [1,blink,1] : useS3 ? (expression === "shocked" ? [1.15, 1.15, 1] : [1, 1, 1]) : expression === "shocked" ? [1.22, 1.25, 1] : [1, blink, 1]}
             >
               <mesh>
                 <sphereGeometry args={[0.041, 18, 16]} />
@@ -1224,7 +1226,7 @@ export const PakHendraCharacter3D: React.FC<{
                 <sphereGeometry args={[0.009, 10, 10]} />
                 <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.55} />
               </mesh>
-              {useS3 && expression !== "shocked" && (
+              {useS3 && !flatBlink && expression !== "shocked" && (
                 <ClayEyelidCap3D eyeRadius={0.041} openScale={blink} skinColor={HENDRA_SKIN} />
               )}
             </group>
@@ -1319,6 +1321,7 @@ export const RakaCharacter3D: React.FC<{
   readonly scale?: number;
   readonly expression?: RakaExpression;
   readonly pose?: RakaPose;
+  readonly sitProgress?: number;
   readonly walkPhaseOverride?: number;
   readonly walkVelocityOverride?: number;
   readonly isTalking?: boolean;
@@ -1337,6 +1340,7 @@ export const RakaCharacter3D: React.FC<{
   scale = 1.05,
   expression = "friendly",
   pose = "idle",
+  sitProgress,
   walkPhaseOverride,
   walkVelocityOverride = 0,
   isTalking = false,
@@ -1365,6 +1369,8 @@ export const RakaCharacter3D: React.FC<{
         : 0;
 
   const isSitting = pose === "sitting_phone";
+  const sitAmt =
+    sitProgress !== undefined ? Math.max(0, Math.min(1, sitProgress)) : isSitting ? 1 : 0;
   const walkPhase = walkPhaseOverride ?? (pose === "walking" ? Math.sin(frame * 0.22) : 0);
 
   let rightArm: ArmJointConfig = { shoulder: [-0.06 - walkPhase * 0.32, 0, 0.12], elbowPitch: -0.2 };
@@ -1389,7 +1395,7 @@ export const RakaCharacter3D: React.FC<{
     leftArm = { shoulder: [-0.14, 0, -0.12], elbowPitch: -0.3 };
   }
 
-  const torsoBaseY = isSitting ? -0.12 + breathY : breathY;
+  const torsoBaseY = -0.12 * sitAmt + breathY;
   const resolvedMouth: MouthPreset =
     mouthPreset ??
     (expression === "shocked"
@@ -1405,7 +1411,8 @@ export const RakaCharacter3D: React.FC<{
   return (
     <group position={position} rotation={rotation} scale={scale}>
       <ClayLegsAndShoes3D
-        isSitting={isSitting}
+        isSitting={sitAmt > 0.5}
+        sitProgress={sitProgress}
         walkPhase={walkPhase}
         walkVelocity={walkVelocityOverride}
         pantsColor={RAKA_CHINO}
@@ -1419,7 +1426,7 @@ export const RakaCharacter3D: React.FC<{
       <group position={[0, torsoBaseY + 0.52, 0]} rotation={[torsoPitch + torsoIdlePitch, 0, 0]}>
         {useS3 && (
           <mesh
-            position={[0, isSitting ? 0 : -0.032, 0]}
+            position={[0, sitAmt > 0.5 ? 0 : -0.032, 0]}
             rotation={[0, 0, Math.PI / 2]}
             castShadow
             receiveShadow={false}
@@ -1875,6 +1882,7 @@ export const BuSintaCharacter3D: React.FC<{
   readonly rightArmOverride?: ArmJointConfig;
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows/blush, smooth blink/eyelids, seamless limbs & 4-finger hands, loafers). */
   readonly season3Quality?: boolean;
+  readonly flatBlink?: boolean;
 }> = ({
   position = [0, 0, 0],
   rotation = [0, 0, 0],
@@ -1893,6 +1901,7 @@ export const BuSintaCharacter3D: React.FC<{
   leftArmOverride,
   rightArmOverride,
   season3Quality = false,
+  flatBlink = false,
 }) => {
   const useS3 = season3Quality;
   const SINTA_HEAD: HeadEllipsoid = { rx: 0.286 * 1.08, ry: 0.286 * 0.94, rz: 0.286 * 0.98 };
@@ -2102,7 +2111,7 @@ export const BuSintaCharacter3D: React.FC<{
           {[-0.102, 0.102].map((ex, i) => {
             const side = i === 0 ? -1 : 1;
             return (
-              <group key={i} position={[ex, 0.025, 0.26]} scale={useS3 ? [1, 1, 1] : [1, blink, 1]}>
+              <group key={i} position={[ex, 0.025, 0.26]} scale={flatBlink ? [1,blink,1] : useS3 ? [1, 1, 1] : [1, blink, 1]}>
                 <mesh>
                   <sphereGeometry args={[0.038, 18, 16]} />
                   <meshStandardMaterial color="#ffffff" roughness={useS3 ? 0.55 : 0.78} />
@@ -2118,7 +2127,7 @@ export const BuSintaCharacter3D: React.FC<{
                   <sphereGeometry args={[0.008, 10, 10]} />
                   <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.52} />
                 </mesh>
-                {useS3 && <ClayEyelidCap3D eyeRadius={0.038} openScale={blink} skinColor="#d29968" />}
+                {useS3 && !flatBlink && <ClayEyelidCap3D eyeRadius={0.038} openScale={blink} skinColor="#d29968" />}
                 {/* Winged Eyelash Accent */}
                 <mesh position={[side * 0.032, 0.024, 0.016]} rotation={[0, 0, side * -0.45]} castShadow>
                   <capsuleGeometry args={[0.006, 0.022, 6, 8]} />

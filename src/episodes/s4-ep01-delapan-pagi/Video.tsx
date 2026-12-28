@@ -1,5 +1,16 @@
+import { FloatingCaptions } from "../../shared/components/FloatingCaptions";
+import {
+  S3_EP05_EMPHASIS_WORDS,
+  S3_EP05_EMPHASIS_PHRASES,
+} from "../s3-ep05-posisi-berbalik/data";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Series, staticFile, useCurrentFrame } from "remotion";
+import {
+  AbsoluteFill,
+  Sequence,
+  Series,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
 import { episode, cliffFrames, type Scene } from "../../data/s4_ep1";
 import { S3HookHeadline } from "../../shared/components/Season3Overlays";
 import {
@@ -7,7 +18,7 @@ import {
   CliffhangerEndCard,
   TimeSkipCard,
 } from "../../shared/components/Season2Overlays";
-import { bodyFont, displayFont, monoFont } from "../../shared/lib/fonts";
+import { displayFont, monoFont } from "../../shared/lib/fonts";
 import {
   StudioCanvas3D,
   ThreePointLighting3D,
@@ -16,6 +27,7 @@ import { MeetingRoomSet } from "../../shared/three/sets/MeetingRoomSet3D";
 import { Audit } from "./scenes/Audit";
 import { Entrance } from "./scenes/Entrance";
 import { Nusantara } from "./scenes/Nusantara";
+import { VERIFIKASI_TIMESKIP_FRAMES, Verifikasi } from "./scenes/Verifikasi";
 
 const colors: Record<string, string> = {
   "Pak Hendra": "#c4b5fd",
@@ -26,83 +38,24 @@ const colors: Record<string, string> = {
 };
 
 function Subtitles({ scene }: { scene: Scene }) {
-  const ms = ((useCurrentFrame() - scene.voDelayFrames) * 1000) / episode.fps;
-  const words = scene.captions;
-  const index = words.findIndex(
-    (w, i) =>
-      ms >= w.startMs &&
-      ms < Math.min(words[i + 1]?.startMs ?? Infinity, w.endMs + 160),
-  );
-  if (index < 0) return null;
-  const word = words[index];
-  // Build short groups, breaking before the next name to preserve the reveal.
-  let start = 0,
-    stop = 0;
-  while (stop <= index) {
-    start = stop++;
-    while (
-      stop < words.length &&
-      stop - start < 3 &&
-      words[stop].speaker === words[start].speaker &&
-      !/[.!?,]$/.test(words[stop - 1].text) &&
-      words
-        .slice(start, stop + 1)
-        .map((w) => w.text)
-        .join("").length <= 22 &&
-      !/^(Lole|Raka)/i.test(words[stop].text.trim())
-    )
-      stop++;
-  }
-  const color = colors[word.speaker];
   return (
-    <div
-      style={{
-        position: "absolute",
-        bottom: 456,
-        left: 68,
-        right: 148,
-        textAlign: "center",
-        fontFamily: bodyFont,
-      }}
-    >
-      <div
+    <Sequence from={scene.voDelayFrames}>
+      <FloatingCaptions
+        captions={scene.captions}
+        showSpeakerLabel
+        speakerColors={colors}
+        emphasisWords={S3_EP05_EMPHASIS_WORDS}
+        emphasisPhrases={S3_EP05_EMPHASIS_PHRASES}
         style={{
-          display: "inline-flex",
-          flexDirection: "column",
-          alignItems: "center",
-          padding: "12px 26px 19px",
-          background: "#08111ef2",
-          borderRadius: 26,
-          boxShadow: "0 8px 24px #0004",
+          bottom: 420,
+          left: 60,
+          right: 60,
+          filter: "drop-shadow(0 6px 14px rgba(0,0,0,.86))",
         }}
-      >
-        <span
-          style={{
-            fontSize: 28,
-            fontWeight: 800,
-            letterSpacing: 2,
-            color,
-            textTransform: "uppercase",
-          }}
-        >
-          {word.speaker}
-        </span>
-        <div style={{ fontWeight: 800, fontSize: 56, lineHeight: 1.26 }}>
-          {words.slice(start, stop).map((w, i) => (
-            <span
-              key={i}
-              style={{ color: i + start === index ? color : "white" }}
-            >
-              {i ? " " : ""}
-              {w.text.trim()}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
+      />
+    </Sequence>
   );
 }
-
 function Hook({ cover }: { cover: boolean }) {
   if (!cover)
     return (
@@ -145,58 +98,146 @@ function Hook({ cover }: { cover: boolean }) {
       </>
     );
   return (
-    <div
-      style={{
-        position: "absolute",
-        top: 260,
-        left: 70,
-        right: 148,
-        textAlign: "center",
-        fontFamily: displayFont,
-        fontWeight: 700,
-        color: "white",
-      }}
-    >
+    <>
       <div
         style={{
-          display: "inline-block",
-          fontFamily: monoFont,
-          background: "#b31632",
-          borderRadius: 18,
-          fontSize: 166,
-          padding: "0 28px",
-          boxShadow: "0 6px 0 #6f1027",
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(ellipse at 50% 62%, rgba(8,16,28,0) 32%, rgba(8,16,28,0.68) 84%, rgba(5,10,20,0.92) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 680,
+          background:
+            "linear-gradient(180deg, rgba(6,12,24,0.94) 0%, rgba(6,12,24,0.72) 58%, rgba(6,12,24,0) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 360,
+          background:
+            "linear-gradient(0deg, rgba(6,12,24,0.92) 0%, rgba(127,29,29,0.24) 52%, rgba(6,12,24,0) 100%)",
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          top: 118,
+          left: 52,
+          right: 52,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          fontFamily: displayFont,
+          fontWeight: 800,
+          color: "white",
         }}
       >
-        07:58
+        <div
+          style={{
+            display: "inline-block",
+            background: "rgba(15, 23, 42, 0.9)",
+            border: "3px solid rgba(253, 224, 71, 0.85)",
+            borderRadius: 999,
+            padding: "8px 28px",
+            fontSize: 30,
+            letterSpacing: 3,
+            color: "#fde047",
+            boxShadow: "0 10px 26px rgba(0,0,0,0.5)",
+          }}
+        >
+          SEASON 4 • EP 1 • TUTUP BUKU
+        </div>
+        <div
+          style={{
+            marginTop: 22,
+            display: "inline-block",
+            fontFamily: monoFont,
+            background: "linear-gradient(180deg, #dc2626 0%, #991b1b 100%)",
+            border: "4px solid #fca5a5",
+            borderRadius: 22,
+            fontSize: 138,
+            lineHeight: 1.04,
+            padding: "6px 38px",
+            boxShadow:
+              "0 10px 0 #5c0b16, 0 22px 44px rgba(0,0,0,0.68), 0 0 36px rgba(239,68,68,0.45)",
+          }}
+        >
+          07:58
+        </div>
+        <div
+          style={{
+            marginTop: 24,
+            width: "100%",
+            borderRadius: 26,
+            background: "rgba(10, 18, 34, 0.92)",
+            border: "3px solid rgba(255,255,255,0.16)",
+            padding: "20px 24px 24px",
+            lineHeight: 1.08,
+            fontSize: 80,
+            boxShadow: "0 20px 44px rgba(0,0,0,0.68)",
+          }}
+        >
+          3 STAF RESIGN,
+          <br />
+          <span style={{ color: "#fde047", fontSize: 68 }}>
+            BOS DIPANGGIL AUDIT
+          </span>
+        </div>
       </div>
       <div
         style={{
-          marginTop: 20,
-          borderRadius: 22,
-          background: "#0d192bf5",
-          padding: "18px 0 22px",
-          lineHeight: 1.06,
-          fontSize: 82,
+          position: "absolute",
+          bottom: 112,
+          left: 60,
+          right: 60,
+          display: "flex",
+          justifyContent: "center",
         }}
       >
-        3 STAF RESIGN,
-        <br />
-        <span style={{ color: "#ffe28b", fontSize: 69 }}>
-          BOS DIPANGGIL AUDIT
-        </span>
+        <div
+          style={{
+            background: "rgba(127, 29, 29, 0.92)",
+            border: "3px solid #fde047",
+            borderRadius: 16,
+            padding: "12px 30px",
+            fontFamily: displayFont,
+            fontWeight: 800,
+            fontSize: 36,
+            letterSpacing: 2,
+            color: "#fffbeb",
+            boxShadow: "0 14px 32px rgba(0,0,0,0.7)",
+          }}
+        >
+          RAPAT AUDIT DIMULAI 08:00
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
 function Stage({ scene, cover = false }: { scene: Scene; cover?: boolean }) {
   const f = useCurrentFrame();
   const morning = scene.id === "s2_nusantara";
+  const verifikasi = scene.id === "s4_verifikasi";
   const entrance =
     scene.id === "s1_audit" && f < scene.speakerTurns[0].endFrame - 3;
   const ending =
-    scene.id === "s3_saksi" && f >= scene.durationInFrames - cliffFrames;
+    verifikasi && f >= scene.durationInFrames - cliffFrames;
   return (
     <AbsoluteFill style={{ background: "#08101c", color: "white" }}>
       {!cover && (
@@ -210,6 +251,13 @@ function Stage({ scene, cover = false }: { scene: Scene; cover?: boolean }) {
           subtitle="PT NUSANTARA"
           subtitleFontSize={52}
           accentColor="#5eead4"
+        />
+      ) : verifikasi && f < VERIFIKASI_TIMESKIP_FRAMES ? (
+        <TimeSkipCard
+          title="KEESOKAN PAGI"
+          subtitle="VERIFIKASI AUDIT • 08:00"
+          subtitleFontSize={44}
+          accentColor="#fda4af"
         />
       ) : (
         <StudioCanvas3D
@@ -241,6 +289,8 @@ function Stage({ scene, cover = false }: { scene: Scene; cover?: boolean }) {
                   cover={cover}
                   duration={scene.speakerTurns[0].endFrame - 3}
                 />
+              ) : verifikasi ? (
+                <Verifikasi scene={scene} />
               ) : (
                 <Audit scene={scene} />
               )}
@@ -257,6 +307,7 @@ function Stage({ scene, cover = false }: { scene: Scene; cover?: boolean }) {
 export const Scene01 = () => <Stage scene={episode.scenes[0]} />;
 export const Scene02 = () => <Stage scene={episode.scenes[1]} />;
 export const Scene03 = () => <Stage scene={episode.scenes[2]} />;
+export const Scene04 = () => <Stage scene={episode.scenes[3]} />;
 export const Thumbnail = () => <Stage scene={episode.scenes[0]} cover />;
 export const Video = () => (
   <Series>

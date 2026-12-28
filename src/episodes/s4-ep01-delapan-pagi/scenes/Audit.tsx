@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { CanvasTexture, SRGBColorSpace } from "three";
 import { interpolate, useCurrentFrame } from "remotion";
-import { cue, voice, type Scene, cliffFrames } from "../../../data/s4_ep1";
+import { cue, voice, type Scene } from "../../../data/s4_ep1";
 import {
   BuSintaCharacter3D,
   DirekturBackCharacter3D,
@@ -20,7 +20,7 @@ const ramp = (frame: number, start: number, length: number) =>
     extrapolateRight: "clamp",
   });
 
-function LaptopCall({ level }: { level: number }) {
+export function LaptopCall({ level }: { level: number }) {
   const map = useMemo(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 768;
@@ -55,7 +55,7 @@ function LaptopCall({ level }: { level: number }) {
   );
 }
 
-function Evidence({ open }: { open: number }) {
+export function Evidence({ open }: { open: number }) {
   return (
     <group position={[0.74, 0.788, -0.844]}>
       <RoundedBoxMesh
@@ -106,8 +106,8 @@ const panel = (start: number): Shot => ({
   start,
   framing: "ots",
   target: [0, 1.21, -1.36],
-  from: [0.46, 0.58, 5.91],
-  to: [0.39, 0.49, 5.62],
+  from: [-1.05, 0.38, 5.1],
+  to: [-0.95, 0.35, 4.95],
   fov: 43,
 });
 const speaker = (start: number): Shot => ({
@@ -162,25 +162,27 @@ export function Audit({ scene }: { scene: Scene }) {
   const wide = shots.filter((a) => a.start <= f).pop()?.framing === "ots";
   return (
     <>
-      <ShotCamera shots={shots} duration={final ? end - cliffFrames : end} />
+      <ShotCamera shots={shots} duration={end} />
       <LaptopCall level={voice(scene, f, "Audit Pusat").mouthOpen} />
       <Evidence open={open} />
       {wide && (
         <DirekturBackCharacter3D
-          position={[0.17, 0.015, 0.86]}
+          position={[1.38, 0.015, 0.7]}
           rotation={[0, Math.PI, 0]}
           season3Quality
         />
       )}
       <PakHendraCharacter3D
         season3Quality
+        flatBlink
+        mouthPreset="neutral"
         position={[-0.73, 0, -1.42]}
         rotation={[0, 0.34, 0]}
         {...h}
         sweating={final || f >= record.startFrame}
         expression={
           look > 0.5
-            ? "shocked"
+            ? "neutral"
             : !final && f >= reply.startFrame - 4 && f < reply.endFrame
               ? "persuasive"
               : "neutral"
@@ -202,6 +204,7 @@ export function Audit({ scene }: { scene: Scene }) {
       />
       <BuSintaCharacter3D
         season3Quality
+        flatBlink
         position={[0.74, 0.12, -1.43]}
         rotation={[0, -0.24, 0]}
         expression="serious"

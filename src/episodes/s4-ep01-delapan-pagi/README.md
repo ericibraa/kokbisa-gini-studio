@@ -47,3 +47,11 @@ Tender gagal. Tiga staf mengundurkan diri. Sekarang Pak Hendra harus jawab ke au
 
 **Komentar pin**
 Kalau 3 orang satu tim resign beruntun, apa yang perlu dicek dulu?
+
+## Revisi preview
+
+Opening wajah Hendra, insert map f65–82, kembali wajah f83. FloatingCaptions memakai konfigurasi S3 EP5. OTS audit bergeser ke samping dengan Direktur di tepi, ekspresi cliffhanger memakai mulut netral. Nusantara membuka dengan two-shot. Opsi flatBlink hanya aktif untuk Hendra dan Sinta di EP1, default legacy tetap sama.
+
+Voice resmi Sinta diperiksa melalui API dan metadata menyatakan female, KAR Bu Sinta HRD. ID sama digunakan S2 EP4. Generator lama dapat mengganti voice per akun dan fingerprint cache tidak menyertakan model atau key, sehingga asal suara cache lama tidak dapat dipastikan hanya dari nama file. Rekaman scene 3 dibuat ulang dengan ID resmi, model Flash, akun utama dan fallback dimatikan. Scene 1 gagal diregenerasi karena HTTP 429 Flash Lite. Audio lama scene 1 dipertahankan dan masih perlu diperbaiki. Belum ada perbandingan dengar yang mengesahkan konsistensi timbre.
+
+Durasi revisi 1.950 frame, 65 detik. End card f1905–1949. Review langsung diperlukan untuk framing, blink, clipping, suara Sinta dan subtitle. Tidak ada render.

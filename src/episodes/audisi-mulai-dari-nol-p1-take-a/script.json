@@ -1,0 +1,27 @@
+[
+  {
+    "id": "s4_audisi_take_a",
+    "name": "Audisi S4 Take A — Conversational Natural (Netral)",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Natural conversational Indonesian male in his mid-20s with a casual Jakarta accent, neutral everyday tone talking to close friends, clear articulation, steady pace.",
+        "text": "Lu berdua udah punya kabar bagus. Gua mau cerita apa?",
+        "pause_after_ms": 400
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Natural conversational Indonesian male in his early 20s with a casual Jakarta accent, neutral friendly everyday tone responding to a close friend, clear articulation, steady pace.",
+        "text": "Rak, kita ngajak lu ngopi, bukan minta laporan pencapaian.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

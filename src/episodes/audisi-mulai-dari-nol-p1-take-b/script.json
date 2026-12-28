@@ -1,0 +1,27 @@
+[
+  {
+    "id": "s4_audisi_take_b",
+    "name": "Audisi S4 Take B — Directed Acting (Perubahan Niat)",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 18,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Starts the first sentence trying to sound light and casual to cover his discomfort, then lets the protective front drop after the period—the second sentence slips out slightly slower and quieter with honest vulnerability and embarrassment, still clearly audible, never sobbing or overly theatrical.",
+        "text": "Lu berdua udah punya kabar bagus. Gua mau cerita apa?",
+        "pause_after_ms": 400
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Warm, spontaneous close friend noticing Raka's vulnerability and making it safe for him to stay. Speaks in a relaxed, warmly matter-of-fact tone with a light, gentle stress on 'ngopi' and dry everyday warmth—never sounding like a motivational speech or lecturing.",
+        "text": "Rak, kita ngajak lu ngopi, bukan minta laporan pencapaian.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

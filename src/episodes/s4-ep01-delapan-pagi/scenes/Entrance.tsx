@@ -24,26 +24,32 @@ export function Entrance({
             ? [
                 {
                   start: 0,
-                  framing: "ots",
-                  target: [1.75, 1.42, -2.48],
-                  from: [-0.15, 0.06, 1.82],
+                  framing: "medium",
+                  target: [1.38, 1.5, -2.16],
+                  from: [0.06, 0.04, 2.88],
+                  fov: 39,
                 },
               ]
             : [
                 {
                   start: 0,
-                  framing: "closeUp",
-                  target: [1.56, 0.82, -2.53],
-                  from: [0.43, 0.27, -0.31],
-                  to: [0.37, 0.22, -0.27],
-                  drift: 0.001,
+                  framing: "medium",
+                  target: [1.38, 1.32, -2.16],
+                  from: [0.22, 0.06, 2.22],
+                  to: [0.18, 0.04, 2.12],
                 },
                 {
-                  start: duration - 51,
+                  start: 65,
                   framing: "closeUp",
-                  target: [1.53, 0.85, -2.54],
-                  from: [0.12, 0.32, -0.31],
-                  to: [0.1, 0.29, -0.28],
+                  target: [1.38, 0.86, -1.79],
+                  from: [0.28, 0.22, 0.74],
+                },
+                {
+                  start: 83,
+                  framing: "closeUp",
+                  target: [1.38, 1.43, -2.16],
+                  from: [0.12, 0.03, 1.92],
+                  to: [0.08, 0.02, 1.78],
                 },
               ]
         }
@@ -76,8 +82,14 @@ export function Entrance({
       </group>
       <PakHendraCharacter3D
         season3Quality
-        rotation={[0, Math.PI, 0]}
+        rotation={[0, cover ? 0.02 : 0.06, 0]}
         position={[1.38, 0, -2.16]}
+        expression={cover ? "shocked" : "neutral"}
+        mouthPreset={cover ? "shock_o" : undefined}
+        sweating
+        headPitch={cover ? 0.02 : 0.05}
+        headYaw={cover ? 0.02 : frame > 100 ? -0.19 : 0.08}
+        flatBlink
         carryingPapers
         leftArmOverride={{
           shoulder: [-0.58, 0.24, -0.08],

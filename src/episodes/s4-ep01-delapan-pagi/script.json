@@ -25,8 +25,8 @@
       {
         "speaker": "Bu Sinta",
         "voice": "voice_hrda1aespbf7",
-        "tts_model": "gemini-3.8-flash-lite-tts",
-        "style": "Composed Indonesian HR manager opening a formal record. Clear measured delivery, slight pause before the second finding.",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Adult Indonesian woman, composed HR manager opening a formal record. Firm feminine alto, clear measured delivery, slight pause before the second finding.",
         "text": "Dalam dua bulan, tiga staf mengundurkan diri. Kami juga menerima catatan resmi dari pe te Nusantara soal data proposal yang tidak sesuai.",
         "pause_after_ms": 820
       },
@@ -83,7 +83,7 @@
     "id": "s3_saksi",
     "name": "Dua Saksi",
     "vo_delay_frames": 12,
-    "tail_padding_frames": 84,
+    "tail_padding_frames": 30,
     "transition_after_frames": 0,
     "lines": [
       {
@@ -98,8 +98,33 @@
         "speaker": "Bu Sinta",
         "voice": "voice_hrda1aespbf7",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Calm Indonesian HR manager looking straight at the listener. Name the witnesses distinctly, with a tense pause after Lole.",
+        "style": "Adult Indonesian woman, composed HR manager. Firm feminine alto, pause after Lole before naming Raka.",
         "text": "Kami panggil dua staf aktif sebagai saksi. Lole... dan Raka.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_verifikasi",
+    "name": "Verifikasi Keesokan Pagi",
+    "vo_delay_frames": 42,
+    "tail_padding_frames": 117,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Adult Indonesian woman, composed HR manager inviting two staff witnesses to sit in a formal audit room. Firm feminine alto, calm and clear.",
+        "text": "Silakan duduk. Kami ingin dengar keterangan kalian langsung.",
+        "pause_after_ms": 620
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Stern senior Indonesian auditor asking a pointed verification question directly to the staff. Deliberate, clear, slight emphasis on inisiatif kalian sendiri.",
+        "text": "Apa benar semua pekerjaan tambahan itu inisiatif kalian sendiri?",
         "pause_after_ms": 0
       }
     ]

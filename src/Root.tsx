@@ -1255,6 +1255,14 @@ export const RemotionRoot: React.FC = () => {
             width={1080}
             height={1920}
           />
+          <Composition
+            id="S4Ep01-Scene04-Verifikasi"
+            component={DelapanPagi.Scene04}
+            durationInFrames={s4Ep1.scenes[3].durationInFrames}
+            fps={s4Ep1.fps}
+            width={1080}
+            height={1920}
+          />
         </Folder>
       </Folder>
     </Folder>

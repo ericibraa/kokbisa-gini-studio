@@ -46,9 +46,14 @@ def mix(scene):
         track(tick, 0, 90, .25)
         track(sfx / "sfx_room_tension.wav", 8, duration, .16, True)
         track(sfx / "sfx_paper_slide.wav", scene["speakerTurns"][2]["startFrame"], duration, .33)
+    elif scene["id"] == "s3_saksi":
+        track(sfx / "sfx_room_tension.wav", 0, duration, .19, True)
     else:
-        track(sfx / "sfx_room_tension.wav", 0, duration-45, .19, True)
-        track(sfx / "sfx_bass_drop.wav", duration-45, duration, .52)
+        # s4_verifikasi: TimeSkip pop, footsteps as Lole & Raka walk in, room tension, hard-cut bass drop at BERSAMBUNG
+        track(sfx / "sfx_ui_pop.wav", 0, 20, .28)
+        track(sfx / "sfx_footsteps_calm.wav", 32, 94, .28)
+        track(sfx / "sfx_room_tension.wav", 30, duration - 45, .19, True)
+        track(sfx / "sfx_bass_drop.wav", duration - 45, duration, .52)
     inputs = "".join(f"[a{i}]" for i in range(len(filters)))
     filters.append(
         f"{inputs}amix=inputs={len(filters)}:normalize=0,"
