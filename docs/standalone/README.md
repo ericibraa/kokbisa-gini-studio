@@ -6,7 +6,27 @@ Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu
 
 ## Pilot produksi V2
 
-[Paket Salah Alamat](./prd_paket_salah_alamat.md) • Komedi keseharian 34 detik • Master untuk review • [Catatan produksi dan reproduksi](./IMPLEMENTATION_STATUS.md#phase-6b--paket-salah-alamat)
+[Paket Salah Alamat](./prd_paket_salah_alamat.md) • Komedi keseharian 34 detik • Master benchmark internal (bukan episode pembuka publik) • [Catatan produksi dan reproduksi](./IMPLEMENTATION_STATUS.md#phase-6b--paket-salah-alamat)
+
+## Pembuka Dunia Ijal — dipilih untuk uji produksi
+
+| Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
+|---|---|---:|---:|---|---|
+| [Mulai dari Nol • Part 1: Kursi Ketiga](./prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 83–95s | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Naskah siap review; dipilih untuk uji produksi, belum tayang |
+
+Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
+
+## 28 Desember 2026
+
+| Prioritas | Naskah | POV | Durasi | Skor awal /50 | Aset tambahan / kebutuhan | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [Janjian dari Tahun Lalu](./prd_janjian_dari_tahun_lalu.md) | Ijal + Lole + Raka | 62s | 46 | Kursi teras, gelas (modular) | Kandidat |
+| 2 | [Nolong Jemuran Tetangga](./prd_jemuran_tetangga.md) | Ijal + warga | 52s | 44 | Tali jemuran, cloth sederhana, hujan, warga | Kandidat |
+| 3 | [Empat File FINAL](./prd_empat_file_final.md) | Lole + rekan baru | 64s | 43 | Varian kantor baru + 1 rekan | Kandidat |
+| 4 | [Cuma Parkir Lima Menit](./prd_cuma_parkir_lima_menit.md) | Ijal + Lole + warga | 57s | 43 | Motor movable, troli galon, 1 warga | Kandidat |
+| 5 | [Beli Banyak, Buang Banyak](./prd_beli_banyak_buang_banyak.md) | Ijal + warung | 55s | 42 | Penjual terlihat, pisang/keranjang | Kandidat |
+
+**Rekomendasi awal:** `Janjian dari Tahun Lalu` sebagai salah satu kandidat transisi organik pasca-finale 1 Januari (bukan recap/reboot). `Nolong Jemuran Tetangga` untuk memperlihatkan neighborhood mulai hidup. Pemilihan cerita tetap oleh Eric; jangan produksi atau jadwalkan saat riset.
 
 ## 27 Desember 2026
 
