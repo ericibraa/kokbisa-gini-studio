@@ -106,7 +106,7 @@ export function Courtyard() {
   );
 }
 
-export function CourtyardHouse({ compact = false }: { compact?: boolean }) {
+export function CourtyardHouse({ compact = false, patio, insideGate }: { compact?: boolean; patio?: boolean; insideGate?: boolean }) {
   return (
     <>
       {range(5).map((i) => (
@@ -165,12 +165,12 @@ export function CourtyardHouse({ compact = false }: { compact?: boolean }) {
             turn={[0, 0, -s * 0.8]}
             color={ivory}
           />
-          <Fence side={s} compact={compact} />
+          {!(insideGate && s === 1) && <Fence side={s} compact={compact} />}
           <Tree at={[s * 3.32, 0, -0.41]} scale={compact && s === 1 ? 0.78 : s === 1 ? 1.43 : 1.1} />
           {range(4).map((i) => (
             <GardenPot
               key={i}
-              at={[s * (1.18 + i * 0.53), 0, 0.65 + i * 0.17]}
+              at={patio && s === 1 ? [3.48, 0, 0.15 + i * 0.4] : [s * (1.18 + i * 0.53), 0, 0.65 + i * 0.17]}
               scale={0.78 + i * 0.12}
               flowers={i % 2 === 0}
             />

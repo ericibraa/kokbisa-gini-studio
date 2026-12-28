@@ -1,3 +1,4 @@
+import {KursiKetiga,duration as kursiFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p1/Video";
 import React from "react";
 import { episode as s4Ep1 } from "./data/s4_ep1";
 import * as DelapanPagi from "./episodes/s4-ep01-delapan-pagi/Video";
@@ -350,6 +351,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Standalone">
+        <Composition id="DuniaIjal-MulaiDariNol-P1" component={KursiKetiga} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
         <Composition id="Paket-Salah-Alamat" component={PaketSalahAlamat} width={1080} height={1920} fps={30} durationInFrames={1020} />
         <Still id="Paket-Salah-Alamat-Cover" component={PaketCover} width={1080} height={1920} />
         <Composition

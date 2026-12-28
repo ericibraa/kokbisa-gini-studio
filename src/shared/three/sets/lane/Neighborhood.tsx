@@ -280,8 +280,12 @@ const all: Area[] = ["home", "terrace", "corner"];
 const Block = memo(function Block({
   areas,
   clearCounter,
+  patio,
+  insideGate,
 }: {
   areas: readonly Area[];
+  patio?: boolean;
+  insideGate?: boolean;
   clearCounter?: boolean;
 }) {
   return (
@@ -290,7 +294,7 @@ const Block = memo(function Block({
       <Street />
       {areas.includes("home") && (
         <Parcel lot={lots.home}>
-          <CourtyardHouse compact />
+          <CourtyardHouse compact patio={patio} insideGate={insideGate} />
         </Parcel>
       )}
       {areas.includes("terrace") && (
@@ -329,10 +333,12 @@ export function Neighborhood({
   areas = all,
   children,
   clearCounter,
-}: PropsWithChildren<{ areas?: readonly Area[]; clearCounter?: boolean }>) {
+  patio,
+  insideGate,
+}: PropsWithChildren<{ areas?: readonly Area[]; patio?: boolean; insideGate?: boolean; clearCounter?: boolean }>) {
   return (
     <ClayLibrary>
-      <Block areas={areas} clearCounter={clearCounter} />
+      <Block patio={patio} insideGate={insideGate} areas={areas} clearCounter={clearCounter} />
       {children}
     </ClayLibrary>
   );

@@ -1330,6 +1330,13 @@ export const RakaCharacter3D: React.FC<{
   readonly idleSeed?: number;
   readonly headPitch?: number;
   readonly headYaw?: number;
+  readonly worried?: boolean;
+  readonly casual?: boolean;
+  readonly gaze?: [number, number];
+  readonly browLift?: number;
+  readonly headRoll?: number;
+  readonly leftArmOverride?: ArmJointConfig;
+  readonly rightArmOverride?: ArmJointConfig;
   readonly headset?: boolean;
   readonly torsoPitch?: number;
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows, sleek quiff hair curve, seamless limbs & 4-finger hands, smooth blink). */
@@ -1349,6 +1356,13 @@ export const RakaCharacter3D: React.FC<{
   idleSeed = 31,
   headPitch = 0,
   headYaw = 0,
+  worried = false,
+  casual = false,
+  gaze = [0, 0],
+  browLift = 0,
+  headRoll = 0,
+  leftArmOverride,
+  rightArmOverride,
   headset = false,
   torsoPitch = 0,
   season3Quality = false,
@@ -1464,7 +1478,7 @@ export const RakaCharacter3D: React.FC<{
           </mesh>
         ))}
 
-        <ClayLanyardBadge3D strapColor="#0284c7" badgeZ={0.188} />
+        {!casual && <ClayLanyardBadge3D strapColor="#0284c7" badgeZ={0.188} />}
 
         {/* Handheld Smartphone when chilling at desk */}
         {pose === "sitting_phone" && (
@@ -1490,7 +1504,7 @@ export const RakaCharacter3D: React.FC<{
         <ClayArm3D
           side={-1}
           shoulderX={useS3 ? 0.22 : 0.25}
-          config={leftArm}
+          config={leftArmOverride ?? leftArm}
           upperColor={RAKA_SHIRT}
           cuffColor={RAKA_CUFF}
           skinColor={RAKA_SKIN}
@@ -1499,7 +1513,7 @@ export const RakaCharacter3D: React.FC<{
         <ClayArm3D
           side={1}
           shoulderX={useS3 ? 0.22 : 0.25}
-          config={rightArm}
+          config={rightArmOverride ?? rightArm}
           upperColor={RAKA_SHIRT}
           cuffColor={RAKA_CUFF}
           skinColor={RAKA_SKIN}
@@ -1507,7 +1521,7 @@ export const RakaCharacter3D: React.FC<{
         />
 
         {/* Raka Head + Fresh Modern Styled Hair */}
-        <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ]}>
+        <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ + headRoll]}>
           <mesh scale={[1.1, 0.96, 1.0]} castShadow receiveShadow>
             <sphereGeometry args={[0.298, useS3 ? 52 : 44, useS3 ? 40 : 34]} />
             {useS3 ? (
@@ -1598,12 +1612,12 @@ export const RakaCharacter3D: React.FC<{
                 <sphereGeometry args={[0.04, 18, 16]} />
                 <meshStandardMaterial color="#ffffff" roughness={useS3 ? 0.55 : 0.78} metalness={0.0} />
               </mesh>
-              <mesh position={[0, 0, expression === "shocked" ? 0.025 : 0.018]}>
+              <mesh position={[gaze[0], gaze[1], expression === "shocked" ? 0.025 : 0.018]}>
                 <sphereGeometry args={[expression === "shocked" ? 0.021 : 0.028, 16, 14]} />
                 <meshStandardMaterial color="#1c1917" roughness={useS3 ? 0.28 : 0.65} metalness={0.0} />
               </mesh>
               <mesh
-                position={[0.011, 0.011, useS3 && expression !== "shocked" ? 0.037 : expression === "shocked" ? 0.044 : 0.04]}
+                position={[0.011 + gaze[0], 0.011 + gaze[1], useS3 && expression !== "shocked" ? 0.037 : expression === "shocked" ? 0.044 : 0.04]}
                 scale={useS3 && expression !== "shocked" ? [1, 1, 0.6] : [1, 1, 1]}
               >
                 <sphereGeometry args={[0.009, 10, 10]} />
@@ -1635,8 +1649,8 @@ export const RakaCharacter3D: React.FC<{
                 <ClaySurfaceBrow3D
                   key={i}
                   x={bx}
-                  y={by}
-                  tilt={-rzTilt}
+                  y={by + browLift}
+                  tilt={worried ? -Math.sign(bx) * 0.44 : -rzTilt}
                   halfWidth={0.042}
                   radius={0.0165}
                   color={RAKA_HAIR}
@@ -1657,13 +1671,25 @@ export const RakaCharacter3D: React.FC<{
             );
           })}
 
-          <ClayMouth3D
-            preset={resolvedMouth}
-            mouthOpen={animatedMouthOpen}
-            skinTone={RAKA_NOSE}
-            lipColor={useS3 ? RAKA_SKIN : undefined}
-            hugHead={useS3 ? RAKA_HEAD : undefined}
-          />
+          {worried && useS3 && animatedMouthOpen <= 0.12 ? (
+            <TaperedClayCurve3D
+              points={projectCurveOntoHead(
+                [[-0.04, -0.114], [0, -0.103], [0.04, -0.114]],
+                RAKA_HEAD,
+                0.003,
+              )}
+              radii={[0.004, 0.007, 0.004]}
+              color="#692525"
+            />
+          ) : (
+            <ClayMouth3D
+              preset={resolvedMouth}
+              mouthOpen={animatedMouthOpen}
+              skinTone={RAKA_NOSE}
+              lipColor={useS3 ? RAKA_SKIN : undefined}
+              hugHead={useS3 ? RAKA_HEAD : undefined}
+            />
+          )}
         </group>
       </group>
     </group>
