@@ -8,6 +8,14 @@ Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu
 
 [Paket Salah Alamat](./prd_paket_salah_alamat.md) • Komedi keseharian 34 detik • Master benchmark internal (bukan episode pembuka publik) • [Catatan produksi dan reproduksi](./IMPLEMENTATION_STATUS.md#phase-6b--paket-salah-alamat)
 
+## Pembuka Dunia Ijal — dipilih untuk uji produksi
+
+| Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
+|---|---|---:|---:|---|---|
+| [Mulai dari Nol • Part 1: Kursi Ketiga](./prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 83–95s | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Naskah siap review; dipilih untuk uji produksi, belum tayang |
+
+Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
+
 ## 28 Desember 2026
 
 | Prioritas | Naskah | POV | Durasi | Skor awal /50 | Aset tambahan / kebutuhan | Status |
