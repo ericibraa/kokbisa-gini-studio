@@ -32,7 +32,6 @@
   },
   "scripts": {
     "dev": "remotion studio",
-    "dev:lan": "remotion studio --ipv4 --no-open --disable-interactivity",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
