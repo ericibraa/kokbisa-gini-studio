@@ -5,7 +5,7 @@
 **Cakupan:** Episode 1 s.d. Episode 5 (Grand Finale Saga Kantor Lama + Penutup Tahun Baru 2027)  
 **Jadwal Rilis Maraton:** `28 Desember 2026` – `1 Januari 2027` *(1 hari 1 episode)*  
 **Versi:** Final Produksi
-**Tujuan Dokumen:** Panduan produksi *end-to-end* untuk eksekusi maraton berbasis **100% reuse aset 3D Season 1–3** (zero rig karakter baru, zero set 3D baru), lengkap dengan **naskah dialog penuh**, perbaikan berbasis data Insights S3 Ep 5, *DM Share Trigger* di tiap episode, SFX cue sheet, dan paket upload lintas platform (`IG Reels`, `TikTok`, `YT Shorts`, `FB Reels`).
+**Tujuan Dokumen:** Panduan produksi *end-to-end* untuk eksekusi maraton berbasis **reuse aset 3D Season 1–3 dan fondasi Studio V2 yang sudah tersedia** (tanpa rig karakter atau set 3D baru), lengkap dengan **naskah dialog penuh**, perbaikan berbasis data Insights S3 Ep 5, *DM Share Trigger* di tiap episode, SFX cue sheet, dan paket upload lintas platform (`IG Reels`, `TikTok`, `YT Shorts`, `FB Reels`).
 
 ---
 
@@ -13,7 +13,8 @@
 
 * **Resolusi & Aspect Ratio:** `1080 x 1920` (Vertikal 9:16), **`30 FPS`**
 * **Target Durasi (Sweet Spot Maraton & Watch-Through):**
-  * **Ep 1–3:** `~65–90 detik` (`~1.950–2.700 frames`)
+  * **Ep 1:** `~65–90 detik` (`~1.950–2.700 frames`)
+  * **Ep 2–3:** durasi mengikuti VO dan kesaksian lengkap (perkiraan `~90–120 detik`, bukan batas maksimum). Jangan memotong payoff untuk mengejar durasi.
   * **Ep 4 (Klimaks):** `~85–100 detik` (`~2.550–3.000 frames`)
   * **Ep 5 (Grand Finale + Tahun Baru 2027):** `~90–110 detik` (`~2.700–3.300 frames`)
 * **Tech Stack:** Remotion, `@remotion/three`, Gemini TTS (`scripts/generate_audio.py`, voice ID di `src/episodes/kar-voices.json`).
@@ -29,8 +30,8 @@
 4. **Jadwal sebagai eksperimen, bukan kepastian:** usulan Senin 28 Desember **18:30 WIB** serentak, berdasarkan slot aktivitas Metricool IG/TikTok dan ritme rilis yang sudah familier. Tanggal 31 Desember dan 1 Januari dapat diuji berbeda hanya setelah disetujui. Jangan mengklaim jam terbaik secara kausal. Snapshot Metricool 26 Des 18:36 WIB mencatat 5.779 views, AVD 56,323 detik, skip 40,1%, dan 3 shares; usia publikasi mendekati 24 jam masih perkiraan dan waktu penyegaran data tidak terverifikasi. Ini mendukung hipotesis perlunya hook manusiawi, bukan bukti bahwa durasi atau jam tayang menyebabkan hasil tersebut.
 
 ### Busur Emosi & Aturan Editorial
-* **Timeline cerita:** Ep 1 rapat awal pukul 08:00; Ep 2 berlangsung pada hari yang sama setelah rapat awal (pagi menuju sore); Ep 3 malam hari itu; Ep 4 rapat verifikasi keesokan harinya; Ep 5 pelaksanaan keputusan dan lompatan waktu 1 Januari. Tanggal rilis tidak harus sama dengan tanggal kejadian fiktif.
-* **Pertanyaan utama per episode:** Ep 1 siapa yang akan dipanggil untuk bersaksi; Ep 2 apakah Lole berani membawa fakta meski pekerjaan terancam; Ep 3 apakah Raka rela kehilangan privilese; Ep 4 apakah pihak yang punya kuasa benar-benar dimintai pertanggungjawaban; Ep 5 apakah Ijal dan orang-orang yang pernah terjebak bisa hidup dengan batas yang sehat.
+* **Timeline cerita:** Ep 1 rapat awal pukul 08:00; Ep 2 kembali ke hari rapat awal (pagi menuju sore), lalu kembali ke ruang verifikasi keesokan paginya untuk kesaksian Lole; Ep 3 menelusuri tekanan terhadap Raka pada malam sebelum verifikasi dengan penanda waktu jelas, kemudian kembali untuk kesaksian Raka; Ep 4 melanjutkan verifikasi, pengawasan Direktur dan keputusan sementara; Ep 5 pelaksanaan keputusan dan lompatan waktu 1 Januari. Tanggal rilis tidak harus sama dengan tanggal kejadian fiktif.
+* **Pertanyaan utama per episode:** Ep 1 siapa yang akan dipanggil untuk bersaksi; Ep 2 Lole memilih jujur dan menyampaikan kesaksiannya secara lengkap, lalu giliran Raka; Ep 3 Raka menolak perlindungan nepotisme dan memberi kesaksian serta menerima tanggung jawab; Ep 4 apakah pihak yang punya kuasa benar-benar dimintai pertanggungjawaban; Ep 5 apakah Ijal dan orang-orang yang pernah terjebak bisa hidup dengan batas yang sehat.
 * Ijal tidak boleh menjadi penyelamat atau ikut sidang kantor lama. Ia membantu Lole berpikir, tetapi Lole memilih sendiri. Raka telah jujur di S3 Ep 4; di S4 ia menerima tanggung jawab atas pilihannya sendiri.
 * Jadikan fakta dan tindakan sebagai payoff. Hindari dua ending identik berupa ancaman, atau hasil audit yang ditunda tanpa perkembangan. Ep 4 memberi keputusan sementara yang konkret; Ep 5 memperlihatkan pelaksanaan dan pemulihan.
 * Ini bukan panduan hukum atau simulasi prosedur audit universal. Jangan menyamakan pencabutan akses/wewenang dengan PHK. Direktur juga diperiksa atas pengawasan; HRD menjalankan perbaikan, bukan sekadar menghukum bos.
@@ -55,7 +56,7 @@
 | Setup Lama | Payoff di Season 4 (`Tutup Buku`) |
 | :--- | :--- |
 | **S3 Ep 5 Post-Credit:** Email panggilan Audit Internal jam `08:00 pagi` (`"Tiga staf resign... catatan dari Nusantara... besok jam delapan pagi?!"`) | **S4 Ep 1 Frame 0:** Langsung dibuka jam `07:58` di depan pintu ruang rapat evaluasi. |
-| **S3 Ep 3 (`script.json` L111):** Ijal menyuruh Lole *"catat semua kerjaan tambahan lu"* | **S4 Ep 2 & Ep 4:** Lole benar-benar punya buku/spreadsheet **`LOG KERJAAN TAMBAHAN`** lengkap dengan tanggal & jam WA, menjadi bukti kunci di sidang evaluasi. |
+| **S3 Ep 3 (`script.json` L111):** Ijal menyuruh Lole *"catat semua kerjaan tambahan lu"* | **S4 Ep 2:** Lole benar-benar punya buku/spreadsheet **`LOG KERJAAN TAMBAHAN`** lengkap dengan tanggal & jam WA, disampaikan dalam kesaksian Ep 2 dan dicocokkan dengan temuan audit di Ep 4. |
 | **S3 Ep 5 (`script.json` L112):** Lole *"udah mulai kirim lamaran ke tiga tempat minggu ini"* | **S4 Ep 2:** 1 dari 3 lamaran tembus *interview final*. **S4 Ep 5:** Lole resmi diterima & pindah Senin depan. |
 | **S1 Part 2–5 & S3 Ep 4:** Status **Raka** sebagai keponakan Pak Hendra & *ordal* | **S4 Ep 3:** Pak Hendra memaksa Raka tanda tangan surat bahwa angka `+38%` kelalaian staf; Raka yang sudah pernah mengaku jujur di S3 kini menolak perlindungan nepotisme, beralih dari `"Om"` ke `"Pak"`, dan siap menanggung konsekuensi bagi dirinya. **S4 Ep 5:** Raka mengajukan pengunduran diri untuk mulai dari nol tanpa fasilitas *ordal*. |
 | **S1 Part 3:** **Direktur** (siluet) nutup mata pakai alasan *"kita kan satu keluarga"* | **S4 Ep 4:** Di depan Audit Pusat, Direktur cuci tangan saat Pak Hendra mengulang *"satu keluarga"*; Audit juga meminta pertanggungjawaban Direktur atas pengawasannya. |
@@ -69,7 +70,7 @@
 
 ---
 
-## 3. Inventaris Aset 3D (*100% Strict Reuse — Zero New Rig & Set*)
+## 3. Inventaris Aset 3D (*Reuse — Zero New Rig & Set*)
 
 ### A. Karakter (`season3Quality={true}` Wajib)
 Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/shared/three/OfficeCharacters3D.tsx`:
@@ -87,20 +88,21 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 
 ### B. 3D Environment Sets (*Sudah Ada di `src/shared/three/sets/`*)
 1. **`MeetingRoomSet3D`** (`season3Quality={true}`):
-   * `preset="hrd_formal"` → Ruang sidang evaluasi (Ep 1 Sc 1 & 3, Ep 4).
+   * `preset="hrd_formal"` → Ruang sidang evaluasi (Ep 1 Sc 1, 3 & 4; Ep 2 Sc 4; Ep 3 pembuka & kesaksian; Ep 4).
    * `preset="boss_office"`, `nightMode={true}` → Ruang Pak Hendra malam saat menekan Raka (Ep 3).
    * `preset="boss_office"`, `nightMode={false}` (siang dingin) → Pencabutan wewenang Pak Hendra (Ep 5 Sc 1).
 2. **`OfficeDeskSet3D`**:
    * `officeVariant="nusantara"` (`morning_bright`) → Beat sehat Ijal & Mas Dimas (Ep 1 Sc 2).
    * `officeVariant="legacy"` (`office_day` / `sunset_orange`) → Meja Lole & percakapan sore (Ep 2 Sc 1 & 3, lorong pamit Raka Ep 5 Sc 1).
 3. **`OfficeExteriorStreetSet3D`**:
-   * `sunset_orange` → Telepon sore Lole ↔ Ijal (Ep 2 Sc 2).
+   * `sunset_orange` → Sisi Lole saat telepon sore (Ep 2 Sc 2).
    * `morning_bright` → Hangout santai Tahun Baru 1 Januari 2027 Ijal & Lole (Ep 5 Sc 2–3).
+4. **`Neighborhood` / teras rumah Ijal (Studio V2):** sisi Ijal saat telepon sore Ep 2 Sc 2. Ijal sendirian, busana kasual, satu mug kopi, cahaya sore; bukan setup tiga kursi dan tiga mug pada kisah Januari Dunia Ijal.
 
 ### C. UI Overlay (*Reuse* + 2 Komponen Ringan Clone Gaya S3)
 * **Reuse (`Season2Overlays.tsx` & `Season3Overlays.tsx`):** `S3HookHeadline`, `ClockHUD`, `TimeSkipCard`, `PhoneChatOverlay`, `CliffhangerEndCard` (`~1.5–1.6s`), `QuoteCard`, `TenderScoreCard` (adaptasi menjadi status evaluasi audit di Ep 4).
 * **Baru Ringan (Low-Cost 2D Clone `ProposalSlideOverlay`):**
-  1. `LogTambahanOverlay` (Ep 2 & Ep 4): Tabel ringkas **`LOG KERJAAN TAMBAHAN — LOLE`** berisi tanggal, jam WA malam, dan tugas di luar jobdesk.
+  1. `LogTambahanOverlay` (Ep 2; callback visual singkat Ep 4): Tabel ringkas **`LOG KERJAAN TAMBAHAN — LOLE`** berisi tanggal, jam WA malam, dan tugas di luar jobdesk.
   2. `SuratKlarifikasiOverlay` (Ep 3): Lembar **`SURAT KLARIFIKASI STAF`** yang memaksa pengakuan *"angka 38% murni salah ketik staf"*.
 * **Easter Egg `BELUM DI-SPONSOR`:**
   * Dipasang **khusus** pada gelas kopi **Lole** di Ep 2 Sc 1 dan gelas kopi **Ijal & Lole** di Ep 5 Sc 2–3 (adegan santai awal tahun).
@@ -151,28 +153,34 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 #### Scene 3 — Cliffhanger (`MeetingRoomSet3D`, `hrd_formal`)
 * **AUDIT PUSAT *(tegas, flash-tts)*:** "Besok kami verifikasi langsung ke staf. Kami perlu dengar dari mereka, bukan cuma dari Bapak."
 * **BU SINTA *(menatap Hendra, flash-tts)*:** "Kami panggil dua staf aktif sebagai saksi. Lole... dan Raka."
-* *Cut:* CloseUp Hendra kaku → BGM hard cut → `sfx_bass_drop` → **`BERSAMBUNG...`** (45f).
+* *Cut:* CloseUp Hendra kaku → lanjut ke verifikasi keesokan pagi.
+
+#### Scene 4 — Verifikasi keesokan pagi (cut EP1 yang sudah tayang)
+* *Visual:* Lole dan Raka masuk dan duduk di hadapan Hendra serta Bu Sinta; laptop Audit Pusat aktif.
+* **BU SINTA:** "Silakan duduk. Kami ingin dengar keterangan kalian langsung."
+* **AUDIT PUSAT:** "Apa benar semua pekerjaan tambahan itu inisiatif kalian sendiri?"
+* *Cut:* Lole melirik Raka dan menarik napas sebelum menjawab → **`BERSAMBUNG...`**. EP2 membayar jawaban Lole pada akhir episode.
 * **SFX:** `sfx_clock_tick` → `sfx_room_tension` → `sfx_paper_slide` → `sfx_ui_pop` + `bgm_morning_optimistic` pelan → `sfx_room_tension` → `sfx_bass_drop`. Jangan menambah jeda pintu sebelum dialog pertama.
 
 ---
 
 ### EPISODE 2 — `Catatan Tambahan`
-* **Slug / Data:** `s4-ep02-catatan-tambahan` / `src/data/s4_ep2.ts` | **Estimasi Durasi:** `~75–90 detik` (`~2.250–2.700f`) | **Narator:** Tidak ada
+* **Slug / Data:** `s4-ep02-catatan-tambahan` / `src/data/s4_ep2.ts` | **Estimasi Durasi:** `~90–120 detik` (mengikuti VO; tidak ada batas maksimum yang memotong kesaksian) | **Narator:** Tidak ada
 * **Hook Frame 0:** `BOS NYURUH LOLE BOHONG SAAT AUDIT` + `LogTambahanOverlay`
-* **3 Varian Hook:** (1) **Dipakai:** log lembur terbuka + suara Hendra "Bilang aja lemburnya inisiatif tim" langsung; (2) Lole melihat email interview; (3) celetukan resolusi tahun baru.
+* **3 Varian Hook:** (1) **Dipakai:** wajah Lole + log lembur dan suara Hendra "Bilang aja lemburnya inisiatif tim" langsung; (2) Lole melihat email interview; (3) celetukan resolusi tahun baru.
 * **Easter Egg:** gelas Lole `BELUM DI-SPONSOR` hanya Sc 1.
 * **DM Share Trigger:** `"Ternyata nulis log lembur lebih kepake daripada nulis resolusi tahun baru."`
-* **Beat:** tekanan 0–30s → risiko nyata + telepon Ijal 30–60s → keputusan Lole 60–akhir.
+* **Beat:** tekanan → risiko nyata + telepon Ijal → keputusan Lole → keesokan pagi, kesaksian Lole lengkap → giliran Raka. Pertahankan semua adegan dan VO Scene 1–3 yang telah dibuat; hanya revisi visual telepon dan tambahkan Scene 4.
 
 #### Scene 1 — Kubikel Lole, pagi setelah rapat awal Ep 1 (`OfficeDeskSet3D`, legacy, `office_day`, `vo_delay_frames: 8`)
-* *Visual:* Hendra sudah di sisi meja; `LogTambahanOverlay` ditahan 3,5–4s: **`14 Okt • 21:40 — Rekap Divisi B`**, **`21 Okt • 22:15 — Revisi Slide Tender`**, **`03 Nov • 20:50 — Laporan Bulanan`**. Log ditampilkan sebagai catatan Lole, bukan bukti tunggal tanpa verifikasi. Gelas kopi di meja.
+* *Visual:* Hook wajah Lole dengan label waktu **`SEHARI SEBELUM KESAKSIAN`**. Hendra sudah di sisi meja; `LogTambahanOverlay` ditahan 3,5–4s: **`14 Okt • 21:40 — Rekap Divisi B`**, **`21 Okt • 22:15 — Revisi Slide Tender`**, **`03 Nov • 20:50 — Laporan Bulanan`**. Log ditampilkan sebagai catatan Lole, bukan bukti tunggal tanpa verifikasi. Gelas kopi di meja.
 * **PAK HENDRA *(sok akrab, flash-lite-tts)*:** "Le, pas ditanya Audit besok, bilang aja lemburnya inisiatif tim buat ngejar target."
 * **LOLE *(senyum kering, flash-tts)*:** "Inisiatif tim? Pak, revisi tender jam sepuluh malam itu Bapak yang chat langsung."
 * **PAK HENDRA *(merendahkan suara, flash-tts)*:** "Kalau divisi ini kena evaluasi, kamu juga ikut dinilai, Le. Pikirin baik-baik."
 * *Visual:* Hendra pergi. HP Lole bergetar: **`Undangan Interview Final • Lamaran #2 dari 3`**. Senyum lega sesaat lalu wajah berpikir. Interview belum menjamin pekerjaan.
 
-#### Scene 2 — Sore telepon Ijal (`OfficeExteriorStreetSet3D`, `sunset_orange`)
-* *Transisi:* `TimeSkipCard` **`SORE HARINYA`**. Split cut telepon Lole ↔ Ijal; gunakan set yang sama, tidak perlu rig baru.
+#### Scene 2 — Sore telepon Ijal (luar kantor Lole ↔ teras rumah Ijal)
+* *Transisi:* `TimeSkipCard` **`SORE HARINYA`**. Lole di area luar kantor (`OfficeExteriorStreetSet3D`, `sunset_orange`), Ijal sedang ngopi sendiri di depan rumah (`Neighborhood` Studio V2), mengenakan busana kasual. Pertahankan VO yang sudah dibuat dan wajah Ijal; gunakan reverse cut telepon dengan kedua lokasi jelas berbeda. Callback visual Dunia Ijal tanpa teaser teks atau setup tiga kursi Januari.
 * **LOLE *(gelisah, flash-lite-tts)*:** "Jal, Pak Hendra minta gua kompak besok. Katanya posisi gua juga bisa kena."
 * **IJAL *(tenang, flash-lite-tts)*:** "Lu punya catatan, kan?"
 * **LOLE *(mengangkat buku, humor kering, flash-tts)*:** "Untung dulu lu nyuruh gua catat semua kerjaan tambahan. Ternyata nulis log lembur lebih kepake daripada nulis resolusi tahun baru."
@@ -182,17 +190,28 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 #### Scene 3 — Keputusan Lole (`OfficeDeskSet3D`, legacy, `sunset_orange`)
 * *Visual:* Lole kembali ke meja, buku dan HP terbuka. Chat dari Pak Hendra: **`Ingat ya, Le. Besok kita satu suara.`** Tahan 3,5s (tidak ada konfrontasi ulang). Lole mengetik balasan; tampilkan kata-kata jelas.
 * **LOLE *(membaca balasannya pelan, tenang tetapi tegas, flash-tts)*:** "Saya nggak mau nyalahin siapa-siapa, Pak. Tapi saya juga nggak mau bohong."
-* *Visual:* `sfx_wa_outgoing`, tanda pesan terkirim. Lole memasukkan buku ke tas. Hentikan pada pilihan yang sudah ia ambil, bukan ancaman lagi. BGM hard cut → **`BERSAMBUNG...`** (45f).
-* **SFX:** `sfx_ui_pop` (log) → `sfx_phone_vibrate` + `sfx_wa_incoming` (interview) → `sfx_footsteps_calm` → `sfx_outdoor_breeze_city` + `sfx_phone_ring` → `sfx_wa_incoming` / `sfx_wa_outgoing` → `sfx_paper_slide` → `sfx_bass_drop`.
+* *Visual:* `sfx_wa_outgoing`, tanda pesan terkirim. Lole memasukkan buku ke tas. Pilihan sudah ia ambil; transisi langsung ke keesokan pagi. Jangan pasang end card di sini.
+
+#### Scene 4 — Kesaksian Lole, keesokan pagi (`MeetingRoomSet3D`, `hrd_formal`)
+* *Transisi:* **`KEESOKAN PAGINYA — VERIFIKASI AUDIT • 08:00`**. Sambung komposisi akhir Ep 1: Lole dan Raka sudah duduk, Lole melirik Raka lalu menatap laptop. Audit Pusat sebelumnya bertanya "Apa benar semua pekerjaan tambahan itu inisiatif kalian sendiri?"; tidak perlu mengulang pertanyaan atau adegan masuk.
+* **LOLE *(tenang, berani, flash-tts)*:** "Bukan semua, Pak. Sebagian pekerjaan tambahan itu instruksi langsung Pak Hendra."
+* **LOLE *(buka buku, faktual, flash-tts)*:** "Ini catatan tugas tambahan yang saya terima, Bu. Tanggal sama jam chat-nya lengkap."
+* *Visual:* Lole membuka buku, menggeser ke meja dan memperlihatkan `LogTambahanOverlay` 3,5–4s: 14 Okt 21:40, 21 Okt 22:15, 03 Nov 20:50 beserta tugasnya. Pertahankan kesaksian dan bukti utuh. Hendra hendak menyela, tegang; Bu Sinta menatap catatan, lalu mengalihkan pandangannya ke Raka.
+* **BU SINTA *(tegas, mengajak bicara tanpa menghakimi, flash-tts)*:** "Kalau kamu, Raka? Apa yang sebenarnya terjadi?"
+* **RAKA *(tarik napas, bersiap jujur, flash-tts)*:** "Sebenernya, Bu..."
+* *Cut:* close-up Raka sebelum ia menyampaikan kesaksian; Hendra melihatnya gelisah. BGM hard cut → **`BERSAMBUNG...`** (45f). Tidak menyingkat jawaban Lole demi durasi; jawaban substantif Raka menjadi payoff Ep 3.
+* *Produksi tambahan:* Gemini hanya menghasilkan VO Scene 4 dengan identitas suara konsisten; jangan regenerate Scene 1–3 yang disetujui. Codex menambahkan scene dengan timing aktual, menjaga sinkron caption/lip-sync dan menggunakan satu jalur audio (MP3 dengan delay sekali, atau premix dari frame 0). Cek di Remotion Studio sebelum render final.
+* **SFX:** `sfx_ui_pop` (log) → `sfx_phone_vibrate` + `sfx_wa_incoming` (interview) → `sfx_footsteps_calm` → ambience luar kantor / teras rumah + `sfx_phone_ring` → `sfx_wa_incoming` / `sfx_wa_outgoing` → `sfx_paper_slide` (tas) → ambience ruang audit + foley buku di meja → `sfx_bass_drop` (giliran Raka).
 
 ---
 
 ### EPISODE 3 — `Bukan Keponakan Lagi`
-* **Slug / Data:** `s4-ep03-bukan-keponakan-lagi` / `src/data/s4_ep3.ts` | **Estimasi Durasi:** `~70–85 detik` (`~2.100–2.550f`) | **Narator:** Tidak ada
+* **Slug / Data:** `s4-ep03-bukan-keponakan-lagi` / `src/data/s4_ep3.ts` | **Estimasi Durasi:** `~90–110 detik` (mengikuti VO dan kesaksian penuh) | **Narator:** Tidak ada
 * **Hook Frame 0:** `DIPAKSA JADI KAMBING HITAM OM SENDIRI` + `SuratKlarifikasiOverlay` + pulpen didorong.
 * **3 Varian Hook:** (1) **Dipakai:** surat + pulpen + instruksi tanda tangan; (2) quote keluarga; (3) insert chat 38%.
 * **DM Share Trigger:** `"Pas untung disebut keluarga, pas ketahuan disebut kelalaian staf."`
-* **Beat:** permintaan tanda tangan 0–20s → ancaman privilese 20–42s → tanggung jawab Raka, Om menjadi Pak 42–akhir. Easter egg tidak dipasang.
+* **Beat:** giliran Raka di ruang audit → flashback tekanan Hendra semalam → tanggung jawab Raka, Om menjadi Pak → kembali ke ruang audit untuk kesaksian Raka. Easter egg tidak dipasang.
+* *Pembuka:* sambung close-up Raka dari Ep 2 (tidak mengulang walk-in atau dialog Lole). Hook tetap terbaca dari frame 0; potong cepat ke pulpen dan surat di ruang Pak Hendra dengan label **`SEMALAM — SEBELUM VERIFIKASI`**; suara Hendra masuk sebagai J-cut dalam 6–12f, lalu visual menyusul dengan penanda waktu.
 
 #### Scene 1 — Ruang Pak Hendra, malam hari yang sama (`MeetingRoomSet3D`, `boss_office`, `nightMode`, `season3Quality`, `vo_delay_frames: 8`)
 * *Visual:* `SuratKlarifikasiOverlay` dibaca 3,5–4s: **`Saya mengakui angka efisiensi +38% murni kelalaian ketik pribadi`**. Pulpen bergeser ke Raka.
@@ -203,12 +222,17 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * **RAKA *(tenang, flash-tts)*:** "Justru karena itu saya capek."
 * **RAKA *(tegas, flash-tts)*:** "Pas untung disebut keluarga, pas ketahuan disebut kelalaian staf."
 
-#### Scene 2 — Pilihan dan cliffhanger (`MeetingRoomSet3D`, `boss_office`, `nightMode`)
+#### Scene 2 — Pilihan Raka (`MeetingRoomSet3D`, `boss_office`, `nightMode`)
 * **PAK HENDRA *(suara pecah, flash-tts)*:** "Kamu berani ngelawan Om sendiri?!"
 * **RAKA *(kontrol emosi, flash-tts)*:** "Saya juga salah karena nurut waktu itu. Besok saya siap tanggung konsekuensinya... Pak."
 * *Visual:* Ia mendorong pulpen kembali tanpa tanda tangan. Tampilkan `PhoneChatOverlay` selama 3,5–4s: **Pak Hendra: `Pasang aja 38%, besok urusan gampang.`**
 * **RAKA *(tenang, flash-tts)*:** "Bukti chat Bapak masih saya simpan. Besok saya kasih ke Audit."
-* *Cut:* Hendra membeku → BGM hard cut + `sfx_bass_drop` → **`BERSAMBUNG...`** (45f). Tidak perlu mengulang pengakuan tender S3.
+* *Cut:* Hendra membeku → kembali ke ruang audit dengan label **`KEMBALI KE RUANG AUDIT — PAGI INI`**. Jangan pasang end card di sini.
+
+#### Scene 3 — Kesaksian Raka (`MeetingRoomSet3D`, `hrd_formal`)
+* *Visual:* Raka mengambil HP dan menaruhnya di meja audit. Tampilkan `PhoneChatOverlay` 3,5–4s: Pak Hendra `Pasang aja 38%, besok urusan gampang.` Hendra berusaha menahan reaksi; Lole menyimak.
+* **RAKA *(tenang, flash-tts)*:** "Ini instruksi langsung Pak Hendra soal angka tiga puluh delapan persen. Saya ikut memasangnya. Saya siap dimintai keterangan."
+* *Cut:* Hendra mencari dukungan Direktur; Direktur menghindari tatapan. **`BERSAMBUNG...`** menuju verifikasi dan pertanggungjawaban Ep 4. Tidak perlu mengulang pengakuan tender S3 atau kesaksian Lole.
 * **SFX:** `sfx_room_tension` + `sfx_paper_slide` → `sfx_ui_pop` → `sfx_heartbeat` halus → `sfx_paper_slide` → `sfx_phone_vibrate` → `sfx_bass_drop`.
 
 ---
@@ -218,15 +242,13 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * **Hook Frame 0:** `BOS MINTA DIBELA. BUKTI BICARA.` + close-up bukti di meja, Hendra melirik Direktur; tidak bocorkan keputusan.
 * **3 Varian Hook:** (1) **Dipakai:** bukti masuk frame dan Hendra mencari perlindungan; (2) `KITA KAN SATU KELUARGA?`; (3) stack bukti exit interview, log dan chat. Easter egg tidak dipasang.
 * **DM Share Trigger:** `"Instruksi itu tanggung jawab Pak Hendra. Tapi pengawasan divisi ini tanggung jawab Bapak, Pak Direktur."`
-* **Beat:** verifikasi 0–40s → pengkhianatan keluarga 40–70s → keputusan sementara 70–akhir.
+* **Beat:** verifikasi silang kesaksian Lole dan Raka dengan exit interview → pengkhianatan keluarga → keputusan sementara. Durasi mengikuti dialog dan aksi; jangan ulang kesaksian lengkap yang sudah tayang.
 
-#### Scene 1 — Paparan fakta, keesokan pagi (`MeetingRoomSet3D`, `hrd_formal`, `season3Quality`, `vo_delay_frames: 8`)
+#### Scene 1 — Verifikasi silang, lanjutan rapat yang sama (`MeetingRoomSet3D`, `hrd_formal`, `season3Quality`, `vo_delay_frames: 8`)
 * *Visual:* mulai tight shot map, buku, HP; lalu shot berganti setiap 2–4s antara Bu Sinta, Lole, Raka, Hendra, siluet Direktur. Laptop **`DIREKSI PUSAT • AUDIT`** (off-screen).
-* **AUDIT PUSAT *(tegas, flash-tts)*:** "Tiga staf resign, satu tender gagal. Hari ini kita verifikasi faktanya."
+* **AUDIT PUSAT *(tegas, flash-tts)*:** "Tiga staf resign, satu tender gagal. Keterangan kedua saksi sudah kami dengar. Sekarang kita cocokkan dengan dokumen yang masuk."
 * **BU SINTA *(geser map, flash-lite-tts)*:** "Laporan exit interview menunjukkan keluhan yang sama: lembur di luar tugas dan hak karyawan yang sempat dipersulit tanpa dasar tertulis."
-* **LOLE *(buka buku, flash-lite-tts)*:** "Ini catatan tugas tambahan yang saya terima, Bu. Tanggal sama jam chat-nya lengkap."
-* *Visual:* `LogTambahanOverlay` 3,5–4s; Hendra hendak menyela. Raka meletakkan HP, `PhoneChatOverlay` 3,5–4s dengan instruksi 38%.
-* **RAKA *(tenang, flash-tts)*:** "Ini instruksi langsung Pak Hendra soal angka tiga puluh delapan persen. Saya ikut memasangnya. Saya siap dimintai keterangan."
+* *Visual:* tunjukkan buku Lole dan HP Raka yang sudah berada di meja sebagai callback singkat, bukan dua kesaksian yang diulang. Bu Sinta mencocokkan dengan map exit interview; arahkan konflik ke tanggapan Hendra dan pengawasan Direktur.
 * **PAK HENDRA *(merendahkan, terdesak, flash-tts)*:** "Pak, semuanya juga demi target perusahaan!"
 
 #### Scene 2 — Payoff S1 Part 3 (`Satu Keluarga`)
@@ -308,7 +330,7 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * [ ] `vo_delay_frames` pembuka tiap episode ketat (`6–12 frames`), frame `0` langsung ada konflik + `S3HookHeadline` terbaca tanpa suara.
 * [ ] Seluruh overlay bukti (`LogTambahanOverlay`, `SuratKlarifikasiOverlay`, `PhoneChatOverlay`) ditahan **`3.5–4 detik`**.
 * [ ] Easter egg **`BELUM DI-SPONSOR`** hanya aktif di Ep 2 Sc 1 dan Ep 5 Sc 2–3.
-* [ ] Ep 1: tiga resign dalam dua bulan (termasuk Ijal); Ep 2: keputusan Lole terlihat; Ep 3: peralihan Om ke Pak dan konsekuensi Raka; Ep 4: keputusan sementara serta evaluasi Direktur; Ep 5: implementasi keputusan, bukan klaim PHK.
+* [ ] Ep 1: tiga resign dalam dua bulan (termasuk Ijal); Ep 2: keputusan dan kesaksian Lole lengkap, cliffhanger pada giliran Raka; Ep 3: peralihan Om ke Pak dan kesaksian lengkap Raka; Ep 4: keputusan sementara serta evaluasi Direktur; Ep 5: implementasi keputusan, bukan klaim PHK.
 * [ ] Penutup Ep 5 rapat tanpa jeda 9 detik, HP Lole menampilkan ucapan tahun baru (bukan DM cerita), closing **Ijal & Lole** + **`SELAMAT TAHUN BARU 2027`**, CTA DM kecil opsional; tanpa trailer atau janji `Curhat Anonim` reguler / `Season 5 — Coming Soon`.
 * [ ] Pastikan hook, thumbnail, caption dan judul sesuai cut final; pin comment ringkas, tidak memancing tebakan identitas. Jam tayang dan publikasi hanya setelah persetujuan pemilik.
 * [ ] Audit audio TTS per telinga + cek salah dengar `timing.json` + jangan render final MP4 sebelum preview tiap episode disetujui.
