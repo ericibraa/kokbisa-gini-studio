@@ -30,7 +30,7 @@
 4. **Jadwal sebagai eksperimen, bukan kepastian:** usulan Senin 28 Desember **18:30 WIB** serentak, berdasarkan slot aktivitas Metricool IG/TikTok dan ritme rilis yang sudah familier. Tanggal 31 Desember dan 1 Januari dapat diuji berbeda hanya setelah disetujui. Jangan mengklaim jam terbaik secara kausal. Snapshot Metricool 26 Des 18:36 WIB mencatat 5.779 views, AVD 56,323 detik, skip 40,1%, dan 3 shares; usia publikasi mendekati 24 jam masih perkiraan dan waktu penyegaran data tidak terverifikasi. Ini mendukung hipotesis perlunya hook manusiawi, bukan bukti bahwa durasi atau jam tayang menyebabkan hasil tersebut.
 
 ### Busur Emosi & Aturan Editorial
-* **Timeline cerita:** Ep 1 rapat awal pukul 08:00; Ep 2 kembali ke hari rapat awal (pagi menuju sore), lalu kembali ke ruang verifikasi keesokan paginya untuk kesaksian Lole; Ep 3 menelusuri tekanan terhadap Raka pada malam sebelum verifikasi dengan penanda waktu jelas, kemudian kembali untuk kesaksian Raka; Ep 4 melanjutkan verifikasi, pengawasan Direktur dan keputusan sementara; Ep 5 pelaksanaan keputusan dan lompatan waktu 1 Januari. Tanggal rilis tidak harus sama dengan tanggal kejadian fiktif.
+* **Timeline cerita:** Ep 1 rapat awal pukul 08:00; Ep 2 kembali ke hari rapat awal (pagi menuju sore), lalu kembali ke ruang verifikasi keesokan paginya untuk kesaksian Lole; Ep 3 memberi jawaban awal Raka di ruang audit, menelusuri tekanan pada malam sebelum verifikasi dengan penanda waktu jelas, kemudian kembali untuk kesaksian lengkap dan respons Audit; Ep 4 melanjutkan verifikasi, pengawasan Direktur dan keputusan sementara; Ep 5 pelaksanaan keputusan dan lompatan waktu 1 Januari. Tanggal rilis tidak harus sama dengan tanggal kejadian fiktif.
 * **Pertanyaan utama per episode:** Ep 1 siapa yang akan dipanggil untuk bersaksi; Ep 2 Lole memilih jujur dan menyampaikan kesaksiannya secara lengkap, lalu giliran Raka; Ep 3 Raka menolak perlindungan nepotisme dan memberi kesaksian serta menerima tanggung jawab; Ep 4 apakah pihak yang punya kuasa benar-benar dimintai pertanggungjawaban; Ep 5 apakah Ijal dan orang-orang yang pernah terjebak bisa hidup dengan batas yang sehat.
 * Ijal tidak boleh menjadi penyelamat atau ikut sidang kantor lama. Ia membantu Lole berpikir, tetapi Lole memilih sendiri. Raka telah jujur di S3 Ep 4; di S4 ia menerima tanggung jawab atas pilihannya sendiri.
 * Jadikan fakta dan tindakan sebagai payoff. Hindari dua ending identik berupa ancaman, atau hasil audit yang ditunda tanpa perkembangan. Ep 4 memberi keputusan sementara yang konkret; Ep 5 memperlihatkan pelaksanaan dan pemulihan.
@@ -207,13 +207,18 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 
 ### EPISODE 3 — `Bukan Keponakan Lagi`
 * **Slug / Data:** `s4-ep03-bukan-keponakan-lagi` / `src/data/s4_ep3.ts` | **Estimasi Durasi:** `~90–110 detik` (mengikuti VO dan kesaksian penuh) | **Narator:** Tidak ada
-* **Hook Frame 0:** `DIPAKSA JADI KAMBING HITAM OM SENDIRI` + `SuratKlarifikasiOverlay` + pulpen didorong.
-* **3 Varian Hook:** (1) **Dipakai:** surat + pulpen + instruksi tanda tangan; (2) quote keluarga; (3) insert chat 38%.
+* **Hook Frame 0:** `DIPAKSA JADI KAMBING HITAM OM SENDIRI` di wajah Raka dalam ruang audit. Raka langsung memberi jawaban pertama. Surat dan pulpen muncul sesudah penonton memahami bahwa adegan berikutnya adalah flashback.
+* **3 Varian Hook:** (1) **Dipakai:** Raka mengawali kesaksian di ruang audit, lalu flashback; (2) quote keluarga; (3) insert chat 38%.
 * **DM Share Trigger:** `"Pas untung disebut keluarga, pas ketahuan disebut kelalaian staf."`
-* **Beat:** giliran Raka di ruang audit → flashback tekanan Hendra semalam → tanggung jawab Raka, Om menjadi Pak → kembali ke ruang audit untuk kesaksian Raka. Easter egg tidak dipasang.
-* *Pembuka:* sambung close-up Raka dari Ep 2 (tidak mengulang walk-in atau dialog Lole). Hook tetap terbaca dari frame 0; potong cepat ke pulpen dan surat di ruang Pak Hendra dengan label **`SEMALAM — SEBELUM VERIFIKASI`**; suara Hendra masuk sebagai J-cut dalam 6–12f, lalu visual menyusul dengan penanda waktu.
+* **Beat:** jawaban awal Raka di ruang audit → flashback tekanan Hendra semalam → Raka menolak dan mengakui tanggung jawabnya, Om menjadi Pak → kembali ke ruang audit untuk kesaksian lengkap, bukti, respons Audit, dan pertanyaan baru mengenai tanggung jawab pimpinan. Easter egg tidak dipasang.
+* **Estimasi revisi setelah preview:** pembuka 5–8s, pertahankan flashback sekitar 50s, kesaksian akhir 25–35s serta reaksi/end card; total kira-kira 85–100s, mengikuti VO aktual dan boleh lebih panjang jika perlu. Jangan pendekkan isi cerita.
 
-#### Scene 1 — Ruang Pak Hendra, malam hari yang sama (`MeetingRoomSet3D`, `boss_office`, `nightMode`, `season3Quality`, `vo_delay_frames: 8`)
+#### Scene 0 — Sambungan langsung akhir EP2 (ruang audit, pagi)
+* *Visual:* gunakan komposisi akhir EP2 yang sudah tayang: posisi duduk Raka/Lole/Hendra/Bu Sinta, cahaya dan buku Lole sudah di meja, laptop Audit aktif. Hook dari frame 0. Mulut Raka dan tatapannya kepada Bu Sinta/Audit terlihat. Tidak perlu mengulang pertanyaan Bu Sinta atau kalimat “Sebenernya, Bu...” dari EP2.
+* **RAKA *(menjawab gugup tetapi mulai tegas, flash-tts, masuk 6–12f)*:** "Angka tender itu bukan salah ketik, Bu. Semalam saya disuruh ngaku salah."
+* *Reaction:* Bu Sinta memandang Raka, Hendra terpukul; beri jeda singkat 0,5–0,8s. Cut ke wide/two-shot ruang Hendra yang jelas berbeda, dengan label besar kontras **`SEMALAM — SEBELUM VERIFIKASI`** terbaca sekitar 2–3s di atas aksi. Suara Hendra **baru** masuk sesudah perpindahan tempat/waktu terlihat; jangan J-cut dialog Hendra di atas wajah Raka dalam audit.
+
+#### Scene 1 — Ruang Pak Hendra, malam sebelum verifikasi (`MeetingRoomSet3D`, `boss_office`, `nightMode`, `season3Quality`, `vo_delay_frames: 8`)
 * *Visual:* `SuratKlarifikasiOverlay` dibaca 3,5–4s: **`Saya mengakui angka efisiensi +38% murni kelalaian ketik pribadi`**. Pulpen bergeser ke Raka.
 * **PAK HENDRA *(persuasif dingin, flash-lite-tts)*:** "Kamu tinggal tanda tangan, Rak. Bilang angka efisiensi tiga puluh delapan persen itu salah ketik kamu."
 * **RAKA *(refleks akrab, ragu, flash-lite-tts)*:** "Tapi Om... saya udah jujur di depan klien. Catatannya juga udah ada."
@@ -230,9 +235,13 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * *Cut:* Hendra membeku → kembali ke ruang audit dengan label **`KEMBALI KE RUANG AUDIT — PAGI INI`**. Jangan pasang end card di sini.
 
 #### Scene 3 — Kesaksian Raka (`MeetingRoomSet3D`, `hrd_formal`)
-* *Visual:* Raka mengambil HP dan menaruhnya di meja audit. Tampilkan `PhoneChatOverlay` 3,5–4s: Pak Hendra `Pasang aja 38%, besok urusan gampang.` Hendra berusaha menahan reaksi; Lole menyimak.
-* **RAKA *(tenang, flash-tts)*:** "Ini instruksi langsung Pak Hendra soal angka tiga puluh delapan persen. Saya ikut memasangnya. Saya siap dimintai keterangan."
-* *Cut:* Hendra mencari dukungan Direktur; Direktur menghindari tatapan. **`BERSAMBUNG...`** menuju verifikasi dan pertanggungjawaban Ep 4. Tidak perlu mengulang pengakuan tender S3 atau kesaksian Lole.
+* *Visual:* kembali ke sudut audit yang sama; label **`KEMBALI KE RUANG AUDIT — PAGI INI`** terlihat jelas. Raka mengambil HP dan menaruhnya di meja audit dekat buku Lole yang tetap di tempat. Tampilkan `PhoneChatOverlay` 3,5–4s: Pak Hendra `Pasang aja 38%, besok urusan gampang.` Arahkan layar secara fisik ke Bu Sinta/laptop Audit; bukan HP melayang atau insert yang terputus dari aksi. Hendra berusaha menahan reaksi; Lole menyimak.
+* **RAKA *(tenang, flash-tts; pertahankan VO yang sudah ada)*:** "Ini instruksi langsung Pak Hendra soal angka tiga puluh delapan persen. Saya ikut memasangnya. Saya siap dimintai keterangan."
+* **RAKA *(jujur, tidak menyalahkan diri berlebihan, flash-tts)*:** "Semalam saya juga diminta tanda tangan surat yang menyatakan angka itu salah ketik saya. Saya menolak, Bu."
+* **AUDIT PUSAT *(tegas namun objektif, flash-tts, EQ speakerphone)*:** "Waktu memasukkan angka itu, kamu sudah tahu datanya tidak sesuai?"
+* **RAKA *(mengakui tanggung jawab pribadi, flash-tts)*:** "Iya, Pak. Waktu itu saya tetap nurut. Itu kesalahan saya, dan saya nggak mau menutupinya lagi."
+* **AUDIT PUSAT *(profesional, flash-tts, EQ speakerphone)*:** "Baik. Bu Sinta, kita cocokkan bukti ini dengan dokumen tender."
+* *Cut:* Bu Sinta menggeser HP untuk memeriksa bukti. Lole menatap Raka; Hendra mencari dukungan Direktur; siluet Direktur menghindari tatapan. Tahan reaksi sekitar 1–2s, lalu **`BERSAMBUNG...`**. Kesaksian Raka sudah tuntas; EP4 menjawab bagaimana bukti diverifikasi dan pimpinan dimintai pertanggungjawaban. Tidak perlu mengulang kesaksian utuh di EP4, tidak memindahkan keputusan sementara audit dari EP4. Jangan menyiratkan Raka bebas tanggung jawab atau kriminal.
 * **SFX:** `sfx_room_tension` + `sfx_paper_slide` → `sfx_ui_pop` → `sfx_heartbeat` halus → `sfx_paper_slide` → `sfx_phone_vibrate` → `sfx_bass_drop`.
 
 ---
