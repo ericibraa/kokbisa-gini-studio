@@ -16,6 +16,18 @@ Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 
+## 29 Desember 2026
+
+| Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [Mulai dari Nol • Part 2: Jabatan Apa?](./prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 82s | 47 | Laptop, meja, lowongan fiktif | Kandidat |
+| 2 | [Makan 20 Ribu, Bayar 60 Ribu](./prd_patungan_beda_pesanan.md) | Lole + Mira (kandidat) | 76s | 46 | Warung meja makan, satu rekan & penjual | Kandidat |
+| 3 | [Jam 11 Malam, Tetangga Masih Karaoke](./prd_speaker_tetangga_shift_pagi.md) | Ijal + Pak Bimo (kandidat) | 85s | 46 | Neighborhood malam, speaker, warga | Kandidat |
+| 4 | [Tas Orang, Bus Sendiri](./prd_tas_di_halte.md) | Mas Dimas + warga | 82s | 45 | Halte V2, bus generik, dua warga | Kandidat |
+| 5 | [Foto Dulu, Izin Belakangan](./prd_foto_dulu_izin_belakangan.md) | Ijal + Lole + warga | 79s | 45 | Neighborhood, HP, poster foto | Kandidat |
+
+**Rekomendasi:** Mulai dari Nol Part 2 meneruskan konflik Raka hanya jika Kursi Ketiga sudah dipilih dan diproduksi; alternatif non-kantoran: Makan 20 Ribu, Bayar 60 Ribu atau Jam 11 Malam, Tetangga Masih Karaoke. Semua PRD sudah memiliki brief Gemini dan Codex terpisah. Jangan jadwalkan sendiri.
+
 ## 28 Desember 2026
 
 | Prioritas | Naskah | POV | Durasi | Skor awal /50 | Aset tambahan / kebutuhan | Status |
