@@ -5,6 +5,7 @@ import { ClayMotorScooter3D } from "../OfficeExteriorStreetSet3D";
 import { ClayLibrary, Contact, Form, GardenPot, Tree, iron, ivory, range, sides } from "../locations/Clay";
 import { CourtyardHouse } from "../locations/Courtyard";
 import { CornerShop, TerraceHouse, Veranda } from "./Frontages";
+import { Frontage } from "./Frontage";
 import { lane, lots, type Lot } from "./map";
 
 function Parcel({ lot, children }: PropsWithChildren<{ lot: Lot }>) {
@@ -16,7 +17,7 @@ function Parcel({ lot, children }: PropsWithChildren<{ lot: Lot }>) {
 }
 
 // Top of paths, bridge slabs and alley share Y=0. The gutter stops at the junction.
-function Street() {
+function Street({ expanded }: { expanded?: boolean }) {
   const { edge, drainEnd, farEdge, junction } = lane;
   const left = -12;
   const center = (left + junction) / 2;
@@ -39,7 +40,7 @@ function Street() {
       />
       {range(24).map((i) => {
         const x = i - 11.5 - (i === 23 ? 0.125 : 0);
-        const bridge = Math.abs(x) < 1 || x >= 4;
+        const bridge = Math.abs(x) < 1 || x >= 4 || (expanded && Math.abs(x + 7) < 1);
         return (
           <group key={i} position={[x, 0, (edge + drainEnd) / 2]}>
             {bridge ? (
@@ -112,7 +113,7 @@ function Street() {
       {range(12).map((i) => (
         <Form key={i} at={[14, 0, i * 2.75 - 15]} size={[0.08, 0.004, 1.36]} color={ivory} shadow={false} />
       ))}
-      {[0, 1, 2, 5].map((i) => (
+      {(expanded ? [0, 2, 5] : [0, 1, 2, 5]).map((i) => (
         <group key={i} position={[i * 2.1 - 2.45, 0, 6.34]}>
           <Form at={[0, 0.235, 0]} size={[2.1, 0.47, 0.21]} color="#c68861" />
           <Form at={[0, 0.47, 0]} size={[2.11, 0.074, 0.26]} color={ivory} />
@@ -275,7 +276,7 @@ function Morning() {
   );
 }
 
-export type Area = "home" | "terrace" | "corner";
+export type Area = "home" | "terrace" | "corner" | "frontage";
 const all: Area[] = ["home", "terrace", "corner"];
 const Block = memo(function Block({
   areas,
@@ -291,7 +292,8 @@ const Block = memo(function Block({
   return (
     <>
       <Morning />
-      <Street />
+      <Street expanded={areas.includes("frontage")} />
+      {areas.includes("frontage") && <Frontage />}
       {areas.includes("home") && (
         <Parcel lot={lots.home}>
           <CourtyardHouse compact patio={patio} insideGate={insideGate} />

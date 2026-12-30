@@ -433,3 +433,50 @@ Sampel awal memperlihatkan celah antara telapak dan paket saat mendekati meja. S
 [MP4 master](../../out/phase6b/Paket-Salah-Alamat.mp4) • [Contact sheet 20 frame dari MP4](../../out/phase6b/contact.jpg) • [Thumbnail PNG](../../out/phase6b/Thumbnail.png)
 
 Satu render penuh, 702,23 detik (11 menit 42 detik, 0,688 detik/frame termasuk startup dan encode). Max RSS GNU time 860856 KiB. Ukuran 22,3 MB menurut Remotion. FFprobe dan dekode penuh memverifikasi H.264 1080×1920 pada 30 fps, 1.020 frame, video 34,000 detik dan AAC 34,005 detik. Hasil EBU R128 pada MP4 terukur −18,1 LUFS terintegrasi, LRA 10,5 LU dan true peak −3,3 dBTP. Artefak dan audio lokal diabaikan Git. Status menunggu review master.
+
+## V2.1A — Living Neighborhood · 31 Desember 2026
+
+**Menunggu review Eric.** Branch `feat/ijal-neighborhood-life-v21` dari `main` @ `35f5ca2`, termasuk S4 Ep5 @ `d9d360f`. Belum masuk V2.1B. Tidak ada perubahan pada episode, audio, wajah Ijal, dependensi atau renderer.
+
+Buka [Shared / Universe-Neighborhood-Life-A](http://localhost:3000/Universe-Neighborhood-Life-A) di Studio (`npm run dev`). Preview pagi tanpa VO, 426 frame, 1080×1920, 30 fps, 14,2 detik. Pada panel Props, matikan `residents` untuk menilai arsitektur saja, lalu matikan `expanded` untuk membandingkan set V2 dari kamera yang sama. Ijal dan waktu geraknya tetap sama. Kedua opsi aktif secara default hanya di preview baru.
+
+### Peta dan pemakaian
+
+Koordinat berikut memakai (X, Z) dunia. Permukaan gang Y=0, Z=2,40–6,00. X bertambah ke arah warung dan simpang X=11,75. [map.ts](../../src/shared/three/sets/lane/map.ts) mempertahankan `lots`, `marks` dan `views` lama. Pada `lifeLots`, sumbu +Z lokal mengarah keluar dari fasad.
+
+| Lokasi | Origin | Ciri dan akses |
+| --- | --- | --- |
+| Sisi Ijal | (0, 0), (6,125, 0), (10, 0) | Rumah Ijal, teras ibu, skuter dan warung tetap. Dua modul pelat tambahan menyeberangi selokan dekat beranda barat X=−7. |
+| Pelana barat | (−13,28, −0,32) | Perpanjangan gang dan rumah kuning berdaun jendela hijau. Beranda di ujung barat menutup garis pandang. |
+| Pelana seberang | (−4,95, 9) | Genteng tanah liat, kisi kayu dan pintu hijau. Jalur belanja melewati dua patok pada X=−5,87. |
+| Balkon | (0,20, 8,75) | Dua lantai, jemuran, pagar besi dan toren. Satu segmen tembok bunga dibuka untuk jalur ke pintu di X=−0,40. |
+| Teras mint | (4,73, 9,15) | Atap miring, kanopi bergaris, bangku, keset dan pot. Pelataran lama tetap terbuka. Titik sapu (4,37, 7,52). |
+| Simpang | (18,60, 4) | Beranda lama tetap, tambahan fasad dan pohon di seberang jalan raya. |
+
+Tambahkan `"frontage"` ke `areas` pada [Neighborhood](../../src/shared/three/sets/lane/Neighborhood.tsx) bersama `"home", "terrace", "corner"`. [Frontage](../../src/shared/three/sets/lane/Frontage.tsx) berbagi geometri dan material ClayLibrary dalam blok statis yang di-memoize. Pasang [Residents](../../src/shared/three/sets/lane/Residents.tsx) sebagai child dan pilih ID lewat `visible`. Contoh `<Residents visible={["gardener", "sweeper"]} />`. Aktor baru adalah kandidat visual, nama serta hubungan belum dikunci.
+
+- `gardener` memakai rig ibu berkerudung kuning dan gembor V2. Cue lokal memperpanjang siraman sebelum ibu mengangkat kepala.
+- `shopper` bersanggul, memakai anting dan blus koral bermotif wajik. Ia membawa keranjang sayur dari (2,8, 5,14), melirik Ijal, lalu berbelok mengikuti seperempat lingkaran menuju (−5,87, 7,45) dan berhenti pada f295. Langkah dan rotasi mengikuti jarak tempuh.
+- `sweeper` berpeci, berkumis dan berkemeja biru. Ia menyapu daun, melihat Ijal mulai f190, mengangguk dan membalas dengan tangan bebas, kemudian kembali menyapu. Sapu dan telapak berbagi pivot. Keranjang mengikuti tangan pembawa.
+
+### Review kamera dan QA
+
+[LifePreview](../../src/shared/three/universe/LifePreview.tsx) memakai ShotCamera V2. Wide dari barat f000, pembawa belanja f040, tracking lewat bukaan gerbang f076, reverse dari simpang f138, OTS f185, close-up Ijal f228, balasan dari teras f265, dua tokoh f317 dan pandangan atas seberang gang f366. Lampu pagar sempat menutup Ijal di f091. Lintasan dipindahkan lewat gerbang. Ijal berhenti di (3,31, 3,69), menyapa, lalu lanjut ke arah warung mulai f353.
+
+Bukti lokal di `out/v21a/` (diabaikan Git) mencakup [Studio](../../out/v21a/studio.png), [V2 kiri dan V2.1A kanan pada f000, 091 dan 366](../../out/v21a/before-after.jpg), [f366 dari V2 ke fasad baru lalu warga aktif](../../out/v21a/frontage.jpg) dan [awal, batas shot serta akhir](../../out/v21a/cuts.jpg). Kamera, pose Ijal dan skala tetap sama untuk perbandingan. Lahan kosong di belakang tembok rendah kini berisi tiga halaman dengan pintu menghadap gang.
+
+- Registrasi `remotion compositions --is-production=false` bertambah dari 178 ke 179. Metadata dan urutan relatif seluruh entri lama identik. Perbandingan PNG skala 0,4 terhadap baseline cocok pada `Universe-Connected-Neighborhood` f089/199/260, `S4-Ep05-TutupBuku` f030 dan `Paket-Salah-Alamat-Payoff` f000.
+- Seek f213 → f091 → f213 menghasilkan dua PNG f213 identik. Pemeriksaan koordinat semua 426 frame mengukur jarak horizontal minimum antar pusat aktor 1,45 unit dan jarak minimum kamera ke garis tengah aktor setinggi 1,8 unit sebesar 0,59. Saat melewati patok, pusat pembawa belanja menyimpang kurang dari 0,015 dari sumbu jalan masuk. Ini pemeriksaan jalur dan sampel visual, tanpa pengujian tabrakan tiap segitiga mesh.
+- `npm run lint`, `node_modules/.bin/tsc --noEmit`, `git diff --check` dan `git diff --cached --check` lulus. Studio di port 3000 memuat canvas preview dan kedua kontrol. Pada penutup, Ijal berjalan keluar dari pandangan di balik atap depan. Kabel melintas di depan teras saat kamera naik. Nilai ritme gerak dan keterbacaan siluet pada playback Studio.
+
+### Benchmark lokal V2.1A
+
+Remotion `renderFrames`, satu bundle dan browser, swangle, concurrency 1, PNG skala 0,4 (432×768), f098–103 inklusif. Tiga pengukuran berurutan dari komposisi dan kamera yang sama. Waktu mencakup inisialisasi halaman tiap varian, tanpa bundling atau encode video.
+
+| expanded | residents | Enam frame | Rata-rata f099–103 setelah frame pertama |
+| --- | --- | ---: | ---: |
+| false | false | 9,814 dtk | 0,958 dtk/frame |
+| true | false | 15,867 dtk | 1,810 dtk/frame |
+| true | true | 16,757 dtk | 1,981 dtk/frame |
+
+Pada sampel ini, total naik 70,7% terhadap set V2 dan 5,6% terhadap fasad baru tanpa warga. Tambahan terbesar berasal dari lingkungan. Render S4 terpisah sedang aktif pada mesin yang sama. Angka ini hanya acuan lokal untuk sudut tracking. Jangan mengekstrapolasi ke 1080p atau seluruh episode. Pengukuran pertama terputus dan diulang dari awal. Saat cleanup percobaan lengkap, Chromium memperingatkan bahwa tab telah tertutup. Proses keluar dengan kode 0 dan seluruh 18 PNG terbaca. Tidak ada render episode penuh untuk V2.1A.
