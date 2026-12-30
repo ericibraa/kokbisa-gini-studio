@@ -1,6 +1,15 @@
+import { SatuKeluarga } from "./episodes/s4-ep04-satu-keluarga/Video";
+import { duration as s4Ep4Frames, episode as s4Ep4 } from "./data/s4_ep4";
+import { BukanKeponakanLagiThumbnail } from "./episodes/s4-ep03-bukan-keponakan-lagi/Thumbnail";
+import { BukanKeponakanLagi } from "./episodes/s4-ep03-bukan-keponakan-lagi/Video";
+import { episode as s4Ep3 } from "./data/s4_ep3";
 import {KursiKetiga,duration as kursiFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p1/Video";
 import React from "react";
 import { episode as s4Ep1 } from "./data/s4_ep1";
+import { CatatanTambahanThumbnail } from "./episodes/s4-ep02-catatan-tambahan/Thumbnail";
+import { CatatanTambahan } from "./episodes/s4-ep02-catatan-tambahan/Video";
+import { episode as s4Ep2 } from "./data/s4_ep2";
+import { DelapanPagiThumbnail } from "./episodes/s4-ep01-delapan-pagi/Thumbnail";
 import * as DelapanPagi from "./episodes/s4-ep01-delapan-pagi/Video";
 import { Composition, Folder, Still } from "remotion";
 import { Scene01Hook as Ep02Scene01 } from "./episodes/ep02-tidak-tidur-3-hari/scenes/Scene01Hook";
@@ -1217,6 +1226,30 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
     </Folder>
     <Folder name="S4-TutupBuku">
+      <Composition
+        id="S4-Ep04-SatuKeluarga"
+        component={SatuKeluarga}
+        width={1080}
+        height={1920}
+        fps={s4Ep4.fps}
+        durationInFrames={s4Ep4Frames}
+      />
+      <Composition id="S4-Ep03-BukanKeponakanLagi" component={BukanKeponakanLagi} width={1080} height={1920} fps={s4Ep3.fps} durationInFrames={s4Ep3.totalDurationInFrames} />
+      <Still
+        id="S4-Ep03-Thumbnail"
+        component={BukanKeponakanLagiThumbnail}
+        width={1080}
+        height={1920}
+      />
+      <Composition id="S4-Ep02-CatatanTambahan" component={CatatanTambahan} width={1080} height={1920} fps={s4Ep2.fps} durationInFrames={s4Ep2.totalDurationInFrames} />
+      <Composition
+        id="S4-Ep02-Thumbnail"
+        component={CatatanTambahanThumbnail}
+        width={1080}
+        height={1920}
+        fps={30}
+        durationInFrames={1}
+      />
       <Folder name="S4-Ep01-DelapanPagi">
         <Composition
           id="S4-Ep01-DelapanPagi"
@@ -1228,7 +1261,7 @@ export const RemotionRoot: React.FC = () => {
         />
         <Still
           id="S4-Ep01-Thumbnail"
-          component={DelapanPagi.Thumbnail}
+          component={DelapanPagiThumbnail}
           width={1080}
           height={1920}
         />

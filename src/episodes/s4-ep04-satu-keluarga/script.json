@@ -1,0 +1,150 @@
+[
+  {
+    "id": "s1_verifikasi_silang",
+    "name": "Scene 1 - Verifikasi Silang (Lanjutan Rapat EP3)",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 45,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager in his late 30s with a Jakarta accent, cornered and seeking backing from his superior in an audit meeting. Strained, slightly pleading urgency, tense politeness without yelling.",
+        "text": "Pak Direktur, Bapak tahu sendiri kondisi divisi saya, kan?",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor speaking firmly and professionally over a meeting room speakerphone. Measured, calm authority, clear pauses between facts, steady questioning tone.",
+        "text": "Tiga staf resign, satu tender gagal. Keterangan kedua saksi sudah kami dengar. Bu Sinta, bagaimana hasil pencocokannya?",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Adult Indonesian woman, composed HR manager in her mid-30s with a firm feminine alto. Factual, calm, thorough, clear measured pacing as she reads verified findings from her folder; pronounce the English loanwords chat (as chet) and exit interview naturally.",
+        "text": "Catatan tugas Lole, instruksi angka tender di chat Raka, dan dokumen yang kami periksa saling mendukung. Laporan exit interview juga mencatat lembur di luar tugas dan hak staf yang dipersulit tanpa dasar tertulis.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager getting defensive and desperate in an audit room. Raised intensity, hurried self-justification trying to deflect blame, firm and tense without clipping.",
+        "text": "Pak, semuanya juga demi target perusahaan!",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor holding back frustration with cold, controlled firmness over speakerphone. Crisp, steady, cutting through the excuse cleanly without shouting.",
+        "text": "Target perusahaan bukan alasan untuk mengubah data, Pak Hendra.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_satu_keluarga",
+    "name": "Scene 2 - Payoff Satu Keluarga",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 60,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager leaning forward, pleading with his boss as his voice starts to crack. Vulnerable, desperate appeal with natural hesitant breaths after Pak Direktur and selama ini, softening earnestly on kita satu keluarga, Pak.",
+        "text": "Pak Direktur... Bapak tahu saya cuma ngejar target. Kan selama ini... kita satu keluarga, Pak.",
+        "pause_after_ms": 900
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Mature Indonesian male corporate executive in his late 40s with a deep composed voice. Flat, cold, detached, distancing himself cleanly; brief icy pause before bukan saya, Hendra, zero warmth.",
+        "text": "Target itu urusan kerja. Tapi yang nyuruh manipulasi data... bukan saya, Hendra.",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager stunned and blindsided, impulsively cutting in with hurt disbelief and rising desperation. Strained voice, emotional crack on Bapak juga tahu, clearly audible without clipping.",
+        "text": "Tapi selama ini Bapak juga tahu cara divisi saya jalan, Pak!",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Mature Indonesian male executive shutting the conversation down abruptly. Short, cold, sharp boundary keeping distance, firm low register without shouting.",
+        "text": "Jangan lempar tanggung jawab kamu ke saya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_tanggung_jawab_pimpinan",
+    "name": "Scene 3 - Pimpinan Juga Dimintai Tanggung Jawab",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 60,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor turning sharp, pointed scrutiny onto the executive over speakerphone. Calm, incisive, deliberate emphasis on pengawasan and penempatan keluarga tanpa seleksi.",
+        "text": "Pak Direktur, bagaimana pengawasan dan proses penempatan keluarga tanpa seleksi di divisi ini?",
+        "pause_after_ms": 620
+      },
+      {
+        "speaker": "Direktur",
+        "voice": "voice_blku18o959lr",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Mature Indonesian male executive now noticeably defensive and evasive, trying to stay formal while deflecting blame. Slightly tighter, guarded corporate tone, measured pace.",
+        "text": "Untuk penempatan staf, selama ini saya percayakan ke kepala divisi.",
+        "pause_after_ms": 550
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor delivering the core accountability verdict with steady, objective authority over speakerphone. Firm, measured, clear contrast between tanggung jawab Pak Hendra and tanggung jawab Bapak, Pak Direktur, calm finality on Keduanya kami tindak lanjuti.",
+        "text": "Instruksi itu tanggung jawab Pak Hendra. Tapi pengawasan divisi ini tanggung jawab Bapak, Pak Direktur. Keduanya kami tindak lanjuti.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_keputusan_sementara",
+    "name": "Scene 4 - Keputusan Sementara",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 165,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor announcing an official interim decision over speakerphone. Calm, deliberate, final authority, clear articulation on dinonaktifkan sementara, brief pause before addressing Bu Sinta.",
+        "text": "Mulai hari ini, wewenang divisi Pak Hendra dinonaktifkan sementara. Bu Sinta, mohon tindak lanjuti.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Adult Indonesian woman, composed HR manager with a firm feminine alto. Calm, steady, professional acknowledgment, clear and reassuring.",
+        "text": "Baik, Pak. Kami akan koordinasikan pelaksanaannya.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

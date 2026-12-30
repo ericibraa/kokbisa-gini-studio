@@ -1,0 +1,152 @@
+[
+  {
+    "id": "s1_kubikel_lole",
+    "name": "Scene 1 - Kubikel Lole (Tekanan Pak Hendra)",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 120,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Older Indonesian corporate manager in his late 30s with a Jakarta accent, leaning over a subordinate's cubicle pretending to be buddy-buddy and overly familiar. Smooth, breezy, fake-casual tone as if asking a small harmless favor, natural colloquial aja and buat ngejar target.",
+        "text": "Le, pas ditanya Audit besok, bilang aja lemburnya inisiatif tim buat ngejar target.",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male office worker with a natural Jakarta accent, reacting with a dry, tight half-smile while holding back irritation. Slightly incredulous upward lift on 'Inisiatif tim?', then calm, pointed factual pushback emphasizing 'jam sepuluh malam' and 'Bapak yang chat langsung', never shouting.",
+        "text": "Inisiatif tim? Pak, revisi tender jam sepuluh malam itu Bapak yang chat langsung.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Older Indonesian corporate manager in his late 30s with a Jakarta accent, dropping the friendly act. Calm, lower, serious warning tone, slower measured pacing, clearly audible without yelling, brief pause before Pikirin baik-baik.",
+        "text": "Kalau divisi ini kena evaluasi, kamu juga ikut dinilai, Le. Pikirin baik-baik.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_telepon_ijal",
+    "name": "Scene 2 - Telepon Sore Lole dan Ijal",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male office worker speaking to his close friend over the phone in the late afternoon. Restless, uneasy, slightly faster anxious pace as he vents about the boss's subtle pressure, natural Jakarta gua.",
+        "text": "Jal, Pak Hendra minta gua kompak besok. Katanya posisi gua juga bisa kena.",
+        "pause_after_ms": 320
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Youthful Indonesian male close friend in his early 20s with a natural Jakarta accent, listening calmly on the phone. Warm, steady, unhurried check-in, grounding his anxious friend without sounding preachy.",
+        "text": "Lu punya catatan, kan?",
+        "pause_after_ms": 360
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Relieved young Indonesian male friend holding up his notebook, warm grateful conversational tone.",
+        "text": "Untung dulu lu nyuruh gua catat semua kerjaan tambahan.",
+        "pause_after_ms": 140
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male friend delivering light dry Jakarta humor on log lembur and resolusi tahun baru, wry timing, no forced laugh.",
+        "text": "Ternyata nulis log lembur lebih kepake daripada nulis resolusi tahun baru.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_adu9ql2vr8jw",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, relaxed young Indonesian male friend talking as a peer without lecturing. Honest reassurance, gentle weight on keputusan ada di lu, Le.",
+        "text": "Lu nggak perlu ngejelekin siapa-siapa. Cukup kasih lihat tanggal sama faktanya. Tapi keputusan ada di lu, Le.",
+        "pause_after_ms": 520,
+        "primary_voice": "voice_8mhh7inxn16e",
+        "preview_key_index": 3
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male office worker taking a quiet breath before speaking. Calm, grounded resolve, clearly pronouncing Iya.",
+        "text": "Iya. Gua nggak mau bohong cuma biar dianggap kompak.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_keputusan_lole",
+    "name": "Scene 3 - Keputusan Lole",
+    "vo_delay_frames": 110,
+    "tail_padding_frames": 105,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male office worker quietly reading his typed reply at sunset. Calm, steady, polite yet firm, not angry, slight pause before Tapi.",
+        "text": "Saya nggak mau nyalahin siapa-siapa, Pak. Tapi saya juga nggak mau bohong.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_kesaksian_lole",
+    "name": "Scene 4 - Kesaksian Lole di Ruang Audit",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 90,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male office worker testifying in a formal audit room. Initially slightly nervous yet controlled, speaking clearly and growing firmer toward the end, clear emphasis on instruksi langsung, calm and steady without shouting.",
+        "text": "Bukan semua, Pak. Sebagian pekerjaan tambahan itu instruksi langsung Pak Hendra.",
+        "pause_after_ms": 1200
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male office worker opening his notebook calmly in front of HR and auditors. Factual, confident, professional delivery with natural pacing and clear Indonesian articulation.",
+        "text": "Ini catatan tugas tambahan yang saya terima, Bu. Tanggal sama jam chat-nya lengkap.",
+        "pause_after_ms": 3800
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Adult Indonesian woman, composed HR manager in her mid-30s with a firm feminine alto. Sincere yet steady and authoritative, clearly pronouncing Raka with a clean open ending vowel, brief gentle pause before Apa yang sebenarnya terjadi.",
+        "text": "Kalau kamu, Raka? Apa yang sebenarnya terjadi?",
+        "pause_after_ms": 700
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Restrained, quiet brief breath before speaking, hesitant at first with growing courage, ending cleanly on Bu without adding any extra words.",
+        "text": "Sebenernya, Bu...",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

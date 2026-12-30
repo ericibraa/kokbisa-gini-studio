@@ -1,0 +1,150 @@
+[
+  {
+    "id": "s0_pembuka_audit",
+    "name": "Scene 0 - Sambungan Langsung Akhir EP2 (Ruang Audit)",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 90,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent testifying in a formal audit room. Initially nervous with a slight tense breath, then growing steady, honest, and firm on Semalam saya disuruh ngaku salah, clearly audible without shouting.",
+        "text": "Angka tender itu bukan salah ketik, Bu. Semalam saya disuruh ngaku salah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s1_ruang_pak_hendra",
+    "name": "Scene 1 - Ruang Pak Hendra (Semalam Sebelum Verifikasi)",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Older Indonesian corporate manager in his late 30s with a Jakarta accent, speaking in a cold, calm, persuasive tone at night in his office. Smooth and calculating, as if offering an easy way out, not shouting.",
+        "text": "Kamu tinggal tanda tangan, Rak. Bilang angka efisiensi tiga puluh delapan persen itu salah ketik kamu.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent, speaking hesitantly to his uncle with reflexive politeness and discomfort. Slight nervous pause after Tapi Om, restrained and conflicted.",
+        "text": "Tapi Om... saya udah jujur di depan klien. Catatannya juga udah ada.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager turning manipulative and pressured. Voice drops tighter and sharper with guilt-tripping intensity, rising tension without screaming, emphasizing siapa dulu yang masukin kamu.",
+        "text": "Kalau saya jatuh, posisi kamu ikut habis. Ingat, siapa dulu yang masukin kamu ke sini pas belum punya pengalaman?",
+        "pause_after_ms": 1000
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s, hands steady now. Quiet, grounded, calm realization with tired resolve, understated yet firm and clearly audible.",
+        "text": "Justru karena itu saya capek.",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s delivering a deeply personal, sharp, firm truth directly to his uncle. Controlled emotional weight, clear contrast between pas untung disebut keluarga and pas ketahuan disebut kelalaian staf, never flat, never shouting.",
+        "text": "Pas untung disebut keluarga, pas ketahuan disebut kelalaian staf.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_pilihan_raka",
+    "name": "Scene 2 - Pilihan Raka (Om Menjadi Pak)",
+    "vo_delay_frames": 10,
+    "tail_padding_frames": 45,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager losing his composure, voice cracking with offended disbelief and pressured anger. Sharp emotional spike on Om sendiri, intense and strained without distorted clipping.",
+        "text": "Kamu berani ngelawan Om sendiri?!",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s speaking with calm emotional control and mature accountability. Honest and steady, taking a clear deliberate beat of silence before firmly saying Pak to mark the formal boundary.",
+        "text": "Saya juga salah karena nurut waktu itu. Besok saya siap tanggung konsekuensinya... Pak.",
+        "pause_after_ms": 3800
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s speaking calmly, cleanly, and firmly without malice or gloating. Matter-of-fact resolve, steady pace.",
+        "text": "Bukti chat Bapak masih saya simpan. Besok saya kasih ke Audit.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_kesaksian_raka",
+    "name": "Scene 3 - Kesaksian Raka di Ruang Audit",
+    "vo_delay_frames": 110,
+    "tail_padding_frames": 105,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s testifying calmly and responsibly in a formal audit room. Composed, honest, taking full accountability rather than acting like a victim; clear pacing with natural pauses between the three sentences.",
+        "text": "Ini instruksi langsung Pak Hendra soal angka tiga puluh delapan persen. Saya ikut memasangnya. Saya siap dimintai keterangan.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s speaking honestly and calmly in an audit room without over-dramatizing. Clear, steady, articulate phrasing on salah ketik saya, and end clearly and firmly on Saya menolak, Bu without dropping the final word.",
+        "text": "Semalam saya juga diminta tanda tangan surat yang menyatakan angka itu salah ketik saya. Saya menolak, Bu.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor speaking over a meeting room speakerphone. Firm, objective, composed, not angry; clear deliberate questioning pace, probing calmly on sudah tahu datanya tidak sesuai.",
+        "text": "Waktu memasukkan angka itu, kamu sudah tahu datanya tidak sesuai?",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s owning his personal mistake with calm, mature accountability. Steady and honest, brief grounded pause after Iya, Pak, firm quiet resolve on nggak mau menutupinya lagi.",
+        "text": "Iya, Pak. Waktu itu saya tetap nurut. Itu kesalahan saya, dan saya nggak mau menutupinya lagi.",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Audit Pusat",
+        "voice": "voice_qgihk780suux",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Senior Indonesian corporate auditor speaking professionally and decisively over speakerphone. Calm, authoritative, objective tone, brief pause after Baik before instructing Bu Sinta.",
+        "text": "Baik. Bu Sinta, kita cocokkan bukti ini dengan dokumen tender.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

@@ -28,6 +28,25 @@ FFMPEG_EXE = imageio_ffmpeg.get_ffmpeg_exe()
 _EXHAUSTED_KEY_MODELS: set[tuple[int, str]] = set()
 _API_KEYS: list[str] = []
 _ACTIVE_KEY_IDX: int = 0
+_ALLOW_VOICE_FALLBACK: bool = False
+
+
+def secondary_first_keys() -> list[int]:
+    """Prefer secondary keys (Key #2, #3, ...) first so Key #1 stays dedicated to custom voice_* IDs."""
+    total = max(1, len(_API_KEYS))
+    if total <= 1:
+        return [0]
+    return [*range(1, total), 0]
+
+
+def tts_candidate_keys(voice: str, allow_voice_fallback: bool = False) -> list[int]:
+    """Route preset voices to secondary keys first; lock custom voice_* to Key #1 unless fallback is allowed."""
+    total = max(1, len(_API_KEYS))
+    if not voice.startswith("voice_"):
+        return secondary_first_keys()
+    if allow_voice_fallback and total > 1:
+        return list(range(total))
+    return [0]
 
 
 def load_api_keys() -> list[str]:
@@ -189,13 +208,17 @@ def call_with_retry(
     fn_factory: Any,
     attempts: int = 2,
     timeout_sec: int = 75,
+    candidate_keys: list[int] | None = None,
 ) -> Any:
     global _ACTIVE_KEY_IDX
     total_keys = max(1, len(_API_KEYS))
+    if candidate_keys is not None:
+        key_order = [k for k in candidate_keys if 0 <= k < total_keys] or [0]
+    else:
+        key_order = [(_ACTIVE_KEY_IDX + offset) % total_keys for offset in range(total_keys)]
     last_err: Exception | None = None
 
-    for offset in range(total_keys):
-        key_idx = (_ACTIVE_KEY_IDX + offset) % total_keys
+    for pos, key_idx in enumerate(key_order):
         if (key_idx, model) in _EXHAUSTED_KEY_MODELS:
             continue
 
@@ -220,7 +243,8 @@ def call_with_retry(
                     raise TimeoutError(f"Timed out after {timeout_sec}s")
                 if "err" in err_box:
                     raise err_box["err"]
-                _ACTIVE_KEY_IDX = key_idx
+                if candidate_keys is None:
+                    _ACTIVE_KEY_IDX = key_idx
                 return result_box["val"]
             except Exception as exc:
                 last_err = exc
@@ -229,18 +253,18 @@ def call_with_retry(
                 if is_daily_quota_error(err_msg):
                     _EXHAUSTED_KEY_MODELS.add((key_idx, model))
                     break
-                if "Timed out" in err_msg and total_keys > 1:
+                if "Timed out" in err_msg and len(key_order) > 1:
                     break
                 if attempt < attempts:
                     backoff = 30.0 if ("429" in err_msg or "RESOURCE_EXHAUSTED" in err_msg) else (2.5 * attempt)
                     time.sleep(backoff)
 
-        if total_keys > 1 and offset + 1 < total_keys:
-            next_idx = (_ACTIVE_KEY_IDX + offset + 1) % total_keys
+        if pos + 1 < len(key_order):
+            next_idx = key_order[pos + 1]
             print(f"  [KEY SWITCH] Switching from key #{key_idx + 1} -> key #{next_idx + 1} for {model}", flush=True)
 
     if last_err is None:
-        raise RuntimeError(f"{label} skipped: {model} exhausted across all {total_keys} API key(s)")
+        raise RuntimeError(f"{label} skipped: {model} exhausted across candidate key(s) {[k + 1 for k in key_order]}")
     raise last_err
 
 
@@ -264,7 +288,13 @@ def transcribe_wav(
             },
         )
 
-    tr = call_with_retry(f"{tag} transcribe", transcribe_model, rpm_delay, _do_transcribe)
+    tr = call_with_retry(
+        f"{tag} transcribe",
+        transcribe_model,
+        rpm_delay,
+        _do_transcribe,
+        candidate_keys=secondary_first_keys(),
+    )
     raw_words = extract_words(tr)
     if not raw_words:
         raise RuntimeError(f"No word timestamps returned for {tag}: {getattr(tr, 'output_text', '')}")
@@ -433,14 +463,15 @@ def synthesize_line(
                 )
             raise
 
-    print(f"  -> Synthesizing {tag} (model={tts_model}, voice={voice})...", flush=True)
+    tts_keys = tts_candidate_keys(voice, allow_voice_fallback=_ALLOW_VOICE_FALLBACK)
+    print(f"  -> Synthesizing {tag} (model={tts_model}, voice={voice}, keys={[k + 1 for k in tts_keys]})...", flush=True)
     alt_model = "gemini-3.8-flash-tts" if tts_model == "gemini-3.8-flash-lite-tts" else "gemini-3.8-flash-lite-tts"
     try:
-        inter = call_with_retry(f"{tag} TTS", tts_model, rpm_delay, lambda k: _do_tts(tts_model, k))
+        inter = call_with_retry(f"{tag} TTS", tts_model, rpm_delay, lambda k: _do_tts(tts_model, k), candidate_keys=tts_keys)
     except Exception as exc:
         if is_key_switchable_error(str(exc)) or "exhausted" in str(exc) or isinstance(exc, TimeoutError):
             print(f"  [Fallback] {tag} failed/quota on {tts_model}; switching cleanly to {alt_model}", flush=True)
-            inter = call_with_retry(f"{tag} TTS fallback", alt_model, rpm_delay, lambda k: _do_tts(alt_model, k))
+            inter = call_with_retry(f"{tag} TTS fallback", alt_model, rpm_delay, lambda k: _do_tts(alt_model, k), candidate_keys=tts_keys)
         else:
             raise
     wav_bytes = base64.b64decode(inter.output_audio.data)
@@ -787,16 +818,31 @@ def main() -> None:
     parser.add_argument("--adopt-existing", action="store_true", help="Reuse existing scene MP3 on disk & only run transcribe+RMS")
     parser.add_argument("--use-cache", action="store_true", help="Reuse cached scene timing & MP3 when script unchanged")
     parser.add_argument("--only", default="", help="Comma-separated scene IDs to force regenerate")
+    parser.add_argument(
+        "--allow-voice-fallback",
+        action="store_true",
+        help="Allow custom voice_* IDs to rotate onto Key #2/#3 fallback clones if Key #1 fails",
+    )
     args = parser.parse_args()
     episode_slug = args.episode
     only_ids = {s.strip() for s in args.only.split(",") if s.strip()}
 
     root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     load_dotenv(os.path.join(root_dir, ".env"))
-    global _API_KEYS
+    global _API_KEYS, _ALLOW_VOICE_FALLBACK
     _API_KEYS = load_api_keys()
+    _ALLOW_VOICE_FALLBACK = bool(args.allow_voice_fallback)
     assert _API_KEYS, "GEMINI_API_KEY missing in .env"
-    print(f"[KEYS] Loaded {len(_API_KEYS)} Gemini API key(s) for automatic rotation.", flush=True)
+    mode_note = (
+        "custom voice_* -> Key #1 only (no silent clone)"
+        if not _ALLOW_VOICE_FALLBACK
+        else "custom voice_* -> Key #1..N (fallback enabled)"
+    )
+    print(
+        f"[KEYS] Loaded {len(_API_KEYS)} Gemini API key(s) | Smart Routing: {mode_note}; "
+        f"preset & transcribe -> Key #2..{len(_API_KEYS)} first.",
+        flush=True,
+    )
 
     episode_dir = os.path.join(root_dir, "src", "episodes", episode_slug)
     script_path = os.path.join(episode_dir, "script.json")
