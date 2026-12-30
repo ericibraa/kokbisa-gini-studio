@@ -1,3 +1,4 @@
+import { ServiceBay } from "./ServiceBay";
 import { useCanvasTexture } from "../../StudioBase3D";
 import { Contact, Form, GardenPot, Glazing, iron, ivory, range, sides, teak } from "../locations/Clay";
 
@@ -133,13 +134,19 @@ function KioskSign() {
   );
 }
 
-export function CornerShop({ clearCounter = false }: { clearCounter?: boolean }) {
+export function CornerShop({ clearCounter = false, open = false }: { clearCounter?: boolean; open?: boolean }) {
   return (
     <>
-      <Form at={[0, 1.59, -2]} size={[3.43, 3.18, 3.16]} color="#8f4231" />
-      <Form at={[0, 1.3, -0.39]} size={[3.12, 2.55, 0.13]} color="#4f3029" />
-      <Form at={[0, 0.38, 0.355]} size={[3.36, 0.76, 0.81]} color="#219885" />
-      <Form at={[0, 0.77, 0.36]} size={[3.42, 0.092, 0.93]} color={ochre} />
+      {open ? (
+        <ServiceBay />
+      ) : (
+        <>
+          <Form at={[0, 1.59, -2]} size={[3.43, 3.18, 3.16]} color="#8f4231" />
+          <Form at={[0, 1.3, -0.39]} size={[3.12, 2.55, 0.13]} color="#4f3029" />
+          <Form at={[0, 0.38, 0.355]} size={[3.36, 0.76, 0.81]} color="#219885" />
+          <Form at={[0, 0.77, 0.36]} size={[3.42, 0.092, 0.93]} color={ochre} />
+        </>
+      )}
       {sides.map((s) => (
         <Form key={s} at={[s * 1.61, 1.46, 0.06]} size={[0.162, 2.91, 1.05]} color="#ffc654" />
       ))}
@@ -157,36 +164,40 @@ export function CornerShop({ clearCounter = false }: { clearCounter?: boolean })
           <Form at={[0, -0.31, 0.93]} size={[0.342, 0.195, 0.093]} color={i % 2 ? ivory : "#ffd27e"} />
         </group>
       ))}
-      {range(3).map((j) => (
-        <group key={j} position={[0, 0.88 + j * 0.422, -0.14]}>
-          <Form at={[0, 0, 0]} size={[3.17, 0.074, 0.36]} color={teak} />
-          {range(12).map((i) => (
-            <group key={i} position={[-1.364 + i * 0.25, 0.191, 0]}>
-              <Form
-                kind="rod"
-                at={[0, 0, 0]}
-                size={[0.092, 0.3, 0.092]}
-                color={["#edb83a", "#de5942", "#198577", "#86c9d6"][Math.floor(i / 3 + j) % 4]}
-              />
-              <Form kind="rod" at={[0, 0.16, 0]} size={[0.058, 0.046, 0.058]} color={ivory} />
+      {!open && (
+        <>
+          {range(3).map((j) => (
+            <group key={j} position={[0, 0.88 + j * 0.422, -0.14]}>
+              <Form at={[0, 0, 0]} size={[3.17, 0.074, 0.36]} color={teak} />
+              {range(12).map((i) => (
+                <group key={i} position={[-1.364 + i * 0.25, 0.191, 0]}>
+                  <Form
+                    kind="rod"
+                    at={[0, 0, 0]}
+                    size={[0.092, 0.3, 0.092]}
+                    color={["#edb83a", "#de5942", "#198577", "#86c9d6"][Math.floor(i / 3 + j) % 4]}
+                  />
+                  <Form kind="rod" at={[0, 0.16, 0]} size={[0.058, 0.046, 0.058]} color={ivory} />
+                </group>
+              ))}
             </group>
           ))}
-        </group>
-      ))}
-      {(clearCounter ? [0, 2] : range(3)).map((i) => (
-        <group key={i} position={[-1 + i, 0.82, 0.54]}>
-          <Form at={[0, 0.08, 0]} size={[0.92, 0.16, 0.49]} color={teak} />
-          {range(8).map((j) => (
-            <Form
-              key={j}
-              kind="orb"
-              at={[((j % 4) - 1.5) * 0.205, 0.185, Math.floor(j / 4) * 0.18 - 0.09]}
-              size={[0.107, 0.119, 0.105]}
-              color={["#91b732", "#ffae2d", "#ed543b"][i]}
-            />
+          {(clearCounter ? [0, 2] : range(3)).map((i) => (
+            <group key={i} position={[-1 + i, 0.82, 0.54]}>
+              <Form at={[0, 0.08, 0]} size={[0.92, 0.16, 0.49]} color={teak} />
+              {range(8).map((j) => (
+                <Form
+                  key={j}
+                  kind="orb"
+                  at={[((j % 4) - 1.5) * 0.205, 0.185, Math.floor(j / 4) * 0.18 - 0.09]}
+                  size={[0.107, 0.119, 0.105]}
+                  color={["#91b732", "#ffae2d", "#ed543b"][i]}
+                />
+              ))}
+            </group>
           ))}
-        </group>
-      ))}
+        </>
+      )}
       <Contact x={0} z={0.86} w={3.3} d={0.48} />
     </>
   );

@@ -4,7 +4,9 @@ import { beat } from "../../universe/acting";
 import { progress, walkToStop } from "../../universe/blocking";
 import { Contact, Form, iron, ivory, range, sides, teak } from "../locations/Clay";
 import { Gardener } from "./Gardener";
-import { lifeMarks } from "./map";
+import { clock, type Cue } from "./trade";
+import type { Point } from "../../universe/ShotCamera";
+import { lifeMarks, marks } from "./map";
 
 const ink = "#36232b",
   green = "#177766",
@@ -15,7 +17,18 @@ const cast = {
   sweeper: { skin: "#b96a43", shirt: "#337ba4", seed: 72, scale: 1.09 },
 };
 type Role = keyof typeof cast;
-function Head({ role, frame, notice }: { role: Role; frame: number; notice: number }) {
+type Reaction = { gazeYaw: number; gesture: "wave" | "none" };
+function Head({
+  role,
+  frame,
+  notice,
+  reaction,
+}: {
+  role: Role;
+  frame: number;
+  notice: number;
+  reaction?: Reaction;
+}) {
   const { skin, seed } = cast[role];
   const man = role === "sweeper";
   const t = (frame + seed) % 118;
@@ -26,7 +39,7 @@ function Head({ role, frame, notice }: { role: Role; frame: number; notice: numb
       position={[0, 1.31, 0]}
       rotation={[
         man ? 0.42 * (1 - notice) + 0.19 * nod : 0.04 + 0.25 * progress(frame, 232, 261),
-        man ? 0.36 * (1 - notice) - 0.09 * notice : -0.48 * notice,
+        reaction?.gazeYaw ?? (man ? 0.36 * (1 - notice) - 0.09 * notice : -0.48 * notice),
         0.048 * notice,
       ]}
     >
@@ -172,15 +185,24 @@ function Body({
   frame,
   notice,
   phase = 0,
+  reaction,
 }: {
   role: Role;
   frame: number;
   notice: number;
   phase?: number;
+  reaction?: Reaction;
 }) {
   const { shirt, skin, seed } = cast[role];
   const man = role === "sweeper";
-  const wave = man ? beat(frame, 252, 270, 289, 308) : 0;
+  const wave =
+    reaction?.gesture === "none"
+      ? 0
+      : man
+        ? beat(frame, 252, 270, 289, 308)
+        : reaction
+          ? beat(frame, 52, 70, 81, 102)
+          : 0;
   const stroke = man ? Math.sin(frame * 0.141) * (1 - notice) : 0;
   const breath = 0.008 * Math.sin((frame + seed) * 0.089);
   return (
@@ -220,7 +242,7 @@ function Body({
             </group>
           ))
         )}
-        <Head role={role} frame={frame} notice={notice} />
+        <Head reaction={reaction} role={role} frame={frame} notice={notice} />
       </group>
       {sides.map((s) => {
         const sweep = man && s === 1;
@@ -268,7 +290,7 @@ function Body({
   );
 }
 
-function Shopper({ frame }: { frame: number }) {
+function Shopper({ frame, reaction }: { frame: number; reaction?: Reaction }) {
   const [endX, , endZ] = lifeMarks.groceries;
   const radius = 1.17,
     z = 5.14,
@@ -304,13 +326,19 @@ function Shopper({ frame }: { frame: number }) {
           pantsColor={iron}
           shoeMainColor={green}
         />
-        <Body role="shopper" frame={frame} phase={phase} notice={beat(frame, 56, 75, 81, 104)} />
+        <Body
+          reaction={reaction}
+          role="shopper"
+          frame={frame}
+          phase={phase}
+          notice={beat(frame, 56, 75, 81, 104)}
+        />
       </group>
     </group>
   );
 }
 
-function Sweeper({ frame }: { frame: number }) {
+function Sweeper({ frame, reaction }: { frame: number; reaction?: Reaction }) {
   const notice = beat(frame, 190, 222, 302, 336);
   return (
     <group position={lifeMarks.sweep} rotation={[0, Math.PI + 0.24, 0]} scale={cast.sweeper.scale}>
@@ -318,7 +346,7 @@ function Sweeper({ frame }: { frame: number }) {
       <group position={[0, 0.00876, 0]}>
         <ClayLegsAndShoes3D sculpted isSitting={false} pantsColor="#795044" shoeMainColor="#533039" />
       </group>
-      <Body role="sweeper" frame={frame} notice={notice} />
+      <Body reaction={reaction} role="sweeper" frame={frame} notice={notice} />
       {range(7).map((i) => (
         <Form
           key={i}
@@ -349,5 +377,42 @@ export function Residents({
       {visible.includes("shopper") && <Shopper frame={frame} />}
       {visible.includes("sweeper") && <Sweeper frame={frame} />}
     </>
+  );
+}
+
+// Rebase an existing routine at its initial foot mark. Yaw rotates the complete
+// path and its carried props, while gazeYaw is relative to the moving head.
+export type ResidentCue = Cue &
+  Reaction & {
+    activity: "water" | "carry" | "sweep";
+    position: Point;
+    yaw: number;
+  };
+export function ResidentActivity({ cue }: { cue: ResidentCue }) {
+  const frame = useCurrentFrame();
+  const time = clock(frame, cue) / 100;
+  const water = cue.activity === "water",
+    carry = cue.activity === "carry";
+  const origin: Point = water ? marks.gardener : carry ? [2.8, 0, 5.14] : lifeMarks.sweep;
+  const basis = water ? -0.88 : carry ? -Math.PI / 2 : Math.PI + 0.24;
+  return (
+    <group position={cue.position} rotation={[0, cue.yaw - basis, 0]}>
+      <group position={[-origin[0], -origin[1], -origin[2]]}>
+        {water ? (
+          <Gardener
+            cue={{
+              frame: time * 240,
+              direction: cue.gesture === "wave" ? beat(time, 0.64, 0.75, 0.85, 0.98) : 0,
+              speech: 0,
+              gazeYaw: cue.gazeYaw,
+            }}
+          />
+        ) : carry ? (
+          <Shopper frame={time * 295} reaction={cue} />
+        ) : (
+          <Sweeper frame={time * 336} reaction={cue} />
+        )}
+      </group>
+    </group>
   );
 }

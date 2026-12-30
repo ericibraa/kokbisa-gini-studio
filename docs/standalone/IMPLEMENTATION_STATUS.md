@@ -436,7 +436,7 @@ Satu render penuh, 702,23 detik (11 menit 42 detik, 0,688 detik/frame termasuk s
 
 ## V2.1A — Living Neighborhood · 31 Desember 2026
 
-**Menunggu review Eric.** Branch `feat/ijal-neighborhood-life-v21` dari `main` @ `35f5ca2`, termasuk S4 Ep5 @ `d9d360f`. Belum masuk V2.1B. Tidak ada perubahan pada episode, audio, wajah Ijal, dependensi atau renderer.
+**Disetujui Eric** pada `00d5fdd`. Branch `feat/ijal-neighborhood-life-v21` dari `main` @ `35f5ca2`, termasuk S4 Ep5 @ `d9d360f`. Tidak ada perubahan pada episode, audio, wajah Ijal, dependensi atau renderer.
 
 Buka [Shared / Universe-Neighborhood-Life-A](http://localhost:3000/Universe-Neighborhood-Life-A) di Studio (`npm run dev`). Preview pagi tanpa VO, 426 frame, 1080×1920, 30 fps, 14,2 detik. Pada panel Props, matikan `residents` untuk menilai arsitektur saja, lalu matikan `expanded` untuk membandingkan set V2 dari kamera yang sama. Ijal dan waktu geraknya tetap sama. Kedua opsi aktif secara default hanya di preview baru.
 
@@ -480,3 +480,58 @@ Remotion `renderFrames`, satu bundle dan browser, swangle, concurrency 1, PNG sk
 | true | true | 16,757 dtk | 1,981 dtk/frame |
 
 Pada sampel ini, total naik 70,7% terhadap set V2 dan 5,6% terhadap fasad baru tanpa warga. Tambahan terbesar berasal dari lingkungan. Render S4 terpisah sedang aktif pada mesin yang sama. Angka ini hanya acuan lokal untuk sudut tracking. Jangan mengekstrapolasi ke 1080p atau seluruh episode. Pengukuran pertama terputus dan diulang dari awal. Saat cleanup percobaan lengkap, Chromium memperingatkan bahwa tab telah tertutup. Proses keluar dengan kode 0 dan seluruh 18 PNG terbaca. Tidak ada render episode penuh untuk V2.1A.
+
+## V2.1B — Living Warung · 31 Desember 2026
+
+**Menunggu review Eric.** Melanjutkan V2.1A yang disetujui di `00d5fdd`, branch `feat/ijal-neighborhood-life-v21`. Buka [Shared / Universe-Neighborhood-Life-B](http://localhost:3000/Universe-Neighborhood-Life-B) lewat Studio (`npm run dev`). Preview 360 frame, 12 detik, 1080×1920 @30 fps, tanpa audio. Tidak ada render episode penuh atau pekerjaan V2.1C.
+
+### Warung Pagi
+
+Ijal datang membawa selembar uang 5.000. Penjual menyambutnya, menerima uang pas, menyimpannya di baki, mengambil sebotol teh dan menyerahkannya. Ijal melihat botol lalu mengangguk. Kandidat pemilik warung berciri rambut ikal pendek beruban, ikat kepala merah muda, anting emas, tahi lalat, baju merah mawar dan celemek hijau bermotif bunga. Ia memperhatikan pembeli lalu melirik tiap benda yang ditangani. Nama dan relasi tokoh belum dikunci.
+
+[CornerShop](../../src/shared/three/sets/lane/Frontages.tsx) tetap di `lots.shop` (10, 0, 0). Arah lokal +Z menuju pembeli. Papan, tiang, atap dan kanopi lama dipakai bersama. [ServiceBay](../../src/shared/three/sets/lane/ServiceBay.tsx) memundurkan rak ke Z=−1,33, menambahkan stok kemasan, saset gantung, peti buah, bangku, papan harga, minuman dan baki. Bagian tengah konter lebih tipis untuk jangkauan tangan. Permukaannya tetap Y=0,816, Z=0,14–0,58. Pemilik berada di Z=−0,124 dan pembeli berhenti di Z=0,911. Anchor legacy `marks.counter` tetap utuh.
+
+### Memakai aset
+
+Gunakan [WarungActivity](../../src/shared/three/sets/lane/Warung.tsx) di dalam Neighborhood. Masukkan `corner` ke daftar area bila memilih area secara manual. `openShop` default mati dan dekorasi lama tetap mengikuti `clearCounter`. Di preview, gunakan frame 0 untuk membandingkan tampak luar. Matikan `activity` untuk melihat ruang pelayanan kosong, lalu matikan `openShop` untuk kembali ke fasad lama. Kamera interior B membutuhkan ruang terbuka.
+
+```tsx
+<Neighborhood openShop areas={["corner", "terrace"]}>
+  <WarungActivity scene={{
+    ...morningSale, start: 30, duration: 300,
+    activity: "serve", drink: "JERUK", gesture: "tilt",
+    gaze: "auto", from: [-0.55, 3.2], offsetX: 0.04,
+  }} />
+  <ResidentActivity cue={{
+    activity: "water", start: 15, duration: 230,
+    position: marks.gardener, yaw: -0.88, gazeYaw: -0.45, gesture: "none",
+  }} />
+</Neighborhood>
+```
+
+- [trade.ts](../../src/shared/three/sets/lane/trade.ts) mengekspor `Sale`, `morningSale` dan `salePose`. Pilih `serve` (Ijal dan penjual), `arrange` (penjual memindahkan botol ke depan) atau `greet` (sapaan), minuman `TEH` atau `JERUK`, gestur `nod` atau `tilt`. `gaze` menerima `"auto"` atau titik XYZ lokal. `from` menentukan XZ awal pembeli. `offsetX` menggeser pasangan dan titik serah bersama sepanjang konter. Gunakan pergeseran kecil dekat tengah, lalu cek jangkauan ke stok dan baki yang tetap di tempat.
+- [Residents.tsx](../../src/shared/three/sets/lane/Residents.tsx) mengekspor `ResidentActivity` untuk `water`, `carry` atau `sweep` dengan gembor, keranjang atau sapu masing-masing. Posisi dunia dan yaw awal memindahkan seluruh lintasan. `gazeYaw` relatif terhadap badan, sudut dalam radian. `gesture` memilih `wave` atau `none`. API `Residents` lama tetap tersedia.
+- Waktu kedua jenis cue relatif ke frame komposisi atau Sequence. Pose aksi tertahan sebelum dan sesudah interval. Gunakan Sequence bila perlu membatasi kemunculan. Sesuaikan kamera secara terpisah saat mengubah timing. [WarungPreview](../../src/shared/three/universe/WarungPreview.tsx) memakai sembilan shot V2, termasuk OTS penjual f055, two-shot f093, pembayaran f119, baki f157, ambil botol f197, serah botol f231, reverse ke Ijal f277 dan penutup f322. Area seberang hanya dimuat pada reverse.
+- Uang dan botol masing-masing satu objek sepanjang transaksi. Transformasi tangan Ijal dikonversi ke koordinat warung, lalu dibaurkan dengan titik pegang [penjual](../../src/shared/three/sets/lane/Shopkeeper.tsx) selama kedua tangan bertemu. Posisi botol, baki dan uang dihitung dari frame. Tidak ada state yang bergantung pada urutan playback.
+
+### Pemeriksaan V2.1B
+
+- `npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --cached --check` lulus. Studio port 3000 berhasil menampilkan frame awal dan kontrol `openShop` serta `activity`.
+
+- Artefak lokal di `out/v21b/` (diabaikan Git) mencakup [Studio](../../out/v21b/studio.png), [awal, kedua sisi tiap cut dan akhir](../../out/v21b/cuts.jpg) serta [pembayaran sampai respons Ijal](../../out/v21b/trade.jpg). Saat QA, sudut OTS digeser agar pembeli tidak menutup wajah pemilik. Two-shot dijauhkan dari saset, nominal uang diorientasikan ke kamera dan posisi siku disesuaikan agar telapak lewat di atas bibir konter.
+- Pemeriksaan numerik seluruh 360 pose memberi hasil identik saat durasi diubah menjadi 719 frame dengan awal f020 dan sampel setiap dua frame. Uji tambahan memakai offset X=0,045, awal f031, durasi 174, pembeli dari kanan, minuman jeruk serta tiga mode aktivitas. Uji konfigurasi tambahan mencakup perhitungan pose saja.
+- Pada demo, model kinematika lengan diam Ijal memperkirakan selisih maksimum antara pusat properti yang diproyeksikan dari tangan dan titik serah sebesar 0,003 untuk uang dan 0,007 untuk botol selama perpindahan. Jarak minimum pusat telapak ke tepi konter setelah kedatangan 0,111 unit. Dasar botol di Y=0,816 sebelum diangkat. Uang berhenti di Y=0,849 pada baki. Pemeriksaan tersebut melengkapi still kontak, tanpa simulasi tumbukan mesh per jari.
+- Registry `remotion compositions --is-production=false` naik 179 → 180. Metadata dan urutan relatif komposisi lama identik. PNG 0,4× cocok byte demi byte untuk Life A f091/213/366, Connected Neighborhood f199/260, S4 Ep5 f030 dan Paket Salah Alamat Payoff f000.
+- Render ulang f143 setelah f267 menghasilkan PNG identik. Pengujian mencakup still terpilih dan rentang pendek, tanpa pemeriksaan setiap frame pada resolusi penuh.
+
+### Benchmark lokal V2.1B
+
+Satu bundle dan browser, `renderFrames` f098–103, swangle, concurrency 1, PNG skala 0,4 (432×768), urutan sesuai tabel. Kamera dan area sama. Ketiga pengukuran mencakup inisialisasi halaman tanpa bundling dan encode. Semua 18 PNG terbaca.
+
+| openShop | activity | Total enam frame | Rata-rata f099–103 |
+| --- | --- | ---: | ---: |
+| false | false | 15,475 dtk | 1,814 dtk/frame |
+| true | false | 14,189 dtk | 1,682 dtk/frame |
+| true | true | 18,627 dtk | 2,143 dtk/frame |
+
+Total transaksi aktif bertambah 20,4% dari set lama tanpa aktor dan 31,3% dari ruang baru kosong. Ruang pelayanan berbagi ClayLibrary di blok statis. Rak lama dan rak baru tidak pernah dimuat bersamaan. Render S4 terpisah masih berjalan saat benchmark, sehingga selisih kecil antarvarian kosong perlu diuji ulang di mesin idle sebelum menarik kesimpulan. Perbandingan ini berlaku untuk shot yang sama di Life B, bukan perkiraan biaya episode penuh.

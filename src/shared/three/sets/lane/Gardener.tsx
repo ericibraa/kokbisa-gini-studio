@@ -62,7 +62,7 @@ function WateringCan({ frame }: { frame: number }) {
   );
 }
 
-function Face({ frame, direction, speech }: { frame: number; direction: number; speech: number }) {
+function Face({ frame, direction, speech, gazeYaw }: { frame: number; direction: number; speech: number; gazeYaw?: number }) {
   const notice = progress(frame, 124, 144);
   const nod = beat(frame, 169, 177, 178, 191);
   const blink = beat(frame, 64, 66, 67, 71) + beat(frame, 144, 146, 147, 151);
@@ -71,7 +71,7 @@ function Face({ frame, direction, speech }: { frame: number; direction: number; 
       position={[0, 1.319, 0]}
       rotation={[
         0.51 * (1 - notice) + 0.18 * nod,
-        -0.59 * (1 - notice) - 0.06 * notice + 1.42 * direction,
+        gazeYaw ?? (-0.59 * (1 - notice) - 0.06 * notice + 1.42 * direction),
         0.08 * (1 - notice) - 0.062 * nod,
       ]}
     >
@@ -130,7 +130,7 @@ function Face({ frame, direction, speech }: { frame: number; direction: number; 
   );
 }
 
-export function Gardener({ cue }: { cue?: { frame: number; direction: number; speech: number } }) {
+export function Gardener({ cue }: { cue?: { frame: number; direction: number; speech: number; gazeYaw?: number } }) {
   const current = useCurrentFrame();
   const frame = cue?.frame ?? current;
   const direction = cue?.direction ?? 0;
@@ -188,7 +188,7 @@ export function Gardener({ cue }: { cue?: { frame: number; direction: number; sp
           color={saffron}
         />
         <Form at={[0.149, 0.927, 0.193]} kind="orb" size={[0.031, 0.031, 0.018]} color={ivory} />
-        <Face frame={frame} direction={direction} speech={cue?.speech ?? 0} />
+        <Face gazeYaw={cue?.gazeYaw} frame={frame} direction={direction} speech={cue?.speech ?? 0} />
         <group position={[0, 0.509, 0]}>
           <ClayArm3D
             side={1}
