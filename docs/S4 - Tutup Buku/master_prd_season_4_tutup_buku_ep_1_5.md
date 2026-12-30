@@ -16,7 +16,7 @@
   * **Ep 1:** `~65–90 detik` (`~1.950–2.700 frames`)
   * **Ep 2–3:** durasi mengikuti VO dan kesaksian lengkap (perkiraan `~90–120 detik`, bukan batas maksimum). Jangan memotong payoff untuk mengejar durasi.
   * **Ep 4 (Klimaks):** `~105–115 detik` (`~3.150–3.450 frames`, mengikuti VO aktual; ruang 90–120s)
-  * **Ep 5 (Grand Finale + Tahun Baru 2027):** `~90–110 detik` (`~2.700–3.300 frames`)
+  * **Ep 5 (Grand Finale + Tahun Baru 2027):** `~100–115 detik` (ideal 105–115s; mengikuti VO aktual)
 * **Tech Stack:** Remotion, `@remotion/three`, Gemini TTS (`scripts/generate_audio.py`, voice ID di `src/episodes/kar-voices.json`).
 * **Arsitektur Data-Driven:**
   * Pisahkan data episode ke `src/data/s4_ep1.ts` s.d. `src/data/s4_ep5.ts` dan folder `src/episodes/s4-ep01-...` s.d. `s4-ep05-...`.
@@ -35,7 +35,7 @@
 * Ijal tidak boleh menjadi penyelamat atau ikut sidang kantor lama. Ia membantu Lole berpikir, tetapi Lole memilih sendiri. Raka telah jujur di S3 Ep 4; di S4 ia menerima tanggung jawab atas pilihannya sendiri.
 * Jadikan fakta dan tindakan sebagai payoff. Hindari dua ending identik berupa ancaman, atau hasil audit yang ditunda tanpa perkembangan. Ep 4 memberi keputusan sementara yang konkret; Ep 5 memperlihatkan pelaksanaan dan pemulihan.
 * Ini bukan panduan hukum atau simulasi prosedur audit universal. Jangan menyamakan pencabutan akses/wewenang dengan PHK. Direktur juga diperiksa atas pengawasan; HRD menjalankan perbaikan, bukan sekadar menghukum bos.
-* Penutup emosional didahulukan. `Curhat Anonim` tetap lane weekend; format reguler pasca-S4 belum diputuskan. CTA opsional minimal, bukan teaser season baru.
+* Penutup emosional didahulukan. `Curhat Anonim` tetap lane weekend; Dunia Ijal melanjutkan kehidupan karakter setelah S4 sebagai semesta episodik; penutup ini bukan teaser season baru.
 
 ### Aturan Safe Zone & TTS (`scripts/generate_audio.py`)
 * **Safe Zone 9:16:** Tanpa `Season3Badge` statis di pojok kiri atas; subtitle kata-per-kata di atas `y: 1480px`, margin kanan minimal `140px`.
@@ -64,8 +64,8 @@
 | **S3 Ep 5:** Ijal berkata *"Nggak usah buang tenaga buat ngebales"* | **S4 Ep 1–5:** Ijal **tidak pernah** masuk ke ruang sidang kantor lama; karma diselesaikan internal oleh Bu Sinta, Lole, Raka, dan Direktur. |
 
 ### Positioning Pasca-S4 (Penutup ke 2027)
-* **Jangan spill "S4 season terakhir" di balasan komentar sebelum Ep 1 tayang.** Simpan pengumuman penutup saga di framing rilis Ep 4–5 / `CERITA IJAL — TAMAT.` pada Ep 5.
-* **Tidak ada teaser `Season 5 — Coming Soon`.** Tutup saga Ijal secara utuh. `Curhat Anonim` tetap Spesial Weekend; arah utama pasca-S4 belum ditetapkan. CTA DM cukup subteks opsional di kartu penutup, tanpa membaca DM atau menjanjikan format berikutnya.
+* **Jangan spill "S4 season terakhir" di balasan komentar sebelum Ep 1 tayang.** Simpan pengumuman penutup saga di framing rilis Ep 4–5 / `SAGA KANTOR LAMA — TAMAT.` pada Ep 5.
+* **Tidak ada teaser `Season 5 — Coming Soon`.** Tutup saga Ijal secara utuh. `Curhat Anonim` tetap Spesial Weekend; arah utama pasca-S4 adalah Dunia Ijal, cerita episodik yang melanjutkan kehidupan para karakter. Jangan menjanjikan tanggal mulai, mempromosikan format baru, atau menambahkan teaser pada kartu penutup.
 * **Backlog Bonus Non-Canon (dari komentar `@anggi_suheri`):** *Ijal terbangun di Isekai tapi masih disuruh revisi Excel oleh Raja Iblis bersuara mirip Pak Hendra* — simpan untuk 1 video parodi santai setelah maraton S4 selesai.
 
 ---
@@ -291,41 +291,48 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 ---
 
 ### EPISODE 5 — `Tutup Buku` *(Grand Finale + Selamat Tahun Baru 2027)*
-* **Slug / Data:** `s4-ep05-tutup-buku` / `src/data/s4_ep5.ts` | **Estimasi Durasi:** `~90–110 detik` (`~2.700–3.300f`) | **Narator:** Tidak ada; Ijal & Lole menutup saga.
-* **Hook Frame 0:** `DULU IJAL YANG PERGI. SEKARANG BOSNYA KEHILANGAN KUASA.` + kartu akses di meja. Dua baris besar, terbaca saat mute, bukan klaim PHK.
-* **3 Varian Hook:** (1) **Dipakai:** kartu akses mirror S2; (2) kontras ruangan Hendra ↔ kopi tahun baru; (3) Bu Sinta "Akses sistem Bapak kami nonaktifkan hari ini."
+* **Slug / Data:** `s4-ep05-tutup-buku` / `src/data/s4_ep5.ts` | **Estimasi Durasi:** `~100–115 detik` (ideal 105–115s / 3.150–3.450f @30fps, mengikuti VO aktual; ruang 90–120s) | **Narator:** Tidak ada; Ijal & Lole menutup saga.
+* **Hook Frame 0:** `DULU IJAL YANG PERGI. SEKARANG BOSNYA KEHILANGAN KUASA.` + wajah Hendra bereaksi ketika kartu akses diletakkan di meja. Bukan hook tangan/objek tanpa wajah. Dua baris besar, terbaca saat mute, bukan klaim PHK.
+* **3 Varian Hook:** (1) **Dipakai:** wajah Hendra + kartu akses mirror S2; (2) kontras ruangan Hendra ↔ kopi tahun baru; (3) Bu Sinta "Akses sistem Bapak kami nonaktifkan hari ini."
 * **Easter Egg:** gelas `BELUM DI-SPONSOR` hanya Sc 2–3.
 * **DM Share Trigger:** `"Akhirnya tahun baru nggak sambil benerin Excel orang."`
-* **Beat:** konsekuensi serta pemulihan ~0–28s → Raka ~28–43s → Ijal & Lole ~43–akhir. Porsi hangat minimal 40% durasi, jangan dikejar CTA.
+* **Beat:** konsekuensi serta pemulihan ~0–27s → pilihan Raka ~27–47s → Ijal & Lole ~47–akhir. Porsi hangat minimal 40% durasi; jangan dikejar CTA. Naskah 163 kata: tempo efektif 115–125 kata/menit memberi ~78–85s dialog. Tambahkan ~20–29s aksi, jeda, reaksi dan transisi non-overlap untuk kisaran ~98–114s, tanpa filler. Timing tersebut hanya perkiraan editorial, sesuaikan dengan hasil TTS dan ekspresi natural. Ep 5 menutup saga kantor lama, bukan hidup Ijal. Dunia Ijal berlangsung setelahnya.
 
 #### Scene 1 — Pelaksanaan keputusan (`MeetingRoomSet3D`, `boss_office`, siang dingin → lorong `OfficeDeskSet3D`, legacy, `vo_delay_frames: 8`)
 * *Visual:* Pak Hendra sendiri menghadapi Bu Sinta. Mirror S2 Ep4, kartu akses dan kunci ruangan diletakkan di meja; tidak ada sorakan, tidak ada Ijal.
 * **BU SINTA *(tegas, profesional, flash-lite-tts)*:** "Sesuai keputusan Audit, akses sistem dan wewenang Bapak kami nonaktifkan. Evaluasi pengawasan Pak Direktur juga masih berjalan."
+* **PAK HENDRA *(pelan, mulai menyadari konsekuensi, flash-tts)*:** "Jadi, untuk sementara saya nggak bisa kasih instruksi ke staf lagi, Bu?"
+* **BU SINTA *(tenang, flash-lite-tts)*:** "Untuk sementara, iya, Pak."
 * **BU SINTA *(tenang, flash-lite-tts)*:** "Sementara itu, HRD akan meninjau pembagian tugas dan hak staf yang dipersulit, supaya hal seperti ini nggak terulang."
 * *Visual:* Hendra menunduk. Kamera menjauh; cut dalam 1–2s, tidak menyiratkan PHK. 
-* *Cut lorong:* Raka membawa kardus kecil dan map **`SURAT PENGUNDURAN DIRI`** (pengunduran diri sukarela, bukan pemecatan; tidak menyebut sudah diterima di kantor lain).
+* *Cut lorong (beat terpisah, bukan efek keputusan Hendra):* wajah Raka dan map **`SURAT PENGUNDURAN DIRI`** terlihat terlebih dahulu; kardus kecil opsional jika staging tidak menyiratkan ia dipecat/sudah keluar. Pengunduran diri baru diajukan sukarela, bukan pemecatan, belum ada penerimaan pekerjaan baru. Jangan tampilkan kartu akses Raka atau surat yang sudah distempel disetujui.
 * **RAKA *(lega, rendah hati, flash-lite-tts)*:** "Gua udah ajukan resign, Le. Gua mau mulai dari bawah lagi, tanpa minta bantuan keluarga."
+* **RAKA *(masih ada rasa takut, tapi mantap, flash-tts)*:** "Gua masih harus beresin serah terima. Tapi kali ini, keputusan gua sendiri."
 * **LOLE *(respek, flash-lite-tts)*:** "Pelan-pelan, Rak. Masih keburu kok."
 
-#### Scene 2 — Awal tahun (`OfficeExteriorStreetSet3D`, `morning_bright`)
-* *Transisi:* `TimeSkipCard` **`1 JANUARI 2027 • AWAL TAHUN`** (36–45f). Bangku, cahaya pagi, Ijal dan Lole pegang kopi `BELUM DI-SPONSOR`. Tidak ada aset baru.
+#### Scene 2 — Awal tahun (`OfficeExteriorStreetSet3D`, `lightingPreset="daylight"`, cahaya pagi)
+* *Transisi:* `TimeSkipCard` **`1 JANUARI 2027 • AWAL TAHUN`** (36–45f). Bangku familiar S3 EP5, cahaya pagi hangat, Ijal dan Lole pegang kopi `BELUM DI-SPONSOR`. Gunakan pose duduk, prop mug/HP existing dan kontak tangan yang masuk akal. Tidak ada aset baru. Mood lampu karakter `morning_bright` jika sudah tersedia pada lighting rig. Porsi hangat memberi ruang kontras nyata dengan ruangan Hendra.
 * **LOLE *(senyum lebar, flash-lite-tts)*:** "Resmi keterima, Jal. Mulai Senin gua di tempat baru."
 * **IJAL *(tulus, flash-lite-tts)*:** "Akhirnya, Le."
 * **LOLE *(reflektif, flash-tts)*:** "Dulu gua takut banget keluar. Sekarang malah nyesel kenapa gua terlalu lama nunggu."
 * **IJAL *(hangat, flash-tts)*:** "Nggak apa-apa. Yang penting sekarang lu punya pilihan."
+* *Reaction:* beri Lole satu beat kecil untuk menerima ucapan itu, mengingat S2 EP5 ketika Ijal menyuruhnya jangan kelamaan menunggu keadaan berubah; tanpa flashback atau mengulang dialog lama.
+* **LOLE *(penasaran, santai, flash-lite-tts)*:** "Lu sendiri gimana, Jal? Udah nggak kepikiran kerjaan mulu?"
+* **IJAL *(lega, bercanda ringan, flash-tts)*:** "Sekarang gua bisa libur tanpa ngerasa bersalah, Le. Enak juga ternyata."
 
 #### Scene 3 — Payoff terakhir, bukan teaser
 * *Visual:* HP Lole berbunyi. Ia refleks melirik dengan ekspresi tegang 0,5s (callback teror chat di S2–S3). `PhoneChatOverlay` **`SELAMAT TAHUN BARU!`** (ucapan biasa tanpa identitas pengirim, tahan 3,5s). Lole tersenyum, membalik HP di meja/samping bangku jika prop memungkinkan; bila tidak, turunkan HP ke pangkuan lalu lanjut minum. Reuse pose tangan dan HP existing.
 * **LOLE *(tertawa lega, flash-tts)*:** "Gila ya. Akhirnya tahun baru nggak sambil benerin Excel orang."
 * *Visual:* Mereka bersulang, senyum hangat ke kamera; tidak perlu menjelaskan moral.
 * **IJAL *(santai, hangat, flash-tts)*:** "Selamat tahun baru ya."
-* **LOLE *(nyengir kering, flash-tts)*:** "Tahun baru, batas jelas. Minimal nggak lembur gratisan lagi."
+* **LOLE *(hangat lalu nyengir kering, flash-tts)*:** "Selamat tahun baru juga, Jal. Tahun baru, batas jelas. Minimal nggak lembur gratisan lagi."
 * *Closing Card bersih, 3s / 90f, tanpa jeda:*
-  * **`CERITA IJAL — TAMAT.`**
+  * **`SAGA KANTOR LAMA — TAMAT.`**
   * **`SELAMAT TAHUN BARU 2027`**
   * `Ijal, Lole & @kokbisa.gini`
-  * *(Subteks opsional)* `Punya cerita kantor yang nggak masuk akal? DM aja.`
+  * Tidak perlu CTA DM pada akhir emosional; judul menutup saga, bukan karakter Ijal.
 * **SFX:** `sfx_room_tension` mereda → `sfx_paper_slide` (kartu akses) → `sfx_footsteps_calm` → `sfx_ui_pop` (1 Januari) → `bgm_outro_warm` + `sfx_outdoor_breeze_city` → `sfx_phone_vibrate` + `sfx_wa_incoming` (sekali, bukan tiga) → fade hangat.
+* **QA:** estimasi timing dari naskah dan jeda/aksi sungguhan; final mengikuti VO aktual. Pastikan hook menampilkan wajah Hendra, kartu akses dan Bu Sinta; cut ke Raka terbaca sebagai pilihan sukarela saat mute. Saat penutup, kedua karakter benar-benar mengucapkan selamat tahun baru, akting hangat dan tawa natural; jaga kontak mug, jangan ada objek melayang atau kamera masuk mesh. Subtitle senada S1–S4 dan cek shot di Studio, tanpa render final sebelum Eric setuju.
 * **Larangan:** tidak ada montase DM anonim atau promosi format baru sebelum closing; tidak ada cliffhanger, post-credit, `SEASON 5`, atau adegan Ijal membalas Hendra.
 
 ---
@@ -340,7 +347,7 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 | **Ep 2** | `Bos Nyuruh Bohong Saat Audit!` | `Disuruh kompak, tapi faktanya ada di buku Lole. Berani jujur kalau posisi lo terancam?` | `Lo bakal bawa catatan jujur atau ikut aja demi aman?` | **Flat-lay / Top-Down:** tangan Lole dan log kerjaan tambahan, gelas kopi. |
 | **Ep 3** | `Dipaksa Jadi Kambing Hitam Omnya` | `Pas untung disebut keluarga, pas ketahuan disebut kelalaian staf.` | `Kalau lo jadi Raka, berani kehilangan privilese demi jujur?` | **Low-Angle Dramatic:** pulpen, surat klarifikasi, wajah Raka. |
 | **Ep 4** | `Saat Bos Minta Bela ke Direktur` | `Giliran kena audit, siapa yang masih mau bilang "satu keluarga"?` | `Menurut lo, siapa yang harus bertanggung jawab atas tim ini?` | **Wide Symmetrical:** siluet Direktur, Hendra terdesak, bukti di meja. Jangan bocorkan hasil. |
-| **Ep 5** | `Tutup Buku: Akses Sang Bos Dicabut` | `Tahun baru, batas jelas. Terima kasih sudah menemani perjalanan Ijal sampai tamat.` | `Apa satu batas kerja yang mau lo jaga di 2027?` | **Warm Split Lighting:** Ijal & Lole bersulang kopi, cahaya pagi 1 Januari. |
+| **Ep 5** | `Tutup Buku: Akses Sang Bos Dicabut` | `Bab kantor lama selesai. Tahun baru, batas jelas. Terima kasih sudah menemani perjalanan mereka.` | `Apa satu batas kerja yang mau lo jaga di 2027?` | **Warm Split Lighting:** Ijal & Lole bersulang kopi, cahaya pagi 1 Januari. |
 
 **Paket analitik setelah tayang (read-only):** catat waktu publikasi aktual per platform, ID post, views/reach, watch time & skip (jika tersedia), shares/1.000 views, komentar dan saves. Bandingkan usia 24 jam / 72 jam / 7 hari **hanya** jika data dan timestamp cukup terverifikasi; label snapshot provider yang terlambat dan metrik null. Jangan memakai perubahan slot sebagai kesimpulan sebab-akibat tanpa kontrol.
 
@@ -355,7 +362,7 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * [ ] Seluruh overlay bukti (`LogTambahanOverlay`, `SuratKlarifikasiOverlay`, `PhoneChatOverlay`) ditahan **`3.5–4 detik`**.
 * [ ] Easter egg **`BELUM DI-SPONSOR`** hanya aktif di Ep 2 Sc 1 dan Ep 5 Sc 2–3.
 * [ ] Ep 1: tiga resign dalam dua bulan (termasuk Ijal); Ep 2: keputusan dan kesaksian Lole lengkap, cliffhanger pada giliran Raka; Ep 3: peralihan Om ke Pak dan kesaksian lengkap Raka; Ep 4: keputusan sementara serta evaluasi Direktur; Ep 5: implementasi keputusan, bukan klaim PHK.
-* [ ] Penutup Ep 5 rapat tanpa jeda 9 detik, HP Lole menampilkan ucapan tahun baru (bukan DM cerita), closing **Ijal & Lole** + **`SELAMAT TAHUN BARU 2027`**, CTA DM kecil opsional; tanpa trailer atau janji `Curhat Anonim` reguler / `Season 5 — Coming Soon`.
+* [ ] Penutup Ep 5 rapat tanpa jeda 9 detik, HP Lole menampilkan ucapan tahun baru (bukan DM cerita), closing **Ijal & Lole** saling mengucapkan selamat tahun baru + **`SAGA KANTOR LAMA — TAMAT.` / `SELAMAT TAHUN BARU 2027`**; tanpa trailer atau janji `Curhat Anonim` reguler / `Season 5 — Coming Soon`.
 * [ ] Pastikan hook, thumbnail, caption dan judul sesuai cut final; pin comment ringkas, tidak memancing tebakan identitas. Jam tayang dan publikasi hanya setelah persetujuan pemilik.
 * [ ] Audit audio TTS per telinga + cek salah dengar `timing.json` + jangan render final MP4 sebelum preview tiap episode disetujui.
 * [ ] Jangan commit `.env`, video `out/`, audio `public/episodes/`, atau thumbnail ke Git.
