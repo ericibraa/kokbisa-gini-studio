@@ -16,6 +16,18 @@ Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 
+## 30 Desember 2026
+
+| Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [Hari Pertama, Kok Gua Belum Kerja?](./prd_hari_pertama_belum_ada_tugas.md) | Lole | 83s | 47 | Varian kantor Lole, Nisa, laptop/agenda | Kandidat |
+| 2 | [Ramai Pas Makan, Sepi Pas Beresin](./prd_ramai_makan_sepi_beresin.md) | Mas Dimas + Ijal + Lole | 78s | 47 | Halaman Ijal, 6 piring, meja/kursi, 3 ekstra | Kandidat |
+| 3 | [Iuran Jalan Terus, Lampu Gang Mati](./prd_kas_gang_lampu_mati.md) | Ijal + warga | 88s | 46 | Neighborhood malam, lampu toggle, meja warga | Kandidat |
+| 4 | [Katanya Cuma Titip Antrean Satu Orang](./prd_titip_antrean_satu_orang.md) | Raka + Ijal | 76s | 45 | Counter warung, nomor antre, 2 tokoh kandidat + ekstra | Kandidat |
+| 5 | [Servis 150 Ribu, Kok Jadi 400 Ribu?](./prd_estimasi_servis_motor_berubah.md) | Ijal | 86s | 45 | Bengkel modular, Pak Ardi, skuter | Kandidat |
+
+**Rekomendasi:** Hari Pertama, Kok Gua Belum Kerja? memperlihatkan Lole belajar budaya kerja berbeda setelah S4 (tidak perlu bos jahat); Ramai Pas Makan, Sepi Pas Beresin membuka konflik sosial ringan di luar kantor. Alternatif pembuka dunia lebih luas: iuran gang, antrean, atau bengkel. Semua kandidat punya dialog penuh, brief Gemini dan Codex, sumber dan QA. Jangan produksi/jadwalkan sendiri.
+
 ## 29 Desember 2026
 
 | Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
