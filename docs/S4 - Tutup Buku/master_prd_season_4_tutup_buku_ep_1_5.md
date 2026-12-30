@@ -15,7 +15,7 @@
 * **Target Durasi (Sweet Spot Maraton & Watch-Through):**
   * **Ep 1:** `~65–90 detik` (`~1.950–2.700 frames`)
   * **Ep 2–3:** durasi mengikuti VO dan kesaksian lengkap (perkiraan `~90–120 detik`, bukan batas maksimum). Jangan memotong payoff untuk mengejar durasi.
-  * **Ep 4 (Klimaks):** `~85–100 detik` (`~2.550–3.000 frames`)
+  * **Ep 4 (Klimaks):** `~105–115 detik` (`~3.150–3.450 frames`, mengikuti VO aktual; ruang 90–120s)
   * **Ep 5 (Grand Finale + Tahun Baru 2027):** `~90–110 detik` (`~2.700–3.300 frames`)
 * **Tech Stack:** Remotion, `@remotion/three`, Gemini TTS (`scripts/generate_audio.py`, voice ID di `src/episodes/kar-voices.json`).
 * **Arsitektur Data-Driven:**
@@ -247,31 +247,46 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 ---
 
 ### EPISODE 4 — `Satu Keluarga?` *(Klimaks Konfrontasi)*
-* **Slug / Data:** `s4-ep04-satu-keluarga` / `src/data/s4_ep4.ts` | **Estimasi Durasi:** `~85–100 detik` (`~2.550–3.000f`) | **Narator:** Tidak ada
-* **Hook Frame 0:** `BOS MINTA DIBELA. BUKTI BICARA.` + close-up bukti di meja, Hendra melirik Direktur; tidak bocorkan keputusan.
-* **3 Varian Hook:** (1) **Dipakai:** bukti masuk frame dan Hendra mencari perlindungan; (2) `KITA KAN SATU KELUARGA?`; (3) stack bukti exit interview, log dan chat. Easter egg tidak dipasang.
-* **DM Share Trigger:** `"Instruksi itu tanggung jawab Pak Hendra. Tapi pengawasan divisi ini tanggung jawab Bapak, Pak Direktur."`
-* **Beat:** verifikasi silang kesaksian Lole dan Raka dengan exit interview → pengkhianatan keluarga → keputusan sementara. Durasi mengikuti dialog dan aksi; jangan ulang kesaksian lengkap yang sudah tayang.
+* **Slug / Data:** `s4-ep04-satu-keluarga` / `src/data/s4_ep4.ts` | **Estimasi Durasi:** `105–115 detik` (target ~110s / 3.300f @30fps; sesuaikan VO aktual, ruang 90–120s) | **Narator:** Tidak ada; dialog dan reaksi langsung sudah cukup.
+* **Hook Frame 0:** `GILIRAN BOS MINTA DIBELA` + wajah Hendra yang mencari tatapan Direktur. Lanjut persis dari EP3 final, bukan flashback baru. Suara Hendra masuk 6–12f. Jangan tampilkan keputusan audit di hook.
+* **DM Share Trigger:** "Instruksi itu tanggung jawab Pak Hendra. Tapi pengawasan divisi ini tanggung jawab Bapak, Pak Direktur."
+* **Beat:** Hendra mencari dukungan → bukti diverifikasi, dalih target dipatahkan → "satu keluarga" berbalik pada dirinya → Direktur tidak dapat lepas tanggung jawab → keputusan sementara dan reaksi saksi. Ini klimaks/payoff, bukan kesaksian Lole/Raka jilid kedua.
+* **Kontinuitas:** Rapat yang sama dengan akhir EP3 final (master 101,547s); posisi duduk, pencahayaan natural, laptop Audit, buku Lole merah, buku Raka biru dan HP Raka di meja. Ijal tidak hadir. Audit Pusat tetap suara laptop; Direktur benar-benar berada di ruangan dengan sudut belakang/siluet. Gunakan aset/rig Studio V2 yang sudah tersedia. Tanpa easter egg gelas.
+* **Estimasi timeline:** Sc 1 00:00–00:35; Sc 2 00:35–01:06; Sc 3 01:06–01:34; Sc 4 01:34–01:50. Naskah 181 kata; tempo efektif 115–125 kata/menit memberi sekitar 87–94s dialog, ditambah 17–21s jeda, aksi dan hold non-overlap (sekitar 104–115s). Angka perkiraan editorial, bukan timing paksa. Gemini mengukur durasi VO sesungguhnya, Codex menyesuaikan sequence, aksi, reaksi, dan hold UI tanpa mempercepat dialog atau menambah filler.
 
-#### Scene 1 — Verifikasi silang, lanjutan rapat yang sama (`MeetingRoomSet3D`, `hrd_formal`, `season3Quality`, `vo_delay_frames: 8`)
-* *Visual:* mulai tight shot map, buku, HP; lalu shot berganti setiap 2–4s antara Bu Sinta, Lole, Raka, Hendra, siluet Direktur. Laptop **`DIREKSI PUSAT • AUDIT`** (off-screen).
-* **AUDIT PUSAT *(tegas, flash-tts)*:** "Tiga staf resign, satu tender gagal. Keterangan kedua saksi sudah kami dengar. Sekarang kita cocokkan dengan dokumen yang masuk."
-* **BU SINTA *(geser map, flash-lite-tts)*:** "Laporan exit interview menunjukkan keluhan yang sama: lembur di luar tugas dan hak karyawan yang sempat dipersulit tanpa dasar tertulis."
-* *Visual:* tunjukkan buku Lole dan HP Raka yang sudah berada di meja sebagai callback singkat, bukan dua kesaksian yang diulang. Bu Sinta mencocokkan dengan map exit interview; arahkan konflik ke tanggapan Hendra dan pengawasan Direktur.
-* **PAK HENDRA *(merendahkan, terdesak, flash-tts)*:** "Pak, semuanya juga demi target perusahaan!"
+#### Scene 1 — Verifikasi silang, lanjutan rapat EP3 (00:00–00:35)
+* *Visual:* buka pada wajah Hendra menghadap Direktur, dengan eyeline dan posisi yang menyambung shot akhir EP3. Bu Sinta sudah memeriksa HP dan membuka map. Tampilkan bukti secara fisik, cut dari wajah Hendra ke reaksi Direktur lalu ke meja dan Bu Sinta. Satu callback visual singkat: buku Lole dengan tanggal/jam yang sama seperti EP2; HP Raka dengan chat `Pasang aja 38%, besok urusan gampang.`; dokumen tender dan ringkasan wawancara keluar staf. Tidak perlu memutar ulang VO kesaksian. Hold bukti penting 3,5–4s di atas dialog, bukan insert tanpa isi.
+* **PAK HENDRA *(terdesak, mencari dukungan, flash-tts)*:** "Pak Direktur, Bapak tahu sendiri kondisi divisi saya, kan?"
+* **AUDIT PUSAT *(tegas, profesional, flash-tts, EQ speakerphone)*:** "Tiga staf resign, satu tender gagal. Keterangan kedua saksi sudah kami dengar. Bu Sinta, bagaimana hasil pencocokannya?"
+* **BU SINTA *(faktual, tenang, teliti, flash-lite-tts)*:** "Catatan tugas Lole, instruksi angka tender di chat Raka, dan dokumen yang kami periksa saling mendukung. Laporan exit interview juga mencatat lembur di luar tugas dan hak staf yang dipersulit tanpa dasar tertulis."
+* **PAK HENDRA *(defensif, flash-tts)*:** "Pak, semuanya juga demi target perusahaan!"
+* **AUDIT PUSAT *(menahan emosi, flash-tts, EQ speakerphone)*:** "Target perusahaan bukan alasan untuk mengubah data, Pak Hendra."
+* *Reaction:* Hendra kehilangan alasan, melirik Direktur. Lole menahan reaksi; Raka tetap serius, bukan tersenyum puas.
 
-#### Scene 2 — Payoff S1 Part 3 (`Satu Keluarga`)
-* *Visual:* Hendra menoleh ke Direktur, close-up lalu OTS. Hening 0,7s, bukan dead air.
-* **PAK HENDRA *(suara mulai pecah, flash-tts)*:** "Pak Direktur... Bapak tahu saya cuma ngejar target. Kan selama ini... kita satu keluarga, Pak."
-* **AUDIT PUSAT *(tajam, flash-tts)*:** "Pak Direktur, bagaimana pengawasan dan proses penempatan keluarga tanpa seleksi di divisi ini?"
+#### Scene 2 — Payoff S1 Part 3: "Satu Keluarga" (00:35–01:06)
+* *Visual:* kamera two-shot Hendra/Direktur dengan jarak yang terasa semakin jauh (blocking dan eyeline, bukan pergerakan kursi ajaib). Hendra mencondongkan badan; tangan terbuka memohon. Direktur tidak membalas tatapan. Beri jeda bermakna setelah kalimat keluarga (sekitar 0,7–1s).
+* **PAK HENDRA *(memohon, suara mulai pecah, flash-tts)*:** "Pak Direktur... Bapak tahu saya cuma ngejar target. Kan selama ini... kita satu keluarga, Pak."
 * **DIREKTUR *(datar, dingin, flash-tts)*:** "Target itu urusan kerja. Tapi yang nyuruh manipulasi data... bukan saya, Hendra."
-* *Reaction:* bahu Hendra jatuh; jangan potong ke end card dulu.
+* **PAK HENDRA *(terpukul, refleks menyela, flash-tts)*:** "Tapi selama ini Bapak juga tahu cara divisi saya jalan, Pak!"
+* **DIREKTUR *(pendek, menjaga jarak, flash-tts)*:** "Jangan lempar tanggung jawab kamu ke saya."
+* *Reaction:* Hendra berhenti bicara. Callback emosional: dulu ia mengorbankan staf dengan dalih keluarga; kini ia sendiri ditinggalkan. Lole memandang Raka, bukan bersorak. Tidak ada kilas balik/quote card berlebihan; percakapan menyampaikan ironi.
 
-#### Scene 3 — Keputusan sementara
-* **AUDIT PUSAT *(tegas, flash-tts)*:** "Instruksi itu tanggung jawab Pak Hendra. Tapi pengawasan divisi ini tanggung jawab Bapak, Pak Direktur. Keduanya kami tindak lanjuti."
-* **AUDIT PUSAT *(dingin, flash-tts)*:** "Mulai hari ini, wewenang divisi Pak Hendra dinonaktifkan sementara. Bu Sinta, mohon tindak lanjuti."
-* *Visual:* Adaptasi `TenderScoreCard` → **`WEWENANG HENDRA DINONAKTIFKAN SEMENTARA`** / **`PENGAWASAN DIREKTUR DIEVALUASI`** (3,5–4s). Lole melirik Raka lega; Hendra menunduk. Cut ke **`BERSAMBUNG...`** (45f). Ep4 harus terasa mendapat jawaban, bukan sekadar satu cliffhanger lagi.
-* **SFX:** `sfx_room_tension` → `sfx_paper_slide` (bukti) → `sfx_ding_ironic` halus pada callback → `sfx_heartbeat` → `sfx_ui_pop` (keputusan) → `sfx_bass_drop`.
+#### Scene 3 — Pimpinan juga dimintai tanggung jawab (01:06–01:34)
+* *Visual:* laptop Audit menyala, Direktur dalam OTS belakang. Bu Sinta menyiapkan catatan, Hendra kaku. Bedakan suara Direktur (di ruangan) dengan Audit (speakerphone); jangan memotong untuk memperlihatkan wajah Direktur.
+* **AUDIT PUSAT *(tajam, flash-tts, EQ speakerphone)*:** "Pak Direktur, bagaimana pengawasan dan proses penempatan keluarga tanpa seleksi di divisi ini?"
+* **DIREKTUR *(mengelak, lebih defensif, flash-tts)*:** "Untuk penempatan staf, selama ini saya percayakan ke kepala divisi."
+* **AUDIT PUSAT *(tegas, tidak menghakimi di luar bukti, flash-tts, EQ speakerphone)*:** "Instruksi itu tanggung jawab Pak Hendra. Tapi pengawasan divisi ini tanggung jawab Bapak, Pak Direktur. Keduanya kami tindak lanjuti."
+* *Reaction:* Direktur terdiam. Hendra melihat bahwa perlindungan yang ia harapkan tak ada; Bu Sinta mengangguk kecil. Jeda singkat untuk memberi ruang pada kalimat utama, tanpa mengulur cliffhanger.
+
+#### Scene 4 — Keputusan sementara (01:34–01:50)
+* **AUDIT PUSAT *(tenang, final, flash-tts, EQ speakerphone)*:** "Mulai hari ini, wewenang divisi Pak Hendra dinonaktifkan sementara. Bu Sinta, mohon tindak lanjuti."
+* **BU SINTA *(profesional, flash-lite-tts)*:** "Baik, Pak. Kami akan koordinasikan pelaksanaannya."
+* *Visual:* sesudah keputusan terdengar, tampilkan kartu keputusan lokal EP4 bergaya `TenderScoreCard`, jangan gunakan komponen S3 yang masih mengandung nama PT Nusantara atau label DITOLAK, dan jangan mengubah komponen legacy global. Teks `AUDIT INTERNAL • KEPUTUSAN SEMENTARA`, `WEWENANG HENDRA / DINONAKTIFKAN SEMENTARA`, `PENGAWASAN DIREKTUR / DIEVALUASI`. Hold terbaca 3,5–4s. Hendra menunduk dan tangannya berhenti meremas map; Lole mengembuskan napas, Raka tenang dan tetap sadar tanggung jawabnya. Akhiri pada wide/two-shot dengan rasa lega tertahan. Kartu **`BERSAMBUNG...`** maksimal 45f hanya sesudah payoff; tidak ada ancaman baru. Akses dicabut dan pelaksanaan HRD baru di EP5. Tidak ada klaim bahwa Hendra dipecat atau Direktur telah dihukum.
+* **SFX:** ambience ruang audit konsisten → foley kertas/HP di meja → tensi tipis saat dalih Hendra → ruang lebih hening saat Direktur menolak → cue keputusan lembut dan release emosional, tanpa SFX komedi berlebihan. Pertahankan kejelasan VO.
+
+#### Brief produksi EP4
+* **Gemini VO:** gunakan script.json khusus EP4 berdasarkan dialog di atas, identitas suara kanonik dan delivery natural: Hendra dari terdesak, memohon sampai terpukul; Direktur dingin, lalu defensif; Sinta profesional; Audit tegas tanpa berteriak, bandpass speakerphone diterapkan sekali. Jangan meregenerasi episode terdahulu. Simpan MP3, timing aktual per line/scene, manifest/voice map sesuai pipeline repository, ukur durasi dan periksa konsistensi suara serta pengucapan. Beri waktu reaksi dalam manifest, bukan menambahkan dialog/narator untuk mengejar angka.
+* **Codex visual:** baca actual cut EP3, reuse set/pose/props dan V2 camera/acting; kebebasan memilih blocking, shot, lighting, reaction beats serta timing natural selama menjaga kontinuitas dan dialog locked. Jangan memotong semua 2–4s secara mekanis; motivated cuts lebih penting. Gunakan subtitle dengan identitas seri S1–S4 dan safe zone. Seluruh shot mesti memperlihatkan siapa bicara kepada siapa, kontak prop masuk akal, hindari clipping dan pengulangan close-up. Satu jalur audio tanpa delay ganda. Tambahkan komposisi EP4 tanpa regresi legacy; lint/TypeScript sesuai repo dan periksa preview Remotion Studio. **Jangan render MP4 final sebelum disetujui Eric.**
 
 ---
 
