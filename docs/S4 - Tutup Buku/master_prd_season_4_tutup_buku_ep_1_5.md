@@ -96,8 +96,8 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
    * `officeVariant="legacy"` (`office_day` / `sunset_orange`) → Meja Lole & percakapan sore (Ep 2 Sc 1 & 3, lorong pamit Raka Ep 5 Sc 1).
 3. **`OfficeExteriorStreetSet3D`**:
    * `sunset_orange` → Sisi Lole saat telepon sore (Ep 2 Sc 2).
-   * `morning_bright` → Hangout santai Tahun Baru 1 Januari 2027 Ijal & Lole (Ep 5 Sc 2–3).
 4. **`Neighborhood` / teras rumah Ijal (Studio V2):** sisi Ijal saat telepon sore Ep 2 Sc 2. Ijal sendirian, busana kasual, satu mug kopi, cahaya sore; bukan setup tiga kursi dan tiga mug pada kisah Januari Dunia Ijal.
+   * Ep 5 Sc 2–3 memakai `Patio` Dunia Ijal P1 di halaman teras dengan cahaya pagi Neighborhood.
 
 ### C. UI Overlay (*Reuse* + 2 Komponen Ringan Clone Gaya S3)
 * **Reuse (`Season2Overlays.tsx` & `Season3Overlays.tsx`):** `S3HookHeadline`, `ClockHUD`, `TimeSkipCard`, `PhoneChatOverlay`, `CliffhangerEndCard` (`~1.5–1.6s`), `QuoteCard`, `TenderScoreCard` (adaptasi menjadi status evaluasi audit di Ep 4).
@@ -105,7 +105,7 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
   1. `LogTambahanOverlay` (Ep 2; callback visual singkat Ep 4): Tabel ringkas **`LOG KERJAAN TAMBAHAN — LOLE`** berisi tanggal, jam WA malam, dan tugas di luar jobdesk.
   2. `SuratKlarifikasiOverlay` (Ep 3): Lembar **`SURAT KLARIFIKASI STAF`** yang memaksa pengakuan *"angka 38% murni salah ketik staf"*.
 * **Easter Egg `BELUM DI-SPONSOR`:**
-  * Dipasang **khusus** pada gelas kopi **Lole** di Ep 2 Sc 1 dan gelas kopi **Ijal & Lole** di Ep 5 Sc 2–3 (adegan santai awal tahun).
+  * Dipasang **khusus** pada gelas kopi **Lole** di Ep 2 Sc 1.
   * **Tidak dipasang** di Ep 1, Ep 3, Ep 4, dan Ep 5 Sc 1 agar tensi drama tetap utuh.
 
 ---
@@ -294,7 +294,7 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * **Slug / Data:** `s4-ep05-tutup-buku` / `src/data/s4_ep5.ts` | **Estimasi Durasi:** `~100–115 detik` (ideal 105–115s / 3.150–3.450f @30fps, mengikuti VO aktual; ruang 90–120s) | **Narator:** Tidak ada; Ijal & Lole menutup saga.
 * **Hook Frame 0:** `DULU IJAL YANG PERGI. SEKARANG BOSNYA KEHILANGAN KUASA.` + wajah Hendra bereaksi ketika kartu akses diletakkan di meja. Bukan hook tangan/objek tanpa wajah. Dua baris besar, terbaca saat mute, bukan klaim PHK.
 * **3 Varian Hook:** (1) **Dipakai:** wajah Hendra + kartu akses mirror S2; (2) kontras ruangan Hendra ↔ kopi tahun baru; (3) Bu Sinta "Akses sistem Bapak kami nonaktifkan hari ini."
-* **Easter Egg:** gelas `BELUM DI-SPONSOR` hanya Sc 2–3.
+* **Kontinuitas properti** mengikuti meja bundar, tiga kursi, termos dan tiga mug dari Dunia Ijal P1.
 * **DM Share Trigger:** `"Akhirnya tahun baru nggak sambil benerin Excel orang."`
 * **Beat:** konsekuensi serta pemulihan ~0–27s → pilihan Raka ~27–47s → Ijal & Lole ~47–akhir. Porsi hangat minimal 40% durasi; jangan dikejar CTA. Naskah 163 kata: tempo efektif 115–125 kata/menit memberi ~78–85s dialog. Tambahkan ~20–29s aksi, jeda, reaksi dan transisi non-overlap untuk kisaran ~98–114s, tanpa filler. Timing tersebut hanya perkiraan editorial, sesuaikan dengan hasil TTS dan ekspresi natural. Ep 5 menutup saga kantor lama, bukan hidup Ijal. Dunia Ijal berlangsung setelahnya.
 
@@ -310,8 +310,8 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * **RAKA *(masih ada rasa takut, tapi mantap, flash-tts)*:** "Gua masih harus beresin serah terima. Tapi kali ini, keputusan gua sendiri."
 * **LOLE *(respek, flash-lite-tts)*:** "Pelan-pelan, Rak. Masih keburu kok."
 
-#### Scene 2 — Awal tahun (`OfficeExteriorStreetSet3D`, `lightingPreset="daylight"`, cahaya pagi)
-* *Transisi:* `TimeSkipCard` **`1 JANUARI 2027 • AWAL TAHUN`** (36–45f). Bangku familiar S3 EP5, cahaya pagi hangat, Ijal dan Lole pegang kopi `BELUM DI-SPONSOR`. Gunakan pose duduk, prop mug/HP existing dan kontak tangan yang masuk akal. Tidak ada aset baru. Mood lampu karakter `morning_bright` jika sudah tersedia pada lighting rig. Porsi hangat memberi ruang kontras nyata dengan ruangan Hendra.
+#### Scene 2 — Awal tahun (teras rumah Ijal, Neighborhood V2, cahaya pagi)
+* *Transisi:* `TimeSkipCard` **`1 JANUARI 2027 • AWAL TAHUN`** (42 frame). Buka dengan wide teras rumah Ijal dan halaman kampung. Ijal dan Lole memakai busana kasual. Ijal duduk di sisi rumah menghadap gang dengan mug toska. Lole duduk di kanan meja bundar dengan mug merah. Kursi kiri kosong dan mug kuning tetap di meja. Dekati mereka dengan two-shot dan reverse shot saat obrolan menjadi lebih pribadi. Pakai cahaya pagi Neighborhood V2. Jaga kontak tangan dengan gelas dan ponsel.
 * **LOLE *(senyum lebar, flash-lite-tts)*:** "Resmi keterima, Jal. Mulai Senin gua di tempat baru."
 * **IJAL *(tulus, flash-lite-tts)*:** "Akhirnya, Le."
 * **LOLE *(reflektif, flash-tts)*:** "Dulu gua takut banget keluar. Sekarang malah nyesel kenapa gua terlalu lama nunggu."
@@ -320,18 +320,19 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * **LOLE *(penasaran, santai, flash-lite-tts)*:** "Lu sendiri gimana, Jal? Udah nggak kepikiran kerjaan mulu?"
 * **IJAL *(lega, bercanda ringan, flash-tts)*:** "Sekarang gua bisa libur tanpa ngerasa bersalah, Le. Enak juga ternyata."
 
-#### Scene 3 — Payoff terakhir, bukan teaser
-* *Visual:* HP Lole berbunyi. Ia refleks melirik dengan ekspresi tegang 0,5s (callback teror chat di S2–S3). `PhoneChatOverlay` **`SELAMAT TAHUN BARU!`** (ucapan biasa tanpa identitas pengirim, tahan 3,5s). Lole tersenyum, membalik HP di meja/samping bangku jika prop memungkinkan; bila tidak, turunkan HP ke pangkuan lalu lanjut minum. Reuse pose tangan dan HP existing.
+#### Scene 3 — Payoff terakhir (teras rumah Ijal)
+* *Visual:* HP Lole berbunyi. Ia refleks melirik dengan ekspresi tegang 0,5s (callback teror chat di S2–S3). `PhoneChatOverlay` **`SELAMAT TAHUN BARU!`** (ucapan biasa tanpa identitas pengirim, tahan 3,5s). Lole tersenyum lalu menurunkan HP ke pangkuan. Reuse pose tangan dan HP existing.
 * **LOLE *(tertawa lega, flash-tts)*:** "Gila ya. Akhirnya tahun baru nggak sambil benerin Excel orang."
 * *Visual:* Mereka bersulang, senyum hangat ke kamera; tidak perlu menjelaskan moral.
 * **IJAL *(santai, hangat, flash-tts)*:** "Selamat tahun baru ya."
 * **LOLE *(hangat lalu nyengir kering, flash-tts)*:** "Selamat tahun baru juga, Jal. Tahun baru, batas jelas. Minimal nggak lembur gratisan lagi."
-* *Closing Card bersih, 3s / 90f, tanpa jeda:*
+* *Tawa Gemini:* tawa Ijal menyusul “Enak juga ternyata”. Lole tertawa lega saat membaca pesan. Setelah “Minimal nggak lembur gratisan lagi”, pertahankan mereka dalam satu frame saat keduanya tertawa, saling menatap, lalu mengangkat mug kopi. Kamera mundur pelan ke teras sebelum kartu tamat. Gunakan timing audio dan gerak mulut per frame. Subtitle tetap mengikuti dialog.
+* *Closing card, 3 detik / 90 frame:*
   * **`SAGA KANTOR LAMA — TAMAT.`**
   * **`SELAMAT TAHUN BARU 2027`**
   * `Ijal, Lole & @kokbisa.gini`
   * Tidak perlu CTA DM pada akhir emosional; judul menutup saga, bukan karakter Ijal.
-* **SFX:** `sfx_room_tension` mereda → `sfx_paper_slide` (kartu akses) → `sfx_footsteps_calm` → `sfx_ui_pop` (1 Januari) → `bgm_outro_warm` + `sfx_outdoor_breeze_city` → `sfx_phone_vibrate` + `sfx_wa_incoming` (sekali, bukan tiga) → fade hangat.
+* **SFX:** `sfx_room_tension` mereda → `sfx_paper_slide` (kartu akses) → `sfx_footsteps_calm` → `sfx_ui_pop` (1 Januari) → `bgm_outro_warm` + `sfx_outdoor_breeze_city` → `sfx_phone_vibrate` + `sfx_wa_incoming` (sekali, bukan tiga) → tawa Gemini di sela dialog → fade hangat.
 * **QA:** estimasi timing dari naskah dan jeda/aksi sungguhan; final mengikuti VO aktual. Pastikan hook menampilkan wajah Hendra, kartu akses dan Bu Sinta; cut ke Raka terbaca sebagai pilihan sukarela saat mute. Saat penutup, kedua karakter benar-benar mengucapkan selamat tahun baru, akting hangat dan tawa natural; jaga kontak mug, jangan ada objek melayang atau kamera masuk mesh. Subtitle senada S1–S4 dan cek shot di Studio, tanpa render final sebelum Eric setuju.
 * **Larangan:** tidak ada montase DM anonim atau promosi format baru sebelum closing; tidak ada cliffhanger, post-credit, `SEASON 5`, atau adegan Ijal membalas Hendra.
 
@@ -360,7 +361,7 @@ Semua karakter sudah tersedia di `src/shared/three/IjalCharacter3D.tsx` & `src/s
 * [ ] Seluruh karakter memakai **`season3Quality={true}`** (`DirekturBackCharacter3D` tetap 100% belakang/siluet; `LoleCharacter3D` tanpa `tiredEyes`; `MasDimasCharacter3D` memakai override lengan di meja bila duduk).
 * [ ] `vo_delay_frames` pembuka tiap episode ketat (`6–12 frames`), frame `0` langsung ada konflik + `S3HookHeadline` terbaca tanpa suara.
 * [ ] Seluruh overlay bukti (`LogTambahanOverlay`, `SuratKlarifikasiOverlay`, `PhoneChatOverlay`) ditahan **`3.5–4 detik`**.
-* [ ] Easter egg **`BELUM DI-SPONSOR`** hanya aktif di Ep 2 Sc 1 dan Ep 5 Sc 2–3.
+* [ ] Easter egg **`BELUM DI-SPONSOR`** hanya aktif di Ep 2 Sc 1.
 * [ ] Ep 1: tiga resign dalam dua bulan (termasuk Ijal); Ep 2: keputusan dan kesaksian Lole lengkap, cliffhanger pada giliran Raka; Ep 3: peralihan Om ke Pak dan kesaksian lengkap Raka; Ep 4: keputusan sementara serta evaluasi Direktur; Ep 5: implementasi keputusan, bukan klaim PHK.
 * [ ] Penutup Ep 5 rapat tanpa jeda 9 detik, HP Lole menampilkan ucapan tahun baru (bukan DM cerita), closing **Ijal & Lole** saling mengucapkan selamat tahun baru + **`SAGA KANTOR LAMA — TAMAT.` / `SELAMAT TAHUN BARU 2027`**; tanpa trailer atau janji `Curhat Anonim` reguler / `Season 5 — Coming Soon`.
 * [ ] Pastikan hook, thumbnail, caption dan judul sesuai cut final; pin comment ringkas, tidak memancing tebakan identitas. Jam tayang dan publikasi hanya setelah persetujuan pemilik.

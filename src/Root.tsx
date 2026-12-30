@@ -1,3 +1,5 @@
+import { TutupBuku } from "./episodes/s4-ep05-tutup-buku/Video";
+import { duration as s4Ep5Frames } from "./data/s4_ep5";
 import { SatuKeluarga } from "./episodes/s4-ep04-satu-keluarga/Video";
 import { duration as s4Ep4Frames, episode as s4Ep4 } from "./data/s4_ep4";
 import { BukanKeponakanLagiThumbnail } from "./episodes/s4-ep03-bukan-keponakan-lagi/Thumbnail";
@@ -1226,6 +1228,7 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
     </Folder>
     <Folder name="S4-TutupBuku">
+      <Composition id="S4-Ep05-TutupBuku" component={TutupBuku} width={1080} height={1920} fps={30} durationInFrames={s4Ep5Frames} />
       <Composition
         id="S4-Ep04-SatuKeluarga"
         component={SatuKeluarga}

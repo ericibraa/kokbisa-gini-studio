@@ -1,0 +1,166 @@
+[
+  {
+    "id": "s1a_pencabutan_wewenang",
+    "name": "Scene 1A - Ruang Pak Hendra (Pencabutan Wewenang)",
+    "vo_delay_frames": 8,
+    "tail_padding_frames": 54,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Adult Indonesian woman, composed HR manager in her mid-30s with a firm feminine alto. Professional, steady, objective delivery without mocking or gloating, clear formal pacing.",
+        "text": "Sesuai keputusan Audit, akses sistem dan wewenang Bapak kami nonaktifkan. Evaluasi pengawasan Pak Direktur juga masih berjalan.",
+        "pause_after_ms": 600
+      },
+      {
+        "speaker": "Pak Hendra",
+        "voice": "voice_r2coi3z0snvd",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Older Indonesian corporate manager in his late 30s with a Jakarta accent, quiet and deflated as the consequence sinks in. Soft, low, subdued voice stripped of authority, not hysterical or yelling, slight hesitant pause after Jadi.",
+        "text": "Jadi, untuk sementara saya nggak bisa kasih instruksi ke staf lagi, Bu?",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Adult Indonesian woman, composed HR manager with a firm feminine alto. Calm, brief, matter-of-fact confirmation, polite yet completely firm.",
+        "text": "Untuk sementara, iya, Pak.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Bu Sinta",
+        "voice": "voice_hrda1aespbf7",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Adult Indonesian woman, composed HR manager with a firm feminine alto. Steady, constructive, professional tone; pronounce HRD naturally as Indonesian ha er de.",
+        "text": "Sementara itu, HRD akan meninjau pembagian tugas dan hak staf yang dipersulit, supaya hal seperti ini nggak terulang.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s1b_pilihan_raka",
+    "name": "Scene 1B - Lorong Kantor (Pengunduran Diri Raka)",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 45,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Relieved, humble, grounded tone talking to a close coworker in the hallway, calm honesty without self-pity.",
+        "text": "Gua udah ajukan resign, Le. Gua mau mulai dari bawah lagi, tanpa minta bantuan keluarga.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Honest hint of lingering nervousness on the first sentence, then steady, quiet conviction and pride on keputusan gua sendiri.",
+        "text": "Gua masih harus beresin serah terima. Tapi kali ini, keputusan gua sendiri.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male close coworker with a natural Jakarta accent. Warm, genuine respect and gentle encouragement to a friend, relaxed and reassuring.",
+        "text": "Pelan-pelan, Rak. Masih keburu kok.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_awal_tahun",
+    "name": "Scene 2 - Awal Tahun 1 Januari 2027 (Ijal dan Lole)",
+    "vo_delay_frames": 48,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male close friend with a natural Jakarta accent, smiling brightly over morning coffee on New Year's Day. Genuinely happy, upbeat, lively conversational energy.",
+        "text": "Resmi keterima, Jal. Mulai Senin gua di tempat baru.",
+        "pause_after_ms": 280
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Youthful Indonesian male close friend in his early 20s with a natural Jakarta accent. Warm, sincere, heartfelt relief with a genuine smile in his voice.",
+        "text": "Akhirnya, Le.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male close friend shifting into honest, reflective warmth. Slightly slower, candid and self-aware, mild wry regret without being gloomy.",
+        "text": "Dulu gua takut banget keluar. Sekarang malah nyesel kenapa gua terlalu lama nunggu.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Youthful Indonesian male close friend speaking warmly, sincerely, and relaxed like an old friend over coffee, never lecturing or sounding like a motivator. Gentle comforting emphasis on punya pilihan.",
+        "text": "Nggak apa-apa. Yang penting sekarang lu punya pilihan.",
+        "pause_after_ms": 850
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Young Indonesian male close friend perking back up with casual, friendly curiosity, light easygoing Jakarta banter.",
+        "text": "Lu sendiri gimana, Jal? Udah nggak kepikiran kerjaan mulu?",
+        "pause_after_ms": 340
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Youthful Indonesian male close friend feeling genuinely relieved and lightly amused. Relaxed, playful warmth with a soft natural smile on Enak juga ternyata.",
+        "text": "Sekarang gua bisa libur tanpa ngerasa bersalah, Le. Enak juga ternyata.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_payoff_terakhir",
+    "name": "Scene 3 - Payoff Terakhir (Selamat Tahun Baru 2027)",
+    "vo_delay_frames": 120,
+    "tail_padding_frames": 110,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male close friend letting out a light, relieved chuckle in his voice as he puts down his phone. Bright, natural everyday humor, pronounce Excel naturally as eksel.",
+        "text": "Gila ya. Akhirnya tahun baru nggak sambil benerin Excel orang.",
+        "pause_after_ms": 650
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Youthful Indonesian male close friend raising his coffee cup with warm, sincere, relaxed affection. Natural everyday Jakarta warmth, heartfelt and unhurried.",
+        "text": "Selamat tahun baru ya.",
+        "pause_after_ms": 260
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male close friend replying warmly at first, then breaking into a dry, playful grin on Tahun baru, batas jelas and Minimal nggak lembur gratisan lagi. Natural comedic timing.",
+        "text": "Selamat tahun baru juga, Jal. Tahun baru, batas jelas. Minimal nggak lembur gratisan lagi.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

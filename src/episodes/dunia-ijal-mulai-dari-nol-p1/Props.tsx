@@ -200,7 +200,24 @@ export function coffee(f: number) {
   ];
   return { jug, cup, tip };
 }
-export function Patio({ f }: { f: number }) {
+export const tealMug: Point = [2.15, top + 0.075, 0.665];
+export const redMug: Point = [2.334, top + 0.075, 1.093];
+
+export function Patio({
+  f,
+  teal = tealMug,
+  red = redMug,
+  tilt = 0,
+  tealAngle = 0,
+  redAngle = -0.8,
+}: {
+  f: number;
+  teal?: Point;
+  red?: Point;
+  tilt?: number;
+  tealAngle?: number;
+  redAngle?: number;
+}) {
   const { jug, cup, tip } = coffee(f);
   return (
     <>
@@ -238,8 +255,10 @@ export function Patio({ f }: { f: number }) {
         color="#dfa46b"
       />
       <Mug at={cup} angle={Math.PI} color="#f1a32c" fill={p(f, 422, 445)} />
-      <Mug at={[2.15, top + 0.075, 0.665]} angle={0} color="#119b99" />
-      <Mug at={[2.334, top + 0.075, 1.093]} angle={-0.8} color="#de6051" />
+      <group position={teal} rotation={[-tilt, 0, 0]}>
+        <Mug at={[0, 0, 0]} angle={tealAngle} color="#119b99" />
+      </group>
+      <Mug at={red} angle={redAngle} color="#de6051" />
       <group position={jug} rotation={[1.04 * tip, 0, 0]}>
         <Form
           at={[0, 0, 0]}
