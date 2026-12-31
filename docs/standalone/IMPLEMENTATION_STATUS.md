@@ -535,3 +535,14 @@ Satu bundle dan browser, `renderFrames` f098–103, swangle, concurrency 1, PNG 
 | true | true | 18,627 dtk | 2,143 dtk/frame |
 
 Total transaksi aktif bertambah 20,4% dari set lama tanpa aktor dan 31,3% dari ruang baru kosong. Ruang pelayanan berbagi ClayLibrary di blok statis. Rak lama dan rak baru tidak pernah dimuat bersamaan. Render S4 terpisah masih berjalan saat benchmark, sehingga selisih kecil antarvarian kosong perlu diuji ulang di mesin idle sebelum menarik kesimpulan. Perbandingan ini berlaku untuk shot yang sama di Life B, bukan perkiraan biaya episode penuh.
+
+### V2.1B · Revisi uang kertas Rp5.000
+
+Perubahan dari `57b87e1` terbatas pada [Banknote di ServiceBay.tsx](../../src/shared/three/sets/lane/ServiceBay.tsx) dan catatan ini. Uang fiktif Dunia Ijal memakai palet cokelat, motif kawung, ilustrasi burung, nomor seri rekaan dan nominal di antara kedua genggaman. Geometri tipis dengan tekukan tengah serta sudut melengkung menggantikan blok berlabel. Tekstur dan geometri dibuat sekali per instance.
+
+Untuk cerita lain, pasang `<Banknote />` dalam group tangan atau di atas meja. Ukuran lokal X × Z adalah 0,144 × 0,296, tebal 0,0012. Letakkan origin 0,005 unit di atas permukaan dengan sisi cetak menghadap +Y dan sumbu panjang sejajar Z. Pada baki, origin Y=0,853 dan alas Y=0,848. Titik pegang, transaksi, karakter, lokasi, kamera dan durasi 360 frame tetap.
+
+- [Pembayaran dan baki](../../out/v21b/banknote.jpg) memperlihatkan f119, f143 dan f196. [Kontak botol](../../out/v21b/bottle.jpg) memperlihatkan f256 dan f267. Keduanya potongan still 1080×1920. Gambar QA awal V2.1B di atas mendokumentasikan desain lama.
+- PNG resolusi penuh f143 dan f196 identik byte demi byte saat diuji ulang dalam urutan terbalik setelah f267. Kontak tangan dengan botol terlihat dari kedua sisi pada f256 dan f267. PNG botol skala 0,4 cocok dengan baseline. Pemeriksaan numerik 360 pose memberi selisih maksimum titik serah 0,003 unit untuk uang dan 0,007 untuk botol.
+- [Scrub di Studio](../../out/v21b/scrub.jpg) pada satu sesi Life B mengikuti f119 → 143 → 196 → 256 → 267 → 196 → 143. Tidak ada lompatan posisi properti pada sampel yang diulang. Validasi hanya menggunakan Studio dan still, tanpa MP4 atau perubahan V2.1C.
+- `npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --check` lulus.

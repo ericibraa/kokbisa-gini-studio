@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { BoxGeometry } from "three";
 import { useCanvasTexture } from "../../StudioBase3D";
 import { Form, Contact, ivory, teak, iron, range, sides } from "../locations/Clay";
 
@@ -59,14 +61,114 @@ export function Tea({ flavor = "TEH" }: { flavor?: "TEH" | "JERUK" }) {
   );
 }
 
+// Fictional print for Dunia Ijal. Keep the value between the two thumb marks.
+function drawBanknote(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  const ink = "#532616",
+    cocoa = "#8e4526",
+    ochre = "#cd8045",
+    cream = "#ffe4ad";
+  const paper = ctx.createLinearGradient(0, 0, w, h);
+  [cocoa, "#e6a560", cream, "#f7cb8a", "#b76632"].forEach((c, i) => paper.addColorStop(i / 4, c));
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, w, h);
+  function oval(x: number, y: number, rx: number, ry: number, color: string, angle = 0) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, angle, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  // Interlocking kawung petals and flowing engraved lines.
+  ctx.globalAlpha = 0.26;
+  for (let x = 0; x <= w; x += 80) {
+    for (let y = 0; y <= h; y += 80) {
+      for (const dx of sides)
+        for (const dy of sides) {
+          oval(x + dx * 19, y + dy * 19, 23, 10, x > 360 && x < 800 ? ochre : cream, (dx * dy * Math.PI) / 4);
+        }
+    }
+  }
+  ctx.globalAlpha = 0.44;
+  ctx.strokeStyle = cocoa;
+  ctx.lineWidth = 2;
+  for (let i = 0; i < 17; i++) {
+    ctx.beginPath();
+    ctx.moveTo(0, 310 + i * 10);
+    ctx.bezierCurveTo(440, 150 + i * 18, 600, 580 - i * 12, w, 245 + i * 13);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = cream;
+  ctx.lineWidth = 6;
+  ctx.strokeRect(15, 15, w - 30, h - 30);
+  ctx.fillStyle = cocoa;
+  ctx.fillRect(806, 0, 32, h);
+  for (let i = 0; i < 10; i++) oval(822, 25 + i * 50, 8, 15, cream);
+
+  // A little rice bird on a branch, surrounded by a flower medallion.
+  ctx.save();
+  ctx.translate(227, 238);
+  for (let i = 0; i < 24; i++) {
+    ctx.rotate(Math.PI / 12);
+    oval(0, 145, 22, 48, cocoa);
+    oval(0, 156, 10, 26, cream);
+  }
+  ctx.restore();
+  oval(227, 238, 146, 146, ink);
+  oval(227, 238, 137, 137, ochre);
+  oval(227, 238, 125, 125, cream);
+  oval(218, 317, 108, 10, cocoa, -0.12);
+  oval(164, 270, 75, 19, ink, -0.71);
+  oval(223, 246, 69, 73, cocoa);
+  oval(242, 257, 50, 54, "#ffcb72");
+  oval(255, 193, 59, 54, ink);
+  oval(279, 211, 29, 22, cream);
+  oval(271, 182, 10, 10, cream);
+  oval(192, 247, 58, 33, ink, -0.66);
+  ctx.beginPath();
+  ctx.moveTo(306, 183);
+  ctx.lineTo(342, 201);
+  ctx.lineTo(302, 208);
+  ctx.fillStyle = "#d75b25";
+  ctx.fill();
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = ink;
+  ctx.font = "bold 40px sans-serif";
+  ctx.fillText("D U N I A   I J A L", 583, 108);
+  ctx.font = "900 154px sans-serif";
+  ctx.lineWidth = 15;
+  ctx.strokeText("Rp5.000", 575, 292, 376);
+  ctx.fillText("Rp5.000", 575, 292, 376);
+  ctx.font = "bold 34px sans-serif";
+  ctx.fillText("LIMA RIBU RUPIAH", 582, 350, 373);
+  ctx.font = "bold 32px monospace";
+  ctx.fillText("IJ  05327", 631, 438);
+  ctx.fillStyle = cream;
+  ctx.font = "bold 55px sans-serif";
+  ctx.fillText("5000", 919, 83);
+  ctx.fillText("5000", 105, 456);
+}
+
+// Local +Z runs along the long edge. The grip origin is 0.005 above a flat surface.
 export function Banknote() {
+  const print = useCanvasTexture("ijal-rice-bird-5000", 1024, 500, drawBanknote);
+  const paper = useMemo(() => {
+    const sheet = new BoxGeometry(0.296, 0.144, 0.0012, 40, 8, 1);
+    const pos = sheet.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const u = pos.getX(i) / 0.148,
+        v = pos.getY(i) / 0.072;
+      const crease = 0.009 * Math.exp(-Math.abs(u - 0.07) * 6);
+      const curl = (0.005 * (u + 0.35 * v) ** 4) / 1.35 ** 4;
+      pos.setZ(i, pos.getZ(i) - 0.0044 + crease + curl);
+    }
+    sheet.computeVertexNormals();
+    return sheet;
+  }, []);
   return (
-    <>
-      <Form at={[0, 0, 0]} size={[0.132, 0.008, 0.276]} color="#ae5f32" />
-      <group position={[0, 0.0045, 0]} rotation={[-Math.PI / 2, 0, -Math.PI / 2]}>
-        <Label text="5000" w={0.237} h={0.099} color="#ffd89a" ink="#7c3d29" />
-      </group>
-    </>
+    <mesh geometry={paper} rotation={[-Math.PI / 2, 0, -Math.PI / 2]} castShadow receiveShadow>
+      <meshStandardMaterial map={print} roughness={0.94} />
+    </mesh>
   );
 }
 
