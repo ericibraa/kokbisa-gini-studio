@@ -16,6 +16,18 @@ Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 
+## 31 Desember 2026
+
+| Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [HP Baru Bapak, Kok Gua yang Jadi Customer Service?](./prd_hp_baru_customer_service.md) | Ijal + Pak Wawan (kandidat) | 110s | 47 | Teras + HP/layar fiktif, satu rig warga | Kandidat |
+| 2 | [Bawa Oleh-Oleh, Kok Jadi Jastip Satu Grup?](./prd_oleh_oleh_jadi_jastip.md) | Lole + Ijal + Dimas + Raka | 111s | 47 | Teras canon + koper, kotak makanan, chat | Kandidat |
+| 3 | [Bawa Bekal, Dibilang Nggak Mau Gaul](./prd_bawa_bekal_dibilang_nggak_gaul.md) | Lole + dua rekan kandidat | 110s | 46 | Varian kantor/area istirahat, bekal, dua rig | Kandidat |
+| 4 | [Tasnya Bayar Tiket Juga, Mas?](./prd_tas_bayar_tiket.md) | Mas Dimas | 111s | 46 | Interior komuter P2 baru, tas kue, dua rig | Kandidat |
+| 5 | [Satu Payung, Dua Orang, Dua Arah](./prd_satu_payung_dua_arah.md) | Ijal + Mas Dimas | 110s | 45 | Jalan/halte V2, payung dan gerimis modular | Kandidat |
+
+**Rekomendasi:** HP Baru Bapak menggabungkan komedi interupsi dan payoff lintas generasi dengan dua teras yang sudah dikenal; Bawa Oleh-Oleh memanfaatkan momentum libur akhir tahun tanpa mengulang konflik kantor. Alternatif visual paling menarik: Satu Payung untuk menguji choreography, rain kit dan handoff. Kelima naskah berdurasi estimasi 110–111 detik dengan perhitungan 180–202 kata dan aksi/jeda nonoverlap, bukan hasil TTS. Variasi pembuka: interupsi kopi, daftar pesanan vs koper, komentar bekal, pertanyaan kursi, komedi payung. Setiap kandidat punya konflik, pilihan, konsekuensi dan payoff mandiri. Voice/asset baru tetap provisional; V2.1A lolos review pada branch terpisah, belum diasumsikan tersedia di main; V2.1B belum dianggap selesai. Sumber publik adalah sinyal konteks, bukan bukti prevalensi; akses isi komentar terbaru akun tidak terverifikasi. Jangan produksi atau jadwalkan sendiri.
+
 ## 30 Desember 2026
 
 | Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
