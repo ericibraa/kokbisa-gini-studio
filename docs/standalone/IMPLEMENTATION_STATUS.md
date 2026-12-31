@@ -663,3 +663,57 @@ Sampel Remotion `renderFrames` PNG, Chrome swangle, concurrency 1, skala 0,4 (43
 Total naik sekitar 90% pada gang dan 112% pada warung. Preset menambah kompilasi shader, sampling relief, resolusi bayangan dan satu pass kedalaman HDR. Satu putaran pendek ini tidak mengisolasi biaya tiap komponen. Cache dan beban mesin bisa memengaruhi hasil. Jangan mengekstrapolasi ke resolusi penuh, GPU lain atau keseluruhan episode.
 
 Opsi `lens=false` di Props mempertahankan material dan lampu, melewati oklusi, blur dan vignette. Pada percobaan terpisah di gang, enam frame selesai dalam 13,400 detik dengan rata-rata 1,418 detik/frame setelah frame awal. Sampel warung tanpa lensa berbarengan dengan uji Studio sehingga tidak dipakai sebagai perbandingan. Belum ada bukti bahwa mematikan lensa saja memangkas waktu total secara konsisten.
+
+## V2.2 — Revisi cahaya dan profil produksi
+
+Visual Polish disetujui pada `39b4518`. Revisi `9318435` di `feat/ijal-neighborhood-life-v21` menunggu review Eric. [Buka Universe-Visual-Polish-V22](http://localhost:3000/Universe-Visual-Polish-V22). Durasi, cue, kamera, blocking, transaksi, model, audio dan komposisi terdahulu dipertahankan.
+
+### Review visual
+
+- [Perbandingan cahaya](../../out/v22-profiles/lighting.jpg) memakai cinematic sebelum dan sesudah, dari kiri ke kanan pada setiap pasangan. Baris atas menampilkan pagi f052 dan siang f628, baris bawah sore f700 dan konter f412. Posisi, lensa, kepadatan dan waktu lokal setiap pasangan sama. Pada pagi dan siang garis atap, pagar dan pohon jauh kini terbaca melalui kabut. Di sore hari bayangan panjang tetap hangat dengan tekstur paving yang lebih jelas.
+- [Daylight](../../src/shared/three/sets/lane/Daylight.tsx) memulai kabut lebih jauh dan mengganti warna putih kekuningan dengan pasir hangat (pagi, rentang 14–56) atau biru langit (siang, 15–58). Pada sore hari, hemisfer langit lebih terang dan intensitas matahari turun sedikit untuk mengimbangi fill. Arah matahari, lampu warung dan exposure ACES 1,08 tetap. Pada PNG 432×768, rata-rata nilai abu-abu pada paving teduh f700 di area (170,625)–(260,752) naik dari 84,6 menjadi 106,4 dari 255. Close-up pembayaran pagi f412 cinematic identik piksel demi piksel dengan V2.2 sebelumnya.
+- Di Props pilih `view="profil"` untuk membandingkan [production dan cinematic](../../out/v22-profiles/profiles.jpg) secara berurutan, masing-masing 36 frame. Pasangan acuan f016/052 untuk gang dan f376/412 untuk pembayaran. Mode ini memilih profil otomatis. Untuk mengunci satu profil pilih `view="V2.2"` lalu `profile`. Mode default `banding` tetap membandingkan V2.1C dengan V2.2. `light`, `lens` dan `labels` tetap tersedia.
+
+### Integrasi
+
+Gunakan satu nilai [QualityProfile](../../src/shared/three/sets/lane/quality.ts) per shot di dalam StudioCanvas3D dengan cinematicToneMapping. Contoh di bawah memakai area terbatas untuk insert transaksi.
+
+```tsx
+const profile: QualityProfile = "production";
+return (
+  <>
+    <ShotCamera shots={shots} duration={durationInFrames} />
+    <MiniatureLens profile={profile} focus={1.05} />
+    <Neighborhood profile={profile} quality="pagi" openShop areas={["corner"]}>
+      <WarungActivity scene={morningSale} />
+    </Neighborhood>
+  </>
+);
+```
+
+| Parameter | production | cinematic (default V2.2) |
+| --- | ---: | ---: |
+| Shadow map gang | 1536² | 2048² |
+| Shadow map konter saja (`areas={["corner"]}`) | 1024² | 2048² |
+| Pasangan sampel oklusi / sampel blur | 7 / 12 | 10 / 16 |
+| Target HDR pada drawing buffer 1080×1920 | 900×1600 | 1080×1920 |
+
+Tanpa `quality`, Neighborhood tetap memakai set legacy. Profil berlaku saat V2.2 aktif. [MiniatureLens](../../src/shared/three/universe/MiniatureLens.tsx) mempertahankan MSAA 4× dan melakukan komposit pada resolusi keluaran. `lens=false` di preview melewati seluruh lensa termasuk skala HDR. Kedua profil memakai tekstur dan geometri bersama dalam pustaka set yang sama, tajuk instanced dan area set yang sama per shot. Area tunggal konter sudah membatasi jumlah bangunan. Cakupan bayangan tetap ±4,6 di konter dan ±16 di gang agar tidak memotong bayangan dari luar bingkai. Pergantian ukuran peta atau cakupan membuat ulang sumber bayangan. Pola sampel tetap tanpa jitter atau histori frame.
+
+### QA dan benchmark
+
+- `npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. `remotion compositions --is-production=false` mempertahankan 182 baris metadata beserta urutannya. PNG 432×768 Life A f091, B f143, C ramai f173 dan S4 Ep05 f030 identik byte demi byte dengan acuan lama.
+- Saat memeriksa still 1080×1920, sampel kedalaman pecahan setelah pembesaran menyebabkan garis berulang di paving dan tajuk pohon. Pasangan sampel oklusi production kini memakai offset bulat pada tekstur kedalaman. [Potongan resolusi penuh](../../out/v22-profiles/crops.png) memperlihatkan production di kiri dan cinematic di kanan. Di production, tepi daun, bayangan dan tulisan halus uang sedikit lebih lunak. Nominal, jari dan serat konter tetap terbaca. Gunakan production untuk aktivitas umum dan cinematic untuk insert atau shot dengan tulisan kecil.
+- Metode ukur memakai Remotion renderFrames, Chrome swangle, concurrency 1, PNG skala 0,4 (432×768), `view="V2.2"`, pagi, lensa aktif dan label mati. Empat frame berurutan per sampel, gang f051–054 dan pembayaran f411–414. Langkah pertama pada baseline 39b4518 menghasilkan 10,917 dtk dan 9,334 dtk termasuk startup. Eksperimen awal mengganti ukuran shadow map dan sampel lensa saja. Dibandingkan cinematic dalam dua pengulangan, rata-rata setelah frame awal turun sekitar 6% di gang dan 5% di konter. Karena selisihnya kecil, production juga mengurangi dimensi target HDR menjadi 5/6 pada kedua sumbu.
+- Uji akhir menggunakan satu bundle dan browser, tanpa render lain secara bersamaan. Urutan pertama gang production → cinematic lalu konter cinematic → production. Urutan kedua dibalik. Total memasukkan startup halaman, tanpa bundling dan encoding. Kolom terakhir mengambil enam selang waktu setelah frame awal dari dua putaran. Waktu pendek ini sensitif terhadap startup, cache dan beban mesin, sehingga tidak mewakili biaya render episode atau GPU lain.
+
+| Shot | Profil | Total 1 (dtk) | Total 2 (dtk) | Rata-rata setelah awal (dtk/frame) |
+| --- | --- | ---: | ---: | ---: |
+| Gang | production | 9,380 | 8,518 | 1,249 |
+| Gang | cinematic | 10,243 | 10,076 | 1,526 |
+| Pembayaran | production | 7,651 | 7,553 | 1,106 |
+| Pembayaran | cinematic | 9,853 | 9,564 | 1,512 |
+
+Pada sampel akhir, rata-rata waktu setelah frame awal turun 18% di gang dan 27% di konter. Dengan startup dihitung, penurunan waktu total empat frame masing-masing 12% dan 22%. Semua 16 pasangan PNG dari pengulangan identik byte demi byte. Pada frame berurutan yang diperiksa, bayangan kontak tetap mengikuti aktor dan tangan tanpa kedipan yang terlihat. Validasi ini terbatas pada sampel.
+
+[Scrub Studio](../../out/v22-profiles/scrub.jpg) mode banding f052 → 412 → 052 → 412 menghasilkan nol piksel berbeda untuk kedua pasangan pada area preview 279×498. Uji render dua frame berurutan pada batas mode profil f395 → 396 menampilkan pengulangan transaksi dari awal sesuai timeline. [Tampilan Studio](../../out/v22-profiles/studio.png) dan gambar QA berada di `out/v22-profiles` lokal yang diabaikan Git. Tidak ada render MP4, merge ke main atau pekerjaan V2.3.
