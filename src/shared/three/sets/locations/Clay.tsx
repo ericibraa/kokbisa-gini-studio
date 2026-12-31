@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo } from "react";
-import { CylinderGeometry, MeshStandardMaterial, SphereGeometry } from "three";
+import { Color, InstancedMesh, Object3D, CylinderGeometry, MeshStandardMaterial, SphereGeometry } from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { random } from "remotion";
 import { useCanvasTexture } from "../../StudioBase3D";
@@ -11,7 +11,8 @@ export const ivory = "#fff0cd";
 export const iron = "#224554";
 export const teak = "#995239";
 
-function createClay() {
+export type Finish = (color: string) => MeshStandardMaterial;
+function createClay(surface?: Finish) {
   const geometry = {
     block: new RoundedBoxGeometry(1, 1, 1, 1, 0.045),
     orb: new SphereGeometry(1, 16, 12),
@@ -21,10 +22,11 @@ function createClay() {
   const finishes = new Map<string, MeshStandardMaterial>();
   return {
     geometry,
+    detailed: !!surface,
     material(color: string) {
       let finish = finishes.get(color);
       if (!finish) {
-        finish = new MeshStandardMaterial({ color, roughness: 0.85 });
+        finish = surface?.(color) ?? new MeshStandardMaterial({ color, roughness: 0.85 });
         finishes.set(color, finish);
       }
       return finish;
@@ -37,8 +39,8 @@ function createClay() {
 }
 
 const Clay = createContext<ReturnType<typeof createClay> | null>(null);
-export function ClayLibrary({ children }: React.PropsWithChildren) {
-  const kit = useMemo(createClay, []);
+export function ClayLibrary({ children, surface }: React.PropsWithChildren<{ surface?: Finish }>) {
+  const kit = useMemo(() => createClay(surface), [surface]);
   useEffect(() => () => kit.dispose(), [kit]);
   return <Clay.Provider value={kit}>{children}</Clay.Provider>;
 }
@@ -139,9 +141,50 @@ export function GardenPot({
   );
 }
 
+// One draw per crown. Place pairs of small clay leaves on the outer
+// lobes, using the same spiral and heights as the supporting spheres.
+function LeafPairs() {
+  const ref = React.useRef<InstancedMesh>(null);
+  React.useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh) return;
+    const leaf = new Object3D();
+    for (let i = 0; i < 12; i++) {
+      const a = i * 2.4;
+      for (let j = 0; j < 3; j++) {
+        const b = a + (j - 1) * 0.54;
+        const tilt = random(i * 3 + j + 23) * 1.5 - 0.55;
+        const r = Math.cos(tilt);
+        for (const side of sides) {
+          leaf.position.set(
+            Math.cos(a) * 0.84 + Math.cos(b) * r * 0.81 - side * Math.sin(b) * 0.069,
+            2.48 + random(i) * 0.9 + Math.sin(tilt) * (0.7 + random(i + 2) * 0.25),
+            Math.sin(a) * 0.68 + Math.sin(b) * r * 0.75 + side * Math.cos(b) * 0.069,
+          );
+          leaf.rotation.set(0.54 * side, -b, -0.36, "YZX");
+          leaf.scale.set(0.061, 0.155, 0.079);
+          leaf.updateMatrix();
+          const index = i * 6 + j * 2 + (side > 0 ? 1 : 0);
+          mesh.setMatrixAt(index, leaf.matrix);
+          mesh.setColorAt(index, new Color(["#749c38", "#548437", "#92b94d", "#3f8647"][index % 4]));
+        }
+      }
+    }
+    mesh.computeBoundingSphere();
+  }, []);
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, 72]} receiveShadow>
+      <sphereGeometry args={[1, 8, 6]} />
+      <meshStandardMaterial roughness={0.82} />
+    </instancedMesh>
+  );
+}
+
 export function Tree({ at, scale = 1 }: { at: Point; scale?: number }) {
+  const kit = useContext(Clay);
   return (
     <group position={at} scale={scale}>
+      {kit?.detailed && <LeafPairs />}
       <Form kind="rod" at={[0, 1.26, 0]} size={[0.14, 2.52, 0.14]} color="#7c4933" />
       {sides.map((s) => (
         <Form

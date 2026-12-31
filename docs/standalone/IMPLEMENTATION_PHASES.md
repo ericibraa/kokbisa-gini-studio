@@ -1,6 +1,6 @@
 # Implementation Phases — Fondasi Dunia Ijal
 
-**Owner:** Eric | **Status:** Phase 4 selesai, Phase 5 dalam review. Lihat [hasil implementasi](IMPLEMENTATION_STATUS.md).
+Rencana awal fondasi milik Eric. Lihat [hasil implementasi](IMPLEMENTATION_STATUS.md) dan [playbook produksi V2.3](PRODUCTION_PLAYBOOK.md).
 **Tujuan:** Fondasi reusable Three.js/Remotion untuk mini-film episodik, konsisten dengan [Dunia Ijal & Roadmap Aset](./WORLD_AND_ASSET_ROADMAP.md). Jalankan **satu phase per sesi Codex IDE**, bukan prompt besar membangun semua aset. S4 tetap prioritas; eksperimen fondasi di branch terpisah setelah working tree aman. Jangan membuat episode produksi sebelum fondasi yang dibutuhkan lolos gate.
 
 ## Prinsip teknis dan menghemat kuota

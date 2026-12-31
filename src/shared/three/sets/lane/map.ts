@@ -40,3 +40,17 @@ export const views = {
     fov: 54,
   },
 } satisfies Record<string, Shot>;
+
+// Origins sit at the façade. Local +Z points out into the yard.
+export const lifeLots = {
+  gable: { origin: [-4.95, 0, lane.farEdge + 3], yaw: Math.PI },
+  balcony: { origin: [0.2, 0, lane.farEdge + 2.75], yaw: Math.PI },
+  kioskRoof: { origin: [4.73, 0, lane.farEdge + 3.15], yaw: Math.PI },
+  west: { origin: [-13.28, 0, -0.32], yaw: 0 },
+} satisfies Record<string, Lot>;
+
+export const lifeMarks = {
+  sweep: anchor(lifeLots.kioskRoof, [0.36, 0, 1.63]),
+  groceries: anchor(lifeLots.gable, [0.92, 0, 1.55]),
+  balconyGate: anchor(lifeLots.balcony, [0.6, 0, 2.41]),
+};
