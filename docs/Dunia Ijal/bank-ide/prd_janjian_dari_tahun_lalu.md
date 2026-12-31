@@ -4,7 +4,7 @@
 **Slug usulan:** `standalone-janjian-dari-tahun-lalu` | **POV:** Ijal + Lole + Raka | **Target:** 62 detik (1860 frame), 1080×1920, 30 fps.  
 **Skor editorial:** 46/50 (relatability 10/10; originality 9/10; emotional impact 9/10; discussion potential 9/10; production feasibility 9/10). Ini opini editorial, bukan prediksi performa.
 
-Fiksi original untuk **Dunia Ijal** setelah penutupan S4, episodik tuntas. Bukan S5, bukan adaptasi Curhat Anonim, dan bukan salinan kreator lain. Kejadian dan tokoh baru belum canon. [Panduan Dunia Ijal](./WORLD_AND_ASSET_ROADMAP.md).
+Fiksi original untuk **Dunia Ijal** setelah penutupan S4, episodik tuntas. Bukan S5, bukan adaptasi Curhat Anonim, dan bukan salinan kreator lain. Kejadian dan tokoh baru belum canon. [Panduan Dunia Ijal](../studio/WORLD_AND_ASSET_ROADMAP.md).
 
 ## Creative brief
 

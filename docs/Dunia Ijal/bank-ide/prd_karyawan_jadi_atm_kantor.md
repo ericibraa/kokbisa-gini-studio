@@ -20,7 +20,7 @@ Komedi getir yang menguji apakah proses kantor sehat juga bisa terasa membingung
 - Ijal: `IjalCharacter3D`, `voice_8mhh7inxn16e`; Mas Dimas: `MasDimasCharacter3D`, `voice_n7za1a7s4hqu`; Lole: `LoleCharacter3D`, `id-id-assistant-1`, hadir melalui chat atau bertemu setelah jam kerja, bukan sekantor.
 - Admin acara dan finance hanya panel chat generik, bukan Bu Sinta. `OfficeDeskSet` (`officeVariant=nusantara`, `phoneLit=true` saat notifikasi); `MeetingRoomSet` bila perlu. Payoff outdoor dengan `OfficeExteriorStreetSet` (`lightingPreset=sunset_orange`, `wideBench=true`). Alternatif lebih fresh setelah P0 tersedia: warung di jalan lingkungan; tidak menunggu set baru untuk produksi.
 
-Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
+Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](../studio/WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
 
 ## 3. Naskah produksi lengkap
 

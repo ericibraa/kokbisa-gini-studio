@@ -20,7 +20,7 @@ Thriller ringan sudut pandang pencari kerja. Fokus langkah defensif, tidak menir
 - Raka: `RakaCharacter3D`, `voice_e48gckywmef2`, sedang mencari kerja setelah mengajukan resign pada finale S4, belum menerima pekerjaan baru. Ijal (`IjalCharacter3D`, `voice_8mhh7inxn16e`): teman lama, bukan penentu nasib Raka. Kontak resmi hanya chat teks; jangan gunakan suara Bu Sinta sebagai orang baru.
 - `BedroomSet3D` `cozy_morning`, `OfficeExteriorStreetSet` `lightingPreset=daylight` opsional. Chat visual generik berupa kotak teks TANPA URL, nomor, QR, metode pembayaran, logo, atau template penipuan yang bisa digunakan ulang.
 
-Reuse karakter canon dan set existing; **ideal** P0-A/P0-B untuk ngobrol langsung di trotoar/warung bila aset sudah dibangun. Lihat [roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Jangan jadikan kisah ini bukti Raka sudah diterima kerja setelah S4, jangan pakai badge S4/SW atau logo kantor/merek asli.
+Reuse karakter canon dan set existing; **ideal** P0-A/P0-B untuk ngobrol langsung di trotoar/warung bila aset sudah dibangun. Lihat [roadmap aset](../studio/WORLD_AND_ASSET_ROADMAP.md). Jangan jadikan kisah ini bukti Raka sudah diterima kerja setelah S4, jangan pakai badge S4/SW atau logo kantor/merek asli.
 
 ## 3. Naskah produksi lengkap
 

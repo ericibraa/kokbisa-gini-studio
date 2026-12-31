@@ -6,7 +6,7 @@ Perubahan awal tetap utuh (checksum cocok), `src/Root.tsx` +42 baris SW02 dan 13
 
 ## Bukti render
 
-`remotion compositions` berhasil, 153 entri termasuk still. [Root L1168–1175](../../src/Root.tsx#L1168) menyediakan 0–910. Sampel silent untuk perbandingan Phase 1. Ganti nama output saat mengulang (overwrite aktif).
+`remotion compositions` berhasil, 153 entri termasuk still. [Root L1168–1175](../../../src/Root.tsx#L1168) menyediakan 0–910. Sampel silent untuk perbandingan Phase 1. Ganti nama output saat mengulang (overwrite aktif).
 
 ```sh
 npx --no-install remotion render S3Ep05-Scene03-SoreBersamaLole out/phase0-af6597c/baseline.mp4 --frames=0-179 --concurrency=2 --muted --is-production=false
@@ -15,16 +15,16 @@ npx --no-install remotion render S3Ep05-Scene03-SoreBersamaLole out/phase0-af659
 | Profil | Hasil satu kali pengukuran |
 |---|---|
 | ThinkPad E14 Gen 6 · Ryzen 5 7535U · 12 CPU logis · RAM 19,3 GiB | Ubuntu 24.04.5 x64 · Chrome Headless Shell 158.0.8127.2 · `remotion.config.ts` L10–14, Rspack, JPEG, premount 2 dtk, swangle |
-| [MP4 lokal](../../out/phase0-af6597c/baseline.mp4) · FFprobe dan dekode penuh | H.264 yuv420p · 1080×1920 · 30 fps · 180 frame · 6,000 dtk · 2.317.977 byte |
+| [MP4 lokal](../../../out/phase0-af6597c/baseline.mp4) · FFprobe dan dekode penuh | H.264 yuv420p · 1080×1920 · 30 fps · 180 frame · 6,000 dtk · 2.317.977 byte |
 | GNU time · concurrency 2 · exit 0 | **126,73 dtk / 180 = 0,704 dtk/frame** termasuk bundling, startup dan encoding. Max RSS 819.576 KiB (800,4 MiB), tanpa penjumlahan seluruh proses Chrome. |
 
-**Frame lokal** · [000](../../out/phase0-af6597c/f000.png) Lole dan gelas terbaca · [145](../../out/phase0-af6597c/f145.png) telinga terpotong di kiri · [146](../../out/phase0-af6597c/f146.png) kamera ke Ijal, label Lole masih tampil · [179](../../out/phase0-af6597c/f179.png) label Ijal dan jambul utuh. Cut 4 frame sebelum giliran Ijal (`timing.json` L5675). Kedua aktor duduk, kontak kaki belum teruji.
+**Frame lokal** · [000](../../../out/phase0-af6597c/f000.png) Lole dan gelas terbaca · [145](../../../out/phase0-af6597c/f145.png) telinga terpotong di kiri · [146](../../../out/phase0-af6597c/f146.png) kamera ke Ijal, label Lole masih tampil · [179](../../../out/phase0-af6597c/f179.png) label Ijal dan jambul utuh. Cut 4 frame sebelum giliran Ijal (`timing.json` L5675). Kedua aktor duduk, kontak kaki belum teruji.
 
 ## Audit dan risiko regresi
 
 - **Versi** · Node 24.21.0, npm 11.19.0. Dependency langsung cocok dengan lock npm v3 dan instalasi. Remotion 4.0.548, React 19.3.1, Three 0.178.0, Fiber 9.2.0, @types/three 0.170.0, ESLint 10.15.0, TS 5.9.3.
 - **Pemeriksaan** · `npm run lint` berhenti di ESLint (exit 1), 12 impor tak terpakai di Root L3–10, 173–174, 250, 255. `node_modules/.bin/tsc --noEmit --pretty false` terpisah (exit 2), 24 diagnostik. Sebelas terkait impor tadi (TS6133/6192), 12 TS5097 di `publisher/src`, satu TS2322 di `WeekendHighlightBanner.tsx` L194 (`smirk` di luar `MouthPreset`).
-- **Kamera dan cahaya** · `src/index.ts` → Root → [Scene03](../../src/episodes/s3-ep05-posisi-berbalik/scenes/Scene03SoreBersamaLole.tsx#L39) L39–173 → `src/shared/three/StudioBase3D.tsx` L24–159, 282–364. ThreeCanvas, AA, soft shadows, ACES 1,08. CameraRig (posisi, target, FOV, roll) dan CinematicCameraRig (frame lokal, clamp, easing, drift, shake). Sunset memakai 7 lampu (5 rig + ambient scene + lampu jalan), satu directional shadow 1024².
+- **Kamera dan cahaya** · `src/index.ts` → Root → [Scene03](../../../src/episodes/s3-ep05-posisi-berbalik/scenes/Scene03SoreBersamaLole.tsx#L39) L39–173 → `src/shared/three/StudioBase3D.tsx` L24–159, 282–364. ThreeCanvas, AA, soft shadows, ACES 1,08. CameraRig (posisi, target, FOV, roll) dan CinematicCameraRig (frame lokal, clamp, easing, drift, shake). Sunset memakai 7 lampu (5 rig + ambient scene + lampu jalan), satu directional shadow 1024².
 - **Aset** · Desk, meeting, bedroom dan parking tersedia. `sets/OfficeExteriorStreetSet3D.tsx` L18, 249–665 mengekspor skuter (ParkingLotSet3D L277–304). Bangku inline tersembunyi saat parkir aktif. Hitungan statis set tanpa aktor, 62 mesh (21 RoundedBox), 54 Standard + 8 Basic, 27 caster. Lima tekstur termasuk dua langit saat mount. Geometri RoundedBox dan CanvasTexture memakai memo dan dispose (StudioBase L396–468).
 - **Regresi** · KAR/S1, S2, S3, S2 Weekend dan SW02 berbagi CinematicCameraRig. Perubahan default mengancam framing, warna dan kontak properti lintas versi rig. OfficeExtra terbatas pada idle/tepuk tangan (`OfficeCharacters3D.tsx` L1653–1672). S4 belum terdaftar. Hanya sampel S3 diuji visual.
 
@@ -55,7 +55,7 @@ Diagnostik awal yang terselesaikan:
 - `publisher/src` · 12 TS5097 pada impor berakhiran `.ts` atau `.tsx` karena pemeriksaan studio memakai konfigurasi tanpa `allowImportingTsExtensions`. Pemeriksaan mandiri Publisher lulus sebelum pemisahan.
 - `src/shared/three/WeekendHighlightBanner.tsx` · TS2322, “Type '"smirk"' is not assignable to type 'MouthPreset | undefined'.”
 
-**Bukti visual.** Still `Brand-Weekend-Highlight-Banner` frame 0, PNG 1080×1920, menghasilkan **0 piksel berbeda** dan SHA-256 identik. Render ulang sesudah pendataan komposisi mengatasi konflik cache Rspack saat kedua perintah berjalan bersamaan. [Sebelum](../../out/phase0-5-C09LEmQL/banner-before.png) · [Sesudah](../../out/phase0-5-C09LEmQL/banner-after.png).
+**Bukti visual.** Still `Brand-Weekend-Highlight-Banner` frame 0, PNG 1080×1920, menghasilkan **0 piksel berbeda** dan SHA-256 identik. Render ulang sesudah pendataan komposisi mengatasi konflik cache Rspack saat kedua perintah berjalan bersamaan. [Sebelum](../../../out/phase0-5-C09LEmQL/banner-before.png) · [Sesudah](../../../out/phase0-5-C09LEmQL/banner-after.png).
 
 **Handoff.** Studio dan Publisher siap menjadi baseline Phase 1 setelah review. Patch tersedia di branch cleanup untuk ditinjau sebelum commit.
 
@@ -63,7 +63,7 @@ Diagnostik awal yang terselesaikan:
 
 **27 Desember 2026 · `feat/ijal-universe-foundation` · Preview terverifikasi, menunggu review Eric**
 
-Branch aktif dan `main` sama-sama di `5fb55ef` (cleanup Phase 0.5), working tree awal bersih. [Video silent 7 detik](../../out/phase1-x6lIMYj2/meeting.mp4) · [15 frame dari MP4](../../out/phase1-x6lIMYj2/frames.jpg) · [Frame berhenti](../../out/phase1-x6lIMYj2/frames/096.png) · [Sapaan Lole](../../out/phase1-x6lIMYj2/frames/140.png) · [Respons Ijal](../../out/phase1-x6lIMYj2/frames/181.png).
+Branch aktif dan `main` sama-sama di `5fb55ef` (cleanup Phase 0.5), working tree awal bersih. [Video silent 7 detik](../../../out/phase1-x6lIMYj2/meeting.mp4) · [15 frame dari MP4](../../../out/phase1-x6lIMYj2/frames.jpg) · [Frame berhenti](../../../out/phase1-x6lIMYj2/frames/096.png) · [Sapaan Lole](../../../out/phase1-x6lIMYj2/frames/140.png) · [Respons Ijal](../../../out/phase1-x6lIMYj2/frames/181.png).
 
 ### Perubahan
 
@@ -90,13 +90,13 @@ npx --no-install remotion render Universe-Meeting-Preview out/meeting-repeat.mp4
 
 **27 Desember 2026 · `feat/ijal-universe-foundation` · Basis bersih `67b81bf` (Phase 1 disetujui) · Preview statis terverifikasi, menunggu review**
 
-[Tiga shot ruko pagi](../../out/phase2-mPjxhPvK/triptych.jpg) · [Sembilan frame uji](../../out/phase2-mPjxhPvK/final.jpg) · [Fasad rumah senja](../../out/phase2-mPjxhPvK/home.jpg). Bukti lokal tersimpan di `out/` yang diabaikan Git.
+[Tiga shot ruko pagi](../../../out/phase2-mPjxhPvK/triptych.jpg) · [Sembilan frame uji](../../../out/phase2-mPjxhPvK/final.jpg) · [Fasad rumah senja](../../../out/phase2-mPjxhPvK/home.jpg). Bukti lokal tersimpan di `out/` yang diabaikan Git.
 
 ### Aset dan kontrak
 
-- [NeighborhoodStreetSet3D.tsx](../../src/shared/three/sets/NeighborhoodStreetSet3D.tsx) menyusun satu sudut jalan dengan marka, trotoar, kerb, drainase, fasad, bangku, lampu, papan nama, pot, pohon dan `ClayMotorScooter3D` lama. Modul memakai `useStreetKit` untuk berbagi geometri dan material matte per mount. Tekstur kanvas untuk kaca, papan, langit dan bayangan kontak memakai `useCanvasTexture`. Kit melepas resource saat diganti atau dilepas.
-- [neighborhood.ts](../../src/shared/three/sets/neighborhood.ts) mengekspor `StreetProps`. Pilih `preset` (`shopfront` atau `residential`) atau berikan `layout` lengkap sebagai pengganti. `Placement` memakai `position` XYZ dan `yaw` radian, trotoar y=0, fasad menghadap +Z. Opsi lain mencakup `palette`, `material` (roughness dan bumpScale), `lighting` (morning_bright atau sunset_orange), `density` (full atau sparse untuk pot tambahan), `seed` untuk dedaunan, `showScooter`, `shopName` dan `streetName`. Toko Pagi dan Jl. Melati adalah label contoh.
-- `streetAnchors(layout)` menyediakan `standing`, `seat`, `walk`, `benchApproach`, `doorway`, `scooter` dan `cameras`. Posisi duduk dan pendekatan mengikuti transform bangku. [StreetPreview.tsx](../../src/shared/three/universe/StreetPreview.tsx) memakai Ijal dan Lole S3 skala 1 serta `ShotCamera` Phase 1. [Root.tsx](../../src/Root.tsx) mendaftarkan satu komposisi silent `Universe-Street-Preview` (120 frame, 30 fps). [Wide 0–39](../../out/phase2-mPjxhPvK/final/element-000.png) → [two-shot 40–79](../../out/phase2-mPjxhPvK/final/element-040.png) → [close-up 80–119](../../out/phase2-mPjxhPvK/final/element-080.png).
+- [NeighborhoodStreetSet3D.tsx](../../../src/shared/three/sets/NeighborhoodStreetSet3D.tsx) menyusun satu sudut jalan dengan marka, trotoar, kerb, drainase, fasad, bangku, lampu, papan nama, pot, pohon dan `ClayMotorScooter3D` lama. Modul memakai `useStreetKit` untuk berbagi geometri dan material matte per mount. Tekstur kanvas untuk kaca, papan, langit dan bayangan kontak memakai `useCanvasTexture`. Kit melepas resource saat diganti atau dilepas.
+- [neighborhood.ts](../../../src/shared/three/sets/neighborhood.ts) mengekspor `StreetProps`. Pilih `preset` (`shopfront` atau `residential`) atau berikan `layout` lengkap sebagai pengganti. `Placement` memakai `position` XYZ dan `yaw` radian, trotoar y=0, fasad menghadap +Z. Opsi lain mencakup `palette`, `material` (roughness dan bumpScale), `lighting` (morning_bright atau sunset_orange), `density` (full atau sparse untuk pot tambahan), `seed` untuk dedaunan, `showScooter`, `shopName` dan `streetName`. Toko Pagi dan Jl. Melati adalah label contoh.
+- `streetAnchors(layout)` menyediakan `standing`, `seat`, `walk`, `benchApproach`, `doorway`, `scooter` dan `cameras`. Posisi duduk dan pendekatan mengikuti transform bangku. [StreetPreview.tsx](../../../src/shared/three/universe/StreetPreview.tsx) memakai Ijal dan Lole S3 skala 1 serta `ShotCamera` Phase 1. [Root.tsx](../../../src/Root.tsx) mendaftarkan satu komposisi silent `Universe-Street-Preview` (120 frame, 30 fps). [Wide 0–39](../../../out/phase2-mPjxhPvK/final/element-000.png) → [two-shot 40–79](../../../out/phase2-mPjxhPvK/final/element-040.png) → [close-up 80–119](../../../out/phase2-mPjxhPvK/final/element-080.png).
 
 ### Pengujian dan benchmark
 
@@ -114,12 +114,12 @@ npx --no-install remotion render Universe-Street-Preview out/street-repeat --fra
 
 **27 Desember 2026 · `feat/ijal-universe-foundation` · Basis bersih `1cd81b1` (Phase 2 disetujui)**
 
-[Halte pagi](../../out/phase3-g7H0n8pE/halte-pagi.mp4) · [Ruko sore](../../out/phase3-g7H0n8pE/ruko-sore.mp4) · [Contact sheet kedua preset](../../out/phase3-g7H0n8pE/contact-sheet.jpg). Artefak lokal di `out/`.
+[Halte pagi](../../../out/phase3-g7H0n8pE/halte-pagi.mp4) · [Ruko sore](../../../out/phase3-g7H0n8pE/ruko-sore.mp4) · [Contact sheet kedua preset](../../../out/phase3-g7H0n8pE/contact-sheet.jpg). Artefak lokal di `out/`.
 
 ### Kontrak dan staging
 
-- [Root.tsx](../../src/Root.tsx) mendaftarkan satu komposisi `Universe-Street-Pilot`. [StreetPilot.tsx](../../src/shared/three/universe/StreetPilot.tsx) menerima `preset` bernilai `halte-pagi` (default) atau `ruko-sore`. Halte memakai fasad rumah, bangku lama dan papan bus baru. Ruko memakai fasad toko, cahaya senja dan skuter yang diparkir di belakang jalur. Keduanya memakai tapak, anchor aktor, rig S3 dan kamera yang sama.
-- [pilotMotion.ts](../../src/shared/three/universe/pilotMotion.ts) mengikuti trotoar dari `walk[0]` lalu membelok lewat dua busur bersambung ke `standing.position`. Ijal mengalihkan pandangan ke Lole, mengerem, berhenti di frame 108 lalu tersenyum, mengangguk dan melambaikan tangan. Lole membalas dengan mengangkat kopi. [blocking.ts](../../src/shared/three/universe/blocking.ts) menerima opsi `minimumSteps` agar pilot dapat memakai 12 langkah pendek.
+- [Root.tsx](../../../src/Root.tsx) mendaftarkan satu komposisi `Universe-Street-Pilot`. [StreetPilot.tsx](../../../src/shared/three/universe/StreetPilot.tsx) menerima `preset` bernilai `halte-pagi` (default) atau `ruko-sore`. Halte memakai fasad rumah, bangku lama dan papan bus baru. Ruko memakai fasad toko, cahaya senja dan skuter yang diparkir di belakang jalur. Keduanya memakai tapak, anchor aktor, rig S3 dan kamera yang sama.
+- [pilotMotion.ts](../../../src/shared/three/universe/pilotMotion.ts) mengikuti trotoar dari `walk[0]` lalu membelok lewat dua busur bersambung ke `standing.position`. Ijal mengalihkan pandangan ke Lole, mengerem, berhenti di frame 108 lalu tersenyum, mengangguk dan melambaikan tangan. Lole membalas dengan mengangkat kopi. [blocking.ts](../../../src/shared/three/universe/blocking.ts) menerima opsi `minimumSteps` agar pilot dapat memakai 12 langkah pendek.
 - Wide 0–39 memperlihatkan kedua tokoh sejak awal. Tracking 40–81 mengikuti langkah. Two-shot 82–119 menangkap pertemuan. Close-up 120–158 menampilkan sapaan Ijal. OTS 159–209 menahan reaksi Lole. Sampel headless diperiksa sebelum render MP4 pada frame awal, kedua sisi empat cut, pengereman, sapaan dan akhir.
 
 ### Pemeriksaan
@@ -142,7 +142,7 @@ npx --no-install remotion render Universe-Street-Pilot out/halte-repeat.mp4 --fr
 npx --no-install remotion render Universe-Street-Pilot out/ruko-repeat.mp4 --frames=0-209 --concurrency=2 --muted --is-production=false --props='{"preset":"ruko-sore"}'
 ```
 
-FFprobe dan dekode penuh mengonfirmasi dua MP4 H.264 yuv420p, 1080×1920, 30 fps, 210 frame per video, 7 detik, tanpa audio. [Pemeriksaan cut dan frame akhir](../../out/phase3-g7H0n8pE/cuts.jpg) menunjukkan arah layar konsisten dan wajah pemeran utama terbaca. Papan HALTE terbaca di two-shot dan OTS. Setang skuter melintas di latar tracking dan berada di luar close-up. OTS sengaja memotong sebagian kepala Ijal di foreground.
+FFprobe dan dekode penuh mengonfirmasi dua MP4 H.264 yuv420p, 1080×1920, 30 fps, 210 frame per video, 7 detik, tanpa audio. [Pemeriksaan cut dan frame akhir](../../../out/phase3-g7H0n8pE/cuts.jpg) menunjukkan arah layar konsisten dan wajah pemeran utama terbaca. Papan HALTE terbaca di two-shot dan OTS. Setang skuter melintas di latar tracking dan berada di luar close-up. OTS sengaja memotong sebagian kepala Ijal di foreground.
 
 **Handoff.** Kedua pilot siap direview Eric untuk tempo langkah, sapaan dan keterbacaan lokasi sebelum keputusan Phase 4.
 
@@ -156,19 +156,19 @@ Rencana file meliputi `src/shared/three/sets/locations/`, `src/shared/three/univ
 
 **Checkpoint 2** · Model awal `Clay.tsx`, `TransitShelter.tsx` dan `Bakery.tsx` sudah ada di `src/shared/three/sets/locations/`. Shelter memakai kanopi lengkung, bangku, peta rute dan akses tepi jalan. Ruko memakai balkon, etalase bertingkat, produk roti, keranjang dan kanopi bergelombang. Tersisa rumah, komposisi review, validasi visual dan teknis.
 
-**Checkpoint 3** · Rumah di `Courtyard.tsx`, pemilih set di `LocationSet.tsx`, `LocationPreview.tsx` dan registrasi `Universe-Location-Review` di `src/Root.tsx` sudah tersedia. [Sembilan still awal](../../out/phase35-gMAsMOeB/draft.jpg) berhasil dirender pada skala 0,4. Temuan awal meliputi tiang yang segaris dengan kepala Lole dan close-up produk yang belum menampilkan pemeran di ruko. Tersisa iterasi, uji tanpa nama, still final dan pemeriksaan teknis.
+**Checkpoint 3** · Rumah di `Courtyard.tsx`, pemilih set di `LocationSet.tsx`, `LocationPreview.tsx` dan registrasi `Universe-Location-Review` di `src/Root.tsx` sudah tersedia. [Sembilan still awal](../../../out/phase35-gMAsMOeB/draft.jpg) berhasil dirender pada skala 0,4. Temuan awal meliputi tiang yang segaris dengan kepala Lole dan close-up produk yang belum menampilkan pemeran di ruko. Tersisa iterasi, uji tanpa nama, still final dan pemeriksaan teknis.
 
-**Checkpoint 4** · [Iterasi kedua](../../out/phase35-gMAsMOeB/study.jpg) memperlihatkan ikon bus dan deretan bangunan di balik kaca halte, area masuk ruko lebih lapang, close-up Ijal di depan etalase, serta tambahan atap teras rumah. Render sembilan PNG skala 0,4 memerlukan 13,41 detik setelah percobaan pertama 13,04 detik. Typecheck pertama menandai empat default import React yang tak terpakai. Import tersebut sudah dihapus. Sudut kamera dan posisi elemen vertikal disesuaikan lagi untuk mengurangi garis yang berimpit dengan rambut dan potongan kacamata di tepi frame. Tersisa verifikasi final dan handoff.
+**Checkpoint 4** · [Iterasi kedua](../../../out/phase35-gMAsMOeB/study.jpg) memperlihatkan ikon bus dan deretan bangunan di balik kaca halte, area masuk ruko lebih lapang, close-up Ijal di depan etalase, serta tambahan atap teras rumah. Render sembilan PNG skala 0,4 memerlukan 13,41 detik setelah percobaan pertama 13,04 detik. Typecheck pertama menandai empat default import React yang tak terpakai. Import tersebut sudah dihapus. Sudut kamera dan posisi elemen vertikal disesuaikan lagi untuk mengurangi garis yang berimpit dengan rambut dan potongan kacamata di tepi frame. Tersisa verifikasi final dan handoff.
 
 ### Checkpoint 5 · Siap untuk review visual
 
-[Lembar sembilan still](../../out/phase35-gMAsMOeB/contact.jpg) · [Tiga wide tanpa penanda](../../out/phase35-gMAsMOeB/no-signs.jpg) · [PNG asli](../../out/phase35-gMAsMOeB/review/)
+[Lembar sembilan still](../../../out/phase35-gMAsMOeB/contact.jpg) · [Tiga wide tanpa penanda](../../../out/phase35-gMAsMOeB/no-signs.jpg) · [PNG asli](../../../out/phase35-gMAsMOeB/review/)
 
 | Lokasi dan still | Frame wide / medium / close-up | Ciri ruang dan hasil pemeriksaan |
 | --- | --- | --- |
-| [Halte](../../out/phase35-gMAsMOeB/halte.jpg) | 0 / 30 / 60 | Kanopi lengkung bertumpu di belakang, panel kaca, bangku memanjang, lampu di bawah atap, jalur pemandu, ramp dan marka area naik bus. Lole terlihat utuh dalam two-shot. Pada close-up, kacamata Ijal sudah keluar dari tepi kiri. |
-| [Ruko](../../out/phase35-gMAsMOeB/ruko.jpg) | 90 / 120 / 150 | Ruko dua lantai dengan balkon, kanopi kain, etalase berlampu, rak kue dan keranjang roti. Pot digeser ke samping agar ada akses menuju pintu dari kanan bangku. Close-up menempatkan Ijal di depan produk saat sore. Nama “Roti Sore” sementara untuk review. |
-| [Rumah](../../out/phase35-gMAsMOeB/rumah.jpg) | 180 / 210 / 240 | Atap pelana bergenteng, halaman berpagar, kotak surat, jalur ke teras bertangga, tanaman gantung, sandal dan paket. Ijal berdiri di antara pagar dan teras. Siluet kepala dan cangkir terlihat jelas. |
+| [Halte](../../../out/phase35-gMAsMOeB/halte.jpg) | 0 / 30 / 60 | Kanopi lengkung bertumpu di belakang, panel kaca, bangku memanjang, lampu di bawah atap, jalur pemandu, ramp dan marka area naik bus. Lole terlihat utuh dalam two-shot. Pada close-up, kacamata Ijal sudah keluar dari tepi kiri. |
+| [Ruko](../../../out/phase35-gMAsMOeB/ruko.jpg) | 90 / 120 / 150 | Ruko dua lantai dengan balkon, kanopi kain, etalase berlampu, rak kue dan keranjang roti. Pot digeser ke samping agar ada akses menuju pintu dari kanan bangku. Close-up menempatkan Ijal di depan produk saat sore. Nama “Roti Sore” sementara untuk review. |
+| [Rumah](../../../out/phase35-gMAsMOeB/rumah.jpg) | 180 / 210 / 240 | Atap pelana bergenteng, halaman berpagar, kotak surat, jalur ke teras bertangga, tanaman gantung, sandal dan paket. Ijal berdiri di antara pagar dan teras. Siluet kepala dan cangkir terlihat jelas. |
 
 **Pemeriksaan visual.** Dengan `showName=false`, ikon bus, peta rute dan papan nama toko hilang. Bentuk ruang tunggu yang terbuka ke arah jalan, deretan produk di fasad komersial dan halaman privat tetap bisa dibedakan pada wide. Pemeriksaan manual still 9:16 tidak memperlihatkan properti menembus tubuh, kepala terpotong atau kaki melayang pada sudut yang menampilkan telapak. Satu garis rangka kaca masih berada di belakang rambut Lole pada wide. Belum ada uji pengenalan oleh penonton atau pemeriksaan tabrakan sepanjang gerak.
 
@@ -176,7 +176,7 @@ Rencana file meliputi `src/shared/three/sets/locations/`, `src/shared/three/univ
 - `src/shared/three/sets/locations/LocationSet.tsx` menerima `location: "halte" | "ruko" | "rumah"` dan `showName?: boolean` (default true). Set menyertakan pencahayaan dan latar. Kamera serta karakter dipasang oleh komposisi.
 - `Clay.tsx` di direktori yang sama menyediakan geometri bersama, cache material per warna, kaca, pohon, tanaman dan latar. `TransitShelter.tsx`, `Bakery.tsx` dan `Courtyard.tsx` memodelkan tiga tata ruang terpisah. Halte dan ruko memakai jalan dan bangku lama dengan transform bangku dari `streetLayouts.shopfront`.
 - `src/shared/three/universe/LocationPreview.tsx` memakai `ShotCamera`, rig `season3Quality` dan posisi akhir `pilotAnchors` pada halte dan ruko. `src/Root.tsx` menambahkan satu registrasi `Shared / Universe-Location-Review`, 270 frame, 30 fps, 1080×1920. Tiap sudut menempati 30 frame. Tidak ada audio.
-- Catatan dan handoff ada di `docs/standalone/IMPLEMENTATION_STATUS.md`. Artefak lokal di `out/phase35-gMAsMOeB/` diabaikan Git.
+- Catatan dan handoff ada di `docs/Dunia Ijal/studio/IMPLEMENTATION_STATUS.md`. Artefak lokal di `out/phase35-gMAsMOeB/` diabaikan Git.
 
 **Benchmark still headless** · Durasi dinding per perintah dari GNU time termasuk bundling dan startup Remotion. Masing-masing satu pengukuran, concurrency 2, PNG, skala 1, 1080×1920. Hasil ini hanya berlaku untuk sampel still.
 
@@ -205,10 +205,10 @@ npx --no-install remotion render Universe-Location-Review "$P/anonymous" --frame
 
 ### Hasil motion siap direview
 
-[Halte pagi MP4](../../out/phase35-motion-xK1gLVgo/halte-pagi.mp4) · [Ruko sore MP4](../../out/phase35-motion-xK1gLVgo/ruko-sore.mp4) · [Contact sheet kedua lokasi](../../out/phase35-motion-xK1gLVgo/contact.jpg). Artefak tersimpan lokal di `out/`.
+[Halte pagi MP4](../../../out/phase35-motion-xK1gLVgo/halte-pagi.mp4) · [Ruko sore MP4](../../../out/phase35-motion-xK1gLVgo/ruko-sore.mp4) · [Contact sheet kedua lokasi](../../../out/phase35-motion-xK1gLVgo/contact.jpg). Artefak tersimpan lokal di `out/`.
 
-- [Contact sheet halte](../../out/phase35-motion-xK1gLVgo/contact-halte-pagi.jpg) dan [contact sheet ruko](../../out/phase35-motion-xK1gLVgo/contact-ruko-sore.jpg) memakai 16 frame dari MP4 final dengan indeks pada checkpoint sampel. Ijal terbaca sejak frame 0. Tracking memperlihatkan langkah utuh sebelum cut. Two-shot mempertahankan arah layar saat Ijal berhenti, lalu close-up memperlihatkan lambaian dan balasan lewat cangkir. Peta rute masuk di belakang Ijal pada close-up halte. Etalase dan kanopi tetap terbaca di close-up ruko.
-- [Detail kaki halte](../../out/phase35-motion-xK1gLVgo/steps-halte-pagi.jpg) dan [detail kaki ruko](../../out/phase35-motion-xK1gLVgo/steps-ruko-sore.jpg) mencakup setiap frame 96–113. Telapak terlihat menapak saat berhenti. Ada sedikit putaran dan pergeseran sol saat perubahan arah badan menjelang dan sesudah frame 108. Jalur pusat Ijal berada di Z 0,54–1,032 dan berhenti berpindah di frame 108. Jarak horizontal minimum ke pusat Lole 1,107 unit.
+- [Contact sheet halte](../../../out/phase35-motion-xK1gLVgo/contact-halte-pagi.jpg) dan [contact sheet ruko](../../../out/phase35-motion-xK1gLVgo/contact-ruko-sore.jpg) memakai 16 frame dari MP4 final dengan indeks pada checkpoint sampel. Ijal terbaca sejak frame 0. Tracking memperlihatkan langkah utuh sebelum cut. Two-shot mempertahankan arah layar saat Ijal berhenti, lalu close-up memperlihatkan lambaian dan balasan lewat cangkir. Peta rute masuk di belakang Ijal pada close-up halte. Etalase dan kanopi tetap terbaca di close-up ruko.
+- [Detail kaki halte](../../../out/phase35-motion-xK1gLVgo/steps-halte-pagi.jpg) dan [detail kaki ruko](../../../out/phase35-motion-xK1gLVgo/steps-ruko-sore.jpg) mencakup setiap frame 96–113. Telapak terlihat menapak saat berhenti. Ada sedikit putaran dan pergeseran sol saat perubahan arah badan menjelang dan sesudah frame 108. Jalur pusat Ijal berada di Z 0,54–1,032 dan berhenti berpindah di frame 108. Jarak horizontal minimum ke pusat Lole 1,107 unit.
 - Pemeriksaan visual di entrance, belokan, sapaan dan akhir tidak memperlihatkan penetrasi dengan tiang shelter, rak etalase atau keranjang roti. Jarak badan, arah lawan bicara dan keterbacaan wajah diperiksa dari shot final. Pemeriksaan tabrakan bersifat visual dan memakai lintasan pusat, tanpa simulasi collider atau pengukuran geser sol dalam koordinat dunia.
 - `npm run lint` lulus, termasuk `eslint src` dan `tsc`. `git diff --check` bersih. Daftar komposisi 157 → 158 dan semua entri lama cocok dalam urutan, ID, fps, dimensi dan durasi. Kamera, environment dan props akting pada jalur pemanggilan referensi Phase 3 juga cocok melalui perbandingan source. S4 dan SW02 diverifikasi lewat daftar komposisi dan cakupan diff.
 - Source yang berubah adalah `src/Root.tsx`, `src/shared/three/universe/StreetPilot.tsx`, serta file baru `LocationPilot.tsx` dan `PilotPerformers.tsx` di direktori yang sama. `Universe-Location-Pilot` menerima `preset` bernilai `halte-pagi` atau `ruko-sore`.
@@ -252,13 +252,13 @@ Checkpoint berhenti di review dua pilot Phase 3.5.
 
 ### Review visual dan benchmark
 
-[Perbandingan sinkron](../../out/phase4-6Bs0kwwa/Comparison.mp4) · [Kontak sebelum/sesudah](../../out/phase4-6Bs0kwwa/contact.jpg) · [Sol 96–113, tiga baris atas sebelum dan tiga bawah sesudah](../../out/phase4-6Bs0kwwa/steps.jpg) · [Reaksi Lole](../../out/phase4-6Bs0kwwa/reaction-final.jpg) · [Sampel outfit santai](../../out/phase4-6Bs0kwwa/casual.jpg)
+[Perbandingan sinkron](../../../out/phase4-6Bs0kwwa/Comparison.mp4) · [Kontak sebelum/sesudah](../../../out/phase4-6Bs0kwwa/contact.jpg) · [Sol 96–113, tiga baris atas sebelum dan tiga bawah sesudah](../../../out/phase4-6Bs0kwwa/steps.jpg) · [Reaksi Lole](../../../out/phase4-6Bs0kwwa/reaction-final.jpg) · [Sampel outfit santai](../../../out/phase4-6Bs0kwwa/casual.jpg)
 
 | MP4 lokal | Frame | Durasi render | GNU time Max RSS |
 | --- | ---: | ---: | ---: |
-| [Halte Phase 3.5](../../out/phase4-6Bs0kwwa/Before.mp4), salinan master sebelumnya | 210 | 148,07 dtk pada pengukuran Phase 3.5 | 832360 KiB |
-| [Pilot Phase 4](../../out/phase4-6Bs0kwwa/Pilot.mp4) | 210 | 168,93 dtk | 842940 KiB |
-| [Lole menunggu](../../out/phase4-6Bs0kwwa/Reaction.mp4) | 120 | 94,25 dtk | 831664 KiB |
+| [Halte Phase 3.5](../../../out/phase4-6Bs0kwwa/Before.mp4), salinan master sebelumnya | 210 | 148,07 dtk pada pengukuran Phase 3.5 | 832360 KiB |
+| [Pilot Phase 4](../../../out/phase4-6Bs0kwwa/Pilot.mp4) | 210 | 168,93 dtk | 842940 KiB |
+| [Lole menunggu](../../../out/phase4-6Bs0kwwa/Reaction.mp4) | 120 | 94,25 dtk | 831664 KiB |
 
 Semua video lolos FFprobe dan dekode penuh, satu stream H.264 yuv420p, silent, 1080×1920, 30 fps. Perbandingan menampilkan master dengan nomor frame yang sama dan potongan detail dari area identik. Encode ulang perbandingan memerlukan 2,65 detik di luar waktu pembuatan panel. Waktu Remotion di tabel mencakup startup, bundling dan encode dari satu percobaan selesai per video. Percobaan pertama pilot terhenti di frame 121 dengan exit 143. Ini pengukuran lokal, beban mesin dapat berbeda antar-run.
 
@@ -280,7 +280,7 @@ Titik berhenti untuk review Phase 4. Perhatikan kontak mata saat sapaan, tempo b
 
 Basis bersih `12c5890`, branch `feat/ijal-universe-foundation`. [Urutan fase](IMPLEMENTATION_PHASES.md) dan [roadmap aset](WORLD_AND_ASSET_ROADMAP.md) mencatat Phase 4 selesai, Phase 5 untuk kawasan dan Phase 6 untuk Standalone Pilot. Interior rumah/kos, transit dan cast berulang masuk backlog sesuai PRD. **Polish kecil sebelum pilot** · Periksa bentuk dan transisi kelopak mata Lole saat berkedip di close-up.
 
-[Barat, frame 75](../../out/phase5-n2dLqcUU/West/element-75.png) · [Timur, frame 75](../../out/phase5-n2dLqcUU/East/element-75.png) · [Dua arah berdampingan](../../out/phase5-n2dLqcUU/overview.jpg)
+[Barat, frame 75](../../../out/phase5-n2dLqcUU/West/element-75.png) · [Timur, frame 75](../../../out/phase5-n2dLqcUU/East/element-75.png) · [Dua arah berdampingan](../../../out/phase5-n2dLqcUU/overview.jpg)
 
 ### Peta dan struktur aset
 
@@ -312,7 +312,7 @@ Uji lintasan 261 frame menghasilkan pose yang sama saat dihitung mundur. Pusat I
 
 ### Artefak dan benchmark
 
-[Gang Pagi, MP4](../../out/phase5-n2dLqcUU/Gang-Pagi.mp4) · [Contact sheet dari video](../../out/phase5-n2dLqcUU/contact.jpg) · [Sampel dua sisi cut](../../out/phase5-n2dLqcUU/cuts.jpg) · [Validasi revisi tiang](../../out/phase5-n2dLqcUU/validate.jpg)
+[Gang Pagi, MP4](../../../out/phase5-n2dLqcUU/Gang-Pagi.mp4) · [Contact sheet dari video](../../../out/phase5-n2dLqcUU/contact.jpg) · [Sampel dua sisi cut](../../../out/phase5-n2dLqcUU/cuts.jpg) · [Validasi revisi tiang](../../../out/phase5-n2dLqcUU/validate.jpg)
 
 FFprobe dan dekode penuh mengonfirmasi satu stream video H.264 yuv420p, 1080×1920, 30 fps, 261 frame, 8,7 detik, tanpa audio. Waktu GNU time untuk satu eksekusi per output mencakup startup dan bundle. MP4 termasuk encoding. Max RSS adalah puncak per proses.
 
@@ -340,7 +340,7 @@ Titik berhenti untuk review kawasan, kontinuitas jalur dan interaksi tetangga.
 
 ## Phase 6A — Paket Salah Alamat
 
-Basis `c055e32` di `feat/ijal-universe-foundation`. [PRD 40 detik](prd_paket_salah_alamat.md) memuat dialog, shot, kebutuhan aset, suara dan checklist. Review ini terbatas pada delapan shot pembuka (f000–449) dan satu still sesudah kedua paket ditaruh. Bapak pemilik warung direncanakan bersuara dari balik konter.
+Basis `c055e32` di `feat/ijal-universe-foundation`. [PRD 40 detik](../pilot-internal/prd_paket_salah_alamat.md) memuat dialog, shot, kebutuhan aset, suara dan checklist. Review ini terbatas pada delapan shot pembuka (f000–449) dan satu still sesudah kedua paket ditaruh. Bapak pemilik warung direncanakan bersuara dari balik konter.
 
 - `src/Root.tsx` mendaftarkan draft dan still di folder Standalone. `src/standalone/paket-salah-alamat/` berisi `Preview.tsx` untuk staging dan subtitle sementara, `staging.ts` untuk jalur, shot dan cue dialog, serta `Parcel.tsx` untuk kardus tersegel dengan dua label fiktif.
 - Di `src/shared/three/sets/lane/`, `Gardener.tsx` menerima `cue` opsional untuk waktu siraman, arah tangan dan gerak mulut. `Neighborhood.tsx` meneruskan `clearCounter` ke `Frontages.tsx` untuk melepas peti tengah. Default lama dipertahankan.
@@ -350,7 +350,7 @@ Basis `c055e32` di `feat/ijal-universe-foundation`. [PRD 40 detik](prd_paket_sal
 
 ### Artefak lokal dan reproduksi
 
-Folder `out/phase6a-eQ5kJ5Td/` diabaikan Git. [Draft silent](../../out/phase6a-eQ5kJ5Td/Draft.mp4) • [Contact sheet 12 frame](../../out/phase6a-eQ5kJ5Td/contact.jpg) • [Still konter](../../out/phase6a-eQ5kJ5Td/Konter.png).
+Folder `out/phase6a-eQ5kJ5Td/` diabaikan Git. [Draft silent](../../../out/phase6a-eQ5kJ5Td/Draft.mp4) • [Contact sheet 12 frame](../../../out/phase6a-eQ5kJ5Td/contact.jpg) • [Still konter](../../../out/phase6a-eQ5kJ5Td/Konter.png).
 
 ```bash
 p=$(mktemp -d out/phase6a-XXXXXXXX)
@@ -366,7 +366,7 @@ GNU time mencatat 4,96 detik untuk still PNG 1080×1920 dan 339,96 detik untuk d
 
 ## Phase 6A.1 — Editorial & Visual Polish
 
-Basis `bfb0c14` di `feat/ijal-universe-foundation`. PRD direvisi menjadi 35 detik (1.050 frame pada 30 fps), dengan reveal kedua sekitar 22,4 detik (f672) dan waktu untuk reaksi serta punchline. Pemilik warung tetap bersuara dari balik konter. Draft pembuka meliputi 13 detik (f000–389). [PRD Paket Salah Alamat](prd_paket_salah_alamat.md)
+Basis `bfb0c14` di `feat/ijal-universe-foundation`. PRD direvisi menjadi 35 detik (1.050 frame pada 30 fps), dengan reveal kedua sekitar 22,4 detik (f672) dan waktu untuk reaksi serta punchline. Pemilik warung tetap bersuara dari balik konter. Draft pembuka meliputi 13 detik (f000–389). [PRD Paket Salah Alamat](../pilot-internal/prd_paket_salah_alamat.md)
 
 - `staging.ts` dan `Preview.tsx` menyelaraskan subtitle “Bu, ini paket warung ujung, ya?” (f174–241) dan “Iya, Jal. Dekat belokan.” (f246–295) dengan gerak mulut sementara, tatapan, tangan ibu dan anggukan Ijal. Subtitle turun hingga batas Y≈1478 di kanvas 1080×1920. `Root.tsx` membaca durasi dari staging.
 - Cut f120 melompati 48 frame perjalanan saat kamera beralih dari teras ke gang. Cut f326 melompati 33 frame perjalanan ketika kamera berpindah dari reaksi Ijal ke arah warung. Kedua cut memakai laju langkah Phase 6A. Uji numerik deterministik f000–430 menemukan posisi diam di stop tetangga f204–299, langkah kontinu maksimal 0,0481 satuan/frame di luar cut, dan tiba di konter pada f430 dengan fase langkah nol.
@@ -376,7 +376,7 @@ Basis `bfb0c14` di `feat/ijal-universe-foundation`. PRD direvisi menjadi 35 deti
 
 ### Artefak dan render
 
-[Draft silent](../../out/phase6a1/Draft.mp4) • [Contact sheet](../../out/phase6a1/contact.jpg) • [Konter sebelum](../../out/phase6a1/Konter-before.png) • [Konter sesudah](../../out/phase6a1/Konter-after.png) • [Detail hoodie](../../out/phase6a1/Hoodie-detail.png). Kedua still asli 1080×1920. Detail disandingkan dari crop PNG asli. Durasi render still sesudah 9,67 detik.
+[Draft silent](../../../out/phase6a1/Draft.mp4) • [Contact sheet](../../../out/phase6a1/contact.jpg) • [Konter sebelum](../../../out/phase6a1/Konter-before.png) • [Konter sesudah](../../../out/phase6a1/Konter-after.png) • [Detail hoodie](../../../out/phase6a1/Hoodie-detail.png). Kedua still asli 1080×1920. Detail disandingkan dari crop PNG asli. Durasi render still sesudah 9,67 detik.
 
 ```bash
 mkdir -p out/phase6a1
@@ -392,7 +392,7 @@ GNU time mencatat 292,70 detik untuk draft (0,751 detik/frame termasuk startup d
 
 ## Phase 6B — Paket Salah Alamat
 
-Basis `3b83c06` di `feat/ijal-universe-foundation`. [PRD produksi, caption dan komentar pin draf](prd_paket_salah_alamat.md). `src/Root.tsx` mendaftarkan `Paket-Salah-Alamat` dan `Paket-Salah-Alamat-Cover` di folder Standalone. Draft 13 detik dan still payoff tetap tersedia.
+Basis `3b83c06` di `feat/ijal-universe-foundation`. [PRD produksi, caption dan komentar pin draf](../pilot-internal/prd_paket_salah_alamat.md). `src/Root.tsx` mendaftarkan `Paket-Salah-Alamat` dan `Paket-Salah-Alamat-Cover` di folder Standalone. Draft 13 detik dan still payoff tetap tersedia.
 
 ### Alur produksi V2
 
@@ -430,7 +430,7 @@ Sampel awal memperlihatkan celah antara telapak dan paket saat mendekati meja. S
 
 ### Master lokal untuk review
 
-[MP4 master](../../out/phase6b/Paket-Salah-Alamat.mp4) • [Contact sheet 20 frame dari MP4](../../out/phase6b/contact.jpg) • [Thumbnail PNG](../../out/phase6b/Thumbnail.png)
+[MP4 master](../../../out/phase6b/Paket-Salah-Alamat.mp4) • [Contact sheet 20 frame dari MP4](../../../out/phase6b/contact.jpg) • [Thumbnail PNG](../../../out/phase6b/Thumbnail.png)
 
 Satu render penuh, 702,23 detik (11 menit 42 detik, 0,688 detik/frame termasuk startup dan encode). Max RSS GNU time 860856 KiB. Ukuran 22,3 MB menurut Remotion. FFprobe dan dekode penuh memverifikasi H.264 1080×1920 pada 30 fps, 1.020 frame, video 34,000 detik dan AAC 34,005 detik. Hasil EBU R128 pada MP4 terukur −18,1 LUFS terintegrasi, LRA 10,5 LU dan true peak −3,3 dBTP. Artefak dan audio lokal diabaikan Git. Status menunggu review master.
 
@@ -442,7 +442,7 @@ Buka [Shared / Universe-Neighborhood-Life-A](http://localhost:3000/Universe-Neig
 
 ### Peta dan pemakaian
 
-Koordinat berikut memakai (X, Z) dunia. Permukaan gang Y=0, Z=2,40–6,00. X bertambah ke arah warung dan simpang X=11,75. [map.ts](../../src/shared/three/sets/lane/map.ts) mempertahankan `lots`, `marks` dan `views` lama. Pada `lifeLots`, sumbu +Z lokal mengarah keluar dari fasad.
+Koordinat berikut memakai (X, Z) dunia. Permukaan gang Y=0, Z=2,40–6,00. X bertambah ke arah warung dan simpang X=11,75. [map.ts](../../../src/shared/three/sets/lane/map.ts) mempertahankan `lots`, `marks` dan `views` lama. Pada `lifeLots`, sumbu +Z lokal mengarah keluar dari fasad.
 
 | Lokasi | Origin | Ciri dan akses |
 | --- | --- | --- |
@@ -453,7 +453,7 @@ Koordinat berikut memakai (X, Z) dunia. Permukaan gang Y=0, Z=2,40–6,00. X ber
 | Teras mint | (4,73, 9,15) | Atap miring, kanopi bergaris, bangku, keset dan pot. Pelataran lama tetap terbuka. Titik sapu (4,37, 7,52). |
 | Simpang | (18,60, 4) | Beranda lama tetap, tambahan fasad dan pohon di seberang jalan raya. |
 
-Tambahkan `"frontage"` ke `areas` pada [Neighborhood](../../src/shared/three/sets/lane/Neighborhood.tsx) bersama `"home", "terrace", "corner"`. [Frontage](../../src/shared/three/sets/lane/Frontage.tsx) berbagi geometri dan material ClayLibrary dalam blok statis yang di-memoize. Pasang [Residents](../../src/shared/three/sets/lane/Residents.tsx) sebagai child dan pilih ID lewat `visible`. Contoh `<Residents visible={["gardener", "sweeper"]} />`. Aktor baru adalah kandidat visual, nama serta hubungan belum dikunci.
+Tambahkan `"frontage"` ke `areas` pada [Neighborhood](../../../src/shared/three/sets/lane/Neighborhood.tsx) bersama `"home", "terrace", "corner"`. [Frontage](../../../src/shared/three/sets/lane/Frontage.tsx) berbagi geometri dan material ClayLibrary dalam blok statis yang di-memoize. Pasang [Residents](../../../src/shared/three/sets/lane/Residents.tsx) sebagai child dan pilih ID lewat `visible`. Contoh `<Residents visible={["gardener", "sweeper"]} />`. Aktor baru adalah kandidat visual, nama serta hubungan belum dikunci.
 
 - `gardener` memakai rig ibu berkerudung kuning dan gembor V2. Cue lokal memperpanjang siraman sebelum ibu mengangkat kepala.
 - `shopper` bersanggul, memakai anting dan blus koral bermotif wajik. Ia membawa keranjang sayur dari (2,8, 5,14), melirik Ijal, lalu berbelok mengikuti seperempat lingkaran menuju (−5,87, 7,45) dan berhenti pada f295. Langkah dan rotasi mengikuti jarak tempuh.
@@ -461,9 +461,9 @@ Tambahkan `"frontage"` ke `areas` pada [Neighborhood](../../src/shared/three/set
 
 ### Review kamera dan QA
 
-[LifePreview](../../src/shared/three/universe/LifePreview.tsx) memakai ShotCamera V2. Wide dari barat f000, pembawa belanja f040, tracking lewat bukaan gerbang f076, reverse dari simpang f138, OTS f185, close-up Ijal f228, balasan dari teras f265, dua tokoh f317 dan pandangan atas seberang gang f366. Lampu pagar sempat menutup Ijal di f091. Lintasan dipindahkan lewat gerbang. Ijal berhenti di (3,31, 3,69), menyapa, lalu lanjut ke arah warung mulai f353.
+[LifePreview](../../../src/shared/three/universe/LifePreview.tsx) memakai ShotCamera V2. Wide dari barat f000, pembawa belanja f040, tracking lewat bukaan gerbang f076, reverse dari simpang f138, OTS f185, close-up Ijal f228, balasan dari teras f265, dua tokoh f317 dan pandangan atas seberang gang f366. Lampu pagar sempat menutup Ijal di f091. Lintasan dipindahkan lewat gerbang. Ijal berhenti di (3,31, 3,69), menyapa, lalu lanjut ke arah warung mulai f353.
 
-Bukti lokal di `out/v21a/` (diabaikan Git) mencakup [Studio](../../out/v21a/studio.png), [V2 kiri dan V2.1A kanan pada f000, 091 dan 366](../../out/v21a/before-after.jpg), [f366 dari V2 ke fasad baru lalu warga aktif](../../out/v21a/frontage.jpg) dan [awal, batas shot serta akhir](../../out/v21a/cuts.jpg). Kamera, pose Ijal dan skala tetap sama untuk perbandingan. Lahan kosong di belakang tembok rendah kini berisi tiga halaman dengan pintu menghadap gang.
+Bukti lokal di `out/v21a/` (diabaikan Git) mencakup [Studio](../../../out/v21a/studio.png), [V2 kiri dan V2.1A kanan pada f000, 091 dan 366](../../../out/v21a/before-after.jpg), [f366 dari V2 ke fasad baru lalu warga aktif](../../../out/v21a/frontage.jpg) dan [awal, batas shot serta akhir](../../../out/v21a/cuts.jpg). Kamera, pose Ijal dan skala tetap sama untuk perbandingan. Lahan kosong di belakang tembok rendah kini berisi tiga halaman dengan pintu menghadap gang.
 
 - Registrasi `remotion compositions --is-production=false` bertambah dari 178 ke 179. Metadata dan urutan relatif seluruh entri lama identik. Perbandingan PNG skala 0,4 terhadap baseline cocok pada `Universe-Connected-Neighborhood` f089/199/260, `S4-Ep05-TutupBuku` f030 dan `Paket-Salah-Alamat-Payoff` f000.
 - Seek f213 → f091 → f213 menghasilkan dua PNG f213 identik. Pemeriksaan koordinat semua 426 frame mengukur jarak horizontal minimum antar pusat aktor 1,45 unit dan jarak minimum kamera ke garis tengah aktor setinggi 1,8 unit sebesar 0,59. Saat melewati patok, pusat pembawa belanja menyimpang kurang dari 0,015 dari sumbu jalan masuk. Ini pemeriksaan jalur dan sampel visual, tanpa pengujian tabrakan tiap segitiga mesh.
@@ -489,11 +489,11 @@ Pada sampel ini, total naik 70,7% terhadap set V2 dan 5,6% terhadap fasad baru t
 
 Ijal datang membawa selembar uang 5.000. Penjual menyambutnya, menerima uang pas, menyimpannya di baki, mengambil sebotol teh dan menyerahkannya. Ijal melihat botol lalu mengangguk. Kandidat pemilik warung berciri rambut ikal pendek beruban, ikat kepala merah muda, anting emas, tahi lalat, baju merah mawar dan celemek hijau bermotif bunga. Ia memperhatikan pembeli lalu melirik tiap benda yang ditangani. Nama dan relasi tokoh belum dikunci.
 
-[CornerShop](../../src/shared/three/sets/lane/Frontages.tsx) tetap di `lots.shop` (10, 0, 0). Arah lokal +Z menuju pembeli. Papan, tiang, atap dan kanopi lama dipakai bersama. [ServiceBay](../../src/shared/three/sets/lane/ServiceBay.tsx) memundurkan rak ke Z=−1,33, menambahkan stok kemasan, saset gantung, peti buah, bangku, papan harga, minuman dan baki. Bagian tengah konter lebih tipis untuk jangkauan tangan. Permukaannya tetap Y=0,816, Z=0,14–0,58. Pemilik berada di Z=−0,124 dan pembeli berhenti di Z=0,911. Anchor legacy `marks.counter` tetap utuh.
+[CornerShop](../../../src/shared/three/sets/lane/Frontages.tsx) tetap di `lots.shop` (10, 0, 0). Arah lokal +Z menuju pembeli. Papan, tiang, atap dan kanopi lama dipakai bersama. [ServiceBay](../../../src/shared/three/sets/lane/ServiceBay.tsx) memundurkan rak ke Z=−1,33, menambahkan stok kemasan, saset gantung, peti buah, bangku, papan harga, minuman dan baki. Bagian tengah konter lebih tipis untuk jangkauan tangan. Permukaannya tetap Y=0,816, Z=0,14–0,58. Pemilik berada di Z=−0,124 dan pembeli berhenti di Z=0,911. Anchor legacy `marks.counter` tetap utuh.
 
 ### Memakai aset
 
-Gunakan [WarungActivity](../../src/shared/three/sets/lane/Warung.tsx) di dalam Neighborhood. Masukkan `corner` ke daftar area bila memilih area secara manual. `openShop` default mati dan dekorasi lama tetap mengikuti `clearCounter`. Di preview, gunakan frame 0 untuk membandingkan tampak luar. Matikan `activity` untuk melihat ruang pelayanan kosong, lalu matikan `openShop` untuk kembali ke fasad lama. Kamera interior B membutuhkan ruang terbuka.
+Gunakan [WarungActivity](../../../src/shared/three/sets/lane/Warung.tsx) di dalam Neighborhood. Masukkan `corner` ke daftar area bila memilih area secara manual. `openShop` default mati dan dekorasi lama tetap mengikuti `clearCounter`. Di preview, gunakan frame 0 untuk membandingkan tampak luar. Matikan `activity` untuk melihat ruang pelayanan kosong, lalu matikan `openShop` untuk kembali ke fasad lama. Kamera interior B membutuhkan ruang terbuka.
 
 ```tsx
 <Neighborhood openShop areas={["corner", "terrace"]}>
@@ -509,16 +509,16 @@ Gunakan [WarungActivity](../../src/shared/three/sets/lane/Warung.tsx) di dalam N
 </Neighborhood>
 ```
 
-- [trade.ts](../../src/shared/three/sets/lane/trade.ts) mengekspor `Sale`, `morningSale` dan `salePose`. Pilih `serve` (Ijal dan penjual), `arrange` (penjual memindahkan botol ke depan) atau `greet` (sapaan), minuman `TEH` atau `JERUK`, gestur `nod` atau `tilt`. `gaze` menerima `"auto"` atau titik XYZ lokal. `from` menentukan XZ awal pembeli. `offsetX` menggeser pasangan dan titik serah bersama sepanjang konter. Gunakan pergeseran kecil dekat tengah, lalu cek jangkauan ke stok dan baki yang tetap di tempat.
-- [Residents.tsx](../../src/shared/three/sets/lane/Residents.tsx) mengekspor `ResidentActivity` untuk `water`, `carry` atau `sweep` dengan gembor, keranjang atau sapu masing-masing. Posisi dunia dan yaw awal memindahkan seluruh lintasan. `gazeYaw` relatif terhadap badan, sudut dalam radian. `gesture` memilih `wave` atau `none`. API `Residents` lama tetap tersedia.
-- Waktu kedua jenis cue relatif ke frame komposisi atau Sequence. Pose aksi tertahan sebelum dan sesudah interval. Gunakan Sequence bila perlu membatasi kemunculan. Sesuaikan kamera secara terpisah saat mengubah timing. [WarungPreview](../../src/shared/three/universe/WarungPreview.tsx) memakai sembilan shot V2, termasuk OTS penjual f055, two-shot f093, pembayaran f119, baki f157, ambil botol f197, serah botol f231, reverse ke Ijal f277 dan penutup f322. Area seberang hanya dimuat pada reverse.
-- Uang dan botol masing-masing satu objek sepanjang transaksi. Transformasi tangan Ijal dikonversi ke koordinat warung, lalu dibaurkan dengan titik pegang [penjual](../../src/shared/three/sets/lane/Shopkeeper.tsx) selama kedua tangan bertemu. Posisi botol, baki dan uang dihitung dari frame. Tidak ada state yang bergantung pada urutan playback.
+- [trade.ts](../../../src/shared/three/sets/lane/trade.ts) mengekspor `Sale`, `morningSale` dan `salePose`. Pilih `serve` (Ijal dan penjual), `arrange` (penjual memindahkan botol ke depan) atau `greet` (sapaan), minuman `TEH` atau `JERUK`, gestur `nod` atau `tilt`. `gaze` menerima `"auto"` atau titik XYZ lokal. `from` menentukan XZ awal pembeli. `offsetX` menggeser pasangan dan titik serah bersama sepanjang konter. Gunakan pergeseran kecil dekat tengah, lalu cek jangkauan ke stok dan baki yang tetap di tempat.
+- [Residents.tsx](../../../src/shared/three/sets/lane/Residents.tsx) mengekspor `ResidentActivity` untuk `water`, `carry` atau `sweep` dengan gembor, keranjang atau sapu masing-masing. Posisi dunia dan yaw awal memindahkan seluruh lintasan. `gazeYaw` relatif terhadap badan, sudut dalam radian. `gesture` memilih `wave` atau `none`. API `Residents` lama tetap tersedia.
+- Waktu kedua jenis cue relatif ke frame komposisi atau Sequence. Pose aksi tertahan sebelum dan sesudah interval. Gunakan Sequence bila perlu membatasi kemunculan. Sesuaikan kamera secara terpisah saat mengubah timing. [WarungPreview](../../../src/shared/three/universe/WarungPreview.tsx) memakai sembilan shot V2, termasuk OTS penjual f055, two-shot f093, pembayaran f119, baki f157, ambil botol f197, serah botol f231, reverse ke Ijal f277 dan penutup f322. Area seberang hanya dimuat pada reverse.
+- Uang dan botol masing-masing satu objek sepanjang transaksi. Transformasi tangan Ijal dikonversi ke koordinat warung, lalu dibaurkan dengan titik pegang [penjual](../../../src/shared/three/sets/lane/Shopkeeper.tsx) selama kedua tangan bertemu. Posisi botol, baki dan uang dihitung dari frame. Tidak ada state yang bergantung pada urutan playback.
 
 ### Pemeriksaan V2.1B
 
 - `npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --cached --check` lulus. Studio port 3000 berhasil menampilkan frame awal dan kontrol `openShop` serta `activity`.
 
-- Artefak lokal di `out/v21b/` (diabaikan Git) mencakup [Studio](../../out/v21b/studio.png), [awal, kedua sisi tiap cut dan akhir](../../out/v21b/cuts.jpg) serta [pembayaran sampai respons Ijal](../../out/v21b/trade.jpg). Saat QA, sudut OTS digeser agar pembeli tidak menutup wajah pemilik. Two-shot dijauhkan dari saset, nominal uang diorientasikan ke kamera dan posisi siku disesuaikan agar telapak lewat di atas bibir konter.
+- Artefak lokal di `out/v21b/` (diabaikan Git) mencakup [Studio](../../../out/v21b/studio.png), [awal, kedua sisi tiap cut dan akhir](../../../out/v21b/cuts.jpg) serta [pembayaran sampai respons Ijal](../../../out/v21b/trade.jpg). Saat QA, sudut OTS digeser agar pembeli tidak menutup wajah pemilik. Two-shot dijauhkan dari saset, nominal uang diorientasikan ke kamera dan posisi siku disesuaikan agar telapak lewat di atas bibir konter.
 - Pemeriksaan numerik seluruh 360 pose memberi hasil identik saat durasi diubah menjadi 719 frame dengan awal f020 dan sampel setiap dua frame. Uji tambahan memakai offset X=0,045, awal f031, durasi 174, pembeli dari kanan, minuman jeruk serta tiga mode aktivitas. Uji konfigurasi tambahan mencakup perhitungan pose saja.
 - Pada demo, model kinematika lengan diam Ijal memperkirakan selisih maksimum antara pusat properti yang diproyeksikan dari tangan dan titik serah sebesar 0,003 untuk uang dan 0,007 untuk botol selama perpindahan. Jarak minimum pusat telapak ke tepi konter setelah kedatangan 0,111 unit. Dasar botol di Y=0,816 sebelum diangkat. Uang berhenti di Y=0,849 pada baki. Pemeriksaan tersebut melengkapi still kontak, tanpa simulasi tumbukan mesh per jari.
 - Registry `remotion compositions --is-production=false` naik 179 → 180. Metadata dan urutan relatif komposisi lama identik. PNG 0,4× cocok byte demi byte untuk Life A f091/213/366, Connected Neighborhood f199/260, S4 Ep5 f030 dan Paket Salah Alamat Payoff f000.
@@ -538,20 +538,20 @@ Total transaksi aktif bertambah 20,4% dari set lama tanpa aktor dan 31,3% dari r
 
 ### V2.1B · Revisi uang kertas Rp5.000
 
-Perubahan dari `57b87e1` terbatas pada [Banknote di ServiceBay.tsx](../../src/shared/three/sets/lane/ServiceBay.tsx) dan catatan ini. Uang fiktif Dunia Ijal memakai palet cokelat, motif kawung, ilustrasi burung, nomor seri rekaan dan nominal di antara kedua genggaman. Geometri tipis dengan tekukan tengah serta sudut melengkung menggantikan blok berlabel. Tekstur dan geometri dibuat sekali per instance.
+Perubahan dari `57b87e1` terbatas pada [Banknote di ServiceBay.tsx](../../../src/shared/three/sets/lane/ServiceBay.tsx) dan catatan ini. Uang fiktif Dunia Ijal memakai palet cokelat, motif kawung, ilustrasi burung, nomor seri rekaan dan nominal di antara kedua genggaman. Geometri tipis dengan tekukan tengah serta sudut melengkung menggantikan blok berlabel. Tekstur dan geometri dibuat sekali per instance.
 
 Untuk cerita lain, pasang `<Banknote />` dalam group tangan atau di atas meja. Ukuran lokal X × Z adalah 0,144 × 0,296, tebal 0,0012. Letakkan origin 0,005 unit di atas permukaan dengan sisi cetak menghadap +Y dan sumbu panjang sejajar Z. Pada baki, origin Y=0,853 dan alas Y=0,848. Titik pegang, transaksi, karakter, lokasi, kamera dan durasi 360 frame tetap.
 
-- [Pembayaran dan baki](../../out/v21b/banknote.jpg) memperlihatkan f119, f143 dan f196. [Kontak botol](../../out/v21b/bottle.jpg) memperlihatkan f256 dan f267. Keduanya potongan still 1080×1920. Gambar QA awal V2.1B di atas mendokumentasikan desain lama.
+- [Pembayaran dan baki](../../../out/v21b/banknote.jpg) memperlihatkan f119, f143 dan f196. [Kontak botol](../../../out/v21b/bottle.jpg) memperlihatkan f256 dan f267. Keduanya potongan still 1080×1920. Gambar QA awal V2.1B di atas mendokumentasikan desain lama.
 - PNG resolusi penuh f143 dan f196 identik byte demi byte saat diuji ulang dalam urutan terbalik setelah f267. Kontak tangan dengan botol terlihat dari kedua sisi pada f256 dan f267. PNG botol skala 0,4 cocok dengan baseline. Pemeriksaan numerik 360 pose memberi selisih maksimum titik serah 0,003 unit untuk uang dan 0,007 untuk botol.
-- [Scrub di Studio](../../out/v21b/scrub.jpg) pada satu sesi Life B mengikuti f119 → 143 → 196 → 256 → 267 → 196 → 143. Tidak ada lompatan posisi properti pada sampel yang diulang. Validasi hanya menggunakan Studio dan still, tanpa MP4 atau perubahan V2.1C.
+- [Scrub di Studio](../../../out/v21b/scrub.jpg) pada satu sesi Life B mengikuti f119 → 143 → 196 → 256 → 267 → 196 → 143. Tidak ada lompatan posisi properti pada sampel yang diulang. Validasi hanya menggunakan Studio dan still, tanpa MP4 atau perubahan V2.1C.
 - `npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --check` lulus.
 
 ## V2.1C — Mobility & Street Life · 31 Desember 2026
 
 **Menunggu review Eric.** Baseline V2.1B setelah revisi uang `4389d79`, head implementasi `74a14c3` di `feat/ijal-neighborhood-life-v21`. Tidak ada perubahan audio, episode lama, posisi landmark atau pekerjaan V2.2. Hanya Studio dan sampel PNG, tanpa render MP4.
 
-Buka [Shared / Universe-Neighborhood-Life-C](http://localhost:3000/Universe-Neighborhood-Life-C) di Studio (`npm run dev`). Preview 1080×1920, 30 fps, 320 frame (10,67 detik). Di panel Props, ubah `density` pada f173. [Perbandingan sepi, normal, ramai dari kiri ke kanan](../../out/v21c/density.jpg) memakai waktu, set dan lensa identik. Dropdown memakai Zod 4.6.7 yang sudah terpasang melalui Remotion dan kini dideklarasikan langsung.
+Buka [Shared / Universe-Neighborhood-Life-C](http://localhost:3000/Universe-Neighborhood-Life-C) di Studio (`npm run dev`). Preview 1080×1920, 30 fps, 320 frame (10,67 detik). Di panel Props, ubah `density` pada f173. [Perbandingan sepi, normal, ramai dari kiri ke kanan](../../../out/v21c/density.jpg) memakai waktu, set dan lensa identik. Dropdown memakai Zod 4.6.7 yang sudah terpasang melalui Remotion dan kini dideklarasikan langsung.
 
 | Mode | Aktor yang aktif |
 | --- | --- |
@@ -564,11 +564,11 @@ Buka [Shared / Universe-Neighborhood-Life-C](http://localhost:3000/Universe-Neig
 - Ijal keluar dari `marks.start`, melewati bukaan pagar dan pelat X sekitar 0. Ia berhenti di Z=2,89 pada f059, menoleh, mengangkat tangan lalu lanjut f080 menuju halaman rumah balkon X=−0,40, Z=7,63 pada f198. Tidak ada perpindahan lokasi rumah atau penetapan relasi canon.
 - Pesepeda berhelm hijau toska membawa bungkusan di keranjang depan menuju simpang, dari X=−7,80 ke 10,30 pada Z=4,70. Ia memperlambat laju dari 0,074 ke 0,016 unit/frame selama f040–100 dan mengangguk kepada Ijal. Ia menambah kecepatan lagi pada f140–190 setelah jalur di depannya bebas. Motor biru tetap satu di teras lama.
 - Pembawa belanjaan mengambil jalur dari sisi konter X=10,15 lewat pelat di depan Warung Pagi, berbelok ke barat mengikuti busur radius 1,04 dan berjalan di Z=3,36. Ia melambaikan tangan saat berpapasan dengan pesepeda. Rute berlanjut di luar shot menuju akses barat X=−7,20 pada f426.
-- [MobilityPreview](../../src/shared/three/universe/MobilityPreview.tsx) memakai ShotCamera V2. Wide dari barat f000, Ijal di gerbang f045, reaksi pesepeda f085, penyeberangan f106, reverse dari simpang f157, papasan f195, kamera samping f244 dan arah warung f280. Kamera samping digeser untuk menjauhi ibu serta skuter. [Awal, kedua sisi cut dan akhir](../../out/v21c/cuts.jpg) dan [Studio](../../out/v21c/studio.png) disimpan lokal di `out/v21c`, diabaikan Git.
+- [MobilityPreview](../../../src/shared/three/universe/MobilityPreview.tsx) memakai ShotCamera V2. Wide dari barat f000, Ijal di gerbang f045, reaksi pesepeda f085, penyeberangan f106, reverse dari simpang f157, papasan f195, kamera samping f244 dan arah warung f280. Kamera samping digeser untuk menjauhi ibu serta skuter. [Awal, kedua sisi cut dan akhir](../../../out/v21c/cuts.jpg) dan [Studio](../../../out/v21c/studio.png) disimpan lokal di `out/v21c`, diabaikan Git.
 
 ### Pemakaian per adegan
 
-Gunakan [StreetLife](../../src/shared/three/sets/lane/StreetLife.tsx) di dalam Neighborhood dengan ClayLibrary yang sudah tersedia. Atur `overrides` per shot, atau pasang [ResidentActivity](../../src/shared/three/sets/lane/Residents.tsx) dengan `activity: "errand"` secara terpisah. Hindari memasang aktor yang sama dua kali. Aktifkan `openShop` untuk pemilik warung dan `frontage` untuk sisi seberang.
+Gunakan [StreetLife](../../../src/shared/three/sets/lane/StreetLife.tsx) di dalam Neighborhood dengan ClayLibrary yang sudah tersedia. Atur `overrides` per shot, atau pasang [ResidentActivity](../../../src/shared/three/sets/lane/Residents.tsx) dengan `activity: "errand"` secara terpisah. Hindari memasang aktor yang sama dua kali. Aktifkan `openShop` untuk pemilik warung dan `frontage` untuk sisi seberang.
 
 ```tsx
 <Neighborhood openShop areas={["home", "terrace", "corner", "frontage"]}>
@@ -587,13 +587,13 @@ Gunakan [StreetLife](../../src/shared/three/sets/lane/StreetLife.tsx) di dalam N
 </Neighborhood>
 ```
 
-[Modul mobility](../../src/shared/three/sets/lane/mobility.ts) mengekspor preset dan tipe. Koordinat rute adalah [X, Z] dunia. Tiap elemen `legs` berisi `to`, `depart`, `arrive` dan opsional `stride` serta `exitRadius`. Urutkan segmen berdasarkan frame. Jeda antarsegmen menjadi waktu berhenti dan berputar menuju segmen berikutnya. Dengan radius positif, pejalan bergerak sepanjang Z dahulu lalu berbelok seperempat lingkaran ke X. Tanpa radius, jalur lurus. Arah badan mengikuti lintasan, yaw pandangan relatif dalam radian. `visible` mencakup frame awal dan mengecualikan batas akhir. `wave` menandai awal sapaan.
+[Modul mobility](../../../src/shared/three/sets/lane/mobility.ts) mengekspor preset dan tipe. Koordinat rute adalah [X, Z] dunia. Tiap elemen `legs` berisi `to`, `depart`, `arrive` dan opsional `stride` serta `exitRadius`. Urutkan segmen berdasarkan frame. Jeda antarsegmen menjadi waktu berhenti dan berputar menuju segmen berikutnya. Dengan radius positif, pejalan bergerak sepanjang Z dahulu lalu berbelok seperempat lingkaran ke X. Tanpa radius, jalur lurus. Arah badan mengikuti lintasan, yaw pandangan relatif dalam radian. `visible` mencakup frame awal dan mengecualikan batas akhir. `wave` menandai awal sapaan.
 
-[Bicycle](../../src/shared/three/sets/lane/Bicycle.tsx) dapat dipakai sendiri dengan `cue` bertipe `Ride`, `look` dalam radian dan `nod` antara 0–1. `brake` dan `resume` relatif ke `start`. Jarak dari integral kecepatan menentukan putaran roda dan pedal. Lutut diselesaikan dari pinggul dan pergelangan kaki, sepatu mengikuti pedal dan kedua tangan mengikuti setang. Kecepatan dan respons diatur per adegan. Jika memindahkan rute atau waktu temu, sesuaikan cue reaksi dan kamera serta periksa ulang ruang bebas.
+[Bicycle](../../../src/shared/three/sets/lane/Bicycle.tsx) dapat dipakai sendiri dengan `cue` bertipe `Ride`, `look` dalam radian dan `nod` antara 0–1. `brake` dan `resume` relatif ke `start`. Jarak dari integral kecepatan menentukan putaran roda dan pedal. Lutut diselesaikan dari pinggul dan pergelangan kaki, sepatu mengikuti pedal dan kedua tangan mengikuti setang. Kecepatan dan respons diatur per adegan. Jika memindahkan rute atau waktu temu, sesuaikan cue reaksi dan kamera serta periksa ulang ruang bebas.
 
 ### QA dan biaya render
 
-- `npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. [Scrub Studio](../../out/v21c/scrub.jpg) f096 → 133 → 205 → 133 → 096 menghasilkan nol piksel berbeda pada area preview 279×498 untuk kedua pasangan. PNG f091 dan f133 yang diambil ulang setelah f319 identik byte demi byte.
+- `npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. [Scrub Studio](../../../out/v21c/scrub.jpg) f096 → 133 → 205 → 133 → 096 menghasilkan nol piksel berbeda pada area preview 279×498 untuk kedua pasangan. PNG f091 dan f133 yang diambil ulang setelah f319 identik byte demi byte.
 
 - Uji numerik 320 frame pada mode ramai. Jarak horizontal minimum pusat sepeda dengan Ijal 1,458 unit pada f133 dan dengan pembawa belanjaan 1,340 pada f203. Jarak kamera minimum ke sumbu tegak aktor setinggi 1,95 unit sekitar 0,649. Jarak ke sumbu ibu menyiram 0,813 setelah koreksi lintasan. Semua pusat pejalan yang melintasi Z=2,076–2,40 berada di pelat yang sah.
 - Penguncian sepatu memakai titik tengah langkah dan offset pinggul dari rig sculpted. Perubahan posisi pusat sol yang sama pada dua frame berturut-turut saat menapak di bawah 10⁻¹² unit dalam model kinematika. Radius roda 0,321. Jarak antarsampel sama dengan perubahan sudut roda dikali radius dalam toleransi 10⁻¹⁰. Kedua ruas kaki pesepeda tetap 0,365 unit. Pemeriksaan numerik ini memakai titik acuan rig, dilengkapi still terpilih. Tidak ada simulasi benturan tiap segitiga mesh atau verifikasi visual seluruh frame pada ukuran penuh.
@@ -640,16 +640,16 @@ Preview vertikal 1080×1920, 30 fps, 720 frame. Tiap pasangan mengulang 36 frame
 </StudioCanvas3D>
 ```
 
-- [Neighborhood](../../src/shared/three/sets/lane/Neighborhood.tsx) tanpa `quality` mempertahankan set lama. [Daylight](../../src/shared/three/sets/lane/Daylight.tsx) mengatur sudut matahari, hemisfer, pantulan, langit, kabut, lampu konter dan shadow map 2048². Area tunggal `corner` memusatkan bayangan pada konter. Pagi menyinari gang dari barat peta, siang lebih tegak dan netral, sore dari arah simpang dengan bayangan panjang. Arah artistik ini memakai sumbu lokal set.
-- [Surfaces](../../src/shared/three/sets/lane/Surfaces.tsx) memakai satu tekstur relief periodik 256² dan material per warna pada pustaka set statis terpisah. Skala objek menentukan koordinat tekstur. Palet kayu dan terakota memilih pola urat atau sambungan genteng. Warna baru memakai permukaan matte berpori secara default. Paving, pasir, tepian bata dan daun kering tergambar pada satu bidang Y=0 dengan tekstur berulang 1024². Posisi drainase, pelat dan rute sama. Daun di tajuk memakai satu instanced mesh per pohon.
-- [Warung](../../src/shared/three/sets/lane/Frontages.tsx) mendapat lis, penyangga kanopi, papan matahari terbit dan lampu gantung. Konter berurat kayu, peti buah berdaun dan [label minuman melingkar](../../src/shared/three/sets/lane/Packaging.tsx) mengikuti properti lama sampai ke tangan Ijal. Tidak ada perubahan rig, anchor transaksi maupun wajah.
-- [MiniatureLens](../../src/shared/three/universe/MiniatureLens.tsx) opsional, satu per canvas. `focus` adalah jarak sepanjang arah kamera dalam unit dunia. Pass ini membaca kedalaman frame yang sedang dirender untuk oklusi lokal, pengaburan latar dan vignette ringan sebelum ACES. Tidak menyimpan histori antarframe. Gunakan fokus sekitar 1 untuk insert, 2 untuk potret dan 15–16 untuk wide seperti [contoh shot](../../src/shared/three/universe/VisualPolish.tsx). Lepas lensa untuk menghemat target HDR multisample dan pass layar penuh. Oklusi layar hanya memperhitungkan permukaan yang terlihat dan blur latar ini merupakan pendekatan optik.
+- [Neighborhood](../../../src/shared/three/sets/lane/Neighborhood.tsx) tanpa `quality` mempertahankan set lama. [Daylight](../../../src/shared/three/sets/lane/Daylight.tsx) mengatur sudut matahari, hemisfer, pantulan, langit, kabut, lampu konter dan shadow map 2048². Area tunggal `corner` memusatkan bayangan pada konter. Pagi menyinari gang dari barat peta, siang lebih tegak dan netral, sore dari arah simpang dengan bayangan panjang. Arah artistik ini memakai sumbu lokal set.
+- [Surfaces](../../../src/shared/three/sets/lane/Surfaces.tsx) memakai satu tekstur relief periodik 256² dan material per warna pada pustaka set statis terpisah. Skala objek menentukan koordinat tekstur. Palet kayu dan terakota memilih pola urat atau sambungan genteng. Warna baru memakai permukaan matte berpori secara default. Paving, pasir, tepian bata dan daun kering tergambar pada satu bidang Y=0 dengan tekstur berulang 1024². Posisi drainase, pelat dan rute sama. Daun di tajuk memakai satu instanced mesh per pohon.
+- [Warung](../../../src/shared/three/sets/lane/Frontages.tsx) mendapat lis, penyangga kanopi, papan matahari terbit dan lampu gantung. Konter berurat kayu, peti buah berdaun dan [label minuman melingkar](../../../src/shared/three/sets/lane/Packaging.tsx) mengikuti properti lama sampai ke tangan Ijal. Tidak ada perubahan rig, anchor transaksi maupun wajah.
+- [MiniatureLens](../../../src/shared/three/universe/MiniatureLens.tsx) opsional, satu per canvas. `focus` adalah jarak sepanjang arah kamera dalam unit dunia. Pass ini membaca kedalaman frame yang sedang dirender untuk oklusi lokal, pengaburan latar dan vignette ringan sebelum ACES. Tidak menyimpan histori antarframe. Gunakan fokus sekitar 1 untuk insert, 2 untuk potret dan 15–16 untuk wide seperti [contoh shot](../../../src/shared/three/universe/VisualPolish.tsx). Lepas lensa untuk menghemat target HDR multisample dan pass layar penuh. Oklusi layar hanya memperhitungkan permukaan yang terlihat dan blur latar ini merupakan pendekatan optik.
 
 ### QA dan biaya render
 
 - Lulus `npm run lint`, `tsc --noEmit`, `git diff --check`. Registry `remotion compositions --is-production=false` 181 → 182. Seluruh metadata dan urutan relatif komposisi lama identik. Empat PNG skala 0,4 identik byte demi byte dengan baseline pada Life A f091, Life B f143, Life C ramai f173 dan S4 Ep05 Tutup Buku f030.
-- Review menemukan bayangan gang berubah setelah kamera konter mempersempit volume bayangan. Directional light kini dibuat ulang saat jangkauan berganti agar Three memperbarui proyeksi. [Uji ulang di Studio](../../out/v22/scrub.jpg) f052 → 484 → 052 → 484 menghasilkan 0 piksel berbeda untuk masing-masing pasangan pada area preview 279×498. Lensa memakai kedalaman frame saat ini. Pemeriksaan visual berbasis sampel, tidak mencakup setiap frame atau semua GPU.
-- Penyesuaian setelah review still mencakup pengurangan blur wide, menghindari kabel di atas genteng, menjaga kepala Ijal di dalam bingkai saat melambaikan tangan, dan merapikan batas cetak pada botol. [Studio](../../out/v22/studio.png), [gang dan warung](../../out/v22/set.jpg), [rumah, Ijal dan transaksi](../../out/v22/detail.jpg), [variasi waktu](../../out/v22/waktu.jpg) tersimpan di `out/v22` lokal yang diabaikan Git.
+- Review menemukan bayangan gang berubah setelah kamera konter mempersempit volume bayangan. Directional light kini dibuat ulang saat jangkauan berganti agar Three memperbarui proyeksi. [Uji ulang di Studio](../../../out/v22/scrub.jpg) f052 → 484 → 052 → 484 menghasilkan 0 piksel berbeda untuk masing-masing pasangan pada area preview 279×498. Lensa memakai kedalaman frame saat ini. Pemeriksaan visual berbasis sampel, tidak mencakup setiap frame atau semua GPU.
+- Penyesuaian setelah review still mencakup pengurangan blur wide, menghindari kabel di atas genteng, menjaga kepala Ijal di dalam bingkai saat melambaikan tangan, dan merapikan batas cetak pada botol. [Studio](../../../out/v22/studio.png), [gang dan warung](../../../out/v22/set.jpg), [rumah, Ijal dan transaksi](../../../out/v22/detail.jpg), [variasi waktu](../../../out/v22/waktu.jpg) tersimpan di `out/v22` lokal yang diabaikan Git.
 
 Sampel Remotion `renderFrames` PNG, Chrome swangle, concurrency 1, skala 0,4 (432×768), cahaya pagi, label dimatikan. Shot gang f013–018 dan warung f264–269 menggunakan override `view` pada frame yang sama. Satu bundle dan browser, berurutan gang lama → baru lalu warung baru → lama. Total termasuk inisialisasi halaman, tanpa bundling dan encode. Kolom terakhir mengukur rata-rata lima frame setelah frame pertama.
 
@@ -670,13 +670,13 @@ Visual Polish disetujui pada `39b4518`. Revisi `9318435` di `feat/ijal-neighborh
 
 ### Review visual
 
-- [Perbandingan cahaya](../../out/v22-profiles/lighting.jpg) memakai cinematic sebelum dan sesudah, dari kiri ke kanan pada setiap pasangan. Baris atas menampilkan pagi f052 dan siang f628, baris bawah sore f700 dan konter f412. Posisi, lensa, kepadatan dan waktu lokal setiap pasangan sama. Pada pagi dan siang garis atap, pagar dan pohon jauh kini terbaca melalui kabut. Di sore hari bayangan panjang tetap hangat dengan tekstur paving yang lebih jelas.
-- [Daylight](../../src/shared/three/sets/lane/Daylight.tsx) memulai kabut lebih jauh dan mengganti warna putih kekuningan dengan pasir hangat (pagi, rentang 14–56) atau biru langit (siang, 15–58). Pada sore hari, hemisfer langit lebih terang dan intensitas matahari turun sedikit untuk mengimbangi fill. Arah matahari, lampu warung dan exposure ACES 1,08 tetap. Pada PNG 432×768, rata-rata nilai abu-abu pada paving teduh f700 di area (170,625)–(260,752) naik dari 84,6 menjadi 106,4 dari 255. Close-up pembayaran pagi f412 cinematic identik piksel demi piksel dengan V2.2 sebelumnya.
-- Di Props pilih `view="profil"` untuk membandingkan [production dan cinematic](../../out/v22-profiles/profiles.jpg) secara berurutan, masing-masing 36 frame. Pasangan acuan f016/052 untuk gang dan f376/412 untuk pembayaran. Mode ini memilih profil otomatis. Untuk mengunci satu profil pilih `view="V2.2"` lalu `profile`. Mode default `banding` tetap membandingkan V2.1C dengan V2.2. `light`, `lens` dan `labels` tetap tersedia.
+- [Perbandingan cahaya](../../../out/v22-profiles/lighting.jpg) memakai cinematic sebelum dan sesudah, dari kiri ke kanan pada setiap pasangan. Baris atas menampilkan pagi f052 dan siang f628, baris bawah sore f700 dan konter f412. Posisi, lensa, kepadatan dan waktu lokal setiap pasangan sama. Pada pagi dan siang garis atap, pagar dan pohon jauh kini terbaca melalui kabut. Di sore hari bayangan panjang tetap hangat dengan tekstur paving yang lebih jelas.
+- [Daylight](../../../src/shared/three/sets/lane/Daylight.tsx) memulai kabut lebih jauh dan mengganti warna putih kekuningan dengan pasir hangat (pagi, rentang 14–56) atau biru langit (siang, 15–58). Pada sore hari, hemisfer langit lebih terang dan intensitas matahari turun sedikit untuk mengimbangi fill. Arah matahari, lampu warung dan exposure ACES 1,08 tetap. Pada PNG 432×768, rata-rata nilai abu-abu pada paving teduh f700 di area (170,625)–(260,752) naik dari 84,6 menjadi 106,4 dari 255. Close-up pembayaran pagi f412 cinematic identik piksel demi piksel dengan V2.2 sebelumnya.
+- Di Props pilih `view="profil"` untuk membandingkan [production dan cinematic](../../../out/v22-profiles/profiles.jpg) secara berurutan, masing-masing 36 frame. Pasangan acuan f016/052 untuk gang dan f376/412 untuk pembayaran. Mode ini memilih profil otomatis. Untuk mengunci satu profil pilih `view="V2.2"` lalu `profile`. Mode default `banding` tetap membandingkan V2.1C dengan V2.2. `light`, `lens` dan `labels` tetap tersedia.
 
 ### Integrasi
 
-Gunakan satu nilai [QualityProfile](../../src/shared/three/sets/lane/quality.ts) per shot di dalam StudioCanvas3D dengan cinematicToneMapping. Contoh di bawah memakai area terbatas untuk insert transaksi.
+Gunakan satu nilai [QualityProfile](../../../src/shared/three/sets/lane/quality.ts) per shot di dalam StudioCanvas3D dengan cinematicToneMapping. Contoh di bawah memakai area terbatas untuk insert transaksi.
 
 ```tsx
 const profile: QualityProfile = "production";
@@ -698,12 +698,12 @@ return (
 | Pasangan sampel oklusi / sampel blur | 7 / 12 | 10 / 16 |
 | Target HDR pada drawing buffer 1080×1920 | 900×1600 | 1080×1920 |
 
-Tanpa `quality`, Neighborhood tetap memakai set legacy. Profil berlaku saat V2.2 aktif. [MiniatureLens](../../src/shared/three/universe/MiniatureLens.tsx) mempertahankan MSAA 4× dan melakukan komposit pada resolusi keluaran. `lens=false` di preview melewati seluruh lensa termasuk skala HDR. Kedua profil memakai tekstur dan geometri bersama dalam pustaka set yang sama, tajuk instanced dan area set yang sama per shot. Area tunggal konter sudah membatasi jumlah bangunan. Cakupan bayangan tetap ±4,6 di konter dan ±16 di gang agar tidak memotong bayangan dari luar bingkai. Pergantian ukuran peta atau cakupan membuat ulang sumber bayangan. Pola sampel tetap tanpa jitter atau histori frame.
+Tanpa `quality`, Neighborhood tetap memakai set legacy. Profil berlaku saat V2.2 aktif. [MiniatureLens](../../../src/shared/three/universe/MiniatureLens.tsx) mempertahankan MSAA 4× dan melakukan komposit pada resolusi keluaran. `lens=false` di preview melewati seluruh lensa termasuk skala HDR. Kedua profil memakai tekstur dan geometri bersama dalam pustaka set yang sama, tajuk instanced dan area set yang sama per shot. Area tunggal konter sudah membatasi jumlah bangunan. Cakupan bayangan tetap ±4,6 di konter dan ±16 di gang agar tidak memotong bayangan dari luar bingkai. Pergantian ukuran peta atau cakupan membuat ulang sumber bayangan. Pola sampel tetap tanpa jitter atau histori frame.
 
 ### QA dan benchmark
 
 - `npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. `remotion compositions --is-production=false` mempertahankan 182 baris metadata beserta urutannya. PNG 432×768 Life A f091, B f143, C ramai f173 dan S4 Ep05 f030 identik byte demi byte dengan acuan lama.
-- Saat memeriksa still 1080×1920, sampel kedalaman pecahan setelah pembesaran menyebabkan garis berulang di paving dan tajuk pohon. Pasangan sampel oklusi production kini memakai offset bulat pada tekstur kedalaman. [Potongan resolusi penuh](../../out/v22-profiles/crops.png) memperlihatkan production di kiri dan cinematic di kanan. Di production, tepi daun, bayangan dan tulisan halus uang sedikit lebih lunak. Nominal, jari dan serat konter tetap terbaca. Gunakan production untuk aktivitas umum dan cinematic untuk insert atau shot dengan tulisan kecil.
+- Saat memeriksa still 1080×1920, sampel kedalaman pecahan setelah pembesaran menyebabkan garis berulang di paving dan tajuk pohon. Pasangan sampel oklusi production kini memakai offset bulat pada tekstur kedalaman. [Potongan resolusi penuh](../../../out/v22-profiles/crops.png) memperlihatkan production di kiri dan cinematic di kanan. Di production, tepi daun, bayangan dan tulisan halus uang sedikit lebih lunak. Nominal, jari dan serat konter tetap terbaca. Gunakan production untuk aktivitas umum dan cinematic untuk insert atau shot dengan tulisan kecil.
 - Metode ukur memakai Remotion renderFrames, Chrome swangle, concurrency 1, PNG skala 0,4 (432×768), `view="V2.2"`, pagi, lensa aktif dan label mati. Empat frame berurutan per sampel, gang f051–054 dan pembayaran f411–414. Langkah pertama pada baseline 39b4518 menghasilkan 10,917 dtk dan 9,334 dtk termasuk startup. Eksperimen awal mengganti ukuran shadow map dan sampel lensa saja. Dibandingkan cinematic dalam dua pengulangan, rata-rata setelah frame awal turun sekitar 6% di gang dan 5% di konter. Karena selisihnya kecil, production juga mengurangi dimensi target HDR menjadi 5/6 pada kedua sumbu.
 - Uji akhir menggunakan satu bundle dan browser, tanpa render lain secara bersamaan. Urutan pertama gang production → cinematic lalu konter cinematic → production. Urutan kedua dibalik. Total memasukkan startup halaman, tanpa bundling dan encoding. Kolom terakhir mengambil enam selang waktu setelah frame awal dari dua putaran. Waktu pendek ini sensitif terhadap startup, cache dan beban mesin, sehingga tidak mewakili biaya render episode atau GPU lain.
 
@@ -716,7 +716,7 @@ Tanpa `quality`, Neighborhood tetap memakai set legacy. Profil berlaku saat V2.2
 
 Pada sampel akhir, rata-rata waktu setelah frame awal turun 18% di gang dan 27% di konter. Dengan startup dihitung, penurunan waktu total empat frame masing-masing 12% dan 22%. Semua 16 pasangan PNG dari pengulangan identik byte demi byte. Pada frame berurutan yang diperiksa, bayangan kontak tetap mengikuti aktor dan tangan tanpa kedipan yang terlihat. Validasi ini terbatas pada sampel.
 
-[Scrub Studio](../../out/v22-profiles/scrub.jpg) mode banding f052 → 412 → 052 → 412 menghasilkan nol piksel berbeda untuk kedua pasangan pada area preview 279×498. Uji render dua frame berurutan pada batas mode profil f395 → 396 menampilkan pengulangan transaksi dari awal sesuai timeline. [Tampilan Studio](../../out/v22-profiles/studio.png) dan gambar QA berada di `out/v22-profiles` lokal yang diabaikan Git. Tidak ada render MP4, merge ke main atau pekerjaan V2.3.
+[Scrub Studio](../../../out/v22-profiles/scrub.jpg) mode banding f052 → 412 → 052 → 412 menghasilkan nol piksel berbeda untuk kedua pasangan pada area preview 279×498. Uji render dua frame berurutan pada batas mode profil f395 → 396 menampilkan pengulangan transaksi dari awal sesuai timeline. [Tampilan Studio](../../../out/v22-profiles/studio.png) dan gambar QA berada di `out/v22-profiles` lokal yang diabaikan Git. Tidak ada render MP4, merge ke main atau pekerjaan V2.3.
 
 ## V2.3 — Playbook produksi
 
@@ -724,13 +724,13 @@ Pada sampel akhir, rata-rata waktu setelah frame awal turun 18% di gang dan 27% 
 
 ### Audit singkat
 
-- [Kursi Ketiga](prd_mulai_dari_nol_p1_kursi_ketiga.md) dipakai sebagai acuan kontinuitas. `Neighborhood patio` menggeser pot, sementara meja bulat dan tiga kursi dibuat oleh `Patio` lokal di kavling rumah Ijal. Animasi kopi terikat frame P1. Pertahankan letak dan akses saat menulis blocking baru. `lots.terrace` adalah rumah tetangga.
-- Pemeriksaan baca-saja P1 menunjukkan 10 scene termasuk tiga scene hening, 2.202 frame pada 30 fps (73,4 detik). ID Ijal, Raka dan Lole pada script cocok dengan `kar-voices.json`. Standar 90–120 detik berlaku untuk cerita baru. [Jabatan Apa?](prd_mulai_dari_nol_p2_jabatan_apa.md) masih kandidat 82 detik. Bila dipilih, tinjau taruhan dan pilihan Raka sebelum VO, tanpa menambah filler atau menganggap ia sudah diterima.
+- [Kursi Ketiga](../Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) dipakai sebagai acuan kontinuitas. `Neighborhood patio` menggeser pot, sementara meja bulat dan tiga kursi dibuat oleh `Patio` lokal di kavling rumah Ijal. Animasi kopi terikat frame P1. Pertahankan letak dan akses saat menulis blocking baru. `lots.terrace` adalah rumah tetangga.
+- Pemeriksaan baca-saja P1 menunjukkan 10 scene termasuk tiga scene hening, 2.202 frame pada 30 fps (73,4 detik). ID Ijal, Raka dan Lole pada script cocok dengan `kar-voices.json`. Standar 90–120 detik berlaku untuk cerita baru. [Jabatan Apa?](../Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) masih kandidat 82 detik. Bila dipilih, tinjau taruhan dan pilihan Raka sebelum VO, tanpa menambah filler atau menganggap ia sudah diterima.
 - FFprobe mengonfirmasi pembulatan durasi ke atas pada 30 fps cocok dengan `voDurationFrames` untuk tujuh MP3 P1 dan enam MP3 pilot Paket. Caption berada dalam durasi klip, speaker turn dalam durasi scene, panjang envelope per speaker cocok dengan frame scene. FFmpeg dapat mendekode 8 berkas audio lokal P1 dan 10 pilot termasuk foley. Ini menguji berkas serta metadata, belum mengesahkan kualitas bunyi atau memastikan model suara dari rekaman.
 
 ### Rehearsal dan bukti
 
-Pertanyaan penyutradaraan latihan ini ialah apakah penonton bisa mengikuti siapa yang memegang uang dan teh ketika perhatian berpindah dari wajah ke tangan. Gunakan [Studio V2.2](http://localhost:3000/Universe-Visual-Polish-V22) dengan `view=profil`, `light=pagi` atau otomatis pada shot berikut, label dan lensa aktif. [Empat still terpilih](../../out/v23/warung.jpg) memakai dua profil pada satu transaksi yang sama. Timeline perbandingan mengulang setiap shot. Gunakan frame acuan berikut untuk menelusuri aksi secara kronologis.
+Pertanyaan penyutradaraan latihan ini ialah apakah penonton bisa mengikuti siapa yang memegang uang dan teh ketika perhatian berpindah dari wajah ke tangan. Gunakan [Studio V2.2](http://localhost:3000/Universe-Visual-Polish-V22) dengan `view=profil`, `light=pagi` atau otomatis pada shot berikut, label dan lensa aktif. [Empat still terpilih](../../../out/v23/warung.jpg) memakai dua profil pada satu transaksi yang sama. Timeline perbandingan mengulang setiap shot. Gunakan frame acuan berikut untuk menelusuri aksi secara kronologis.
 
 | Frame Studio | Frame morningSale | Keputusan yang diperiksa |
 | ---: | ---: | --- |
@@ -739,9 +739,9 @@ Pertanyaan penyutradaraan latihan ini ialah apakah penonton bisa mengikuti siapa
 | 420 | 144 | Cinematic memperlihatkan uang Rp5.000 di antara dua tangan. |
 | 492 | 259 | Cinematic memperlihatkan kedua tangan, tatapan ke botol dan label teh. |
 
-- [Life B](http://localhost:3000/Universe-Neighborhood-Life-B) menyediakan aksi kontinu 360 frame. [Sampel perpindahan](../../out/v23/contact.jpg) di f139/146/152 dan f254/261/267 memperlihatkan kedua grip di sekitar saat berpindah. [Baki dan respons](../../out/v23/continuity.jpg) di f194/314 menutup pengecekan posisi uang dan arah perhatian Ijal. Kontak siku, jari dan kaki dinilai secara visual pada sampel. Pada reverse f314 tangan di belakang botol kurang terlihat, sehingga insert sebelumnya penting.
+- [Life B](http://localhost:3000/Universe-Neighborhood-Life-B) menyediakan aksi kontinu 360 frame. [Sampel perpindahan](../../../out/v23/contact.jpg) di f139/146/152 dan f254/261/267 memperlihatkan kedua grip di sekitar saat berpindah. [Baki dan respons](../../../out/v23/continuity.jpg) di f194/314 menutup pengecekan posisi uang dan arah perhatian Ijal. Kontak siku, jari dan kaki dinilai secara visual pada sampel. Pada reverse f314 tangan di belakang botol kurang terlihat, sehingga insert sebelumnya penting.
 - Dua preview tersebut senyap. Dua gambar terakhir pada lembar yang sama berasal dari [pilot internal](http://localhost:3000/Paket-Salah-Alamat). Klip `drop` mulai f438, f465 memakai indeks lokal 27 dengan envelope Ijal 0,19. Caption “Pak, ini paket warung.” terbaca, tetapi kotaknya menyentuh jambul. Pada f956 respons Bapak terbaca di bawah. Jaga jarak dari siluet saat menempatkan subtitle episode baru.
-- PNG f420 dan f304 identik byte demi byte setelah kembali dari f492. [Scrub Studio](../../out/v23/scrub.jpg) mode banding f420 → 492 → 420 menghasilkan nol piksel berbeda di area preview 279×498. Bukti visual lokal di `out/v23` diabaikan Git. Frame dan mode di atas dapat dipakai kembali di checkout lain.
+- PNG f420 dan f304 identik byte demi byte setelah kembali dari f492. [Scrub Studio](../../../out/v23/scrub.jpg) mode banding f420 → 492 → 420 menghasilkan nol piksel berbeda di area preview 279×498. Bukti visual lokal di `out/v23` diabaikan Git. Frame dan mode di atas dapat dipakai kembali di checkout lain.
 
 ### Gate dan batas verifikasi
 

@@ -1,6 +1,6 @@
 # DUNIA IJAL — Mulai dari Nol • Part 1: Kursi Ketiga
 
-**Status:** naskah revisi disetujui untuk dikerjakan Eric, 31 Desember 2026; VO lama Take B terkunci, dua adegan tambahan perlu VO baru dan review. Belum tayang.  
+**Status:** naskah revisi disetujui Eric 31 Desember 2026; preview revisi tersedia dan Eric mengonfirmasi perbaikan lighting. Take B lama tetap terkunci; master final dan status tayang belum terverifikasi. Brief produksi di bawah tetap sebagai acuan QA, bukan perintah untuk mengulang sintesis.  
 **Waktu cerita:** Sabtu, 2 Januari 2027, pagi setelah finale S4.  
 **Slug:** `dunia-ijal-mulai-dari-nol-p1` | **Composition:** `DuniaIjal-MulaiDariNol-P1` | 1080×1920, 30 fps.  
 **Target:** 105–115 detik, estimasi kerja 108,4 detik (3.252 frame); batas 90–120 detik. Ikuti durasi rekaman aktual.  
@@ -44,7 +44,7 @@ Jam berikut ialah estimasi setelah dua scene baru. Seluruh dialogue lama per sce
 
 ## 3. Brief Gemini — hanya VO tambahan
 
-Baca PRD, `docs/standalone/PRODUCTION_PLAYBOOK.md`, `PRODUCTION_BRIEF.md`, script/timing aktual, `src/episodes/kar-voices.json` dan generator. Pastikan fetch/pull main terbaru setelah menjaga perubahan lokal. **Tujuh MP3 lama dan metadata scene lama terkunci (Take B)**. Jangan audisi ulang atau regenerate. Jika tidak tersedia di checkout, minta salinan lokal Eric dan teruskan hanya bagian baru; git pull tidak mengambil MP3 ignored.
+Baca PRD, `docs/Dunia Ijal/studio/PRODUCTION_PLAYBOOK.md`, `PRODUCTION_BRIEF.md`, script/timing aktual, `src/episodes/kar-voices.json` dan generator. Pastikan fetch/pull main terbaru setelah menjaga perubahan lokal. **Tujuh MP3 lama dan metadata scene lama terkunci (Take B)**. Jangan audisi ulang atau regenerate. Jika tidak tersedia di checkout, minta salinan lokal Eric dan teruskan hanya bagian baru; git pull tidak mengambil MP3 ignored.
 
 - Hasil baru: `s3c_pertanyaan_keluarga.mp3`, `s4b_pilih_jalan_sendiri.mp3`; pisahkan clip tawa bila dibutuhkan dan belum ada yang cocok. Jangan pakai tawa stok antarkarakter. Tawa harus punya identitas dan timing nyata. Narasi tambahan tidak diperlukan.
 - Voice ID: Raka `voice_e48gckywmef2`, Ijal `voice_8mhh7inxn16e`, Lole `id-id-assistant-1`. Gunakan effective voice/model/preset dan delivery yang sesuai Take B, verifikasi terhadap audio lokal; jangan mengganti identitas ketika key berubah. Jangan melakukan fallback tanpa persetujuan.
@@ -90,4 +90,4 @@ Lanjutkan `DuniaIjal-MulaiDariNol-P1` yang sudah terdaftar, bukan buat duplicate
 
 **Kelanjutan:** Part 2 `Jabatan Apa?` tetap kandidat terpisah tentang memilih posisi dan membuktikan keterampilan, bukan mengulang konflik malu bertemu teman. Jangan mengunci kejadian Part 2 atau status kerja Raka sebelum naskah dipilih.
 
-**Rujukan canon:** [S4 Tutup Buku](../S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md), [Playbook](PRODUCTION_PLAYBOOK.md), keputusan Eric 31 Desember; bukan adaptasi karya pihak lain.
+**Rujukan canon:** [S4 Tutup Buku](../../S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md), [Playbook](../studio/PRODUCTION_PLAYBOOK.md), keputusan Eric 31 Desember; bukan adaptasi karya pihak lain.

@@ -20,7 +20,7 @@ Slice of life Lole beberapa minggu setelah mulai kerja baru. Hari kerja yang waj
 - Lole: `LoleCharacter3D`, `id-id-assistant-1`; Ijal: `IjalCharacter3D`, `voice_8mhh7inxn16e`. Lole bekerja di tempat baru sesuai finale; tidak otomatis kantor Ijal. Tidak menetapkan pasangan/keluarga baru.
 - **Aset ideal (belum dibuat):** kit Neighborhood Street P0-A dengan preset gang, halte, jalan niaga, warung P0-B opsional. **Fallback existing:** `BedroomSet3D`, `OfficeExteriorStreetSet` daylight + sunset dengan framing netral dari trotoar (jangan menyiratkan fasad kantor sama), `OfficeDeskSet` untuk insert jam saja. HUD perjalanan via ikon, tidak perlu rig kereta. Jangan melihat ponsel saat berkendara.
 
-Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
+Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](../studio/WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
 
 ## 3. Naskah produksi lengkap
 

@@ -1,5 +1,7 @@
 # Production Workflow — Menambah Episode Baru
 
+> **Mulai di [dashboard dokumentasi](README.md)**. Untuk produksi Dunia Ijal gunakan [playbook V2.3](Dunia%20Ijal/studio/PRODUCTION_PLAYBOOK.md) dan [brief](Dunia%20Ijal/studio/PRODUCTION_BRIEF.md); cek [status tayang](RELEASE_STATUS.md) sebelum mengunggah.
+
 Semua episode hidup di dalam **1 workspace** ini (`/home/hotds-eric/Documents/Projects/kokbisa-gini-studio`) sehingga `node_modules`, `.venv`, `.env`, komponen UI, dan aset audio bersama tidak perlu diulang.
 
 ---

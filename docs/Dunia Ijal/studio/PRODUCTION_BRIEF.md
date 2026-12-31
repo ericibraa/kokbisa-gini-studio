@@ -1,11 +1,11 @@
 # Brief episode Dunia Ijal
 
-Salin blok berikut ke sesi produksi. Ganti bagian dalam kurung siku. Satu brief dapat dilanjutkan oleh model lain melalui checkpoint di bawah. [Playbook](PRODUCTION_PLAYBOOK.md) memuat standar minimum dan contoh teknis. [Indeks PRD](README.md) memuat pilihan cerita.
+Salin blok berikut ke sesi produksi. Ganti bagian dalam kurung siku. Satu brief dapat dilanjutkan oleh model lain melalui checkpoint di bawah. [Playbook](PRODUCTION_PLAYBOOK.md) memuat standar minimum dan contoh teknis. [Indeks PRD](../README.md) memuat pilihan cerita.
 
 ```text
 Kerjakan Dunia Ijal [judul], slug [slug], ID Studio [ID].
 Branch [branch], baseline [SHA], checkpoint terakhir [path/bagian].
-PRD [path dan revisi]. Ikuti docs/standalone/PRODUCTION_PLAYBOOK.md.
+PRD [path dan revisi]. Ikuti docs/Dunia Ijal/studio/PRODUCTION_PLAYBOOK.md.
 Tahap yang diminta [review cerita / audisi VO / visual / QA / ekspor disetujui].
 Persetujuan Eric [apa, versi, batas]. Lindungi [file, take, pekerjaan paralel].
 Berhenti di [hasil dan keputusan yang menunggu Eric].

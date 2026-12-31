@@ -4,7 +4,7 @@
 **Slug usulan:** `standalone-cuma-parkir-lima-menit` | **POV:** Ijal + Lole + warga | **Target:** 57 detik (1710 frame), 1080×1920, 30 fps.  
 **Skor editorial:** 43/50 (relatability 10/10; originality 8/10; emotional impact 8/10; discussion potential 10/10; production feasibility 7/10). Ini opini editorial, bukan prediksi performa.
 
-Fiksi original untuk **Dunia Ijal** setelah penutupan S4, episodik tuntas. Bukan S5, bukan adaptasi Curhat Anonim, dan bukan salinan kreator lain. Kejadian dan tokoh baru belum canon. [Panduan Dunia Ijal](./WORLD_AND_ASSET_ROADMAP.md).
+Fiksi original untuk **Dunia Ijal** setelah penutupan S4, episodik tuntas. Bukan S5, bukan adaptasi Curhat Anonim, dan bukan salinan kreator lain. Kejadian dan tokoh baru belum canon. [Panduan Dunia Ijal](../studio/WORLD_AND_ASSET_ROADMAP.md).
 
 ## Creative brief
 

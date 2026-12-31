@@ -20,7 +20,7 @@ Kandidat masa depan Raka, sesudah fase pencarian kerja pasca S4 dan setelah ia m
 - Raka: `RakaCharacter3D`, `voice_e48gckywmef2`; Ijal: `IjalCharacter3D`, `voice_8mhh7inxn16e` (teman, bukan manajer). Manajer baru offscreen berupa chat teks; tidak menggunakan rig/wajah/suara Pak Hendra. Status dari HR baru tertulis; Bu Sinta tidak ikut.
 - `BedroomSet3D`, `OfficeDeskSet` insert meja, `MeetingRoomSet` (`preset=meeting_room`, `showResignationLetter=false`, `boardHighlight=TARGET 12 BULAN`) bila perlu wide ruangan kosong. Crop netral dan re-skin kantor baru nanti jika modular variant sudah ada. Outdoor penutup ideal P0-A/P0-B, fallback `OfficeExteriorStreetSet` bangku. Jangan tampilkan identitas kantor lama/PT Nusantara sebagai tempat Raka bekerja.
 
-Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](./WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
+Jaga keseluruhan desain, suara, hubungan dan perilaku canon. Gunakan `season3Quality={true}` pada cast lama yang mendukung. Tokoh baru offscreen/chat tidak perlu rig atau suara tambahan. Jangan tampilkan badge S4/SW. [Panduan Dunia Ijal dan roadmap aset](../studio/WORLD_AND_ASSET_ROADMAP.md). Set yang diusulkan tapi belum ada tidak boleh disebut siap; fallback yang tercantum tetap boleh digunakan.
 
 ## 3. Naskah produksi lengkap
 

@@ -1,5 +1,7 @@
 # Content Roadmap & Bank Ide — `@kokbisa.gini`
 
+> **Arsip roadmap awal edutainment.** Untuk arah kreatif terkini, lihat [Dunia Ijal](Dunia%20Ijal/README.md). Untuk status tayang aktual, buka [dashboard](README.md) dan [release status](RELEASE_STATUS.md).
+
 Dokumen ini menyimpan rencana episode terurut, 5 pilar konten utama, serta backlog ide *What-If* dan *Upgrade Visual* untuk channel **`@kokbisa.gini`** (YouTube Shorts, Instagram Reels, TikTok, Facebook Reels).
 
 ---
