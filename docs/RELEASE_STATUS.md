@@ -1,13 +1,14 @@
 # Status produksi & tayang — @kokbisa.gini
 
-Snapshot **31 Desember 2026, 14.07 WIB**. [Kembali ke dashboard](README.md).
+Snapshot **31 Desember 2026, 15.25 WIB**. [Kembali ke dashboard](README.md).
 
 - **Tayang**: ditemukan posting atau konfirmasi publikasi yang spesifik. Tautan per platform di bawah merupakan bukti yang tersedia; platform yang tidak tercantum **belum terverifikasi**, bukan otomatis gagal upload.
+- **Terjadwal**: master dan jadwal auto-publish terverifikasi di Metricool; belum berarti sudah tayang.
 - **Preview/QA**: naskah atau komposisi nyata sudah diproduksi dan ada preview, tetapi master/render/publikasi belum dikonfirmasi.
 - **Kandidat/naskah**: PRD tersedia, belum dipilih atau belum ada bukti produksi; tidak otomatis canon atau jadwal tayang.
 - **Internal**: benchmark/demonstrasi, bukan episode untuk rilis.
 
-Sumber: snapshot Metricool 31 Desember 09.03 WIB (IG, FB, TikTok, YouTube; cutoff sinkronisasi native tidak diketahui), konfirmasi publikasi S4 EP1–3, review preview dan keputusan Eric. Planner dibaca sekitar 14.09 WIB untuk 31 Des–4 Jan; tidak mengembalikan post terjadwal. Ini bukan verifikasi semua jadwal native. Tanggal di bawah adalah tanggal IG atau platform yang punya bukti, bukan jaminan hari upload sama di semua kanal.
+Sumber: snapshot Metricool 31 Desember 09.03 WIB (IG, FB, TikTok, YouTube; cutoff sinkronisasi native tidak diketahui), konfirmasi publikasi S4 EP1–3, review preview dan keputusan Eric. Planner dibaca ulang 31 Des sekitar 15.25 WIB: 8 post terjadwal, empat masing-masing pada EP4 dan EP5. Status pending, auto-publish aktif. Ini bukan verifikasi publikasi native. Tanggal di bawah adalah tanggal IG atau platform yang punya bukti, bukan jaminan hari upload sama di semua kanal.
 
 ## Tayang terkonfirmasi
 
@@ -44,8 +45,8 @@ Roadmap lama juga menandai Kue Putu sebagai Published; tautan posting spesifik b
 
 | Konten | Tahap | Rencana / tindakan berikutnya | PRD atau indeks |
 |---|---|---|---|
-| S4 EP4 — Satu Keluarga? | Preview sudah direview; revisi kamera diminta, master final belum diverifikasi | Target PRD 31 Des, 18.30 WIB; belum terkonfirmasi dijadwalkan/terbit | [Master S4](S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md) |
-| S4 EP5 — Tutup Buku | Preview finale lolos review; teras sesuai canon; master final belum diverifikasi | Target PRD 1 Jan 2027; tunggu master, cover dan persetujuan publikasi | [Master S4](S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md) |
+| S4 EP4 — Satu Keluarga? | Master final 108,885 detik, 1080×1920, H.264/AAC; **terjadwal** IG/FB/TT/YT | 31 Des 2026, 18.30 WIB ([Planner](https://app.metricool.com/planner/calendar?blogId=9263689&openWithPostUuid=4379157952480493660)); status pending, verifikasi setelah tayang | [Master S4](S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md) |
+| S4 EP5 — Tutup Buku | Master final 105,579 detik, 1080×1920, H.264/AAC; **terjadwal** IG/FB/TT/YT | 1 Jan 2027, 18.30 WIB ([Planner](https://app.metricool.com/planner/calendar?blogId=9263689&openWithPostUuid=8804016785399761028)); status pending, verifikasi setelah tayang | [Master S4](S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md) |
 | Dunia Ijal — Mulai dari Nol P1: Kursi Ketiga | Preview revisi tersedia; Eric menyatakan lighting sudah bagus. Final master belum terverifikasi | Review master; rilis setelah finale S4, hanya dengan izin Eric | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) |
 | Dunia Ijal — Mulai dari Nol P2: Jabatan Apa? | Kandidat, belum dipilih/diproduksi | Review naskah ke standar durasi baru sebelum VO, konflik berbeda dari P1 | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) |
 | Spesial Weekend #03 | Naskah tersedia; status produksi/rilis belum terverifikasi | Review Eric sebelum produksi atau jadwal | [PRD](Spesial%20Weekend/master_prd_spesial_weekend_03.md) |
