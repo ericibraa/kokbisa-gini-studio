@@ -1,3 +1,4 @@
+import type { QualityProfile } from "./quality";
 import { DetailedPackaging } from "./Packaging";
 import { Sunlight, daylight, type Daytime } from "./Daylight";
 import { MiniatureSet, Pavers } from "./Surfaces";
@@ -195,7 +196,17 @@ function Streetscape({ areas }: { areas: readonly Area[] }) {
   );
 }
 
-function Morning({ time, shop, close }: { time?: Daytime; shop: boolean; close: boolean }) {
+function Morning({
+  time,
+  shop,
+  close,
+  profile,
+}: {
+  profile?: QualityProfile;
+  time?: Daytime;
+  shop: boolean;
+  close: boolean;
+}) {
   const palette = time ? daylight[time] : null;
   const sky = useCanvasTexture("lane-sky" + time, 32, 512, (ctx, w, h) => {
     const paint = ctx.createLinearGradient(0, 0, 0, h);
@@ -208,7 +219,7 @@ function Morning({ time, shop, close }: { time?: Daytime; shop: boolean; close: 
   return (
     <>
       {time ? (
-        <Sunlight time={time} shop={shop} close={close} />
+        <Sunlight profile={profile} time={time} shop={shop} close={close} />
       ) : (
         <>
           <fog attach="fog" args={["#fae1bb", 16, 42]} />
@@ -291,8 +302,10 @@ const Block = memo(function Block({
   patio,
   insideGate,
   quality,
+  profile,
 }: {
   quality?: Daytime;
+  profile?: QualityProfile;
   areas: readonly Area[];
   patio?: boolean;
   insideGate?: boolean;
@@ -302,6 +315,7 @@ const Block = memo(function Block({
   return (
     <>
       <Morning
+        profile={profile}
         time={quality}
         shop={!!openShop && areas.includes("corner")}
         close={areas.length === 1 && areas[0] === "corner"}
@@ -353,8 +367,10 @@ export function Neighborhood({
   patio,
   insideGate,
   quality,
+  profile,
 }: PropsWithChildren<{
   quality?: Daytime;
+  profile?: QualityProfile;
   areas?: readonly Area[];
   patio?: boolean;
   insideGate?: boolean;
@@ -363,6 +379,7 @@ export function Neighborhood({
 }>) {
   const block = (
     <Block
+      profile={profile}
       quality={quality}
       openShop={openShop}
       patio={patio}

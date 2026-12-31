@@ -1,3 +1,4 @@
+import { profiles, type QualityProfile } from "./quality";
 import { useMemo } from "react";
 import { Object3D } from "three";
 import type { Point } from "../../universe/ShotCamera";
@@ -9,7 +10,8 @@ export const daylight = {
     sky: "#b9dfff",
     earth: "#ffc39e",
     fill: 1.28,
-    fog: "#ffe4c3",
+    fog: "#e4cbac",
+    range: [14, 56],
     offset: [-12, 11, 7],
     zenith: "#5298cf",
     horizon: "#ffdfac",
@@ -20,18 +22,20 @@ export const daylight = {
     sky: "#c9e7ff",
     earth: "#ffdfbf",
     fill: 1.37,
-    fog: "#cee6f5",
+    fog: "#abcce1",
+    range: [15, 58],
     offset: [-3, 17, 5],
     zenith: "#3686ce",
     horizon: "#c6ebff",
   },
   sore: {
     sun: "#ffb26b",
-    key: 5.35,
-    sky: "#adbff3",
+    key: 4.95,
+    sky: "#bcd0f8",
     earth: "#ffb888",
-    fill: 1.15,
+    fill: 1.48,
     fog: "#ffc597",
+    range: [10, 39],
     offset: [15, 7, 5],
     zenith: "#756ca8",
     horizon: "#ffb673",
@@ -39,27 +43,39 @@ export const daylight = {
 } satisfies Record<string, { offset: Point } & Record<string, unknown>>;
 export type Daytime = keyof typeof daylight;
 
-export function Sunlight({ time, shop, close }: { time: Daytime; shop: boolean; close: boolean }) {
+export function Sunlight({
+  time,
+  shop,
+  close,
+  profile = "cinematic",
+}: {
+  profile?: QualityProfile;
+  time: Daytime;
+  shop: boolean;
+  close: boolean;
+}) {
   const p = daylight[time];
   const target = useMemo(() => {
     const obj = new Object3D();
     obj.position.set(...((close ? [10, 1, 0.3] : [1, 1, 3]) as Point));
     return obj;
   }, [close]);
+  const config = profiles[profile];
+  const resolution = close ? config.counterMap : config.streetMap;
   const span = close ? 4.6 : 16;
   return (
     <>
       <primitive object={target} />
-      <fog attach="fog" args={[p.fog, 10, 39]} />
+      <fog attach="fog" args={[p.fog, p.range[0], p.range[1]]} />
       <hemisphereLight args={[p.sky, p.earth, p.fill]} />
       <directionalLight
-        key={span}
+        key={resolution + "-" + span}
         target={target}
         position={p.offset.map((v, i) => v + target.position.toArray()[i]) as Point}
         color={p.sun}
         intensity={p.key}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[resolution, resolution]}
         shadow-bias={-0.00016}
         shadow-normalBias={close ? 0.005 : 0.015}
         shadow-camera-left={-span}

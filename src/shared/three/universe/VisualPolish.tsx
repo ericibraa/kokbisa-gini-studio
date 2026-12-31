@@ -1,3 +1,4 @@
+import type { QualityProfile } from "../sets/lane/quality";
 import { MiniatureLens } from "./MiniatureLens";
 import { z } from "zod";
 import { AbsoluteFill, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
@@ -10,10 +11,11 @@ import { ShotCamera, type Shot } from "./ShotCamera";
 import type { Daytime } from "../sets/lane/Daylight";
 
 export const visualSchema = z.object({
-  view: z.enum(["banding", "V2.1C", "V2.2"]),
+  view: z.enum(["banding", "V2.1C", "V2.2", "profil"]),
   light: z.enum(["otomatis", "pagi", "siang", "sore"]),
   labels: z.boolean(),
   lens: z.boolean(),
+  profile: z.enum(["production", "cinematic"]).optional(),
 });
 type Props = z.infer<typeof visualSchema>;
 type Take = {
@@ -140,28 +142,44 @@ export const visualDuration = length * 2 * takes.length;
 const street = ["home", "terrace", "corner", "frontage"] as const;
 const counter = ["corner"] as const;
 const storefront = ["corner", "terrace"] as const;
-function Plate({ take, time, lens }: { take: Take; time?: Daytime; lens: boolean }) {
+function Plate({
+  take,
+  time,
+  lens,
+  profile,
+}: {
+  profile: QualityProfile;
+  take: Take;
+  time?: Daytime;
+  lens: boolean;
+}) {
   const { width, height } = useVideoConfig();
   return (
     <StudioCanvas3D width={width} height={height} cinematicToneMapping toneMappingExposure={time ? 1.08 : 1.17}>
-      {time && lens && <MiniatureLens focus={take.focus} />}
+      {time && lens && <MiniatureLens profile={profile} focus={take.focus} />}
       <ShotCamera shots={[{ ...take.shot, start: take.start }]} duration={take.start + length} />
-      <Neighborhood quality={time} openShop areas={take.shop ? (take.start === 0 ? storefront : counter) : street}>
+      <Neighborhood
+        profile={profile}
+        quality={time}
+        openShop
+        areas={take.shop ? (take.start === 0 ? storefront : counter) : street}
+      >
         {take.shop ? <WarungActivity scene={morningSale} /> : <StreetLife density="ramai" />}
       </Neighborhood>
     </StudioCanvas3D>
   );
 }
-export function VisualPolish({ view, light, labels, lens }: Props) {
+export function VisualPolish({ view, light, labels, lens, profile = "cinematic" }: Props) {
   const frame = useCurrentFrame(),
     index = Math.floor(frame / length);
   const take = takes[Math.floor(index / 2)];
-  const after = view === "V2.2" || (view === "banding" && index % 2 === 1);
+  const selected = view === "profil" ? (index % 2 === 0 ? "production" : "cinematic") : profile;
+  const after = view === "profil" || view === "V2.2" || (view === "banding" && index % 2 === 1);
   const time = after ? (light === "otomatis" ? take.time : light) : undefined;
   return (
     <AbsoluteFill>
       <Sequence from={index * length - take.start} name={take.title}>
-        <Plate lens={lens} take={take} time={time} />
+        <Plate profile={selected} lens={lens} take={take} time={time} />
       </Sequence>
       {labels && (
         <div
@@ -177,7 +195,7 @@ export function VisualPolish({ view, light, labels, lens }: Props) {
             borderRadius: 10,
           }}
         >
-          {after ? "V2.2" : "V2.1C"} · {take.title} · {time ?? "pagi"}
+          {view === "profil" ? selected : after ? "V2.2" : "V2.1C"} · {take.title} · {time ?? "pagi"}
         </div>
       )}
     </AbsoluteFill>

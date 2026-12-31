@@ -388,7 +388,7 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           fps={30}
-          defaultProps={{ view: "banding", light: "otomatis", labels: true, lens: true }}
+          defaultProps={{ view: "banding", light: "otomatis", labels: true, lens: true, profile: "cinematic" }}
         />
         <Composition
           id="Universe-Neighborhood-Life-C"
