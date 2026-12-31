@@ -608,3 +608,58 @@ Benchmark Remotion `renderFrames` berurutan pada satu bundle dan browser, swangl
 | ramai | 6,528 dtk | 0,752 dtk/frame |
 
 Waktu total mencakup inisialisasi halaman, tanpa bundling atau encode. Satu putaran pendek dengan urutan tetap, cache dan beban mesin dapat memengaruhi selisihnya. Sebagian warga berada di luar bidang kamera. Selisih 1 ms antara normal dan ramai terlalu kecil untuk menyimpulkan perbedaan kinerja. Angka ini tidak mewakili seluruh shot atau biaya 1080p.
+
+## V2.2 — Visual Polish & Art Direction
+
+V2.1C disetujui Eric pada baseline `32b9dbd`. Head implementasi V2.2 `d309dba`, branch `feat/ijal-neighborhood-life-v21`. **Menunggu review Eric** di [Studio / Shared / Universe-Visual-Polish-V22](http://localhost:3000/Universe-Visual-Polish-V22). Tidak ada perubahan VO, MP4, merge ke main atau pekerjaan V2.3.
+
+### Cara membandingkan
+
+Preview vertikal 1080×1920, 30 fps, 720 frame. Tiap pasangan mengulang 36 frame dengan waktu lokal, gerak kamera, aktor, pose, properti dan area yang sama. `view="banding"` memainkan V2.1C lalu V2.2. Pilih `V2.1C` atau `V2.2` di Props untuk menahan satu versi pada kedua putaran. `labels=false` menyembunyikan keterangan. `light="otomatis"` mengikuti shot, dengan override pagi, siang atau sore untuk V2.2. V2.1C hanya memiliki cahaya pagi. Tiga pasangan terakhir mengulang gerakan yang sama dari arah simpang untuk membandingkan suasana.
+
+| Adegan | Frame acuan V2.1C | Frame acuan V2.2 |
+| --- | ---: | ---: |
+| Gang dari barat | 16 | 52 |
+| Rumah Ijal | 88 | 124 |
+| Ijal menyapa | 160 | 196 |
+| Warung Pagi | 232 | 268 |
+| Penjual menerima pesanan | 304 | 340 |
+| Pembayaran | 376 | 412 |
+| Serah terima teh | 448 | 484 |
+| Gang dari timur | 520 | 556 pagi, 628 siang, 700 sore |
+
+### Pemakaian di adegan lain
+
+```tsx
+<StudioCanvas3D width={width} height={height} cinematicToneMapping toneMappingExposure={1.08}>
+  <ShotCamera shots={shots} duration={durationInFrames} />
+  <MiniatureLens focus={2.1} />
+  <Neighborhood quality="pagi" openShop areas={["corner"]}>
+    <WarungActivity scene={morningSale} />
+  </Neighborhood>
+</StudioCanvas3D>
+```
+
+- [Neighborhood](../../src/shared/three/sets/lane/Neighborhood.tsx) tanpa `quality` mempertahankan set lama. [Daylight](../../src/shared/three/sets/lane/Daylight.tsx) mengatur sudut matahari, hemisfer, pantulan, langit, kabut, lampu konter dan shadow map 2048². Area tunggal `corner` memusatkan bayangan pada konter. Pagi menyinari gang dari barat peta, siang lebih tegak dan netral, sore dari arah simpang dengan bayangan panjang. Arah artistik ini memakai sumbu lokal set.
+- [Surfaces](../../src/shared/three/sets/lane/Surfaces.tsx) memakai satu tekstur relief periodik 256² dan material per warna pada pustaka set statis terpisah. Skala objek menentukan koordinat tekstur. Palet kayu dan terakota memilih pola urat atau sambungan genteng. Warna baru memakai permukaan matte berpori secara default. Paving, pasir, tepian bata dan daun kering tergambar pada satu bidang Y=0 dengan tekstur berulang 1024². Posisi drainase, pelat dan rute sama. Daun di tajuk memakai satu instanced mesh per pohon.
+- [Warung](../../src/shared/three/sets/lane/Frontages.tsx) mendapat lis, penyangga kanopi, papan matahari terbit dan lampu gantung. Konter berurat kayu, peti buah berdaun dan [label minuman melingkar](../../src/shared/three/sets/lane/Packaging.tsx) mengikuti properti lama sampai ke tangan Ijal. Tidak ada perubahan rig, anchor transaksi maupun wajah.
+- [MiniatureLens](../../src/shared/three/universe/MiniatureLens.tsx) opsional, satu per canvas. `focus` adalah jarak sepanjang arah kamera dalam unit dunia. Pass ini membaca kedalaman frame yang sedang dirender untuk oklusi lokal, pengaburan latar dan vignette ringan sebelum ACES. Tidak menyimpan histori antarframe. Gunakan fokus sekitar 1 untuk insert, 2 untuk potret dan 15–16 untuk wide seperti [contoh shot](../../src/shared/three/universe/VisualPolish.tsx). Lepas lensa untuk menghemat target HDR multisample dan pass layar penuh. Oklusi layar hanya memperhitungkan permukaan yang terlihat dan blur latar ini merupakan pendekatan optik.
+
+### QA dan biaya render
+
+- Lulus `npm run lint`, `tsc --noEmit`, `git diff --check`. Registry `remotion compositions --is-production=false` 181 → 182. Seluruh metadata dan urutan relatif komposisi lama identik. Empat PNG skala 0,4 identik byte demi byte dengan baseline pada Life A f091, Life B f143, Life C ramai f173 dan S4 Ep05 Tutup Buku f030.
+- Review menemukan bayangan gang berubah setelah kamera konter mempersempit volume bayangan. Directional light kini dibuat ulang saat jangkauan berganti agar Three memperbarui proyeksi. [Uji ulang di Studio](../../out/v22/scrub.jpg) f052 → 484 → 052 → 484 menghasilkan 0 piksel berbeda untuk masing-masing pasangan pada area preview 279×498. Lensa memakai kedalaman frame saat ini. Pemeriksaan visual berbasis sampel, tidak mencakup setiap frame atau semua GPU.
+- Penyesuaian setelah review still mencakup pengurangan blur wide, menghindari kabel di atas genteng, menjaga kepala Ijal di dalam bingkai saat melambaikan tangan, dan merapikan batas cetak pada botol. [Studio](../../out/v22/studio.png), [gang dan warung](../../out/v22/set.jpg), [rumah, Ijal dan transaksi](../../out/v22/detail.jpg), [variasi waktu](../../out/v22/waktu.jpg) tersimpan di `out/v22` lokal yang diabaikan Git.
+
+Sampel Remotion `renderFrames` PNG, Chrome swangle, concurrency 1, skala 0,4 (432×768), cahaya pagi, label dimatikan. Shot gang f013–018 dan warung f264–269 menggunakan override `view` pada frame yang sama. Satu bundle dan browser, berurutan gang lama → baru lalu warung baru → lama. Total termasuk inisialisasi halaman, tanpa bundling dan encode. Kolom terakhir mengukur rata-rata lima frame setelah frame pertama.
+
+| Shot | Versi | Total enam frame | Detik/frame setelah awal |
+| --- | --- | ---: | ---: |
+| Gang | V2.1C | 6,911 dtk | 0,789 |
+| Gang | V2.2 | 13,115 dtk | 1,498 |
+| Warung | V2.1C | 5,893 dtk | 0,663 |
+| Warung | V2.2 | 12,492 dtk | 1,441 |
+
+Total naik sekitar 90% pada gang dan 112% pada warung. Preset menambah kompilasi shader, sampling relief, resolusi bayangan dan satu pass kedalaman HDR. Satu putaran pendek ini tidak mengisolasi biaya tiap komponen. Cache dan beban mesin bisa memengaruhi hasil. Jangan mengekstrapolasi ke resolusi penuh, GPU lain atau keseluruhan episode.
+
+Opsi `lens=false` di Props mempertahankan material dan lampu, melewati oklusi, blur dan vignette. Pada percobaan terpisah di gang, enam frame selesai dalam 13,400 detik dengan rata-rata 1,418 detik/frame setelah frame awal. Sampel warung tanpa lensa berbarengan dengan uji Studio sehingga tidak dipakai sebagai perbandingan. Belum ada bukti bahwa mematikan lensa saja memangkas waktu total secara konsisten.
