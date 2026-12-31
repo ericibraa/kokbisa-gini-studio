@@ -1,6 +1,6 @@
 # Studio V2.1 — Neighborhood Life (Dunia Ijal)
 
-**Status:** planned / belum diimplementasikan. **Owner:** Eric. **Acuan:** [V2 foundation](IMPLEMENTATION_PHASES.md), [status aktual Phase 0–6B](IMPLEMENTATION_STATUS.md), [roadmap aset](WORLD_AND_ASSET_ROADMAP.md).
+Rencana awal. V2.1A–C sudah tersedia. Lihat [playbook V2.3](PRODUCTION_PLAYBOOK.md) untuk penggunaan terkini. **Owner:** Eric. **Acuan:** [V2 foundation](IMPLEMENTATION_PHASES.md), [status aktual Phase 0–6B](IMPLEMENTATION_STATUS.md), [roadmap aset](WORLD_AND_ASSET_ROADMAP.md).
 
 ## Tujuan
 Kampung Ijal terasa dihuni: penduduk beraktivitas, lewat, saling merespons, dan melakukan transaksi sehari-hari. Warga dapat menjadi tokoh cerita di kemudian hari. Bukan simulasi kota penuh, bukan sekadar kerumunan dekorasi. Identitas clay, wajah karakter lama, layout rumah/gang/warung, dan episode legacy tetap utuh. Konten lama tidak otomatis mendapat NPC baru; episode berikutnya boleh memilih kepadatan/aktivitas sesuai cerita. Ref visual Eric untuk material, tanaman, lighting dan shadow masuk V2.2 setelah Neighborhood Life lolos. V2.3 menyatukan production standard reusable.

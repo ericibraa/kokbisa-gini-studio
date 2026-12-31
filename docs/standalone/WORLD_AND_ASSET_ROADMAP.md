@@ -2,6 +2,8 @@
 
 **Keputusan arah kreatif (27 Desember 2026):** Setelah saga kantor lama tamat di S4, format reguler adalah *episodic shared universe*: cerita utuh per video, karakter dan dunia yang konsisten. Ini bukan S5, bukan Curhat Anonim, dan bukan salinan IP kreator lain. Tidak mengubah PRD S4. Status aset dan bukti render tercatat di [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md).
 
+Untuk produksi cerita baru, gunakan [playbook V2.3](PRODUCTION_PLAYBOOK.md) dan [brief episode](PRODUCTION_BRIEF.md).
+
 ## 1. Audience promise
 
 Realita orang dewasa Indonesia: pekerjaan, kehidupan rumah, teman, lingkungan, uang, mobilitas, belanja, hobi dan kejadian absurd sehari-hari. Audiens awal pekerja kantoran tetap terlayani, tetapi cerita tidak memerlukan pengalaman kantor untuk dinikmati.

@@ -2,7 +2,9 @@
 
 Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu cerita utuh per video, cast dan hubungan yang konsisten, topik kantor, keluarga, teman, uang, transportasi, lingkungan dan absurd keseharian. Bukan jadwal tayang, bukan S5, bukan pengganti Curhat Anonim weekend.
 
-**Mulai di sini:** [Panduan Dunia Ijal & Roadmap Aset](./WORLD_AND_ASSET_ROADMAP.md) · [Phase implementasi + prompt Codex](./IMPLEMENTATION_PHASES.md). Kawasan Phase 5 menghubungkan rumah Ijal dengan teras tetangga dan Warung Pagi.
+**Produksi** · [Playbook V2.3](PRODUCTION_PLAYBOOK.md) · [Template brief dan checkpoint](PRODUCTION_BRIEF.md)
+
+**Perencanaan** · [Panduan Dunia Ijal & Roadmap Aset](./WORLD_AND_ASSET_ROADMAP.md) · [Phase implementasi + prompt Codex](./IMPLEMENTATION_PHASES.md). Kawasan Phase 5 menghubungkan rumah Ijal dengan teras tetangga dan Warung Pagi.
 
 ## Pilot produksi V2
 

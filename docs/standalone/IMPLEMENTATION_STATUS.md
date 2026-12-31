@@ -717,3 +717,34 @@ Tanpa `quality`, Neighborhood tetap memakai set legacy. Profil berlaku saat V2.2
 Pada sampel akhir, rata-rata waktu setelah frame awal turun 18% di gang dan 27% di konter. Dengan startup dihitung, penurunan waktu total empat frame masing-masing 12% dan 22%. Semua 16 pasangan PNG dari pengulangan identik byte demi byte. Pada frame berurutan yang diperiksa, bayangan kontak tetap mengikuti aktor dan tangan tanpa kedipan yang terlihat. Validasi ini terbatas pada sampel.
 
 [Scrub Studio](../../out/v22-profiles/scrub.jpg) mode banding f052 → 412 → 052 → 412 menghasilkan nol piksel berbeda untuk kedua pasangan pada area preview 279×498. Uji render dua frame berurutan pada batas mode profil f395 → 396 menampilkan pengulangan transaksi dari awal sesuai timeline. [Tampilan Studio](../../out/v22-profiles/studio.png) dan gambar QA berada di `out/v22-profiles` lokal yang diabaikan Git. Tidak ada render MP4, merge ke main atau pekerjaan V2.3.
+
+## V2.3 — Playbook produksi
+
+**Checkpoint untuk review Eric** · `feat/ijal-neighborhood-life-v21` · baseline dan kode rehearsal `5edec73`. [Playbook](PRODUCTION_PLAYBOOK.md) serta [template brief dan checkpoint](PRODUCTION_BRIEF.md) terhubung dari indeks dan roadmap. Cakupan perubahan hanya dokumentasi. Seluruh kebutuhan latihan tersedia pada preview lama. Tidak ada komposisi, helper, episode publik, TTS atau MP4 baru. PRD, naskah, audio, S4 dan P1 tetap utuh.
+
+### Audit singkat
+
+- [Kursi Ketiga](prd_mulai_dari_nol_p1_kursi_ketiga.md) dipakai sebagai acuan kontinuitas. `Neighborhood patio` menggeser pot, sementara meja bulat dan tiga kursi dibuat oleh `Patio` lokal di kavling rumah Ijal. Animasi kopi terikat frame P1. Pertahankan letak dan akses saat menulis blocking baru. `lots.terrace` adalah rumah tetangga.
+- Pemeriksaan baca-saja P1 menunjukkan 10 scene termasuk tiga scene hening, 2.202 frame pada 30 fps (73,4 detik). ID Ijal, Raka dan Lole pada script cocok dengan `kar-voices.json`. Standar 90–120 detik berlaku untuk cerita baru. [Jabatan Apa?](prd_mulai_dari_nol_p2_jabatan_apa.md) masih kandidat 82 detik. Bila dipilih, tinjau taruhan dan pilihan Raka sebelum VO, tanpa menambah filler atau menganggap ia sudah diterima.
+- FFprobe mengonfirmasi pembulatan durasi ke atas pada 30 fps cocok dengan `voDurationFrames` untuk tujuh MP3 P1 dan enam MP3 pilot Paket. Caption berada dalam durasi klip, speaker turn dalam durasi scene, panjang envelope per speaker cocok dengan frame scene. FFmpeg dapat mendekode 8 berkas audio lokal P1 dan 10 pilot termasuk foley. Ini menguji berkas serta metadata, belum mengesahkan kualitas bunyi atau memastikan model suara dari rekaman.
+
+### Rehearsal dan bukti
+
+Pertanyaan penyutradaraan latihan ini ialah apakah penonton bisa mengikuti siapa yang memegang uang dan teh ketika perhatian berpindah dari wajah ke tangan. Gunakan [Studio V2.2](http://localhost:3000/Universe-Visual-Polish-V22) dengan `view=profil`, `light=pagi` atau otomatis pada shot berikut, label dan lensa aktif. [Empat still terpilih](../../out/v23/warung.jpg) memakai dua profil pada satu transaksi yang sama. Timeline perbandingan mengulang setiap shot. Gunakan frame acuan berikut untuk menelusuri aksi secara kronologis.
+
+| Frame Studio | Frame morningSale | Keputusan yang diperiksa |
+| ---: | ---: | --- |
+| 232 | 16 | Production wide menunjukkan arah masuk Ijal, papan, konter dan penjual. |
+| 304 | 71 | Production OTS memperlihatkan respons penjual di balik bahu Ijal. |
+| 420 | 144 | Cinematic memperlihatkan uang Rp5.000 di antara dua tangan. |
+| 492 | 259 | Cinematic memperlihatkan kedua tangan, tatapan ke botol dan label teh. |
+
+- [Life B](http://localhost:3000/Universe-Neighborhood-Life-B) menyediakan aksi kontinu 360 frame. [Sampel perpindahan](../../out/v23/contact.jpg) di f139/146/152 dan f254/261/267 memperlihatkan kedua grip di sekitar saat berpindah. [Baki dan respons](../../out/v23/continuity.jpg) di f194/314 menutup pengecekan posisi uang dan arah perhatian Ijal. Kontak siku, jari dan kaki dinilai secara visual pada sampel. Pada reverse f314 tangan di belakang botol kurang terlihat, sehingga insert sebelumnya penting.
+- Dua preview tersebut senyap. Dua gambar terakhir pada lembar yang sama berasal dari [pilot internal](http://localhost:3000/Paket-Salah-Alamat). Klip `drop` mulai f438, f465 memakai indeks lokal 27 dengan envelope Ijal 0,19. Caption “Pak, ini paket warung.” terbaca, tetapi kotaknya menyentuh jambul. Pada f956 respons Bapak terbaca di bawah. Jaga jarak dari siluet saat menempatkan subtitle episode baru.
+- PNG f420 dan f304 identik byte demi byte setelah kembali dari f492. [Scrub Studio](../../out/v23/scrub.jpg) mode banding f420 → 492 → 420 menghasilkan nol piksel berbeda di area preview 279×498. Bukti visual lokal di `out/v23` diabaikan Git. Frame dan mode di atas dapat dipakai kembali di checkout lain.
+
+### Gate dan batas verifikasi
+
+`npm run lint`, `tsc --noEmit` dan pemeriksaan TypeScript atas contoh TSX playbook lulus. Registry `remotion compositions --is-production=false` mempertahankan urutan dan metadata 182 komposisi. Enam still swangle PNG skala 0,4 (432×768) cocok byte demi byte dengan acuan lokal V2.2 pada Life A f091, B f143, C ramai f173, S4 Ep05 f030 dan V2.2 f052 production serta f412 cinematic (view V2.2, pagi, lensa aktif, label mati).
+
+Bukti terbatas pada frame terpilih dan simulasi ukuran kecil di desktop. Tidak ada pemeriksaan seluruh animasi, uji speaker HP fisik, penilaian dengar mix, atau review kreatif lintas model. Untuk produksi pertama, pilih satu PRD bersama Eric, isi brief, lalu periksa konflik, durasi, status VO dan kontinuitas sebelum memulai tahap yang disetujui.
