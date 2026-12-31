@@ -1,3 +1,6 @@
+import { DetailedPackaging } from "./Packaging";
+import { Sunlight, daylight, type Daytime } from "./Daylight";
+import { MiniatureSet, Pavers } from "./Surfaces";
 import { memo, type PropsWithChildren } from "react";
 import { useCanvasTexture } from "../../StudioBase3D";
 import { BackSide } from "three";
@@ -17,19 +20,14 @@ function Parcel({ lot, children }: PropsWithChildren<{ lot: Lot }>) {
 }
 
 // Top of paths, bridge slabs and alley share Y=0. The gutter stops at the junction.
-function Street({ expanded }: { expanded?: boolean }) {
+function Street({ expanded, polished }: { expanded?: boolean; polished: boolean }) {
   const { edge, drainEnd, farEdge, junction } = lane;
   const left = -12;
   const center = (left + junction) / 2;
   const width = junction - left;
   return (
     <>
-      <Form
-        at={[center, -0.16, (edge - 8) / 2]}
-        size={[width, 0.3, edge + 8]}
-        color="#b4bc79"
-        shadow={false}
-      />
+      <Form at={[center, -0.16, (edge - 8) / 2]} size={[width, 0.3, edge + 8]} color="#b4bc79" shadow={false} />
       <Form at={[0, -0.0605, 1.01]} size={[1.68, 0.118, 2.13]} color="#ab8b75" shadow={false} />
       <Form at={[7.875, -0.06, 0.75]} size={[7.75, 0.12, 2 * edge - 1.5]} color="#e3c7a5" shadow={false} />
       <Form
@@ -56,56 +54,57 @@ function Street({ expanded }: { expanded?: boolean }) {
                   <Form key={s} at={[0, -0.072, s * 0.124]} size={[0.999, 0.16, 0.075]} color="#959387" />
                 ))}
                 {range(6).map((j) => (
-                  <Form
-                    key={j}
-                    at={[-0.418 + 0.167 * j, -0.016, 0]}
-                    size={[0.043, 0.031, 0.25]}
-                    color={iron}
-                  />
+                  <Form key={j} at={[-0.418 + 0.167 * j, -0.016, 0]} size={[0.043, 0.031, 0.25]} color={iron} />
                 ))}
               </>
             )}
           </group>
         );
       })}
-      <Form
-        at={[center, -0.1, (drainEnd + farEdge) / 2]}
-        size={[width, 0.2, farEdge - drainEnd]}
-        color="#baa594"
-        shadow={false}
-      />
-      {[-0.84, 0.84].map((z) => (
-        <group key={z} position={[0, 0, 4.2 + z]}>
-          {range(11).map((i) => (
+      {polished ? (
+        <Pavers />
+      ) : (
+        <>
+          <Form
+            at={[center, -0.1, (drainEnd + farEdge) / 2]}
+            size={[width, 0.2, farEdge - drainEnd]}
+            color="#baa594"
+            shadow={false}
+          />
+          {[-0.84, 0.84].map((z) => (
+            <group key={z} position={[0, 0, 4.2 + z]}>
+              {range(11).map((i) => (
+                <Form
+                  key={i}
+                  at={[i * 2 - 10, 0.001, 0]}
+                  size={[0.135, 0.002, 0.135]}
+                  turn={[0, Math.PI / 4, 0]}
+                  color="#9b806c"
+                  shadow={false}
+                />
+              ))}
+            </group>
+          ))}
+          {range(22).map((i) => (
             <Form
               key={i}
-              at={[i * 2 - 10, 0.001, 0]}
-              size={[0.135, 0.002, 0.135]}
-              turn={[0, Math.PI / 4, 0]}
-              color="#9b806c"
+              at={[i - 10.5, 0.0005, 4.2]}
+              size={[0.009, 0.002, 3.56]}
+              color="#a18d7e"
               shadow={false}
             />
           ))}
-        </group>
-      ))}
-      {range(22).map((i) => (
-        <Form
-          key={i}
-          at={[i - 10.5, 0.0005, 4.2]}
-          size={[0.009, 0.002, 3.56]}
-          color="#a18d7e"
-          shadow={false}
-        />
-      ))}
-      {sides.map((s) => (
-        <Form
-          key={s}
-          at={[center, 0.001, 4.2 + s * 1.68]}
-          size={[width, 0.003, 0.123]}
-          color="#e4c7a0"
-          shadow={false}
-        />
-      ))}
+          {sides.map((s) => (
+            <Form
+              key={s}
+              at={[center, 0.001, 4.2 + s * 1.68]}
+              size={[width, 0.003, 0.123]}
+              color="#e4c7a0"
+              shadow={false}
+            />
+          ))}
+        </>
+      )}
       <Form at={[4.9, -0.07, 10]} size={[4.18, 0.133, 8]} color="#cfbba3" shadow={false} />
       <Form at={[center, -0.13, 11]} size={[width, 0.25, 10]} color="#9ba563" shadow={false} />
       <Form at={[junction + 2.25, -0.114, 0]} size={[4.5, 0.22, 34]} color="#635e68" shadow={false} />
@@ -196,33 +195,40 @@ function Streetscape({ areas }: { areas: readonly Area[] }) {
   );
 }
 
-function Morning() {
-  const sky = useCanvasTexture("lane-sky", 32, 512, (ctx, w, h) => {
+function Morning({ time, shop, close }: { time?: Daytime; shop: boolean; close: boolean }) {
+  const palette = time ? daylight[time] : null;
+  const sky = useCanvasTexture("lane-sky" + time, 32, 512, (ctx, w, h) => {
     const paint = ctx.createLinearGradient(0, 0, 0, h);
-    paint.addColorStop(0, "#4f9cdb");
-    paint.addColorStop(0.4, "#86d7ee");
-    paint.addColorStop(0.54, "#fff0c2");
+    paint.addColorStop(0, palette?.zenith ?? "#4f9cdb");
+    paint.addColorStop(0.4, palette?.zenith ?? "#86d7ee");
+    paint.addColorStop(0.54, palette?.horizon ?? "#fff0c2");
     ctx.fillStyle = paint;
     ctx.fillRect(0, 0, w, h);
   });
   return (
     <>
-      <fog attach="fog" args={["#fae1bb", 16, 42]} />
-      <hemisphereLight args={["#fff6eb", "#f3ccaa", 1.5]} />
-      <directionalLight
-        position={[-5, 9, 5]}
-        color="#fff0d5"
-        intensity={2.25}
-        castShadow
-        shadow-mapSize={[1536, 1536]}
-        shadow-bias={-0.0004}
-        shadow-camera-left={-12}
-        shadow-camera-right={12}
-        shadow-camera-top={10}
-        shadow-camera-bottom={-10}
-        shadow-camera-far={34}
-      />
-      <directionalLight position={[2, 4, -5]} color="#d2efff" intensity={1.05} />
+      {time ? (
+        <Sunlight time={time} shop={shop} close={close} />
+      ) : (
+        <>
+          <fog attach="fog" args={["#fae1bb", 16, 42]} />
+          <hemisphereLight args={["#fff6eb", "#f3ccaa", 1.5]} />
+          <directionalLight
+            position={[-5, 9, 5]}
+            color="#fff0d5"
+            intensity={2.25}
+            castShadow
+            shadow-mapSize={[1536, 1536]}
+            shadow-bias={-0.0004}
+            shadow-camera-left={-12}
+            shadow-camera-right={12}
+            shadow-camera-top={10}
+            shadow-camera-bottom={-10}
+            shadow-camera-far={34}
+          />
+          <directionalLight position={[2, 4, -5]} color="#d2efff" intensity={1.05} />
+        </>
+      )}
       <mesh>
         <sphereGeometry args={[47, 32, 20]} />
         <meshBasicMaterial map={sky} side={BackSide} fog={false} />
@@ -284,7 +290,9 @@ const Block = memo(function Block({
   openShop,
   patio,
   insideGate,
+  quality,
 }: {
+  quality?: Daytime;
   areas: readonly Area[];
   patio?: boolean;
   insideGate?: boolean;
@@ -293,8 +301,12 @@ const Block = memo(function Block({
 }) {
   return (
     <>
-      <Morning />
-      <Street expanded={areas.includes("frontage")} />
+      <Morning
+        time={quality}
+        shop={!!openShop && areas.includes("corner")}
+        close={areas.length === 1 && areas[0] === "corner"}
+      />
+      <Street polished={!!quality} expanded={areas.includes("frontage")} />
       {areas.includes("frontage") && <Frontage />}
       {areas.includes("home") && (
         <Parcel lot={lots.home}>
@@ -309,7 +321,7 @@ const Block = memo(function Block({
       {areas.includes("corner") && (
         <>
           <Parcel lot={lots.shop}>
-            <CornerShop open={openShop} clearCounter={clearCounter} />
+            <CornerShop polished={!!quality} open={openShop} clearCounter={clearCounter} />
           </Parcel>
           <Parcel lot={lots.opposite}>
             <Veranda color="#78aaa6" />
@@ -340,11 +352,31 @@ export function Neighborhood({
   openShop,
   patio,
   insideGate,
-}: PropsWithChildren<{ areas?: readonly Area[]; patio?: boolean; insideGate?: boolean; clearCounter?: boolean; openShop?: boolean }>) {
+  quality,
+}: PropsWithChildren<{
+  quality?: Daytime;
+  areas?: readonly Area[];
+  patio?: boolean;
+  insideGate?: boolean;
+  clearCounter?: boolean;
+  openShop?: boolean;
+}>) {
+  const block = (
+    <Block
+      quality={quality}
+      openShop={openShop}
+      patio={patio}
+      insideGate={insideGate}
+      areas={areas}
+      clearCounter={clearCounter}
+    />
+  );
   return (
-    <ClayLibrary>
-      <Block openShop={openShop} patio={patio} insideGate={insideGate} areas={areas} clearCounter={clearCounter} />
-      {children}
-    </ClayLibrary>
+    <DetailedPackaging.Provider value={!!quality}>
+      <ClayLibrary>
+        {quality ? <MiniatureSet>{block}</MiniatureSet> : block}
+        {children}
+      </ClayLibrary>
+    </DetailedPackaging.Provider>
   );
 }

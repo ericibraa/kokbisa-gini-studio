@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { BottleWrap, DetailedPackaging } from "./Packaging";
+import { useMemo, useContext } from "react";
 import { BoxGeometry } from "three";
 import { useCanvasTexture } from "../../StudioBase3D";
 import { Form, Contact, ivory, teak, iron, range, sides } from "../locations/Clay";
@@ -40,6 +41,7 @@ function Label({
 }
 
 export function Tea({ flavor = "TEH" }: { flavor?: "TEH" | "JERUK" }) {
+  const detailed = useContext(DetailedPackaging);
   const tea = flavor === "TEH";
   return (
     <>
@@ -47,16 +49,22 @@ export function Tea({ flavor = "TEH" }: { flavor?: "TEH" | "JERUK" }) {
       <Form kind="orb" at={[0, 0.086, 0]} size={[0.079, 0.067, 0.079]} color={tea ? "#9f4118" : "#ee7815"} />
       <Form kind="rod" at={[0, 0.141, 0]} size={[0.04, 0.07, 0.04]} color="#d06b26" />
       <Form kind="rod" at={[0, 0.182, 0]} size={[0.048, 0.048, 0.048]} color={tea ? gold : mint} />
-      <Form kind="rod" at={[0, -0.018, 0]} size={[0.081, 0.129, 0.081]} color={tea ? mint : gold} />
+      {!detailed && <Form kind="rod" at={[0, -0.018, 0]} size={[0.081, 0.129, 0.081]} color={tea ? mint : gold} />}
       {sides.map((s) => (
         <Form key={s} kind="rod" at={[0, -0.018 + s * 0.057, 0]} size={[0.082, 0.012, 0.082]} color={ivory} />
       ))}
-      <group position={[0, -0.018, 0.082]}>
-        <Label text={flavor} w={0.107} h={0.061} color={ivory} ink={mint} />
-      </group>
-      <group position={[0.082, -0.018, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <Label text={flavor} w={0.107} h={0.061} color={ivory} ink={mint} />
-      </group>
+      {detailed ? (
+        <BottleWrap tea={tea} />
+      ) : (
+        <>
+          <group position={[0, -0.018, 0.082]}>
+            <Label text={flavor} w={0.107} h={0.061} color={ivory} ink={mint} />
+          </group>
+          <group position={[0.082, -0.018, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <Label text={flavor} w={0.107} h={0.061} color={ivory} ink={mint} />
+          </group>
+        </>
+      )}
     </>
   );
 }
@@ -213,6 +221,7 @@ function Shelves() {
 }
 
 export function ServiceBay() {
+  const detailed = useContext(DetailedPackaging);
   return (
     <>
       <Form at={[0, 1.59, -2.65]} size={[3.43, 3.18, 1.86]} color="#8f4231" />
@@ -239,6 +248,30 @@ export function ServiceBay() {
               color={s === 1 ? "#9fbf39" : "#f8a329"}
             />
           ))}
+          {detailed && (
+            <>
+              {range(4).map((i) => (
+                <group key={i} position={[s * 1.18 + (i - 1.5) * 0.189, 1.12, 0.576]} rotation={[0, i * 2.31, 0]}>
+                  <Form kind="rod" at={[0, 0, 0]} size={[0.01, 0.05, 0.01]} color={wood} />
+                  <Form
+                    kind="orb"
+                    at={[0.037, 0.016, 0]}
+                    turn={[0, 0, 0.36]}
+                    size={[0.048, 0.012, 0.026]}
+                    color="#509135"
+                  />
+                </group>
+              ))}
+              {range(5).map((i) => (
+                <Form
+                  key={i}
+                  at={[s * 1.18 + (i - 2) * 0.177, 0.375, 0.79]}
+                  size={[0.013, 0.677, 0.018]}
+                  color="#0d6c61"
+                />
+              ))}
+            </>
+          )}
           {range(2).map((k) => (
             <group key={k} position={[s * (1.36 - 0.232 * k), 2.44, 0.61]}>
               <Form at={[0, 0.024, 0]} size={[0.036, 0.16, 0.043]} color={wood} />

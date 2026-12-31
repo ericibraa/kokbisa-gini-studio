@@ -18,19 +18,9 @@ function Laundry() {
           <Form at={[0, -0.34, 0]} size={[0.43, 0.7, 0.048]} color={color} />
           {sides.map((s) => (
             <group key={s}>
-              <Form
-                at={[s * 0.145, 0, 0]}
-                size={[0.038, 0.102, 0.073]}
-                color={teak}
-                turn={[0, 0, s * 0.16]}
-              />
+              <Form at={[s * 0.145, 0, 0]} size={[0.038, 0.102, 0.073]} color={teak} turn={[0, 0, s * 0.16]} />
               {i % 2 === 0 && (
-                <Form
-                  at={[s * 0.22, -0.15, 0]}
-                  size={[0.14, 0.24, 0.056]}
-                  color={color}
-                  turn={[0, 0, s * 0.36]}
-                />
+                <Form at={[s * 0.22, -0.15, 0]} size={[0.14, 0.24, 0.056]} color={color} turn={[0, 0, s * 0.36]} />
               )}
             </group>
           ))}
@@ -134,7 +124,15 @@ function KioskSign() {
   );
 }
 
-export function CornerShop({ clearCounter = false, open = false }: { clearCounter?: boolean; open?: boolean }) {
+export function CornerShop({
+  polished,
+  clearCounter = false,
+  open = false,
+}: {
+  polished?: boolean;
+  clearCounter?: boolean;
+  open?: boolean;
+}) {
   return (
     <>
       {open ? (
@@ -151,7 +149,7 @@ export function CornerShop({ clearCounter = false, open = false }: { clearCounte
         <Form key={s} at={[s * 1.61, 1.46, 0.06]} size={[0.162, 2.91, 1.05]} color="#ffc654" />
       ))}
       <Form at={[0, 3.05, -0.06]} size={[3.48, 0.75, 0.34]} color="#ffba53" />
-      <KioskSign />
+      {polished ? <ShopTrim /> : <KioskSign />}
       <Form at={[0, 3.46, -1.81]} size={[3.48, 0.15, 3.78]} color={claret} />
       {range(10).map((i) => (
         <group key={i} position={[(i - 4.5) * 0.342, 2.54, 0.53]}>
@@ -229,6 +227,70 @@ export function Veranda({ color }: { color: string }) {
           <Form at={[s * 1.95, 1.08, 1.39]} size={[2.02, 0.09, 0.26]} color={ivory} />
         </group>
       ))}
+    </>
+  );
+}
+
+function ShopTrim() {
+  const art = useCanvasTexture("pagi-enamel", 1024, 192, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#0a393b");
+    g.addColorStop(1, "#157269");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "#ffc365";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+    ctx.textAlign = "center";
+    ctx.font = "900 98px Georgia,serif";
+    ctx.fillStyle = "#481f10";
+    ctx.fillText("WARUNG PAGI", 512, 119, 708);
+    ctx.fillStyle = ivory;
+    ctx.fillText("WARUNG PAGI", 512, 114, 708);
+    ctx.font = "bold 31px sans-serif";
+    ctx.fillStyle = "#ffd07c";
+    ctx.fillText("S E M B A K O    •    J A J A N    •    M I N U M A N", 512, 158);
+    for (const x of [90, 934]) {
+      ctx.beginPath();
+      ctx.arc(x, 107, 35, Math.PI, 2 * Math.PI);
+      ctx.fill();
+      for (let i = -3; i <= 3; i++) {
+        ctx.save();
+        ctx.translate(x, 107);
+        ctx.rotate(i * 0.44);
+        ctx.fillRect(-3, -56, 6, 14);
+        ctx.restore();
+      }
+      ctx.fillRect(x - 46, 113, 92, 5);
+      ctx.fillRect(x - 34, 126, 68, 5);
+    }
+  });
+  return (
+    <>
+      <mesh position={[0, 3.04, 0.126]} receiveShadow>
+        <planeGeometry args={[3.2, 0.625]} />
+        <meshStandardMaterial map={art} roughness={0.49} />
+      </mesh>
+      {sides.map((s) => (
+        <group key={s}>
+          <Form at={[s * 1.61, 1.44, 0.602]} size={[0.104, 2.84, 0.042]} color={teak} />
+          <Form at={[s * 1.61, 2.27, 0.92]} size={[0.08, 0.095, 0.98]} turn={[-0.57, 0, 0]} color={teak} />
+          <Form at={[s * 1.61, 0.25, 0.61]} size={[0.19, 0.5, 0.105]} color="#114947" />
+          <Form at={[s * 1.61, 0.51, 0.61]} size={[0.2, 0.055, 0.12]} color={ivory} />
+        </group>
+      ))}
+      {range(10).map((i) => (
+        <group key={i} position={[(i - 4.5) * 0.342, 2.16, 1.46]}>
+          <Form kind="orb" at={[0, 0, 0]} size={[0.171, 0.095, 0.045]} color={i % 2 ? ivory : "#ffd27e"} />
+          <Form at={[0, 0.452, -0.926]} size={[0.028, 0.031, 1.98]} turn={[0.235, 0, 0]} color="#ee8854" />
+        </group>
+      ))}
+      <Form kind="rod" at={[0, 2.5, 0.36]} size={[0.019, 0.35, 0.019]} color={iron} />
+      <Form kind="pot" at={[0, 2.318, 0.36]} turn={[Math.PI, 0, 0]} size={[0.168, 0.095, 0.168]} color={teal} />
+      <mesh position={[0, 2.264, 0.36]}>
+        <sphereGeometry args={[0.078, 16, 12]} />
+        <meshBasicMaterial color="#fff2be" toneMapped={false} />
+      </mesh>
     </>
   );
 }
