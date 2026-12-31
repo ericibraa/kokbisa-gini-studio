@@ -546,3 +546,65 @@ Untuk cerita lain, pasang `<Banknote />` dalam group tangan atau di atas meja. U
 - PNG resolusi penuh f143 dan f196 identik byte demi byte saat diuji ulang dalam urutan terbalik setelah f267. Kontak tangan dengan botol terlihat dari kedua sisi pada f256 dan f267. PNG botol skala 0,4 cocok dengan baseline. Pemeriksaan numerik 360 pose memberi selisih maksimum titik serah 0,003 unit untuk uang dan 0,007 untuk botol.
 - [Scrub di Studio](../../out/v21b/scrub.jpg) pada satu sesi Life B mengikuti f119 → 143 → 196 → 256 → 267 → 196 → 143. Tidak ada lompatan posisi properti pada sampel yang diulang. Validasi hanya menggunakan Studio dan still, tanpa MP4 atau perubahan V2.1C.
 - `npm run lint`, `node_modules/.bin/tsc --noEmit` dan `git diff --check` lulus.
+
+## V2.1C — Mobility & Street Life · 31 Desember 2026
+
+**Menunggu review Eric.** Baseline V2.1B setelah revisi uang `4389d79`, head implementasi `74a14c3` di `feat/ijal-neighborhood-life-v21`. Tidak ada perubahan audio, episode lama, posisi landmark atau pekerjaan V2.2. Hanya Studio dan sampel PNG, tanpa render MP4.
+
+Buka [Shared / Universe-Neighborhood-Life-C](http://localhost:3000/Universe-Neighborhood-Life-C) di Studio (`npm run dev`). Preview 1080×1920, 30 fps, 320 frame (10,67 detik). Di panel Props, ubah `density` pada f173. [Perbandingan sepi, normal, ramai dari kiri ke kanan](../../out/v21c/density.jpg) memakai waktu, set dan lensa identik. Dropdown memakai Zod 4.6.7 yang sudah terpasang melalui Remotion dan kini dideklarasikan langsung.
+
+| Mode | Aktor yang aktif |
+| --- | --- |
+| sepi | Ijal dan pesepeda |
+| normal | Ditambah pembawa belanjaan dan ibu menyiram di teras |
+| ramai (default) | Ditambah penyapu di seberang serta pemilik warung menata minuman. Pemilik terlihat dari arah warung, di luar bingkai f173. |
+
+### Peta, aktivitas dan kamera
+
+- Ijal keluar dari `marks.start`, melewati bukaan pagar dan pelat X sekitar 0. Ia berhenti di Z=2,89 pada f059, menoleh, mengangkat tangan lalu lanjut f080 menuju halaman rumah balkon X=−0,40, Z=7,63 pada f198. Tidak ada perpindahan lokasi rumah atau penetapan relasi canon.
+- Pesepeda berhelm hijau toska membawa bungkusan di keranjang depan menuju simpang, dari X=−7,80 ke 10,30 pada Z=4,70. Ia memperlambat laju dari 0,074 ke 0,016 unit/frame selama f040–100 dan mengangguk kepada Ijal. Ia menambah kecepatan lagi pada f140–190 setelah jalur di depannya bebas. Motor biru tetap satu di teras lama.
+- Pembawa belanjaan mengambil jalur dari sisi konter X=10,15 lewat pelat di depan Warung Pagi, berbelok ke barat mengikuti busur radius 1,04 dan berjalan di Z=3,36. Ia melambaikan tangan saat berpapasan dengan pesepeda. Rute berlanjut di luar shot menuju akses barat X=−7,20 pada f426.
+- [MobilityPreview](../../src/shared/three/universe/MobilityPreview.tsx) memakai ShotCamera V2. Wide dari barat f000, Ijal di gerbang f045, reaksi pesepeda f085, penyeberangan f106, reverse dari simpang f157, papasan f195, kamera samping f244 dan arah warung f280. Kamera samping digeser untuk menjauhi ibu serta skuter. [Awal, kedua sisi cut dan akhir](../../out/v21c/cuts.jpg) dan [Studio](../../out/v21c/studio.png) disimpan lokal di `out/v21c`, diabaikan Git.
+
+### Pemakaian per adegan
+
+Gunakan [StreetLife](../../src/shared/three/sets/lane/StreetLife.tsx) di dalam Neighborhood dengan ClayLibrary yang sudah tersedia. Atur `overrides` per shot, atau pasang [ResidentActivity](../../src/shared/three/sets/lane/Residents.tsx) dengan `activity: "errand"` secara terpisah. Hindari memasang aktor yang sama dua kali. Aktifkan `openShop` untuk pemilik warung dan `frontage` untuk sisi seberang.
+
+```tsx
+<Neighborhood openShop areas={["home", "terrace", "corner", "frontage"]}>
+  <StreetLife
+    density="normal"
+    overrides={{ owner: true, gardener: false }}
+    walk={crossing}
+    ride={schoolRun}
+    errand={{
+      ...marketWalk,
+      visible: [0, 320],
+      wave: 165,
+      look: { yaw: 0.69, frames: [163, 211] },
+    }}
+  />
+</Neighborhood>
+```
+
+[Modul mobility](../../src/shared/three/sets/lane/mobility.ts) mengekspor preset dan tipe. Koordinat rute adalah [X, Z] dunia. Tiap elemen `legs` berisi `to`, `depart`, `arrive` dan opsional `stride` serta `exitRadius`. Urutkan segmen berdasarkan frame. Jeda antarsegmen menjadi waktu berhenti dan berputar menuju segmen berikutnya. Dengan radius positif, pejalan bergerak sepanjang Z dahulu lalu berbelok seperempat lingkaran ke X. Tanpa radius, jalur lurus. Arah badan mengikuti lintasan, yaw pandangan relatif dalam radian. `visible` mencakup frame awal dan mengecualikan batas akhir. `wave` menandai awal sapaan.
+
+[Bicycle](../../src/shared/three/sets/lane/Bicycle.tsx) dapat dipakai sendiri dengan `cue` bertipe `Ride`, `look` dalam radian dan `nod` antara 0–1. `brake` dan `resume` relatif ke `start`. Jarak dari integral kecepatan menentukan putaran roda dan pedal. Lutut diselesaikan dari pinggul dan pergelangan kaki, sepatu mengikuti pedal dan kedua tangan mengikuti setang. Kecepatan dan respons diatur per adegan. Jika memindahkan rute atau waktu temu, sesuaikan cue reaksi dan kamera serta periksa ulang ruang bebas.
+
+### QA dan biaya render
+
+- `npm run lint`, `tsc --noEmit` dan `git diff --check` lulus. [Scrub Studio](../../out/v21c/scrub.jpg) f096 → 133 → 205 → 133 → 096 menghasilkan nol piksel berbeda pada area preview 279×498 untuk kedua pasangan. PNG f091 dan f133 yang diambil ulang setelah f319 identik byte demi byte.
+
+- Uji numerik 320 frame pada mode ramai. Jarak horizontal minimum pusat sepeda dengan Ijal 1,458 unit pada f133 dan dengan pembawa belanjaan 1,340 pada f203. Jarak kamera minimum ke sumbu tegak aktor setinggi 1,95 unit sekitar 0,649. Jarak ke sumbu ibu menyiram 0,813 setelah koreksi lintasan. Semua pusat pejalan yang melintasi Z=2,076–2,40 berada di pelat yang sah.
+- Penguncian sepatu memakai titik tengah langkah dan offset pinggul dari rig sculpted. Perubahan posisi pusat sol yang sama pada dua frame berturut-turut saat menapak di bawah 10⁻¹² unit dalam model kinematika. Radius roda 0,321. Jarak antarsampel sama dengan perubahan sudut roda dikali radius dalam toleransi 10⁻¹⁰. Kedua ruas kaki pesepeda tetap 0,365 unit. Pemeriksaan numerik ini memakai titik acuan rig, dilengkapi still terpilih. Tidak ada simulasi benturan tiap segitiga mesh atau verifikasi visual seluruh frame pada ukuran penuh.
+- `remotion compositions --is-production=false` menghasilkan 180 → 181 entri. Seluruh baris metadata lama dan urutan relatifnya cocok. PNG skala 0,4 identik byte demi byte dengan baseline pada Life A f091/366, Life B f143/256, S4 Ep05 f030 dan Connected Neighborhood f199.
+
+Benchmark Remotion `renderFrames` berurutan pada satu bundle dan browser, swangle, concurrency 1, f168–173 inklusif, PNG skala 0,4 (432×768). Semua 18 PNG terbaca. Kamera reverse, set, pencahayaan dan gerak dua aktor utama sama.
+
+| Mode | Total enam frame | Rata-rata f169–173 |
+| --- | ---: | ---: |
+| sepi | 6,381 dtk | 0,688 dtk/frame |
+| normal | 6,529 dtk | 0,759 dtk/frame |
+| ramai | 6,528 dtk | 0,752 dtk/frame |
+
+Waktu total mencakup inisialisasi halaman, tanpa bundling atau encode. Satu putaran pendek dengan urutan tetap, cache dan beban mesin dapat memengaruhi selisihnya. Sebagian warga berada di luar bidang kamera. Selisih 1 ms antara normal dan ramai terlalu kecil untuk menyimpulkan perbedaan kinerja. Angka ini tidak mewakili seluruh shot atau biaya 1080p.
