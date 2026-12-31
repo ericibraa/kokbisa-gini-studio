@@ -2,14 +2,14 @@
 
 Satu pintu untuk **naskah, status tayang, dan produksi**, tanpa mencari satu per satu di folder lama.
 
-## Status per 31 Desember 2026 (18.34 WIB)
+## Status per 31 Desember 2026 (19.05 WIB)
 
 | Jalur | Tayang terkonfirmasi | Belum tayang / belum terverifikasi |
 |---|---|---|
 | [S1 — Kutukan Anak Rajin](S1%20-%20Kutukan%20Anak%20Rajin/) | 5/5 | — |
 | [S2 — Susahnya Jadi Mantan Anak Rajin](S2%20-%20Susahnya%20Jadi%20Mantan%20Anak%20Rajin/) | 5/5 | — |
 | [S3 — Posisi Berbalik](S3%20-%20Posisi%20Berbalik/) | 5/5 | — |
-| [S4 — Tutup Buku](S4%20-%20Tutup%20Buku/) | EP1–4 (EP4 TT menunggu konfirmasi) | EP5 terjadwal 1 Jan, 18.30 WIB empat platform |
+| [S4 — Tutup Buku](S4%20-%20Tutup%20Buku/) | EP1–4 (empat platform) | EP5 terjadwal 1 Jan, 18.30 WIB empat platform |
 | [Spesial Weekend](Spesial%20Weekend/) | SW01–02 | SW03 (PRD) |
 | [Dunia Ijal](Dunia%20Ijal/README.md) | Belum ada yang terverifikasi | Kursi Ketiga (preview), Jabatan Apa? + 24 ide (kandidat); pilot internal terpisah |
 | [Q&A / Story](RELEASE_STATUS.md#tayang-terkonfirmasi) | Reels Q&A di FB/YT | Story Q&A belum terverifikasi |
