@@ -6,6 +6,7 @@ import { Contact, Form, iron, ivory, range, sides, teak } from "../locations/Cla
 import { Gardener } from "./Gardener";
 import { clock, type Cue } from "./trade";
 import type { Point } from "../../universe/ShotCamera";
+import { routePose, type Route } from "./mobility";
 import { lifeMarks, marks } from "./map";
 
 const ink = "#36232b",
@@ -17,7 +18,7 @@ const cast = {
   sweeper: { skin: "#b96a43", shirt: "#337ba4", seed: 72, scale: 1.09 },
 };
 type Role = keyof typeof cast;
-type Reaction = { gazeYaw: number; gesture: "wave" | "none" };
+type Reaction = { basketSide?: 1 | -1; waveAmount?: number; gazeYaw: number; gesture: "wave" | "none" };
 function Head({
   role,
   frame,
@@ -196,13 +197,14 @@ function Body({
   const { shirt, skin, seed } = cast[role];
   const man = role === "sweeper";
   const wave =
-    reaction?.gesture === "none"
+    reaction?.waveAmount ??
+    (reaction?.gesture === "none"
       ? 0
       : man
         ? beat(frame, 252, 270, 289, 308)
         : reaction
           ? beat(frame, 52, 70, 81, 102)
-          : 0;
+          : 0);
   const stroke = man ? Math.sin(frame * 0.141) * (1 - notice) : 0;
   const breath = 0.008 * Math.sin((frame + seed) * 0.089);
   return (
@@ -246,13 +248,18 @@ function Body({
       </group>
       {sides.map((s) => {
         const sweep = man && s === 1;
-        const lift = s === -1 ? wave : 0;
+        const carrySide = reaction?.basketSide ?? 1;
+        const lift = s === -carrySide ? wave : 0;
         const swing = phase * s * 0.32;
         return (
           <group
             key={s}
             position={[s * 0.227, 0.949, 0]}
-            rotation={[sweep ? -0.44 : swing - 0.12, 0, s * ((!man && s === 1 ? 0.44 : 0.28) + 0.97 * lift)]}
+            rotation={[
+              sweep ? -0.44 : swing - 0.12,
+              0,
+              s * ((!man && s === carrySide ? 0.44 : 0.28) + 0.97 * lift),
+            ]}
           >
             <Form kind="orb" at={[0, -0.09, 0]} size={[0.097, 0.177, 0.099]} color={shirt} />
             <Form kind="rod" at={[0, -0.198, 0]} size={[0.084, 0.061, 0.081]} color={man ? iron : ivory} />
@@ -264,10 +271,10 @@ function Body({
                 <Form kind="orb" at={[0, -0.103, 0]} size={[0.062, 0.153, 0.064]} color={skin} />
                 <group
                   position={[0, -0.226, 0]}
-                  rotation={[-swing + 0.38, 0, -s * (!man && s === 1 ? 0.44 : 0.28)]}
+                  rotation={[-swing + 0.38, 0, -s * (!man && s === carrySide ? 0.44 : 0.28)]}
                 >
                   <Form kind="orb" at={[0, 0, 0]} size={[0.069, 0.079 + 0.031 * lift, 0.061]} color={skin} />
-                  {!man && s === 1 && <Basket />}
+                  {!man && s === carrySide && <Basket />}
                 </group>
               </group>
             )}
@@ -382,14 +389,44 @@ export function Residents({
 
 // Rebase an existing routine at its initial foot mark. Yaw rotates the complete
 // path and its carried props, while gazeYaw is relative to the moving head.
-export type ResidentCue = Cue &
+type StationaryCue = Cue &
   Reaction & {
     activity: "water" | "carry" | "sweep";
     position: Point;
     yaw: number;
   };
+export type ResidentCue = StationaryCue | { activity: "errand"; route: Route };
+function Errand({ frame, route }: { frame: number; route: Route }) {
+  const pose = routePose(frame, route);
+  if (!pose.visible) return null;
+  const [x, y, z] = pose.position;
+  const phase = pose.walkPhaseOverride;
+  return (
+    <group position={[x, 0, z]} rotation={[0, pose.yaw, 0]}>
+      <Contact x={0} z={0} w={0.62} d={0.41} />
+      <group position={[0, y - 0.49 * (1 - Math.cos(phase * 0.36)), 0]}>
+        <ClayLegsAndShoes3D
+          sculpted
+          isSitting={false}
+          walkPhase={phase}
+          walkVelocity={pose.walkVelocityOverride}
+          pantsColor={iron}
+          shoeMainColor={green}
+        />
+        <Body
+          role="shopper"
+          frame={frame}
+          phase={phase}
+          notice={Math.abs(pose.gazeYaw)}
+          reaction={{ gesture: "none", basketSide: -1, gazeYaw: pose.gazeYaw, waveAmount: pose.wave }}
+        />
+      </group>
+    </group>
+  );
+}
 export function ResidentActivity({ cue }: { cue: ResidentCue }) {
   const frame = useCurrentFrame();
+  if (cue.activity === "errand") return <Errand frame={frame} route={cue.route} />;
   const time = clock(frame, cue) / 100;
   const water = cue.activity === "water",
     carry = cue.activity === "carry";

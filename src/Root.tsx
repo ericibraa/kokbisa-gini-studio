@@ -259,6 +259,7 @@ import { StreetPilot } from "./shared/three/universe/StreetPilot";
 import { draftFrames as parcelDraftFrames } from "./standalone/paket-salah-alamat/staging";
 import { Episode as PaketSalahAlamat, Cover as PaketCover } from "./standalone/paket-salah-alamat/Episode";
 import { ParcelDraft, ParcelPayoff } from "./standalone/paket-salah-alamat/Preview";
+import { MobilityPreview, mobilitySchema } from "./shared/three/universe/MobilityPreview";
 import { WarungPreview } from "./shared/three/universe/WarungPreview";
 import { LifePreview } from "./shared/three/universe/LifePreview";
 import { LanePreview } from "./shared/three/universe/LanePreview";
@@ -378,6 +379,16 @@ export const RemotionRoot: React.FC = () => {
         <Still id="Paket-Salah-Alamat-Payoff" component={ParcelPayoff} width={1080} height={1920} />
       </Folder>
       <Folder name="Shared">
+        <Composition
+          id="Universe-Neighborhood-Life-C"
+          component={MobilityPreview}
+          schema={mobilitySchema}
+          durationInFrames={320}
+          width={1080}
+          height={1920}
+          fps={30}
+          defaultProps={{ density: "ramai" }}
+        />
         <Composition
           id="Universe-Neighborhood-Life-B"
           component={WarungPreview}
