@@ -14,7 +14,7 @@ Kumpulan PRD **episodic shared universe** berdasarkan riset harian Queenly: satu
 
 | Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
 |---|---|---:|---:|---|---|
-| [Mulai dari Nol • Part 1: Kursi Ketiga](./prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 83–95s | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Naskah siap review; dipilih untuk uji produksi, belum tayang |
+| [Mulai dari Nol • Part 1: Kursi Ketiga](./prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 105–115s (est. 108,4s) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Revisi dipilih; Take B terkunci, VO tambahan dan visual V2.3 menunggu produksi; belum tayang |
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 
