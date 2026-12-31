@@ -1,140 +1,93 @@
 # DUNIA IJAL — Mulai dari Nol • Part 1: Kursi Ketiga
 
-**Status:** dipilih Eric untuk mencoba produksi pembuka Dunia Ijal; naskah untuk review, belum diproduksi atau dijadwalkan.  
-**Tanggal:** 28 Desember 2026 WIB. **Waktu cerita:** Sabtu 2 Januari 2027, pagi, sesudah finale S4.  
-**Slug usulan:** `dunia-ijal-mulai-dari-nol-p1` | **Composition:** `DuniaIjal-MulaiDariNol-P1` (usulan). **Format:** 1080×1920, 30fps, estimasi 83–95 detik.  
-**POV:** Raka. **Genre:** drama keseharian, komedi hangat. **Narator:** tidak ada (dialog dan tindakan cukup).  
-**Tujuan:** transition dari saga kantor ke kehidupan tiga teman; penonton baru memahami konflik tanpa hafal S1–S4.
+**Status:** naskah revisi disetujui untuk dikerjakan Eric, 31 Desember 2026; VO lama Take B terkunci, dua adegan tambahan perlu VO baru dan review. Belum tayang.  
+**Waktu cerita:** Sabtu, 2 Januari 2027, pagi setelah finale S4.  
+**Slug:** `dunia-ijal-mulai-dari-nol-p1` | **Composition:** `DuniaIjal-MulaiDariNol-P1` | 1080×1920, 30 fps.  
+**Target:** 105–115 detik, estimasi kerja 108,4 detik (3.252 frame); batas 90–120 detik. Ikuti durasi rekaman aktual.  
+**POV:** Raka. Drama keseharian dengan komedi hangat. Narator tidak diperlukan karena tindakan, dialog dan pesan layar sudah memberi konteks.
 
 ## 1. Arah editorial
 
-**Premis:** Ketika teman sudah menemukan arah baru, Raka merasa malu datang ke pertemuan sederhana karena belum bisa berbagi kabar baik. Ia hampir membatalkan janji padahal sudah sampai depan gang. Ia memilih jujur dan hadir. Ada kursi ketiga yang sejak awal disiapkan untuknya, bukan untuk pencapaiannya.
+Tahun baru bukan berarti semua orang mulai dari garis yang sama. Raka malu bertemu teman-temannya karena ia belum bisa menjawab pertanyaan tentang karier setelah mengajukan resign. Ia hampir membatalkan janji meski sudah sampai depan gang. Kedatangan Raka bukan penyelesaian akhir: ketika ditanya tentang rencananya, rasa takutnya muncul lagi. Ia akhirnya mengakui rasa malunya, membicarakan kebiasaannya mengandalkan koneksi keluarga, dan memilih mencari pekerjaan sendiri tanpa menolak dukungan teman.
 
-**Hook frame 0:** `TAHUN BARU, TEMAN UDAH PUNYA ARAH. GUA BELUM.` Wajah Raka menahan cemas di gang sambil memegang HP; langsung dialog, tanpa intro logo. Chat tiga teman memperlihatkan ajakan ngopi, kabar Lole masuk Senin, Raka belum menjawab. Jangan gunakan kartu teks saja.
+**Hook frame 0:** `TAHUN BARU, TEMAN UDAH PUNYA ARAH. GUA BELUM.` Wajah Raka + HP + rumah di gang; dialog masuk dalam 3–5 detik pertama. Jangan pakai bumper pembuka. **Payoff:** kursi ketiga terisi. Raka meminta bantuan meninjau CV atas inisiatif sendiri, bukan minta dicarikan pekerjaan. Ia bahkan memilih tambah kopi. Cerita utuh tanpa penonton harus hafal S1–S4, dan tanpa cliffhanger palsu.
 
-**Konflik:** Raka menyamakan nilai diri dengan kemajuan karier. **Eskalasi:** menulis alasan palsu, sudah terlanjur dekat rumah Ijal, mendengar cerita Lole tentang kantor baru dan nyaris pergi. **Pilihan:** menghapus alasan, mengirim pesan jujur dan membuka diri. **Payoff:** kursi ketiga terisi, ia ikut tertawa dan meminta bantuan meninjau CV atas inisiatif sendiri. Tidak ada pekerjaan ajaib atau ceramah. Resolusi hubungan tuntas; jika dilanjutkan, Part 2 membahas keputusan karier yang berbeda.
+**Skor editorial:** 46/50 (relatability 10, originality 9, impact 10, discussion 9, feasibility 8). Hipotesis kreatif, bukan ramalan viral.
 
-**Skor editorial 46/50:** relatability 10, originality 9, emotional impact 10, discussion potential 9, feasibility 8 (three-character blocking, hand prop transfer, duduk dan jalan membutuhkan QA). Hipotesis kreatif, bukan prediksi viral. Bukan adaptasi karya Kapurnama/Kacaurus atau curhat anonim. Tidak perlu membuat dua cerita ngopi berurutan dengan kandidat Janjian dari Tahun Lalu.
+### Canon & aset yang perlu dijaga
 
-### Canon dan aset
+- Ijal bekerja di PT Nusantara. Lole mulai di tempat baru Senin. Raka baru mengajukan resign sukarela; belum menyatakan sudah efektif keluar atau diterima kerja. Koneksi keluarga adalah latar Raka sendiri, bukan mengulang konflik audit.
+- Wajah, proporsi, gaya clay dan ID suara ketiga tokoh tetap. Outfit casual dan karakter seperti P1 yang sudah ada. Ijal tidak menjadi motivator; Lole hangat, dry humor; Raka memiliki agensi sendiri.
+- Lokasi tepat di halaman rumah Ijal (`lots.home`), meja bulat, tiga kursi, tiga mug, termos, posisi akses pagar sesuai P1 dan ending S4 EP5. Jangan pindahkan ke `lots.terrace` milik tetangga. Gunakan aset V2.1–V2.3 opt-in, bukan mengganti set legacy. Pagi natural, dua sisi gang dan aktivitas warga yang masuk akal.
+- Ponsel Raka tampil sebagai benda nyata; pesan keluarga fiktif `Habis keluar, rencananya kerja di mana, Rak?` boleh muncul singkat dan terbaca dengan kontak konsisten. Jangan tampilkan nomor atau akun nyata. Tidak ada suara warga offscreen yang menjelaskan konflik. Warga/sepeda boleh memberi kehidupan gang tanpa mengalihkan perhatian atau memotong jalur tokoh.
 
-- Ijal sudah bekerja di PT Nusantara. Lole diterima di tempat baru, mulai Senin. Raka baru **mengajukan** resign dan ingin mulai dari bawah tanpa koneksi keluarga; jangan menyebut tanggal efektif keluar atau sudah menganggur sebagai fakta. Tidak ada Hendra/audit/recap.
-- Gunakan identitas `IjalCharacter3D`, `LoleCharacter3D`, `RakaCharacter3D` dengan opt-in kualitas/acting V2. Hoodie/casual Ijal ungu, kacamata kuning dan rambut sama; Lole casual, Raka outfit santai yang menjaga wajah/siluet, hilangkan badge kantor melalui prop opt-in jika diperlukan tanpa perubahan default. Raka bukan korban yang selalu lemah: ia membuat keputusan.
-- Lokasi: `Neighborhood` di `src/shared/three/sets/lane/Neighborhood.tsx`, rumah Ijal `lots.home`, `marks.gate` dan `marks.start` dari `lane/map.ts`. Tempat duduk di dalam halaman/space teras rumah Ijal, bukan klaim `lots.terrace` (rumah tetangga). Tes posisi sebenarnya agar kursi/meja tidak memblokir jalur maupun menembus pagar. Jika halaman terlalu sempit, tempatkan meja kecil di area halaman yang valid dengan penyesuaian blocking lokal, bukan memodifikasi seluruh neighborhood. Gunakan wide yang menampilkan rumah tetangga, kendaraan parkir, jalan dan (bila tersedia) gardener yang melakukan aktivitas dari lokasi aktual; hindari warga teleport. Tidak perlu interior baru atau casting pemilik warung.
-- Props: HP Raka, tiga kursi, meja, tiga mug, termos. Reuse mesh/prop yang cocok; bila belum ada buat modular lokal, semua telah disiapkan sejak awal; Ijal menuangkan kopi dan Raka mengambil mug dengan kontak fisik. Tidak ada minuman tiba-tiba muncul. Pose duduk netral Raka tanpa HP jika memungkinkan, opsi lokal bila rig belum mendukung.
-- Nuansa pagi awal tahun: sinar hangat, ambience gang (burung, air disiram, kendaraan jauh) dari aset original proyek yang tersedia. Bukan suasana perayaan penuh dekorasi, bukan kantor.
+## 2. Naskah lengkap dan timeline
 
-## 2. Naskah final untuk review + shot plan
+Jam berikut ialah estimasi setelah dua scene baru. Seluruh dialogue lama per scene dipertahankan sesuai `script.json` dan rekaman Take B. Waktu actual ditentukan `timing.json`, bukan dipaksakan ke tabel. ID scene lama jangan diganti. Tambahkan dua scene di titik yang ditentukan.
 
-Waktu berikut **estimasi editorial**, bukan timestamp audio final. Setiap dialog ditulis persis dalam kolom teks; pesan layar / arahan visual tidak dibaca TTS kecuali memang dialog. `pause_after_ms` adalah target antardialog; adegan diam gunakan `tail_padding_frames` atau silent scene. Jaga gaya subtitle S3, teks hook tetap jelas pada frame 0.
-
-### S1 — Sudah dekat (00:00–00:14)
-
-| Beat | Shot dan tindakan | Dialog |
+| Waktu (estimasi) | ID / beat | Naskah persis dan tindakan |
 |---|---|---|
-| 00:00–00:04 | MCU Raka dari trotoar gang; rahang kaku, alis naik, pandang HP lalu ke depan rumah. Judul hook maksimum dua-tiga baris, VO mulai 6–10f. | **RAKA:** “Gua harus bilang apa kalau ditanya kerjaan?” |
-| 00:04–00:10 | OTS HP, tetap ada bahu kepalanya: grup `Ngopi pagi, yuk`. Lole: `Senin gua mulai di kantor baru!`; Ijal: `Mampir rumah gua aja. Jam sepuluh.` Raka ketik `Sori, ada urusan mendadak.` Jangan auto-send. Insert cukup 3–4s untuk keterbacaan; cut balik wajah. | **RAKA** (meyakinkan diri): “Bilang aja ada urusan. Beres.” |
-| 00:10–00:14 | Wide gang, rumah Ijal sudah terlihat. Raka berhenti, gerak kaki mundur satu langkah. Tangan ragu di HP. | Diam; ambience. |
+| 00:00–00:07.7 | `s1_sudah_dekat` / hook | MCU Raka di gang; tatap HP lalu ke rumah. **Raka:** “Gua harus bilang apa kalau ditanya kerjaan?” OTS layar grup: Lole `Senin gua mulai di kantor baru!`, Ijal `Mampir rumah gua aja. Jam sepuluh.` Raka ketik alasan palsu. **Raka:** “Bilang aja ada urusan. Beres.” |
+| 00:07.7–00:11.2 | `s1_ragu_di_gang` | Wide mengungkap gang dua sisi; Raka berhenti dan hampir mundur. Ambience natural, tidak berteleportasi. |
+| 00:11.2–00:19.8 | `s2a_kursi_kosong` | Meja bundar dua kursi terisi, kursi ketiga kosong. **Lole:** “Jal, Raka udah bales belum?” **Ijal:** “Belum. Gua siapin kopinya dulu aja.” Ijal tuang/geser mug dengan kontak tangan. **Lole:** “Gua mau cerita soal kantor baru nih. Sekalian nanya kabar dia.” |
+| 00:19.8–00:24.3 | `s2b_pesan_ijal_silent` | Hening keputusan 4,5 detik tetap: pesan Ijal `Gua udah siapin kopi lu.` Raka hapus alasan, ketik `Gua udah di depan, Jal.` lalu send. |
+| 00:24.3–00:27.3 | `s2c_keputusan_raka` | **Raka:** “Ya udah. Masuk aja.” |
+| 00:27.3–00:32.3 | `s3a_sambut_pagar` | Ijal menyambut dengan gesture, Raka masuk. **Ijal:** “Woy, Rak! Sini, sini!” **Raka:** “Eh... gua bentar doang, ya.” |
+| 00:32.3–00:43.1 | `s3b_kabar_masing_masing` | Three-shot. Raka duduk tegang; Lole tulus senang. **Lole:** “Gila, akhirnya lengkap. Gimana, Rak? Jadi mulai cari yang baru?” **Raka:** “Iya... lagi nyiapin. Lu kan Senin masuk, Ijal juga udah enak di tempat baru.” |
+| 00:43.1–01:00.3 | **BARU** `s3c_pertanyaan_keluarga` | Raka membuka lagi chat keluarga, kemudian menurunkan HP. **Raka:** “Tadi di grup keluarga ditanya, habis keluar mau kerja di mana. Gua belum bales.” Lole berhenti tersenyum, menatap Raka, tidak menyela. **Lole:** “Lu kan baru ngajuin resign, Rak. Belum harus punya jawabannya sekarang.” **Raka:** “Masalahnya, dulu gua selalu punya jawaban. Sekarang ditanya dikit aja gua takut.” Raka meletakkan HP telungkup dan akhirnya menatap kedua temannya; biarkan keputusan membuka diri terbaca. |
+| 01:00.3–01:15.5 | `s4_jujur_tanpa_dikasihani` | **Raka:** “Lu berdua udah punya kabar bagus. Gua mau cerita apa?” MCU Ijal mendorong mug. **Ijal:** “Rak, kita ngajak lu ngopi, bukan minta laporan pencapaian.” **Lole:** “Iya. Lagian tahun baru baru dua hari, lu udah bikin evaluasi tahunan aja.” Raka tertawa kecil/tersenyum, bahu turun; jangan buru-buru cut. |
+| 01:15.5–01:33.3 | **BARU** `s4b_pilih_jalan_sendiri` | Raka kini berani mengakui hal yang ia sembunyikan. **Raka:** “Tadi gua hampir batal datang, lho. Udah sampai depan gang.” **Ijal:** “Lah, lu udah tinggal buka pagar! Kopi lu udah gua bikin.” Raka tersenyum sesaat, lalu menatap keduanya dengan mantap. **Raka:** “Dulu gua kebanyakan ngandelin koneksi keluarga. Sekarang gua mau cari kerja sendiri.” **Ijal:** “Ya lu yang cari. Kalau bingung, ngobrol sama kita aja.” Lole memberi respons nonverbal hangat, Raka mengangguk lalu mengambil mug; jangan menyelesaikan masalah karier secara ajaib. |
+| 01:33.3–01:46.4 | `s5_mulai_satu_langkah` | Raka memulai permintaan konkret sendiri. **Raka:** “Eh, besok lu kosong enggak? Gua mau minta tolong liat CV gua.” **Ijal:** “Boleh. Tapi sekarang ngopi dulu.” **Lole:** “Bentar doang katanya, kopi udah mau abis.” **Raka:** “Ya udah, tambah satu.” |
+| 01:46.4–01:48.4 | `s5_closing_silent` | Reaksi dan tawa hangat karakter (clip terpisah bila natural), wide menggemakan kursi S2 kini terisi. Kartu kecil Dunia Ijal • Mulai dari Nol – Part 1 opsional. Tidak ada CTA panjang. |
 
-### S2 — Kursi kosong (00:14–00:30)
+**Perhitungan:** baseline aktual 2.202f/73,4s (10 scene, termasuk 3 scene hening). Dua scene baru 37 + 43 kata = 80 kata. Dengan pace sekitar 2,6–3,0 kata/detik, VO tambahan sekitar 27–31s, ditambah sekitar 4–8s dari turn, reaksi, membuka/meletakkan ponsel dan mengambil mug (bukan hold kosong), estimasi tambahan 35s → 108,4s. Target masing-masing 17,2s dan 17,8s bersifat direction, bukan batas TTS. Jika tak cocok, preview dahulu dan rebalancing blocking atau perbaikan baris baru; jangan stretch atau memotong performa lama. Tawa di akhir dapat memerlukan sedikit penyesuaian durasi dalam target.
 
-| Beat | Shot dan tindakan | Dialog |
-|---|---|---|
-| 00:14–00:20 | Cut halaman Ijal. Wide: tiga kursi, dua terisi sementara kursi ketiga menghadap sisi meja. Ijal menuang kopi; Lole memperhatikan HP, kemudian menatap Ijal. | **LOLE:** “Jal, Raka udah bales belum?” **IJAL:** “Belum. Gua siapin kopinya dulu aja.” |
-| 00:20–00:26 | Two-shot, Lole senyum kecil, cek jam; bukan sedang cemas. Ijal menggeser mug ketiga ke dekat kursi kosong. | **LOLE:** “Gua mau cerita soal kantor baru nih. Sekalian nanya kabar dia.” |
-| 00:26–00:30 | Kembali Raka; layar pesan belum terkirim. Ia dapat pesan Ijal `Gua udah siapin kopi lu.` Hapus alasan, ketik `Gua udah di depan, Jal.` Send terlihat. | **RAKA** (lirih, keputusan): “Ya udah. Masuk aja.” |
+## 3. Brief Gemini — hanya VO tambahan
 
-### S3 — Kabar masing-masing (00:30–00:49)
+Baca PRD, `docs/standalone/PRODUCTION_PLAYBOOK.md`, `PRODUCTION_BRIEF.md`, script/timing aktual, `src/episodes/kar-voices.json` dan generator. Pastikan fetch/pull main terbaru setelah menjaga perubahan lokal. **Tujuh MP3 lama dan metadata scene lama terkunci (Take B)**. Jangan audisi ulang atau regenerate. Jika tidak tersedia di checkout, minta salinan lokal Eric dan teruskan hanya bagian baru; git pull tidak mengambil MP3 ignored.
 
-| Beat | Shot dan tindakan | Dialog |
-|---|---|---|
-| 00:30–00:35 | Wide dari dalam halaman, Ijal bangun dan menuju pagar pada jalur valid, menyambut Raka. Cut dari walk ke posisi duduk dengan waktu yang masuk akal. | **IJAL:** “Woy, Rak! Sini, sini!” **RAKA:** “Eh... gua bentar doang, ya.” |
-| 00:35–00:41 | Three-shot; Raka duduk di tepi kursi dengan bahu tegang. Lole hangat, Ijal membungkuk ringan untuk menuang kopi Raka (kontak termos/mug). | **LOLE:** “Gila, akhirnya lengkap. Gimana, Rak? Jadi mulai cari yang baru?” |
-| 00:41–00:49 | CU Raka, berusaha senyum, tatapan turun, jemari menggenggam lutut atau HP yang nyata; jangan menutup wajah dengan properti. | **RAKA:** “Iya... lagi nyiapin. Lu kan Senin masuk, Ijal juga udah enak di tempat baru.” |
+- Hasil baru: `s3c_pertanyaan_keluarga.mp3`, `s4b_pilih_jalan_sendiri.mp3`; pisahkan clip tawa bila dibutuhkan dan belum ada yang cocok. Jangan pakai tawa stok antarkarakter. Tawa harus punya identitas dan timing nyata. Narasi tambahan tidak diperlukan.
+- Voice ID: Raka `voice_e48gckywmef2`, Ijal `voice_8mhh7inxn16e`, Lole `id-id-assistant-1`. Gunakan effective voice/model/preset dan delivery yang sesuai Take B, verifikasi terhadap audio lokal; jangan mengganti identitas ketika key berubah. Jangan melakukan fallback tanpa persetujuan.
+- Generator bisa memproses seluruh slug. Audit mekanisme cache dan isolasi sintesis hanya dua scene baru (slug sementara lokal bila perlu); hash tujuh berkas locked sebelum/sesudah. Jika memakai generator baru, pindahkan hasil dengan path final yang benar dan gabungkan metadata, jangan mengganti duration, caption, speaker turns, envelope, delay atau nama scene terkunci. Script/timing final disusun sesuai urutan pada tabel; hitung jumlah frame aktual (fps 30). Jangan commit audio/cache/kredensial.
+- Dengarkan dialog baru vs Take B; level suara, accent, usia, energi, artikulasi dan sense of intention harus nyambung. Bukan memperlambat semua dialog atau menambahkan kata. Laporkan durasi aktual, voice IDs, model efektif, hash lama dan hasil decode, minta review Eric sebelum visual.
 
-### S4 — Jujur tanpa dikasihani (00:49–01:10)
-
-| Beat | Shot dan tindakan | Dialog |
-|---|---|---|
-| 00:49–00:56 | Raka hendak berdiri/setengah menggeser tubuh, melihat dua teman. Close-up niat yang berubah; ia tetap duduk. | **RAKA:** “Lu berdua udah punya kabar bagus. Gua mau cerita apa?” |
-| 00:56–01:03 | Reverse MCU Ijal, tatap Raka, bukan kamera. Ia dorong mug sedikit lebih dekat dan lepas tangan; gurauan lembut, bukan kalimat motivator. | **IJAL:** “Rak, kita ngajak lu ngopi, bukan minta laporan pencapaian.” |
-| 01:03–01:10 | Lole reaksi dulu, tilt kepala, Raka mulai santai. | **LOLE:** “Iya. Lagian tahun baru baru dua hari, lu udah bikin evaluasi tahunan aja.” |
-| akhir beat | Hold reaksi Raka: napas lega, senyum sungguhan, baru ambil mug. Jangan potong begitu punchline selesai. | Diam 12–18f, ambience. |
-
-### S5 — Mulai satu langkah (01:10–01:27/01:35)
-
-| Beat | Shot dan tindakan | Dialog |
-|---|---|---|
-| 01:10–01:17 | Three-shot. Raka pegang mug, badan lebih rileks. Ia letakkan HP kembali dan membuka percakapan dari keinginannya sendiri. | **RAKA:** “Eh, besok lu kosong enggak? Gua mau minta tolong liat CV gua.” |
-| 01:17–01:22 | Ijal mengangguk, Lole melirik mug Raka. | **IJAL:** “Boleh. Tapi sekarang ngopi dulu.” **LOLE:** “Bentar doang katanya, kopi udah mau abis.” |
-| 01:22–01:27 | Raka ketawa kecil. Kembali wide yang menggemakan kursi ketiga pada S2, sekarang ketiganya benar-benar duduk. Tidak ada cliffhanger palsu. | **RAKA:** “Ya udah, tambah satu.” |
-| akhir | Beat tawa/reaction, tutup visual hangat. Kartu kecil `DUNIA IJAL • MULAI DARI NOL — PART 1` opsional 45–60f, tanpa CTA panjang dan tanpa janji Part 2 pasti tayang. | Diam. |
-
-**Durasi:** 87s + ruang 3–8s jika akting butuh; jangan stretch untuk memenuhi angka. Total 2.610–2.850f bila 87–95s. Prioritas pada intelligibility, komedi, dan payoff. Jeda hening harus mempertahankan aktivitas visual. Plot tidak bergantung pada musik.
-
-## 3. BRIEF A — Tempel ke Gemini (produksi VO)
-
-> Baca PRD ini, `.agents/skills/kokbisa-indonesian-scriptwriter/references/tts-and-script-schema.md`, `src/episodes/kar-voices.json`, dan pipeline audio yang aktif. Buat episode slug `dunia-ijal-mulai-dari-nol-p1`: script.json sesuai dialog di atas, gunakan ID suara yang sudah ada; jangan ubah kata naskah maupun identitas tokoh. Prioritas voice acting, bukan sekadar hasil TTS standar. Gunakan catatan intention per line dalam field style berbahasa Inggris, tidak dilafalkan. Audisi dulu pertukaran Raka–Ijal di S4 sebagai dua take singkat A/B dengan dialog, ID, model, pause sama: netral vs perubahan niat sesuai arahan. Dengarkan dari ponsel, pilih yang terasa paling natural dan sesuai karakter. Jika pipeline mengenerate semua scene, buat slug audisi lokal sementara yang hanya berisi pertukaran itu; `--only` adalah cache override, bukan pembatas scene. Lakukan perbaikan hanya pada baris bermasalah. Setelah Eric memilih/memeriksa suara, lanjutkan seluruh episode dengan pipeline yang ada; hasilkan script.json, audio, timing.json termasuk transcript/word clocks, speaker turns dan durasi aktual. Laporkan voice ID/effective voice, model efektif, take terpilih, durasi scene, pronunciation atau cache problem. Jangan mengganti suara diam-diam, membuat visual, merender, mempublikasikan, atau commit audio/cache/credential.
-
-| Speaker | Voice ID terverifikasi | Karakter suara |
-|---|---|---|
-| Raka | `voice_e48gckywmef2` | awal defensif, berusaha casual; akhir lega dan aktif |
-| Ijal | `voice_8mhh7inxn16e` | hangat, spontan, dry humor, tidak menggurui |
-| Lole | `id-id-assistant-1` | ekspresif, cepat saat bercanda, peka terhadap suasana, suara perempuan canon |
-
-**Per-line acting direction** (angka pause ms setelah baris jika masih ada turn, bukan perintah yang diucapkan):
-
-| Scene / baris | Style (English; intention, not exaggeration) | Pause |
+| Scene / speaker | English intention (not spoken) | Pause saran setelah turn |
 |---|---|---:|
-| S1 Raka “Gua harus...” | Quietly anxious, trying to rehearse an answer before meeting friends; stress 'kerjaan' as worry slips out, not theatrical. | 420 |
-| S1 Raka “Bilang aja...” | Quick, self-protective, attempting to sound decisive; 'Beres' slightly unconvincing, a small trailing breath. | tail 16f |
-| S2 Lole “Jal, Raka...” | Friendly inquiry to a close friend, casual upward inflection, not alarmed. | 160 |
-| S2 Ijal “Belum...” | Relaxed while doing an everyday task, matter-of-fact welcoming tone, emphasize 'kopinya'. | 200 |
-| S2 Lole “Gua mau...” | Genuinely pleased about new job, then curious about Raka, not boasting. | tail 12f |
-| S2 Raka “Ya udah...” | A breath before speaking, quiet resolve replacing avoidance. | tail 18f |
-| S3 Ijal “Woy, Rak...” | Bright spontaneous welcome, a little faster and louder because Raka is outside, familiar warmth. | 180 |
-| S3 Raka “Eh...” | Tries to sound casual, hesitant half-smile in his voice, a small pause before 'gua'. | 300 |
-| S3 Lole “Gila...” | Delighted to have three together; a friendly question, no interrogation. | 260 |
-| S3 Raka “Iya...” | Brief hesitation, turns attention toward others' progress as a way to avoid talking about himself; softer ending. | tail 12f |
-| S4 Raka “Lu berdua...” | First sentence almost casual, protective humor fades; second slips out quieter with honest embarrassment. Never sob or whisper inaudibly. | 400 |
-| S4 Ijal “Rak, kita...” | Notices vulnerability and makes it safe for him to stay; warmly matter-of-fact, gentle stress on 'ngopi', not a motivational speech. | 300 |
-| S4 Lole “Iya...” | Puts him at ease with dry affectionate humor, quick setup, tiny beat before 'evaluasi tahunan', no mocking. | tail 18f |
-| S5 Raka “Eh, besok...” | More relaxed, tentative but intentional ask; 'CV gua' is a real first step, not a plea. | 220 |
-| S5 Ijal “Boleh...” | Immediate agreement, smile in voice, playful emphasis on 'sekarang'. | 140 |
-| S5 Lole “Bentar doang...” | Lightly teasing her friend, playful rhythm, not sarcastic. | 250 |
-| S5 Raka “Ya udah...” | Real, small laugh in delivery if voice supports naturally; relaxed, playful answer. | tail 24f |
+| s3c Raka 1 | Tries to explain the concrete trigger for his worry, casual at first, slightly embarrassed on “belum bales”; no melodrama. | 300ms |
+| s3c Lole | Warm and grounded, her smile softens into genuine concern; friendly factual reassurance, not a lecture. | 400ms |
+| s3c Raka 2 | Opens up; slight beat after the first sentence, honest unease on “takut”, remain audible. | tail visual |
+| s4b Raka 1 | Confesses with a sheepish half-smile, relief and a trace of embarrassment; natural intimacy. | 350ms |
+| s4b Ijal 1 | Surprise then dry affectionate joking, emphasis on “tinggal buka pagar”, not ridicule. | 300ms |
+| s4b Raka 2 | Softens from amusement into determined honesty; grounded, not ashamed of the past or making a speech. | 300ms |
+| s4b Ijal 2 | Matter-of-fact warm friend, practical permission to share, no motivational cadence. | tail visual |
 
-**Audio notes:** gunakan model ekspresif yang tersedia dan telah cocok dengan ID suara lama untuk baris kunci Raka S1/S4, Ijal S4, Lole punchline; jangan wajibkan model baru yang tidak tersedia. Skema repo mendokumentasikan `gemini-3.8-flash-tts` dan `gemini-3.8-flash-lite-tts`; cek implementasi aktif. Gunakan ejaan gua/lu; pastikan CV dibaca “ce ve” bila perlu dengan ejaan fonetik dan caption yang benar. Pisahkan dialog dari teks chat. Jangan paksa ketawa/breath sintetis yang aneh; gunakan hold/reaction visual bila lebih alami. Jaga artikulasi Indonesia, loudness konsisten, emosi tidak clipping atau terlalu keras; cek tiap turn agar tidak saling menimpa. `pause_after_ms` tidak berlaku pada last line; gunakan tail atau silent shot. Timestamp aktual harus mengikuti generated audio. Jika cache salah suara/model, isolasi hanya line cache terkait. Tidak perlu mengganti engine; hasil ditentukan audit pendengaran Eric.
+## 4. Brief Codex — revisi visual dari komposisi existing
 
-## 4. BRIEF B — Tempel ke Codex setelah audio disetujui
+Lanjutkan `DuniaIjal-MulaiDariNol-P1` yang sudah terdaftar, bukan buat duplicate atau rebuild. Baca playbook V2.3 dan checkpoint; telusuri `Video.tsx`, `direction.ts`, `Cast.tsx`, `Props.tsx`, timing dan episode S4 EP5 sebagai acuan teras. Pakai audio aktual yang disetujui; tidak mengganti dialog/VO.
 
-> Implementasikan satu episode Dunia Ijal sesuai PRD ini (bukan pilot/demonstrasi), di main yang sudah berisi V2, dengan perubahan commit lokal yang scoped; periksa git status dan jangan menimpa work in progress S4 maupun komposisi lama. Gunakan file audio dan timing final dari Gemini; jangan re-generate audio, mengganti kata atau voice. Baca `docs/PRODUCTION_WORKFLOW.md`, `docs/standalone/IMPLEMENTATION_STATUS.md`, komposisi V2 terdekat, dan S3 E5 untuk subtitle. Buat komposisi hanya untuk episode ini dan Still definition bila perlu (tanpa export). Timings berasal dari hasil VO/transkrip. Gunakan S1–S5 dan shot plan sebagai arah, longgarkan panjang beat sesuai performa audio. Reuse neighborhood dan rig, pembaruan modular lokal seperlunya; wajah/siluet canon tidak boleh berubah. Tidak boleh render MP4, PNG, atau thumbnail sebelum Eric menyetujui Remotion Studio. Jangan upload/publish. Lint, TypeScript, registrasi komposisi dan regresi daftar komposisi lama; laporkan file, checks, durasi, dan URL Studio. STOP untuk review.
+- **Konflik visual:** shot pertama wajah Raka dan ponsel; bangun keheningan keputusan tanpa memanjangkan layar chat. Upgrade angle sesuai emosi menggunakan ShotCamera V2, reverse wide menunjukkan kampung dua sisi, neighborhood life subtle dengan aktivitas warga serta pesepeda pada jarak realistis. Jangan buat crowd yang mengganggu frame.
+- Teras tetap identik dengan S4 finale: meja bundar, tiga kursi, mug, termos, orientasi akses, pakaian dan siluet. Reuse lokasi; gunakan `Neighborhood` opt-in quality pagi dan profil production/cinematic sesuai playbook. Jika perlu pisahkan state kopi/props dari jam aksi lama agar penambahan scene tidak menjadikan mug bergerak sendiri. Tetap jaga urutan pegangan, sisa minuman, kursi, posisi HP dan kontak prop.
+- Pada dua adegan baru, direction bebas mengembangkan blocking, ekspresi, timing kamera yang kreatif. s3c menunjukkan malu secara konkret berawal dari chat keluarga; s4b perubahan bahu, tatapan, ekspresi dan inisiatif. Reaksi pendengar sama pentingnya dengan mulut yang berbicara. Hindari shot tangan doang atau occlusion, jaga eyeline, kaki tumpu dan lip-sync. Tidak perlu meniru shot referensi orang lain.
+- Sound design: uji footage lama dan clip yang ada. Footsteps tepat kontak kaki, pagar/geser kursi/mug/tuang sesuai aksi, ambience kampung jauh dan dekat sesuai perspektif, tawa natural di akhir; gunakan original/authorized assets saja. Tidak wajib BGM. VO dominan, headphone dan speaker HP, cek clipping. Jangan biarkan karakter tertawa dengan mulut hidup tapi audio kosong.
+- Subtitle S1–S4 canon: `FloatingCaptions`, safe area, timing word-by-word mengikuti metadata VO; audit delay tidak dihitung ganda. Pisahkan UI chat dan subtitle.
+- QA: `npm run lint`, `npx tsc --noEmit`, registry komposisi lama tetap 182 termasuk P1 (durasi P1 memang berubah), regresi komposisi lain; update checkpoint untuk model berikutnya. Cek timeline penuh 9:16 di Studio, scrub scene baru/prop continuity, dialog dan SFX, cek S4 EP5 → P1. Laporan frame aktual, file dan hasil; **jangan render MP4 final/thumbnail atau publish sebelum Eric setuju.**
 
-**Directing visual:**
-- ShotCamera V2: MCU face-first, OTS chat, wide establishment, warm three-shot, close-up reaction, reverse shot; pergerakan kamera hanya ketika informasi atau emosi bergeser. Jaga arah tatapan, screen direction, prop continuity. Hindari foreground yang menutupi wajah dan shot yang hanya memperlihatkan tangan.
-- Raka: bahu dan kepala sedikit guarded, tatap HP, satu langkah mundur, send message, jalan masuk (kontak kaki, torso tidak memutar sol), duduk dan menyembunyikan cemas; eye-line beralih, wajah melunak ketika Ijal merespons. Ijal: aktivitas tuang, ajak dengan gesture kecil, mendengar, bukan menatap kamera. Lole: reaksi dengan mata/alis dan lelucon ringan, jangan ekspresi berlebihan.
-- Hook tetap readable 0–3s, pakai S3 hook typography, `FloatingCaptions` Fredoka / outline / active word; reuse speaker label dan safe spacing. Caption/cut tidak boleh drift karena voDelayFrames dihitung dua kali: audit clock aktual dari data. Tidak ada subtitle untuk pikiran tak terucap; teks chat terpisah, minimal 3s akses baca bila penuh.
-- Pastikan tiga kursi tetap di dunia yang sama, tidak teleport karakter; mug dan termos berubah posisi hanya saat disentuh, tangan berinteraksi dengan properti, cangkir tetap nyata ketika cut. Jika pouring stream tidak stabil, lakukan staging tuang dari sudut yang memperlihatkan termos di atas mug lalu hold hasil; bukan efek objek muncul. Tambah kegiatan lingkungan existing yang berguna, tidak distract.
-- SFX original yang tersedia: ponsel vibrate singkat, send, langkah, kursi bergeser, tuang kopi, mug di meja, ambience. Audio VO dominan. Musik tidak wajib; jangan mengimpor musik reference. Cek layout ponsel dan safe area halaman caption. Preview di Remotion Studio.
+## 5. Gate editorial dan produksi
 
-## 5. Acceptance sebelum produksi final
+- 3–5 detik hook jelas bagi penonton baru. Raka takut dinilai, bukan gagal mendapat pekerjaan seketika.
+- Dua eskalasi dan keputusan berbeda: menghapus alasan, datang, lalu mengakui kekhawatiran dan memilih langkah sendiri. Lole/Ijal bukan pemberi solusi ajaib. Tiga kursi dan permintaan CV menutup cerita.
+- Durasi hasil aktual dalam 90–120s, ideal 105–115s, tanpa hold artifisial. Jika tidak, perbaiki beat yang bermakna.
+- Suara lama tetap; audisi suara baru vs Take B; periksa tawa, footsteps, ambience, gerakan mulut, subtitle, posisi meja/mug dan identitas pelaku. Jangan mengklaim QA yang belum dijalankan.
+- Render setelah review Studio dan jadwalkan hanya dengan izin Eric, setelah S4 finale benar-benar tayang.
 
-- [ ] Penonton baru mengerti dari hook dan 10 detik pertama Raka takut bertemu karena merasa tertinggal, bukan karena masih berkonflik dengan Hendra.
-- [ ] Raka memilih menghapus alasan palsu, mengirim pesan dan benar-benar masuk. Kursi kosong menjadi terisi. Ada konflik, pilihan, dan resolusi.
-- [ ] Audition audio membuktikan perbedaan niat, bukan hanya versi B lebih keras/sedih. Ketiga voice ID tepat, Lole tidak terdengar laki-laki, emosi terdengar wajar, percakapan tidak impulsively cut. Eric mendengarkan sebelum visual.
-- [ ] Ada lingkungan rumah tetangga dan aktivitas nyata, handoff/mug dan jalan/duduk realistis, tidak ada suara misterius. Canon wajah dan gaya clay konsisten.
-- [ ] Subtitle sinkron kata/turn, readable 9:16; timing akhir mengikuti audio; cek seluruh shot secara interaktif. Tidak render sebelum review.
-- [ ] S4 dan komposisi lama tetap utuh. Tidak ada publish/test post tanpa persetujuan.
-
-## 6. Packaging usulan
+## 6. Packaging
 
 **Judul:** Tahun Baru, Raka Masih Mulai dari Nol  
-**Cover:** wajah Raka tertahan di gang, di belakang tampak rumah/gerbang; headline `TEMAN UDAH MAJU. GUA BELUM.` kecil `MULAI DARI NOL • PART 1`, aman crop 4:5. Jangan beri label S5.  
-**Caption:** Tahun baru, bukan berarti semua orang mulai dari garis yang sama. Raka hampir batal datang cuma karena belum punya kabar bagus.  
+**Cover:** wajah Raka tertahan di gang, headline `TEMAN UDAH MAJU. GUA BELUM.` + kecil `MULAI DARI NOL • PART 1`, safe crop 1:1/4:5. Bukan S5.  
+**Caption:** Tahun baru, bukan berarti semua orang mulai dari garis yang sama. Raka hampir batal ketemu teman cuma karena belum punya kabar bagus.  
 **Pin:** Pernah malu ketemu teman karena ngerasa tertinggal?  
-**Hashtag:** #DuniaIjal #KokBisaGini #CeritaIjal #CeritaKehidupan  
-Tidak dijadwalkan; review dan rilis hanya sesudah S4 finale tayang.
+**Hashtag:** #DuniaIjal #KokBisaGini #CeritaIjal #CeritaKehidupan
 
-**Arah kelanjutan (belum naskah yang dipilih):** Part 2, Raka meninjau CV, melihat lowongan yang gelarnya lebih rendah dari posisi sebelumnya, memilih merepresentasikan keterampilan nyata dan melamar dengan jujur. Part 3 hanya jika punya konflik berbeda yang cukup kuat: praktis membuktikan skill tanpa koneksi, dengan hasil yang masuk akal, bukan otomatis diterima. Part 1 berdiri sendiri.
+**Kelanjutan:** Part 2 `Jabatan Apa?` tetap kandidat terpisah tentang memilih posisi dan membuktikan keterampilan, bukan mengulang konflik malu bertemu teman. Jangan mengunci kejadian Part 2 atau status kerja Raka sebelum naskah dipilih.
 
-**Konteks:** kelanjutan canon [S4 Tutup Buku](../S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md), diskusi editorial Eric 28 Desember, bukan klaim fenomena statistik atau adaptasi episode pihak lain. Kandidat awal [Janjian dari Tahun Lalu](./prd_janjian_dari_tahun_lalu.md) tetap alternatif, jangan diproduksi berdampingan dengan konflik pertemuan yang serupa.
+**Rujukan canon:** [S4 Tutup Buku](../S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md), [Playbook](PRODUCTION_PLAYBOOK.md), keputusan Eric 31 Desember; bukan adaptasi karya pihak lain.
