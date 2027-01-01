@@ -164,7 +164,7 @@ export const Scene01Hook: React.FC = () => {
         <Audio src={staticFile("episodes/sw02-jebakan-odp-150jt/sfx/sfx_paper_slide.wav")} volume={0.34} />
       </Sequence>
 
-      <HookTitleCard enterFrame={0} exitFrame={SCENE.durationInFrames - 6} />
+      <HookTitleCard enterFrame={0} exitFrame={CUT_TO_MCU + 10} />
 
       <FloatingCaptions
         captions={SCENE.captions}

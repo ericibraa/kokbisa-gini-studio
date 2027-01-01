@@ -66,7 +66,7 @@ export const WeekendBadgeSw03: React.FC<{ readonly opacity?: number }> = ({ opac
 };
 
 /**
- * Safe-zone center-top hook headline on Frame 0 (no twist spoiler).
+ * Show the full hook from frame zero, then fade into the clipboard close-up.
  */
 export const HookTitleCard: React.FC<{
   readonly enterFrame: number;
@@ -82,7 +82,7 @@ export const HookTitleCard: React.FC<{
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const scale = dt <= 0 ? 1.04 : interpolate(pop, [0, 1], [1.08, 1]);
+  const scale = interpolate(pop, [0, 1], [1.04, 1]);
 
   return (
     <div
@@ -105,34 +105,20 @@ export const HookTitleCard: React.FC<{
           backgroundColor: "rgba(15, 23, 42, 0.90)",
           border: `2px solid ${AMBER}`,
           borderRadius: 18,
-          padding: "16px 26px",
+          padding: "16px 26px 20px",
           textAlign: "center",
+          fontFamily: displayFont,
+          fontWeight: 700,
+          lineHeight: 1.08,
+          whiteSpace: "nowrap",
           boxShadow: "0 14px 36px rgba(0, 0, 0, 0.45)",
         }}
       >
-        <div
-          style={{
-            fontFamily: monoFont,
-            fontSize: 22,
-            fontWeight: 700,
-            color: TEAL,
-            letterSpacing: "0.08em",
-            marginBottom: 4,
-          }}
-        >
-          JABATAN ADMIN
+        <div style={{ fontSize: 52, color: TEXT_MAIN, marginBottom: 4 }}>
+          KERJAAN 2 ORANG,
         </div>
-        <div
-          style={{
-            fontFamily: displayFont,
-            fontSize: 38,
-            fontWeight: 800,
-            color: TEXT_MAIN,
-            lineHeight: 1.12,
-            letterSpacing: "0.02em",
-          }}
-        >
-          TANGGUNG JAWAB SATU GUDANG
+        <div style={{ fontSize: 66, color: AMBER }}>
+          DIKERJAIN SENDIRIAN?!
         </div>
       </div>
     </div>
