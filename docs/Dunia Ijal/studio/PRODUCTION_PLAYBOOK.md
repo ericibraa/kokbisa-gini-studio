@@ -8,7 +8,19 @@ Mulai dari [brief episode](PRODUCTION_BRIEF.md), satu PRD pilihan Eric di [bank 
 2. **Kunci maksud cerita.** Untuk cerita baru, target 90–120 detik, ideal 105–115. Dalam 3–5 detik pertama tunjukkan masalah yang membuat penonton ingin tahu. Apa yang bisa hilang, pilihan siapa yang mengubah keadaan, dan tindakan apa yang membayar janji pembuka? Baca dialog keras-keras, potong pengulangan. Bila durasi kurang, perkuat konsekuensi atau pilihan saat review naskah. Hindari filler. Narator opsional bila memberi sudut pandang yang tidak terlihat. Hormati durasi karya terdahulu yang disetujui.
 3. **VO Gemini lalu timing.** Ikuti bagian berikut. Setelah Eric menyetujui take, pasang gerak, cut, subtitle dan bunyi pada waktu rekaman. Untuk VO terkunci, langsung gunakan berkas lokal.
 4. **Review.** Jalankan `npm run dev`, buka ID di Studio, periksa gerak kontinu dan scrub dua arah. Kirim link, frame yang perlu dinilai dan keterbatasan. Tunggu persetujuan Eric atas versi dan cakupan ekspor. Patuhi batas PRD termasuk larangan still bila ada.
-5. **Final.** Sesudah persetujuan, ikuti [workflow repo](../../PRODUCTION_WORKFLOW.md) dengan ID dan output episode yang benar, misalnya `npx remotion render "$ID" "out/$SLUG.mp4"`. Cek ulang sinkronisasi, batas akhir, artefak dan mix master. Izin render terpisah dari keputusan publikasi atau merge.
+5. **Final.** Sesudah persetujuan, ikuti [workflow repo](../../PRODUCTION_WORKFLOW.md) dengan ID dan output episode yang benar, misalnya `npm run render -- "$ID"` (Turbo, nama output MP4 otomatis dan unik). Cek ulang sinkronisasi, batas akhir, artefak dan mix master. Izin render terpisah dari keputusan publikasi atau merge.
+
+### Ekspor lokal cepat
+
+Setelah preview disetujui, jalankan dari root repo:
+
+```sh
+npm run render -- <ID-komposisi>
+npm run render -- <ID-komposisi> out/nama.mp4
+npm run render:safe -- <ID-komposisi>
+```
+
+Shortcut default menggunakan konfigurasi `render:turbo` yang sudah ada (Vulkan, Chrome Headless Shell, concurrency 4). Fallback eksplisit `render:safe` memakai Swangle dan concurrency 2. Nama otomatis memakai ID dan timestamp dalam direktori `out/`; kedua mode menolak overwrite. Gunakan `--qa` sebelum ID untuk ekspor pengembangan, bukan master produksi. Untuk P1 Premium, pastikan audio lokal terkunci dan `foley-premium.wav` tersedia (jika belum, jalankan `python3 scripts/kursi_foley.py --premium`). Shortcut tidak membuat ulang VO atau aset lain. Konfigurasi Studio/legacy tidak berubah. QA master tetap wajib; uji shortcut dengan stub CLI memeriksa pemilihan mode, nama unik, output kustom, penolakan overwrite, kode keluar dan foley yang hilang. GPU laptop tidak diuji ulang dalam perubahan shortcut ini.
 
 ## Canon yang dibawa antarepisode
 
