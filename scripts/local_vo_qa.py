@@ -6,8 +6,10 @@ import json
 import math
 import re
 import subprocess
+import tempfile
 import time
 import wave
+from itertools import combinations
 from pathlib import Path
 
 VOICE = "AmericanFemale"
@@ -38,20 +40,26 @@ def synth(args):
     for name in [*SAMPLES, "repeat"]:
         text, control = SAMPLES["netral" if name == "repeat" else name]
         wav = folder / f"{name}.wav"
+        codes = args.profile == "codes"
+        suffix = "codes" if codes else "embedding"
         cmd = [
             args.cli,
             args.models / "backbone-ptq.gguf",
             "--tts",
             text,
             wav,
-            "--speaker-embedding",
-            args.source / f"assets/default_voices/{VOICE}.embedding.npy",
+            "--reference-codes" if codes else "--speaker-embedding",
+            args.source / f"assets/default_voices/{VOICE}.{suffix}.npy",
             "--seed",
             "42",
             "--max",
             "150",
             "--" + args.backend,
         ]
+        if args.profile != "baseline":
+            cmd.extend(["--speaking-rate", "12", "--loudness", "-21", "--fmax", "18000"])
+            if control:
+                control = control.split("=")[0] + "=1.5"
         if control:
             cmd.extend(["--control", control])
         log = wav.with_suffix(".log")
@@ -76,10 +84,13 @@ def synth(args):
                         peak[key] = max(peak.get(key, 0), value)
                     time.sleep(0.02)
                 elapsed = time.monotonic() - start
-        runtime = re.search(r"zonos3: backend = (.+)", log.read_text())
+        diagnostics = log.read_text()
+        runtime = re.search(r"zonos3: backend = (.+)", diagnostics)
         expected = "Vulkan" if args.backend == "gpu" else "CPU"
         if proc.returncode or not runtime or not runtime[1].startswith(expected):
             raise RuntimeError(f"Check backend and synthesis in {log}")
+        if "eos_frame=-1" in diagnostics or f"tensors on {args.backend.upper()}" not in diagnostics:
+            raise RuntimeError(f"Check end of speech and decoder in {log}")
         with wave.open(str(wav)) as w:
             if (w.getframerate(), w.getsampwidth(), w.getnchannels()) != (44100, 2, 1):
                 raise ValueError("Expected mono PCM16 at 44100 Hz")
@@ -87,6 +98,7 @@ def synth(args):
         row = {
             "text": text,
             "voice": VOICE,
+            "profile": args.profile,
             "control": control,
             "backend": runtime[1],
             "seconds": elapsed,
@@ -146,21 +158,81 @@ def align(folder, model_dir):
     save(folder / "alignment.json", result)
 
 
+def word_errors(reference, transcript):
+    ref, hyp = [re.findall(r"\w+", text.lower()) for text in (reference, transcript)]
+    costs = list(range(len(hyp) + 1))
+    for i, token in enumerate(ref):
+        row = [i + 1]
+        for j, other in enumerate(hyp):
+            row.append(min(costs[j] + (token != other), row[-1] + 1, costs[j + 1] + 1))
+        costs = row
+    return costs[-1], len(ref)
+
+
+def score(folder, encoder, model):
+    import numpy as np
+
+    aligned = json.loads((folder / "alignment.json").read_text())
+    vectors = {}
+    errors = count = seconds = duration = 0
+    with tempfile.TemporaryDirectory() as scratch:
+        for name, (text, _) in SAMPLES.items():
+            info = json.loads((folder / f"{name}.json").read_text())
+            audio = folder / f"{name}.wav"
+            if hashlib.sha256(audio.read_bytes()).hexdigest() != info["sha256"] or info["text"] != text:
+                raise ValueError(f"Sample changed: {name}")
+            seconds += info["seconds"]
+            duration += info["duration"]
+            heard = "".join(w["word"] for w in aligned[name]["heard"])
+            edits, size = word_errors(text, heard)
+            errors += edits
+            count += size
+            print(name, heard, edits, "/", size)
+            path = Path(scratch) / f"{name}.npy"
+            pcm = Path(scratch) / "pcm.npy"
+            with wave.open(str(audio)) as wav:
+                samples = np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2")
+            signal = samples.astype(np.float32) / 32768
+            print(
+                "Peak",
+                float(np.max(np.abs(signal))),
+                "last 10ms RMS",
+                float(np.sqrt(np.mean(signal[-441:] ** 2))),
+            )
+            np.save(pcm, signal)
+            subprocess.run([encoder, model, "--audio", pcm, path, "--cpu"], check=True)
+            vector = np.load(path).ravel()
+            vectors[name] = vector / np.linalg.norm(vector)
+    print("WER", errors / count, "RTF", seconds / duration)
+    for first, second in combinations(vectors, 2):
+        print(first, second, "cosine", float(vectors[first] @ vectors[second]))
+    print(
+        "Neutral repeat identical",
+        (folder / "netral.wav").read_bytes() == (folder / "repeat.wav").read_bytes(),
+    )
+
+
 def scene(name, words, envelope, duration):
     if [w["text"] for w in words] != SAMPLES[name][0].split():
         raise ValueError("Missing or reordered tokens")
     frames = math.ceil(duration * 30)
-    if len(envelope) != frames or not any(envelope):
+    onset = next((i for i, level in enumerate(envelope) if level > 0.05), None)
+    if len(envelope) != frames or onset is None:
         raise ValueError("Invalid mouth envelope")
     delay, tail, end = 8, 16, 0
     captions = []
     for w in words:
         a, b = w["startMs"], w["endMs"]
+        if not captions and a >= 0:
+            # Whisper includes leading silence. Use the generator's 55 ms
+            # preroll without trimming the WAV or moving later timestamps.
+            a = max(a, round(onset * 1000 / 30) - 55)
         if not end <= a < b <= round(duration * 1000):
             raise ValueError(f"Review word boundaries in {name}: {w}")
         captions.append(
             dict(
                 w,
+                startMs=a,
                 text=(" " if captions else "") + w["text"],
                 timestampMs=round((a + b) / 2),
                 speaker="Scratch",
@@ -218,14 +290,20 @@ if __name__ == "__main__":
     for key in ("cli", "models", "source"):
         gen.add_argument("--" + key, type=Path, required=True)
     gen.add_argument("--backend", required=True, choices=["gpu", "cpu"])
+    gen.add_argument("--profile", choices=["baseline", "mild", "codes"], default="mild")
     aligner = stages.add_parser("align")
     aligner.add_argument("--model", type=Path, required=True)
-    for stage in (gen, aligner, stages.add_parser("timing")):
+    scorer = stages.add_parser("score")
+    scorer.add_argument("--encoder", type=Path, required=True)
+    scorer.add_argument("--model", type=Path, required=True)
+    for stage in (gen, aligner, scorer, stages.add_parser("timing")):
         stage.add_argument("out", type=Path)
     args = parser.parse_args()
     if args.stage == "synth":
         synth(args)
     elif args.stage == "align":
         align(args.out, args.model)
+    elif args.stage == "score":
+        score(args.out, args.encoder, args.model)
     else:
         timing(args.out)

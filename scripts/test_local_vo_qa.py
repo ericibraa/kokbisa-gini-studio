@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from local_vo_qa import SAMPLES, scene
+from local_vo_qa import SAMPLES, scene, word_errors
 
 
 class ScratchTiming(unittest.TestCase):
@@ -13,6 +13,12 @@ class ScratchTiming(unittest.TestCase):
             {"text": token, "startMs": i * 130, "endMs": i * 130 + 120, "confidence": 0.75}
             for i, token in enumerate(SAMPLES["netral"][0].split())
         ]
+
+    def test_asr_edit_counts(self):
+        self.assertEqual(word_errors("Aku, tunggu ya.", "aku tunggu ya"), (0, 3))
+        self.assertEqual(word_errors("aku tunggu ya", "aku tunggu dia ya"), (1, 3))
+        self.assertEqual(word_errors("aku tunggu ya", "aku"), (2, 3))
+        self.assertEqual(word_errors("aku tunggu ya", "aku tunggu dia"), (1, 3))
 
     def test_scene_contract(self):
         root = Path(__file__).resolve().parents[1]
@@ -42,6 +48,14 @@ class ScratchTiming(unittest.TestCase):
         for env in [[0] * 30, [1] * 29]:
             with self.assertRaises(ValueError):
                 scene("netral", self.words, env, 1)
+
+    def test_leading_silence_only_moves_first_caption(self):
+        result = scene("netral", self.words, [0] * 3 + [0.4] * 27, 1)
+        self.assertEqual(result["captions"][0]["startMs"], 45)
+        self.assertEqual(result["captions"][1]["startMs"], 130)
+        self.assertEqual(result["speakerTurns"][0]["startFrame"], 8)
+        with self.assertRaises(ValueError):
+            scene("netral", self.words, [0] * 10 + [0.4] * 20, 1)
 
 
 if __name__ == "__main__":
