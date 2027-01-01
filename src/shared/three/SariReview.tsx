@@ -11,6 +11,7 @@ import {
   MasDimasCharacter3D,
 } from "./OfficeCharacters3D";
 import { productionCast } from "./productionCast";
+import { MiraCharacter3D } from "./MiraCharacter3D";
 import { SariCharacter3D } from "./SariCharacter3D";
 import { sariMotion, stool } from "./sariBlocking";
 import { progress } from "./universe/blocking";
@@ -20,26 +21,31 @@ function Lineup() {
     <>
       <IjalCharacter3D
         {...cast.ijal}
-        position={[-1.72, 0, 0]}
+        position={[-2.05, 0, 0]}
         pose="idle"
         outfit="casual"
       />
       <RakaCharacter3D
         {...cast.raka}
-        position={[-0.86, 0, 0]}
+        position={[-1.23, 0, 0]}
         pose="idle"
         casual
       />
-      <SariCharacter3D smile={0.45} />
+      <group position={[-0.41, 0, 0]}>
+        <SariCharacter3D smile={0.45} />
+      </group>
+      <group position={[0.41, 0, 0]}>
+        <MiraCharacter3D smile={0.29} />
+      </group>
       <LoleCharacter3D
         {...cast.lole}
-        position={[0.86, 0, 0]}
+        position={[1.23, 0, 0]}
         pose="idle"
         outfit="casual"
       />
       <MasDimasCharacter3D
         {...cast.dimas}
-        position={[1.72, 0, 0]}
+        position={[2.05, 0, 0]}
         pose="idle"
       />
     </>
@@ -76,11 +82,28 @@ export function SariReview() {
   const compare = f < 50,
     lineup = f >= 50 && f < 90,
     close = f >= 90 && f < 204;
-  const distance = compare ? 2.75 : lineup ? 4.65 : close ? 2.21 : 4.04;
-  const target = compare ? 1.196 : lineup ? 0.97 : close ? 1.307 : 0.96;
+  const turntable = f >= 370;
+  const distance = turntable
+    ? 1.92
+    : compare
+      ? 2.75
+      : lineup
+        ? 5.42
+        : close
+          ? 2.21
+          : 4.04;
+  const target = turntable
+    ? 1.275
+    : compare
+      ? 1.196
+      : lineup
+        ? 0.97
+        : close
+          ? 1.307
+          : 0.96;
   const camera: [number, number, number] = [
     0,
-    target + (close ? 0 : 0.31),
+    target + (close || turntable ? 0 : 0.31),
     distance,
   ];
   const turn = beat(112, 133, 151, 174),
@@ -114,7 +137,18 @@ export function SariReview() {
         <planeGeometry args={[20, 5]} />
         <meshStandardMaterial color="#e3be92" />
       </mesh>
-      {compare ? (
+      {turntable ? (
+        <group
+          rotation={[
+            0,
+            -Math.PI *
+              (0.25 * p(373, 391) + 0.25 * p(397, 417) + 0.5 * p(424, 462)),
+            0,
+          ]}
+        >
+          <SariCharacter3D smile={0.24} />
+        </group>
+      ) : compare ? (
         <>
           <group position={[-0.52, 0, 0]}>
             <SariCharacter3D
@@ -123,10 +157,9 @@ export function SariReview() {
             />
           </group>
           <group position={[0.52, 0, 0]}>
-            <SariCharacter3D
-              study="bob"
+            <MiraCharacter3D
               headYaw={-0.42 * p(18, 46)}
-              smile={0.62 * p(7, 19)}
+              smile={0.58 * p(17, 32)}
             />
           </group>
         </>
@@ -134,8 +167,8 @@ export function SariReview() {
         <Lineup />
       ) : close ? (
         <SariCharacter3D
-          headYaw={0.61 * turn - 0.19 * sad}
-          gaze={[0.163 * glance - 0.11 * sad, -0.26 * sad]}
+          headYaw={-0.61 * turn + 0.19 * sad}
+          gaze={[-0.163 * glance - 0.11 * sad, -0.26 * sad]}
           smile={smile}
           annoyed={annoyed}
           sad={sad}

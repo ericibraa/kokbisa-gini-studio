@@ -1,40 +1,52 @@
-# V2.6A · Sari
+# V2.6A · Sari dan Mira
 
-2 Januari 2027 · Basis main `624a58b` · Prototipe untuk review Eric
+2 Januari 2027 · Revisi dari `7ee8fdb` · Menunggu review visual Eric
 
-[Buka Shared-Sari-V26A di Studio](http://localhost:3000/Shared-Sari-V26A) dengan `npm run dev`. [MP4 lokal](../../../out/sari-VsnJrc/Sari.mp4) dan [lembar pembanding](../../../out/sari-VsnJrc/Sari-review.jpg) hanya ada di mesin QA. Studi horizontal 1920×1080 memberi kelima tokoh satu lantai, kamera dan pencahayaan pagi yang sama.
+Eric memilih desain A untuk Sari dan desain B untuk Mira. Keduanya punya identitas dan kontrol sendiri. Pekerjaan, suara dan relasi mereka masih terbuka. Belum ada integrasi episode atau perubahan pada `productionCast`.
 
-## Arah karakter
+[Buka Shared-Sari-V26A di Studio](http://localhost:3000/Shared-Sari-V26A) dengan `npm run dev`. [MP4 lokal](../../../out/sari-mira-K3ogEo/Sari-Mira.mp4) dan [lembar pembanding](../../../out/sari-mira-K3ogEo/Sari-Mira-review.jpg) tersedia di mesin QA. Preview tanpa suara berdurasi 15,83 detik, 1920×1080 pada 30 fps. Penambahan 105 frame di akhir memberi waktu khusus untuk melihat rambut.
 
-Sari terbiasa memperhatikan hal kecil dan berani meminta penjelasan. Saat sesuatu terasa janggal, matanya bergerak dulu. Ia memiringkan kepala, membuka telapak seakan memberi ruang untuk jawaban, lalu mengangkat satu alis jika penjelasannya kurang meyakinkan. Saat kecewa, tatapannya turun dan ia memberi jeda sebelum bergerak lagi. Ini usulan bahasa tubuh. Pekerjaan, relasi dan suara Sari masih terbuka.
+## Desain dan acting
 
-| Opsi | Siluet dan bahan | Kesan |
-|---|---|---|
-| A · Simpul, kiri | Cepol tinggi miring dengan ikat kunyit, anak rambut di pelipis, titik kecil di pipi, kardigan hijau laut dengan bros bunga dan sepatu bata | Tatapan dan perubahan alis terbaca jelas. Ikat dan bros memberi dua titik warna yang bisa dikenali dari jauh. |
-| B · Bob, kanan | Bentuk wajah lebih lebar, bob pendek mengembang, jepit mint, kacamata oval merah anggur, blus koral berkerah bulat dengan saku | Garis horizontal dan kerah memberi kesan rapi. Bingkai menambah detail di sekitar mata ketika dilihat dalam lineup kecil. |
+**Sari** mempertahankan poni menyamping, kardigan hijau laut, bros bunga dan sepatu bata. Ikat kunyit kini berada di belakang kepala, sedikit di atas garis telinga. Alur pada permukaan rambut mengarah ke ikat. Penampang rambut melebar perlahan lalu meruncing dengan ujung melengkung. Ayunan kecil mengikuti langkah dan gestur secara deterministik.
 
-Saya merekomendasikan **Simpul** untuk pengujian lanjutan. Pada f71, cepol memberi kontur berbeda dari empat tokoh lain dan warna hijau laut terbaca di antara biru muda dan flanel merah. Pada f145, rasa kesal bisa dibaca lewat kelopak dan beda tinggi alis. B tetap tersedia sebagai alternatif. Belum ada desain yang dikunci.
+Warna dasar kulit Sari `#efb992` dipakai bersama pada wajah, kelopak, telinga, leher dan tangan. Blush hangat dibaurkan ke vertex pipi. Enam bintik studi awal dihapus dari wajah Sari. Satu tahi lalat kecil berada di pipi kiri dekat telinga. Saat wajah menghadap +Z, kiri anatomis berada di +X lokal, di kanan gambar frontal. Periksa f391 untuk melihat posisi dan kontrasnya.
+
+Sari mengamati sebelum bereaksi. Mata mendahului kepala, satu alis naik, telapak terbuka untuk meminta penjelasan. Saat kecewa, tatapan turun dan ia memberi jeda sebelum bergerak lagi.
+
+**Mira** mempertahankan bob gelap, jepit mint, wajah yang lebih lebar, bintik pipi, kacamata oval merah anggur dan blus koral berkerah bulat. Pada shot pembuka Mira menanggapi senyum Sari dengan sedikit jeda. Siklus napas dan kedipnya terpisah.
 
 ## Titik review
 
 | Frame | Pemeriksaan |
 |---|---|
-| 0–49 | A/B frontal lalu menoleh. Bandingkan garis rambut, ukuran mata dan detail leher. |
-| 50–89 | Ijal, Raka, Sari, Lole, Mas Dimas. Empat tokoh canon memakai `productionCast("premium")`. |
-| 90–203 | Netral f95, senyum f115, gerak mulut tanpa suara f119–129, tiga perempat dan kesal f145, blink f149–155, sedih f181. |
-| 204–369 | Satu shot kontinu. Duduk f216–244, respons tangan f241–266, bangkit f264–292, empat langkah f300–352 lalu berhenti. |
+| 0–49 | Sari di kiri dan Mira di kanan. Frontal lalu saling menoleh. |
+| 50–89 | Ijal, Raka, Sari, Mira, Lole, Mas Dimas. Satu kamera, lantai dan pencahayaan pagi yang sama. |
+| 90–203 | Netral f95, senyum f115, uji mulut tanpa VO f119–129, kesal f145, kedip sekitar f151 dan sedih f181. |
+| 204–369 | Sari duduk f216–244, merespons dengan tangan f241–266, bangkit f264–292 lalu berjalan empat langkah f300–352. |
+| 370–474 | Studi putar Sari. Frontal f370, tiga perempat f391, profil kiri f417, ikat f442 dan belakang f462. |
 
-## API prototipe
+## API bersama
 
-[SariCharacter3D](../../../src/shared/three/SariCharacter3D.tsx) menerima `study="simpul"` atau `study="bob"`. Keduanya memakai satu rig. `smile`, `annoyed`, `sad`, `gesture`, `mouthOpen` dan `sitProgress` memakai rentang 0–1. `headYaw` dan `gaze={[horizontal, vertical]}` memakai radian. `leftArmOverride` dan `rightArmOverride` menerima `ArmJointConfig`. Sari belum masuk ke `productionCast`.
+Gunakan [SariCharacter3D](../../../src/shared/three/SariCharacter3D.tsx) dan [MiraCharacter3D](../../../src/shared/three/MiraCharacter3D.tsx) secara terpisah. Pemanggilan lama dengan `study="bob"` sudah diganti di [SariReview](../../../src/shared/three/SariReview.tsx).
 
-- SkinnedClayBody memakai mesh dasar shirt-v1 yang sudah tersedia, dengan trim lokal pada torso. ClayArm3D memasang manset dan tangan pada sudut sendi yang sama dengan sleeve. Warna pipi dibaurkan ke vertex wajah. Rambut procedural, iris dan eyelids mengikuti kepala. ClayMouth3D menangani bukaan untuk uji artikulasi. Tidak ada model, tekstur eksternal atau VO baru.
-- Untuk pose statis cukup atur `sitProgress`. Untuk perjalanan gunakan [sariMotion](../../../src/shared/three/sariBlocking.ts) seperti di [SariReview](../../../src/shared/three/SariReview.tsx). Teruskan `feet`, `sitProgress={sit}`, `lean`, `stride` dan transform grup dari sampel yang sama. Ikuti pola SW03 `28f6563` dengan skala 1, tanpa interpolasi tambahan setelah footLock. Bangku rendah memakai stance dengan permukaan Y 0,17. Posisi kursi makan memerlukan kalibrasi berbeda.
+```tsx
+<group position={[-0.52, 0, 0]}>
+  <SariCharacter3D headYaw={0.35} smile={0.6} />
+</group>
+<group position={[0.52, 0, 0]}>
+  <MiraCharacter3D headYaw={-0.35} smile={0.3} />
+</group>
+```
+
+Setiap komponen membawa profil desain berisi proporsi, palet, rambut, detail wajah, pakaian dan seed. [FemaleClayRig](../../../src/shared/three/FemaleClayRig.tsx) menangani mesh shirt-v1, sendi, manset, tangan, iris, kelopak, mulut dan pose. Kontrol `FemaleActing` menerima `smile`, `annoyed`, `sad`, `gesture`, `mouthOpen` dan `sitProgress` pada rentang 0–1. `headYaw` dan `gaze` memakai radian. Kedua override lengan menerima `ArmJointConfig`.
+
+Untuk duduk statis gunakan `sitProgress`. Saat berjalan, ikuti [sariMotion](../../../src/shared/three/sariBlocking.ts) dan pola SW03 `28f6563`. Teruskan `feet`, `sitProgress={sit}`, `lean`, `stride` serta transform grup dari sampel yang sama. Gunakan skala 1 tanpa interpolasi tambahan setelah footLock. Bangku rendah memakai stance dengan permukaan Y 0,17.
 
 ## QA dan batasan
 
-- Lint, TypeScript dan uji blocking Sari, SW03, Ijal, cast serta P1 lulus. Jalankan `node scripts/check_sari_blocking.mjs` pada Node 24. Di 166 frame gerak terdapat empat ayunan kanan/kiri bergantian, 21 frame duduk penuh, drift maksimum kaki tumpu 5,56 × 10⁻¹⁷ dan perpindahan maksimum panggul 0,02154 satuan/frame. Pengujian menghitung target rig dan titik duduk nominal.
-- Render `npm run render:turbo` pada bundle siap pakai, Vulkan Headless Shell c4, 370 frame H.264 pada 30 fps, durasi 12,33 detik tanpa audio. Waktu proses 18,82 detik atau sekitar 50,9 ms/frame termasuk startup dan encode. Puncak VRAM perangkat 1.456 MiB, polling 200 ms. Satu kali pengukuran dengan pengecekan tipe sempat berjalan bersamaan. Seluruh 370 frame berhasil didekode.
-- Registri bertambah satu komposisi. PNG Vulkan identik per byte terhadap basis pada Shared-Cast-V25F f315, SW03 f34, P1 Premium QA f826, P1 legacy f1375 dan S4 EP1 f1160.
-- Inspeksi still dan sampel MP4 mencakup kedip, rotasi, manset, kerah, duduk, bangkit serta setiap enam frame gerak seluruh tubuh. Setelah penyesuaian garis rambut, inset kerah dan jalur tangan, tidak tampak penetrasi mencolok pada sampel Simpul. Pemeriksaan ini belum mencakup tabrakan setiap vertex, gerak ekstrem, properti atau sinkronisasi dengan rekaman suara. Bob baru diuji pada shot perbandingan.
-- Direct seek Studio Chrome pada f326 → 15 → 71 → 145 → 252 → 326 lulus dalam Full Quality dan Fast Preview. Selisih tangkapan Studio saat kembali ke f326 adalah 2 piksel Full dan 0 Fast. Full memakai canvas 1920×1080 dengan shadow, Fast 960×540 tanpa shadow. Full dipulihkan. Statistik Three.js per viewport mencatat 63 draw call / 77.364 segitiga pada close-up, 103 / 93.356 pada gerak dengan bangku dan 553 / 482.924 pada lineup. Lineup menjadi shot terberat. Angka ini tidak mengukur FPS playback.
+- Lint, TypeScript dan uji blocking Sari, SW03, Ijal, cast serta P1 lulus. `node scripts/check_sari_blocking.mjs` pada Node 24 menguji 166 frame. Empat ayunan kaki bergantian, 21 frame duduk penuh, drift maksimum kaki tumpu di bawah 6 × 10⁻¹⁷ dan perpindahan panggul maksimum 0,02154 satuan/frame.
+- Turbo Vulkan Headless Shell c4 menyelesaikan preview dalam 23,88 detik dari bundle siap pakai. Puncak VRAM perangkat 1.551 MiB dengan polling 200 ms. Semua 475 frame H.264 berhasil didekode. Proses uji lain sempat berjalan bersamaan, sehingga angka ini hanya catatan satu render.
+- Inspeksi sampel meliputi gestur, pakaian, kontak bangku, keempat langkah, pergantian ekspresi dan putaran kepala bersama badan. Tidak tampak rambut menembus bahu pada sampel. Gerak rambut mengikuti pose. Belum ada simulasi tumbukan, pengujian gerak ekstrem, properti atau VO. Mira diuji pada shot berdua dan lineup. Uji gerak seluruh tubuh memakai Sari.
+- Studio Chrome Full Quality dan Fast Preview berhasil seek f391 → 15 → 71 → 145 → 252 → 326 → 417 → 462 → 391. Tangkapan f391 identik pada pengulangan dalam setiap mode. Graf Three.js mencatat satu penanda SariLeftCheek pada X lokal +0,235. Full Quality dipulihkan setelah tes. Statistik viewport menunjukkan 58 draw call pada close-up, 98 saat berjalan dan 648 pada lineup enam karakter.
+- Dibandingkan dengan bundle `7ee8fdb`, hanya durasi Shared-Sari-V26A berubah pada registri. PNG Vulkan identik per byte pada Shared-Cast-V25F f315, SW03 f34, P1 Premium QA f826, P1 legacy f1375 dan S4 EP1 f1160.

@@ -543,7 +543,7 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={dimasFrames}
           defaultProps={{ view: "both" }}
         />
-        <Composition id="Shared-Sari-V26A" component={SariReview} width={1920} height={1080} fps={30} durationInFrames={370} />
+        <Composition id="Shared-Sari-V26A" component={SariReview} width={1920} height={1080} fps={30} durationInFrames={475} />
         <Still id="Shared-Lole-Canon-V25D" component={LoleLock} width={1600} height={900} />
         <Composition
           id="Shared-Raka-Premium-V25D"
