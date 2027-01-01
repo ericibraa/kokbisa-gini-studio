@@ -251,7 +251,7 @@ import { Scene02NusantaraPagi as S3Ep05Scene02 } from "./episodes/s3-ep05-posisi
 import { Scene03SoreBersamaLole as S3Ep05Scene03 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene03SoreBersamaLole";
 import { Scene05PostCredit as S3Ep05Scene05 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene05PostCredit";
 import { TimeSkipCard as S2TimeSkipCard } from "./shared/components/Season2Overlays";
-import { LolePreview, loleFrames } from "./shared/three/LolePreview";
+import { LolePreview, loleFrames, LoleFringePreview, fringeFrames } from "./shared/three/LolePreview";
 import { IjalTwoBlockPreview, twoBlockFrames } from "./shared/three/IjalTwoBlockPreview";
 import { IjalHeadPreview, headFrames } from "./shared/three/IjalHeadPreview";
 import { IjalPolishPreview, polishFrames } from "./shared/three/IjalPolishPreview";
@@ -495,6 +495,14 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           fps={30}
+        />
+        <Composition
+          id="Shared-Lole-Fringe-V25C2"
+          component={LoleFringePreview}
+          width={1600}
+          height={900}
+          fps={30}
+          durationInFrames={fringeFrames}
         />
         <Composition
           id="Shared-Lole-Premium-V25C1"

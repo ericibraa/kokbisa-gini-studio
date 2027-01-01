@@ -268,6 +268,7 @@ export type LoleGesture = "default" | "wave" | "point_camera" | "adjust_tripod" 
 
 export const LoleCharacter3D: React.FC<{
   readonly bodyVariant?: "legacy" | "premium";
+  readonly headStudy?: "fringe";
   readonly feeling?: LoleFeeling;
   readonly plantFeet?: boolean;
   readonly position?: [number, number, number];
@@ -311,7 +312,7 @@ export const LoleCharacter3D: React.FC<{
   readonly tiredEyes?: boolean;
 }> = ({
   position = [0, 0, 0],
-  bodyVariant, feeling, plantFeet,
+  bodyVariant, headStudy, feeling, plantFeet,
   rotation = [0, 0, 0],
   scale = 1,
   expression = "flat",
@@ -637,7 +638,7 @@ export const LoleCharacter3D: React.FC<{
             </mesh>
           ))}
 
-          {premium && !wearingHelmet && (helmetPutOnProgress ?? 0) < 0.62 ? <LoleHair /> : <>
+          {premium && !wearingHelmet && (helmetPutOnProgress ?? 0) < 0.62 ? <LoleHair fringe={headStudy === "fringe"} /> : <>
           {/* Base Hair Dome + Back Hair */}
           <mesh position={[0, 0.085, -0.03]} scale={[1.15, 0.94, 1.04]} castShadow receiveShadow>
             <sphereGeometry args={[0.298, useS3 ? 72 : 34, useS3 ? 36 : 26, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
@@ -694,6 +695,7 @@ export const LoleCharacter3D: React.FC<{
 
           {premium ? (
             <LoleFace
+              fringe={headStudy === "fringe"}
               expression={expression} preset={resolvedMouth} speech={animatedMouthOpen}
               feeling={feeling} gaze={[gazeX, gazeY]} brow={acting?.browLift}
               tired={tiredEyes} blink={acting?.eyeOpen ?? blink}

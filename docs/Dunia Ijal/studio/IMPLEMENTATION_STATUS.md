@@ -807,3 +807,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.5C.1 — Lole Premium
 
 Eric menyetujui C Two-block sebagai standar Ijal V2.5 untuk produksi baru. Konfigurasi ada di [Production Playbook](PRODUCTION_PLAYBOOK.md). [Lole Premium](V2_5C_1_LOLE.md) tersedia secara opt-in di `Shared-Lole-Premium-V25C1` dan menunggu review Eric. Cast episode lama tetap.
+
+## V2.5C.2 — Poni dan tatapan Lole
+
+[Perbandingan B dan B+](V2_5C_2_LOLE_FRINGE.md) di `Shared-Lole-Fringe-V25C2` menampilkan pilihan rambut bertekstur dan kelopak netral yang lebih terbuka. B+ masih opt-in dan menunggu review Eric. Desain Ijal dan cast episode tetap.

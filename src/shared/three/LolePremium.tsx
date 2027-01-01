@@ -15,6 +15,7 @@ export type LoleFeeling = {
   smile?: number;
   laugh?: number;
   sad?: number;
+  deadpan?: number;
   surprise?: number;
 };
 
@@ -119,9 +120,80 @@ export function LoleCheeks() {
   );
 }
 
+// Curved channels in a single clay surface. Vary the direction at the temples
+// independently of the hairline so grooves never cut saw teeth into the fringe.
+function texturedCrop() {
+  const g = new THREE.SphereGeometry(1, 192, 64, 0, 2 * PI, 0, PI / 2);
+  const p = g.attributes.position;
+  const colors: number[] = [];
+  const base = new THREE.Color(hair),
+    warm = new THREE.Color("#51362c");
+  for (let i = 0; i < p.count; i++) {
+    const t = (Math.acos(Math.min(1, p.getY(i))) * 2) / PI;
+    const phi = Math.atan2(p.getX(i), p.getZ(i));
+    const x = sin(phi),
+      z = cos(phi);
+    const front = smoothstep(z, 0.08, 0.87);
+    const edge =
+      1.66 +
+      0.36 * Math.max(0, -z) -
+      front *
+        (0.604 +
+          0.048 * sin(3 * phi - 0.45) -
+          0.068 * bell((phi + 0.42) / 0.2) +
+          0.055 * bell((phi - 0.28) / 0.19) -
+          0.05 * bell((phi - 0.55) / 0.14));
+    // Hand-placed tufts taper into the forehead with different lengths and bends.
+    const curl = phi + 0.11 * sin(5.7 * t + 2 * x);
+    const tips =
+      0.53 * bell((curl + 0.8) / 0.12) +
+      0.82 * bell((curl + 0.38) / 0.1) +
+      0.44 * bell((curl + 0.16) / 0.065) +
+      0.91 * bell((curl - 0.065) / 0.14) +
+      0.55 * bell((curl - 0.46) / 0.072) +
+      0.78 * bell((curl - 0.72) / 0.14);
+    const tuft = tips * smoothstep(t, 0.45, 0.92);
+    const a = t * edge + 0.047 * tuft;
+    const flow =
+      phi + 0.17 * sin(3.5 * t + 1.2 * x) + 0.036 * sin(5 * phi - 2 * t);
+    const wave = 19 * flow + 0.9 * sin(4 * flow + 2 * t);
+    const ridges =
+      0.48 * cos(wave) +
+      0.31 * sin(31 * flow - 3 * t) +
+      0.18 * cos(47 * flow + 2 * t);
+    const grain =
+      0.6 * sin(57 * flow + sin(wave)) + 0.4 * cos(72 * flow - 2 * t);
+    const crown = smoothstep(t, 0, 0.48);
+    const crest = front * bell((t - 0.76) / 0.21);
+    const rim = smoothstep(t, 0.89, 1);
+    const relief =
+      crown *
+      (0.0065 * ridges + 0.0013 * grain + 0.003 * cos(8 * flow) + 0.017 * tuft);
+    const d =
+      (0.032 + 0.011 * crest + relief + 0.031 * (1 - t) ** 2) * (1 - rim) -
+      0.045 * rim;
+    p.setXYZ(
+      i,
+      (0.339 + d) * sin(a) * x,
+      (0.287 + d) * cos(a) + 0.012,
+      (0.309 + d) * sin(a) * z - 0.008,
+    );
+    const tint =
+      0.14 +
+      0.25 * tuft +
+      crown * (0.21 * ridges + 0.075 * grain + 0.09 * crest) -
+      0.12 * rim;
+    colors.push(...base.clone().lerp(warm, Math.max(0, tint)).toArray());
+  }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  g.computeVertexNormals();
+  return g;
+}
+
 // A broken fringe, broad crown and three short peaks preserve Lole's silhouette.
-export function LoleHair() {
+export function LoleHair({ fringe }: { fringe: boolean }) {
   const cap = useMemo(() => {
+    if (fringe) return texturedCrop();
     const g = new THREE.SphereGeometry(1, 128, 56, 0, PI * 2, 0, PI / 2);
     const p = g.attributes.position,
       colors = [];
@@ -167,7 +239,7 @@ export function LoleHair() {
     g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
     g.computeVertexNormals();
     return g;
-  }, []);
+  }, [fringe]);
   useEffect(() => () => cap.dispose(), [cap]);
   return (
     <>
@@ -240,6 +312,7 @@ function eyelids(
   smile: number,
   sad: number,
   surprise: number,
+  lift: number,
 ) {
   const g = new THREE.BufferGeometry(),
     pos = [],
@@ -254,7 +327,7 @@ function eyelids(
       const u = sin(PI * (i / 36 - 0.5)),
         h = sqrt(1 - u * u);
       const seam = (0.49 * smile - 0.16) * h - 0.13 * sad * u * side;
-      const upper = 0.66 + 0.76 * surprise - 0.26 * sad - 0.17 * smile;
+      const upper = 0.66 + lift + 0.76 * surprise - 0.26 * sad - 0.17 * smile;
       const lower = 1.22 - 0.46 * smile;
       const edge =
         seam + open * (sign === 1 ? upper : -lower) * (1 - 0.18 * u * u);
@@ -296,6 +369,7 @@ function eyelids(
 }
 
 type FaceProps = {
+  fringe: boolean;
   expression: LoleExpression;
   preset: MouthPreset;
   feeling?: LoleFeeling;
@@ -306,6 +380,7 @@ type FaceProps = {
   blink: number;
 };
 export function LoleFace({
+  fringe,
   expression,
   preset,
   feeling,
@@ -327,10 +402,30 @@ export function LoleFace({
     (1 - smoothstep(laugh, 0.4, 0.94)) *
     (tired ? 0.61 : 1);
   const serious = expression === "serious" || expression === "whisper";
+  // Leave the seam, blink and directed reactions on B's original curves.
+  const lift =
+    fringe && !serious && !tired
+      ? 0.19 *
+        smoothstep(blink, 0.7, 1) *
+        (1 -
+          smoothstep(
+            Math.max(
+              smile,
+              sad,
+              surprise,
+              Math.abs(gaze[0]),
+              Math.abs(gaze[1]),
+              feeling?.deadpan ?? 0,
+            ),
+            0,
+            0.6,
+          ))
+      : 0;
   const ball = useMemo(iris, []);
   const lids = useMemo(
-    () => [-1, 1].map((side) => eyelids(open, side, smile, sad, surprise)),
-    [open, smile, sad, surprise],
+    () =>
+      [-1, 1].map((side) => eyelids(open, side, smile, sad, surprise, lift)),
+    [open, smile, sad, surprise, lift],
   );
   const lips = useMemo(() => {
     const g = new THREE.PlaneGeometry(2, 2, 40, 28),
