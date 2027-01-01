@@ -775,3 +775,7 @@ Playback Studio headless dari awal mencapai tawa f3301, lalu f3324 diperiksa lan
 ## V2.4B — Fast Preview di Studio
 
 Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fast Preview dan Full Quality. [Panduan dan hasil uji](V2_4B_FAST_PREVIEW.md). Median playback teras berubah dari 12,55 ke 24,44 FPS. Empat PNG dan empat MP4 hasil ekspor sampel tetap identik dengan baseline masing-masing.
+
+## V2.4C — Efisiensi scene Three.js
+
+[Profil dan verifikasi Full Quality](V2_4C_SCENE_EFFICIENCY.md). Median timeline teras 19,92 → 22,54 FPS pada pengukuran ulang. Alokasi buffer dan redraw saat pause turun. Empat rentang MP4 Vulkan identik dengan baseline, tanpa percepatan ekspor yang meyakinkan.

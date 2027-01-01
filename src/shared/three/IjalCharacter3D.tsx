@@ -233,6 +233,38 @@ const IJAL_S3_TEMPLE_PTS = (side: -1 | 1): [number, number, number][] => [
   [side * 0.346, 0.036, -0.268],
   [side * 0.338, 0.028, -0.342],
 ];
+const temples = ([-1, 1] as const).map((side) => ({
+  side,
+  points: IJAL_S3_TEMPLE_PTS(side),
+}));
+
+const IjalBrow = React.memo(function IjalBrow({
+  x, y, tilt,
+}: { x: number; y: number; tilt: number }) {
+  const halfW = 0.044;
+  const dy = Math.sin(tilt) * halfW;
+  const browPts = projectCurveOntoHead(
+    [
+      [x - halfW, y - dy],
+      [x, y + 0.008],
+      [x + halfW, y + dy],
+    ],
+    IJAL_HEAD,
+    0.004,
+  );
+  return (
+    <TaperedClayCurve3D
+      points={browPts}
+      radii={[0.013, 0.0175, 0.013]}
+      color="#2b1d17"
+      roughness={0.86}
+      tubularSegments={16}
+      radialSegments={10}
+      castShadow={false}
+    />
+  );
+});
+
 const IJAL_S3_TEMPLE_R = [0.0064, 0.0064, 0.0062, 0.0056];
 
 function resolveMouthPreset(expression: IjalExpression, mouthPreset?: MouthPreset): MouthPreset {
@@ -1388,29 +1420,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
             },
           ].map((b, i) => {
             if (useS3) {
-              const halfW = 0.044;
-              const dy = Math.sin(b.tilt) * halfW;
-              const browPts = projectCurveOntoHead(
-                [
-                  [b.x - halfW, b.y - dy],
-                  [b.x, b.y + 0.008],
-                  [b.x + halfW, b.y + dy],
-                ],
-                IJAL_HEAD,
-                0.004,
-              );
-              return (
-                <TaperedClayCurve3D
-                  key={i}
-                  points={browPts}
-                  radii={[0.013, 0.0175, 0.013]}
-                  color="#2b1d17"
-                  roughness={0.86}
-                  tubularSegments={16}
-                  radialSegments={10}
-                  castShadow={false}
-                />
-              );
+              return <IjalBrow key={i} {...b} />;
             }
             return (
               <mesh key={i} position={[b.x, b.y, 0.28]} rotation={[0, 0, b.rz]} castShadow>
@@ -1500,10 +1510,10 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
                   radialSegments={10}
                   castShadow={false}
                 />
-                {([-1, 1] as const).map((side) => (
+                {temples.map(({ side, points }) => (
                   <TaperedClayCurve3D
                     key={side}
-                    points={IJAL_S3_TEMPLE_PTS(side)}
+                    points={points}
                     radii={IJAL_S3_TEMPLE_R}
                     color={GLASSES_GOLD_SATIN}
                     roughness={0.25}

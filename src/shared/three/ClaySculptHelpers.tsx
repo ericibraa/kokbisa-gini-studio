@@ -74,6 +74,19 @@ export function buildTaperedTubeGeometry(
   radialSegments = 12,
   flattenZ = 1,
 ): THREE.BufferGeometry {
+  const geometry = new THREE.BufferGeometry();
+  updateTaperedTube(geometry, points, radii, tubularSegments, radialSegments, flattenZ);
+  return geometry;
+}
+
+function updateTaperedTube(
+  geom: THREE.BufferGeometry,
+  points: readonly [number, number, number][],
+  radii: readonly number[],
+  tubularSegments: number,
+  radialSegments: number,
+  flattenZ: number,
+): void {
   const curve = new THREE.CatmullRomCurve3(
     points.map(([x, y, z]) => new THREE.Vector3(x, y, z)),
     false,
@@ -111,6 +124,18 @@ export function buildTaperedTubeGeometry(
     }
   }
 
+  // The JSX key fixes topology for the lifetime of this geometry.
+  // Acting changes vertices, but UVs and indices stay constant.
+  const position = geom.getAttribute("position");
+  if (position) {
+    position.array.set(positions);
+    position.needsUpdate = true;
+    geom.computeVertexNormals();
+    geom.boundingBox = null;
+    geom.boundingSphere = null;
+    return;
+  }
+
   const stride = radialSegments + 1;
   for (let i = 0; i < tubularSegments; i++) {
     for (let j = 0; j < radialSegments; j++) {
@@ -122,12 +147,10 @@ export function buildTaperedTubeGeometry(
     }
   }
 
-  const geom = new THREE.BufferGeometry();
   geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geom.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geom.setIndex(indices);
   geom.computeVertexNormals();
-  return geom;
 }
 
 /**
@@ -158,16 +181,19 @@ export const TaperedClayCurve3D: React.FC<{
   receiveShadow = false,
   capEnds = true,
 }) => {
-  const geom = useMemo(
-    () => buildTaperedTubeGeometry(points, radii, tubularSegments, radialSegments, flattenZ),
-    [points, radii, tubularSegments, radialSegments, flattenZ],
-  );
+  const tube = React.useRef<THREE.BufferGeometry>(null);
+  React.useLayoutEffect(() => {
+    if (tube.current) {
+      updateTaperedTube(tube.current, points, radii, tubularSegments, radialSegments, flattenZ);
+    }
+  }, [points, radii, tubularSegments, radialSegments, flattenZ]);
   const startR = Math.max(0.0005, radii[0]);
   const endR = Math.max(0.0005, radii[radii.length - 1]);
 
   return (
     <group>
-      <mesh geometry={geom} castShadow={castShadow} receiveShadow={receiveShadow}>
+      <mesh castShadow={castShadow} receiveShadow={receiveShadow}>
+        <bufferGeometry key={`${tubularSegments}:${radialSegments}`} ref={tube} />
         <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} />
       </mesh>
       {capEnds && (
@@ -219,6 +245,25 @@ export const ClayRibbedBand3D: React.FC<{
     [count, radiusX, radiusZ],
   );
 
+  const geometry = useMemo(
+    () => new THREE.CapsuleGeometry(ribRadius, ribHeight, 6, 10),
+    [ribRadius, ribHeight],
+  );
+  React.useEffect(() => () => geometry.dispose(), [geometry]);
+  const loops = useMemo(
+    () => ribs.map((pos, idx) => (
+      <mesh key={idx} geometry={geometry} position={pos} castShadow receiveShadow>
+        <meshPhysicalMaterial
+          color={color}
+          roughness={0.86}
+          sheen={0.38}
+          sheenColor={sheenColor}
+        />
+      </mesh>
+    )),
+    [ribs, geometry, color, sheenColor],
+  );
+
   return (
     <group position={position}>
       {/* Inner core band recessed neatly inside rib loops (zero flat bottom edge peeking out) */}
@@ -233,17 +278,7 @@ export const ClayRibbedBand3D: React.FC<{
           sheenColor={sheenColor}
         />
       </mesh>
-      {ribs.map((pos, idx) => (
-        <mesh key={idx} position={pos} castShadow receiveShadow>
-          <capsuleGeometry args={[ribRadius, ribHeight, 6, 10]} />
-          <meshPhysicalMaterial
-            color={color}
-            roughness={0.86}
-            sheen={0.38}
-            sheenColor={sheenColor}
-          />
-        </mesh>
-      ))}
+      {loops}
     </group>
   );
 };

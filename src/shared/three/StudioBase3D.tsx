@@ -62,12 +62,12 @@ export const StudioCanvas3D: React.FC<{
   toneMappingExposure = 1.06,
   children,
 }) => {
-  const fast = useStudioFastPreview(supportsFastPreview);
+  const { fast, interactive } = useStudioFastPreview(supportsFastPreview);
   return (
     <ThreeCanvas
       key={fast ? "fast" : "full"}
       dpr={fast ? 0.5 : undefined}
-      frameloop={fast ? "demand" : undefined}
+      frameloop={interactive ? "demand" : undefined}
       width={width}
       height={height}
       shadows={fast ? false : "soft"}
@@ -76,7 +76,8 @@ export const StudioCanvas3D: React.FC<{
       style={backgroundColor ? { backgroundColor } : undefined}
     >
       {cinematicToneMapping && <SceneToneMapping3D exposure={toneMappingExposure} />}
-      {fast ? <PreviewFrame /> : fullQualityPass}
+      {interactive && <PreviewFrame />}
+      {!fast && fullQualityPass}
       {children}
     </ThreeCanvas>
   );

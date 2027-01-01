@@ -54,9 +54,10 @@ export function useStudioFastPreview(enabled: boolean) {
     !env.isRendering &&
     !env.isClientSideRendering &&
     !env.isPlayer;
-  return useSyncExternalStore(
+  const fast = useSyncExternalStore(
     interactive ? subscribe : inactive,
     interactive ? snapshot : full,
     full,
   );
+  return { fast, interactive };
 }
