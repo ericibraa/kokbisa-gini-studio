@@ -11,7 +11,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |
 
-**Status 31 Desember 2026, 14.07 WIB:** belum ada episode Dunia Ijal yang terkonfirmasi tayang. P1 sudah memiliki preview revisi; master final dan publikasi belum terverifikasi. V2.3 sudah merger ke main pada commit `dcc7f37`. Semua kandidat lama yang masih berdurasi <90 detik harus direview naskah jika dipilih berdasarkan standar 90–120 detik (ideal 105–115), bukan dipanjangkan dengan filler.
+**Status produksi 1 Januari 2027, 21.18 WIB:** belum ada episode Dunia Ijal yang terkonfirmasi tayang. P1 Premium selesai dirender dan disetujui Eric setelah pemutaran; file master, waktu render aktual, jadwal, dan publikasi belum diverifikasi secara terpisah. V2.3 sudah merger ke main pada commit `dcc7f37`. Semua kandidat lama yang masih berdurasi <90 detik harus direview naskah jika dipilih berdasarkan standar 90–120 detik (ideal 105–115), bukan dipanjangkan dengan filler.
 
 **Produksi** · [Playbook V2.3](studio/PRODUCTION_PLAYBOOK.md) · [Template brief dan checkpoint](studio/PRODUCTION_BRIEF.md)
 
@@ -25,7 +25,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 
 | Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
 |---|---|---:|---:|---|---|
-| [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 105–115s (est. 108,4s) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Preview revisi tersedia, Eric mengonfirmasi perbaikan lighting; final master/tayang belum terverifikasi |
+| [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 110,83s (3.325 frame, komposisi Premium) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Render Premium selesai dan hasil disetujui Eric; file master belum diverifikasi terpisah; belum terjadwal/tayang |
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 
