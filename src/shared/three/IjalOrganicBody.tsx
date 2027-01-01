@@ -15,6 +15,7 @@ type Point = [number, number, number];
 type Props = {
   planted?: Stance;
   dressShirt?: boolean;
+  overshirt?: boolean;
   flannel?: THREE.Texture;
   skin?: string;
   toe?: string;
@@ -197,13 +198,15 @@ export function SkinnedClayBody(props: Props) {
   const { scene } = useLoader(
     GLTFLoader,
     staticFile(
-      props.dressShirt
-        ? "shared/raka/shirt-v1.glb"
-        : props.flannel
-          ? "shared/lole/flannel-v1.glb"
-          : props.premium
-            ? "shared/ijal/premium-v2.glb"
-            : "shared/ijal/organic-v1.glb",
+      props.overshirt
+        ? "shared/dimas/overshirt-v1.glb"
+        : props.dressShirt
+          ? "shared/raka/shirt-v1.glb"
+          : props.flannel
+            ? "shared/lole/flannel-v1.glb"
+            : props.premium
+              ? "shared/ijal/premium-v2.glb"
+              : "shared/ijal/organic-v1.glb",
     ),
   );
   const { knit, sweater, pants, torsoY, torsoRotation, sit, left, right } =
@@ -252,7 +255,13 @@ export function SkinnedClayBody(props: Props) {
             >
               <torusGeometry args={[pose.radius, 0.014, 12, 24]} />
               <meshStandardMaterial
-                color={props.dressShirt ? "#b89b72" : "#293548"}
+                color={
+                  props.overshirt
+                    ? "#334155"
+                    : props.dressShirt
+                      ? "#b89b72"
+                      : "#293548"
+                }
                 roughness={0.86}
               />
             </mesh>

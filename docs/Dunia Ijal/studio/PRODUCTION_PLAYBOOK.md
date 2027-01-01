@@ -45,7 +45,17 @@ Eric memilih rambut B asli V2.5C.1 dan kelopak netral B+ V2.5C.2. Gunakan kedua 
   hairStyle="classic" eyeStyle="alert" />
 ```
 
-Pilih `outfit` sesuai adegan. `hairStyle` dan `eyeStyle` independen. Untuk regresi, tubuh Premium tanpa kedua pilihan memakai B. Tambahkan `headStudy="fringe"` untuk B+ lama. Pilihan eksplisit lebih diutamakan per fitur. [Still Lole dan kandidat Raka Premium](V2_5D_RAKA_PREMIUM.md) tersedia untuk review. Raka belum dikunci.
+Pilih `outfit` sesuai adegan. `hairStyle` dan `eyeStyle` independen. Untuk regresi, tubuh Premium tanpa kedua pilihan memakai B. Tambahkan `headStudy="fringe"` untuk B+ lama. Pilihan eksplisit lebih diutamakan per fitur. Lihat [still Lole dan QA V2.5D](V2_5D_RAKA_PREMIUM.md).
+
+### Standar Raka V2.5 untuk produksi baru
+
+Eric menyetujui Raka Premium V2.5D. Pilih tubuh Premium secara eksplisit dan gunakan `casual` untuk melepas tanda pengenal di luar kantor.
+
+```tsx
+<RakaCharacter3D season3Quality bodyVariant="premium" expression="neutral" pose="idle" />
+```
+
+Jaga skala dan blocking sesuai shot. Untuk pose duduk di bangku rendah, uji `plantFeet` dengan `sitProgress={1}` dan periksa jarak tangan ke properti. Jangan mengubah props episode lama. [Mas Dimas Premium](V2_5E_DIMAS_PREMIUM.md) masih kandidat untuk review Eric.
 
 ## Audio, subtitle dan acting
 

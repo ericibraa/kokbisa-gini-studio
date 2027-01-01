@@ -1,3 +1,4 @@
+import { DimasBody, DimasTrim, DimasCup, DimasHair, DimasFace, type DimasFeeling } from "./DimasPremium";
 import { RakaBody, RakaTrim, RakaFace, RakaHair, type RakaFeeling } from "./RakaPremium";
 import { LoleBody, LoleTrim, LoleHair, LoleCheeks, LoleFace, type LoleFeeling } from "./LolePremium";
 import { stance } from "./ijalBlocking";
@@ -2322,6 +2323,13 @@ const DIMAS_S3_FROWN_PTS = projectCurveOntoHead(
 const DIMAS_S3_FROWN_R = [0.0046, 0.0072, 0.0078, 0.0072, 0.0046];
 
 export const MasDimasCharacter3D: React.FC<{
+  readonly bodyVariant?: "legacy" | "premium";
+  readonly feeling?: DimasFeeling;
+  readonly gaze?: [number, number];
+  readonly headRoll?: number;
+  readonly torsoPitch?: number;
+  readonly plantFeet?: boolean;
+  readonly holdingTumbler?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
   readonly scale?: number;
@@ -2339,6 +2347,7 @@ export const MasDimasCharacter3D: React.FC<{
   readonly leftArmOverride?: ArmJointConfig;
   readonly rightArmOverride?: ArmJointConfig;
 }> = ({
+  bodyVariant, feeling, gaze = [0, 0], headRoll = 0, torsoPitch = 0, plantFeet, holdingTumbler,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.04,
@@ -2355,6 +2364,7 @@ export const MasDimasCharacter3D: React.FC<{
   rightArmOverride,
 }) => {
   const useS3 = season3Quality;
+  const premium = useS3 && bodyVariant === "premium";
   const isSpeaking = isTalking || (mouthOpen !== undefined && mouthOpen > 0.12);
   const { frame, breathY, torsoIdlePitch, headTiltIdleZ, headTalkNod, blink } = useClayIdleMotion(
     idleSeed,
@@ -2394,6 +2404,9 @@ export const MasDimasCharacter3D: React.FC<{
     leftArm = { shoulder: [-0.56 + typeL, 0.09, -0.08], elbowPitch: -0.78 - typeL * 0.4 };
     rightArm = { shoulder: [-0.56 + typeR, -0.09, 0.08], elbowPitch: -0.78 - typeR * 0.4 };
   }
+  if (holdingTumbler) {
+    leftArm = { shoulder: [-0.45, 0.08, -0.16], elbowPitch: -0.96 };
+  }
   if (rightArmOverride) {
     rightArm = rightArmOverride;
   }
@@ -2410,9 +2423,19 @@ export const MasDimasCharacter3D: React.FC<{
   const DIMAS_SHIRT = "#0f766e";
   const DIMAS_CUFF = "#115e59";
 
+  const feet = plantFeet ? stance(Number(isSitting), 0) : undefined;
+  const torsoY = (isSitting && !feet ? -0.12 : 0) + breathY + 0.52;
+  const torso: [number, number, number] = [torsoIdlePitch + torsoPitch, 0, 0];
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      <ClayLegsAndShoes3D
+      <group position={feet?.root}>
+      {premium ? (
+        <DimasBody torsoY={torsoY} torsoRotation={torso} left={leftArm} right={rightArm}
+          sit={Number(isSitting)} blended={false} planted={feet}
+          phase={0} velocity={0} sweater={DIMAS_SHIRT} />
+      ) : <ClayLegsAndShoes3D
+        plantFeet={plantFeet}
+        sitProgress={feet ? Number(isSitting) : undefined}
         isSitting={isSitting}
         pantsColor="#1e293b"
         cuffColor="#334155"
@@ -2420,9 +2443,10 @@ export const MasDimasCharacter3D: React.FC<{
         shoeToeColor="#f8fafc"
         soleColor="#e2e8f0"
         sculpted={useS3}
-      />
+      />}
 
-      <group position={[0, (isSitting ? -0.12 : 0) + breathY + 0.52, 0]} rotation={[torsoIdlePitch, 0, 0]}>
+      <group position={[0, torsoY, 0]} rotation={torso}>
+        {premium ? <DimasTrim /> : <>
         {useS3 && (
           <mesh
             position={[0, isSitting ? 0 : -0.032, 0]}
@@ -2464,8 +2488,9 @@ export const MasDimasCharacter3D: React.FC<{
           </mesh>
         ))}
 
+        </>}
         {/* Modern Minimalist Navy Lanyard Badge ("PT NUSANTARA") */}
-        <ClayLanyardBadge3D strapColor="#0f172a" />
+        <ClayLanyardBadge3D strapColor="#0f172a" badgeZ={premium ? 0.205 : undefined} />
 
         {/* Neck */}
         <mesh position={[0, 0.52, 0]} castShadow receiveShadow>
@@ -2477,6 +2502,9 @@ export const MasDimasCharacter3D: React.FC<{
           side={-1}
           shoulderX={useS3 ? 0.218 : 0.245}
           config={leftArm}
+          attachmentsOnly={premium}
+          hideDefaultHand={holdingTumbler}
+          prop={holdingTumbler ? <DimasCup arm={leftArm} torso={torso} skin={DIMAS_SKIN} /> : undefined}
           upperColor={DIMAS_SHIRT}
           cuffColor="#e2e8f0"
           skinColor={DIMAS_SKIN}
@@ -2486,6 +2514,7 @@ export const MasDimasCharacter3D: React.FC<{
           side={1}
           shoulderX={useS3 ? 0.218 : 0.245}
           config={rightArm}
+          attachmentsOnly={premium}
           upperColor={DIMAS_SHIRT}
           cuffColor="#e2e8f0"
           skinColor={DIMAS_SKIN}
@@ -2493,7 +2522,7 @@ export const MasDimasCharacter3D: React.FC<{
         />
 
         {/* Mas Dimas Head + Side-Swept Modern Wavy Hair */}
-        <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ]}>
+        <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ + headRoll]}>
           <mesh scale={[1.08, 0.96, 1.0]} castShadow receiveShadow>
             <sphereGeometry args={[0.296, useS3 ? 52 : 44, useS3 ? 40 : 34]} />
             {useS3 ? (
@@ -2514,6 +2543,7 @@ export const MasDimasCharacter3D: React.FC<{
             </mesh>
           ))}
 
+          {premium ? <DimasHair /> : <>
           {/* Hair Cap + Distinct Side-Parted Swept Hair (different from Raka & Hendra) */}
           <mesh position={[0, 0.085, -0.024]} scale={[1.1, 0.92, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.292, useS3 ? 72 : 34, useS3 ? 36 : 24, 0, Math.PI * 2, 0, Math.PI * 0.52]} />
@@ -2548,6 +2578,7 @@ export const MasDimasCharacter3D: React.FC<{
             </>
           )}
 
+          </>}
           {/* Nose */}
           <mesh position={[0, -0.02, 0.292]} scale={[1.12, 0.9, 0.9]} castShadow>
             <sphereGeometry args={[0.036, 16, 14]} />
@@ -2558,6 +2589,8 @@ export const MasDimasCharacter3D: React.FC<{
             )}
           </mesh>
 
+          {premium ? <DimasFace expression={expression} feeling={feeling} blink={blink} gaze={gaze}
+            speech={effectiveMouthOpen} preset={resolvedMouth} skin={DIMAS_SKIN} /> : <>
           {/* Calm Confident Eyes */}
           {[-0.104, 0.104].map((ex, idx) => (
             <group key={idx} position={[ex, 0.026, 0.266]} scale={useS3 ? [1, 1, 1] : [1, blink, 1]}>
@@ -2649,6 +2682,8 @@ export const MasDimasCharacter3D: React.FC<{
               hugHead={useS3 ? DIMAS_HEAD : undefined}
             />
           )}
+          </>}
+        </group>
         </group>
       </group>
     </group>

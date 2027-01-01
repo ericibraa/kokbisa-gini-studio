@@ -1,6 +1,6 @@
 """Blender 5.3: blender -b -t 2 --factory-startup -P scripts/author_ijal_organic.py
 
-Use -- --raka for Raka’s shirt and chinos. Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
+Use -- --dimas for the teal overshirt, -- --raka for Raka’s shirt and chinos. Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
 Y-up rig space. No external textures, animation tracks or baked lighting.
 """
 from math import cos, sin, pi, tau
@@ -11,16 +11,19 @@ import bpy
 import sys
 
 OUTPUT = Path(__file__).resolve().parents[1] / "public/shared/ijal/organic-v1.glb"
-premium = "--premium" in sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else False
-lole = "--" in sys.argv and "--lole" in sys.argv[sys.argv.index("--")+1:]
-raka = "--" in sys.argv and "--raka" in sys.argv[sys.argv.index("--")+1:]
-shoulder = .220 if raka else .224 if lole else .212
-if raka:
+args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
+lole, raka, dimas = (flag in args for flag in ("--lole", "--raka", "--dimas"))
+if sum((lole, raka, dimas)) > 1:
+    raise ValueError("Choose one character per export")
+premium = "--premium" in args or lole or raka or dimas
+character = "Dimas" if dimas else "Raka" if raka else "Lole" if lole else "Ijal"
+shoulder = {"Dimas": .218, "Raka": .220, "Lole": .224, "Ijal": .212}[character]
+if dimas:
+    OUTPUT = OUTPUT.parents[1] / "dimas/overshirt-v1.glb"
+elif raka:
     OUTPUT = OUTPUT.parents[1] / "raka/shirt-v1.glb"
-    premium = True
 elif lole:
     OUTPUT = OUTPUT.parents[1] / "lole/flannel-v1.glb"
-    premium = True
 elif premium:
     OUTPUT = OUTPUT.with_name("premium-v2.glb")
 SPREAD = 0.60
@@ -31,7 +34,6 @@ def xyz(x, y, z):
     return x, -z, y
 
 
-character = "Raka" if raka else "Lole" if lole else "Ijal"
 arm = bpy.data.armatures.new(character)
 rig = bpy.data.objects.new(character, arm)
 bpy.context.collection.objects.link(rig)
@@ -141,6 +143,10 @@ profile = [(0.070, .208), (.092, .213), (.125, .216), (.175, .219),
            (.24, .220), (.303, .215), (.339, .211), (.363, .209),
            (.39, .204), (.416, .198), (.44, .188), (.464, .168),
            (.485, .141), (.505, .110), (.517, .084)]
+if dimas:
+    # Straight untucked hem, fuller chest and shoulder yoke.
+    profile[:8] = [(-.037,.201),(-.027,.211),(.006,.208),(.11,.213),
+                   (.22,.216),(.29,.221),(.33,.223),(.365,.219)]
 if raka:
     # Narrow waist with a shallow roll tucked into the chinos.
     profile[:5] = [(-.018,.188),(-.002,.193),(.027,.204),(.065,.203),(.23,.206)]
@@ -156,6 +162,9 @@ for k, (y, radius) in enumerate(profile):
     ring = []
     for i in range(40):
         x, z = 1.04*radius*cos(tau*i/40), .79*radius*sin(tau*i/40)
+        if dimas:
+            # Sink the front under the V-neck insert.
+            z -= max(0, 1-abs(i-10)/3) * max(0, y-.36)*.29
         if lole:
             # Roll the open edges back behind the gray tee. Keep the
             # placket width independent of the radius at the collar.
@@ -199,6 +208,10 @@ for side, suffix in [(-1, "L"), (1, "R")]:
                 radius += .005
             elif dist > .24:
                 radius += .008 if dist == .288 else .003
+        if dimas:
+            radius *= .97 if dist < .24 else .9
+            if dist in (.244, .314):
+                radius += .004
         if raka:
             radius *= .9
             if dist == .314:
@@ -223,7 +236,9 @@ for side, suffix in [(-1, "L"), (1, "R")]:
                                 radius*sin(angle), weights))
         s.loft(prev, ring, last/.347, dist/.347, skin=lole and last >= .213)
         prev, last = ring, dist
-s.finish("Shirt" if raka else "Sweater", (.23,.65,.97) if raka else (.37, .014, .014) if lole else (.153, .068, 1))
+colors = {"Dimas": (.005,.181,.156), "Raka": (.23,.65,.97),
+          "Lole": (.37,.014,.014), "Ijal": (.153,.068,1)}
+s.finish("Shirt" if raka or dimas else "Sweater", colors[character])
 
 # Continuous seat. Both legs share a short inseam across the saddle.
 p = Garment()

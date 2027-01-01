@@ -815,3 +815,7 @@ Eric menyetujui C Two-block sebagai standar Ijal V2.5 untuk produksi baru. Konfi
 ## V2.5D — Lole final dan Raka Premium
 
 Pilihan Eric untuk Lole memakai rambut B dan mata B+. [Production Playbook](PRODUCTION_PLAYBOOK.md) memuat konfigurasi opt-in. [Raka Premium dan hasil QA](V2_5D_RAKA_PREMIUM.md) di `Shared-Raka-Premium-V25D` menunggu review. Episode lama dan master P1 tetap memakai rig yang sudah disetujui.
+
+## V2.5E — Mas Dimas Premium
+
+Eric menyetujui Raka Premium V2.5D untuk produksi baru. [Playbook](PRODUCTION_PLAYBOOK.md) mencatat pilihan opt-in untuk Ijal, Lole dan Raka. [Studi Mas Dimas](V2_5E_DIMAS_PREMIUM.md) di `Shared-Dimas-Premium-V25E` menunggu review Eric sebelum integrasi cast.
