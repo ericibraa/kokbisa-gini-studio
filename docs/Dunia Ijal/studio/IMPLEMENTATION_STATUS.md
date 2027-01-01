@@ -803,3 +803,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.5B.2 — Ijal Klasik two-block
 
 [Review C asli dan two-block](V2_5B_2_CLASSIC_TWO_BLOCK.md) tersedia di Shared-Ijal-TwoBlock-V25B2. Eric memilih wajah C. Rambut dan kelopak baru dapat dipilih lewat headStudy pada tubuh Premium. Episode lama tetap memakai konfigurasi sebelumnya.
+
+## V2.5C.1 — Lole Premium
+
+Eric menyetujui C Two-block sebagai standar Ijal V2.5 untuk produksi baru. Konfigurasi ada di [Production Playbook](PRODUCTION_PLAYBOOK.md). [Lole Premium](V2_5C_1_LOLE.md) tersedia secara opt-in di `Shared-Lole-Premium-V25C1` dan menunggu review Eric. Cast episode lama tetap.

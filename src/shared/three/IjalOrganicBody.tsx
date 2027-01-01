@@ -14,6 +14,9 @@ import type { Stance } from "./ijalBlocking";
 type Point = [number, number, number];
 type Props = {
   planted?: Stance;
+  flannel?: THREE.Texture;
+  skin?: string;
+  toe?: string;
   premium?: boolean;
   torsoY: number;
   torsoRotation: Point;
@@ -35,6 +38,8 @@ function makeRig(
   knit: THREE.Texture,
   sweater: string,
   pants: string,
+  flannel?: THREE.Texture,
+  skin?: string,
 ) {
   // Share the loaded geometry, never the pose or the bone texture.
   const scene = clone(source);
@@ -52,10 +57,29 @@ function makeRig(
     color: pants,
     roughness: 0.86,
   });
+  const plaid = flannel?.clone();
+  if (plaid) {
+    plaid.wrapS = plaid.wrapT = THREE.RepeatWrapping;
+    plaid.anisotropy = 4;
+    plaid.needsUpdate = true;
+    wool.map = plaid;
+    wool.sheen = 0.21;
+    wool.sheenColor.set("#f29c86");
+    wool.side = THREE.DoubleSide;
+  }
+  const bare = skin
+    ? new THREE.MeshStandardMaterial({ color: skin, roughness: 0.84 })
+    : null;
   scene.traverse((node) => {
     if (node instanceof THREE.Bone) bones[node.name] = node;
     if (node instanceof THREE.SkinnedMesh) {
-      node.material = node.name === "Sweater" ? wool : cloth;
+      const material = node.material.name;
+      node.material =
+        material === "Forearms" && bare
+          ? bare
+          : material === "Flannel" || node.name === "Sweater"
+            ? wool
+            : cloth;
       node.castShadow = true;
       // A rest-pose bounding sphere does not include a raised arm or seated leg.
       node.frustumCulled = false;
@@ -67,6 +91,8 @@ function makeRig(
     bones,
     dispose() {
       wool.dispose();
+      plaid?.dispose();
+      bare?.dispose();
       cloth.dispose();
       skins.forEach((skeleton) => skeleton.dispose());
     },
@@ -164,20 +190,22 @@ function leg(side: number, { sit, phase, velocity, blended, planted }: Props) {
   };
 }
 
-export function IjalOrganicBody(props: Props) {
+export function SkinnedClayBody(props: Props) {
   const { scene } = useLoader(
     GLTFLoader,
     staticFile(
-      props.premium
-        ? "shared/ijal/premium-v2.glb"
-        : "shared/ijal/organic-v1.glb",
+      props.flannel
+        ? "shared/lole/flannel-v1.glb"
+        : props.premium
+          ? "shared/ijal/premium-v2.glb"
+          : "shared/ijal/organic-v1.glb",
     ),
   );
   const { knit, sweater, pants, torsoY, torsoRotation, sit, left, right } =
     props;
   const rig = useMemo(
-    () => makeRig(scene, knit, sweater, pants),
-    [scene, knit, sweater, pants],
+    () => makeRig(scene, knit, sweater, pants, props.flannel, props.skin),
+    [scene, knit, sweater, pants, props.flannel, props.skin],
   );
   const legs = [leg(-1, props), leg(1, props)];
   useLayoutEffect(() => () => rig.dispose(), [rig]);
@@ -234,7 +262,7 @@ export function IjalOrganicBody(props: Props) {
               <ClaySneakerMesh3D
                 sculpted
                 shoeMainColor={props.shoe}
-                shoeToeColor={props.cream}
+                shoeToeColor={props.toe ?? props.cream}
                 soleColor={props.cream}
               />
             </group>
@@ -244,3 +272,5 @@ export function IjalOrganicBody(props: Props) {
     </>
   );
 }
+
+export { SkinnedClayBody as IjalOrganicBody };

@@ -1,3 +1,5 @@
+import { LoleBody, LoleTrim, LoleHair, LoleCheeks, LoleFace, type LoleFeeling } from "./LolePremium";
+import { stance } from "./ijalBlocking";
 import { CupGrip, cupRotation, FlannelDetails, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -265,6 +267,9 @@ function resolveLoleMouth(expression: LoleExpression, override?: MouthPreset): M
 export type LoleGesture = "default" | "wave" | "point_camera" | "adjust_tripod" | "toast_coffee";
 
 export const LoleCharacter3D: React.FC<{
+  readonly bodyVariant?: "legacy" | "premium";
+  readonly feeling?: LoleFeeling;
+  readonly plantFeet?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
   readonly scale?: number;
@@ -306,6 +311,7 @@ export const LoleCharacter3D: React.FC<{
   readonly tiredEyes?: boolean;
 }> = ({
   position = [0, 0, 0],
+  bodyVariant, feeling, plantFeet,
   rotation = [0, 0, 0],
   scale = 1,
   expression = "flat",
@@ -339,6 +345,7 @@ export const LoleCharacter3D: React.FC<{
   const flannelTex = useFlannelPlaidTexture();
   const sleeveTex = useCoffeeSleeveTexture(coffeeSleeveLabel ?? "BELUM DI-SPONSOR", "slot kopi ?");
   const useS3 = season3Quality;
+  const premium = useS3 && bodyVariant === "premium";
   const isSpeaking = isTalking || (mouthOpen !== undefined && mouthOpen > 0.12);
   const { frame, breathY, torsoIdlePitch, headTiltIdleZ, headTalkNod, blink } = useClayIdleMotion(
     idleSeed,
@@ -416,7 +423,8 @@ export const LoleCharacter3D: React.FC<{
     leftArm = leftArmOverride;
   }
 
-  const torsoBaseY = -0.12 * sitBlend + breathY;
+  const feet = plantFeet && sitProgress !== undefined ? stance(sitBlend, 0) : undefined;
+  const torsoBaseY = feet ? breathY : -0.12 * sitBlend + breathY;
   const eyelidDrop =
     expression === "shocked"
       ? 1.24
@@ -437,7 +445,16 @@ export const LoleCharacter3D: React.FC<{
 
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      <ClayLegsAndShoes3D
+      <group position={feet?.root}>
+      {premium ? (
+        <LoleBody
+          plaid={flannelTex} skin={LOLE_SKIN} pants={LOLE_JEANS} shoe={LOLE_SHOE}
+          torsoY={torsoBaseY + 0.52} torsoRotation={torso}
+          left={leftArm} right={rightArm} sit={sitBlend} planted={feet}
+          blended={sitProgress !== undefined} phase={walkPhase} velocity={walkVelocityOverride}
+        />
+      ) : <ClayLegsAndShoes3D
+        plantFeet={!!feet}
         isSitting={isSitting}
         sitProgress={sitProgress}
         walkPhase={walkPhase}
@@ -448,10 +465,10 @@ export const LoleCharacter3D: React.FC<{
         shoeToeColor="#64748b"
         soleColor="#e2e8f0"
         sculpted={useS3}
-      />
+      />}
 
       <group position={[0, torsoBaseY + 0.52, 0]} rotation={torso}>
-        {useS3 && (
+        {!premium && useS3 && (
           <mesh
             position={[0, isSitting ? 0 : -0.032, 0]}
             rotation={[0, 0, Math.PI / 2]}
@@ -474,6 +491,7 @@ export const LoleCharacter3D: React.FC<{
           </mesh>
         )}
 
+        {premium ? <LoleTrim /> : <>
         {/* Open Red-Black Plaid Flannel Overshirt Back + Curved Sculpted Front Panels */}
         {useS3 ? (
           <mesh geometry={BARREL_BLAZER_OUTER} position={[0, 0, -0.024]} scale={[1.03, 1.0, 0.78]} castShadow receiveShadow={false}>
@@ -513,6 +531,7 @@ export const LoleCharacter3D: React.FC<{
           </mesh>
         ))}
 
+        </>}
         {outfit && <FlannelDetails outfit={outfit} />}
         {outfit !== "casual" && <ClayLanyardBadge3D strapColor="#334155" badgeZ={0.182} />}
 
@@ -524,6 +543,7 @@ export const LoleCharacter3D: React.FC<{
 
         {/* Rolled Flannel Sleeves + Tan Forearms */}
         <ClayArm3D
+          attachmentsOnly={premium}
           side={-1}
           shoulderX={useS3 ? 0.224 : 0.258}
           config={leftArm}
@@ -571,6 +591,7 @@ export const LoleCharacter3D: React.FC<{
           }
         />
         <ClayArm3D
+          attachmentsOnly={premium}
           side={1}
           shoulderX={useS3 ? 0.224 : 0.258}
           config={rightArm}
@@ -596,14 +617,14 @@ export const LoleCharacter3D: React.FC<{
 
         {/* Lole Head + Messy Spiky Hair */}
         <group position={[0, 0.8, 0]} rotation={[headPitch + headTalkNod, headYaw, headTiltIdleZ + (acting?.headRoll ?? 0)]}>
-          <mesh scale={[1.13, 0.95, 1.02]} castShadow receiveShadow>
+          {premium ? <LoleCheeks /> : <mesh scale={[1.13, 0.95, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.302, useS3 ? 52 : 44, useS3 ? 40 : 34]} />
             {useS3 ? (
               <meshPhysicalMaterial color={LOLE_SKIN} roughness={0.78} sheen={0.16} sheenColor="#fda4af" />
             ) : (
               <meshStandardMaterial color={LOLE_SKIN} roughness={0.82} metalness={0.0} />
             )}
-          </mesh>
+          </mesh>}
 
           {[-0.325, 0.325].map((earX, i) => (
             <mesh key={i} position={[earX, -0.01, -0.01]} scale={[0.7, 1, 0.7]} castShadow receiveShadow>
@@ -616,6 +637,7 @@ export const LoleCharacter3D: React.FC<{
             </mesh>
           ))}
 
+          {premium && !wearingHelmet && (helmetPutOnProgress ?? 0) < 0.62 ? <LoleHair /> : <>
           {/* Base Hair Dome + Back Hair */}
           <mesh position={[0, 0.085, -0.03]} scale={[1.15, 0.94, 1.04]} castShadow receiveShadow>
             <sphereGeometry args={[0.298, useS3 ? 72 : 34, useS3 ? 36 : 26, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
@@ -650,6 +672,7 @@ export const LoleCharacter3D: React.FC<{
               ))
             ))}
 
+          </>}
           {wearingHelmet && (
             <ClayHelmet3D
               shellColor="#334155"
@@ -669,6 +692,13 @@ export const LoleCharacter3D: React.FC<{
             )}
           </mesh>
 
+          {premium ? (
+            <LoleFace
+              expression={expression} preset={resolvedMouth} speech={animatedMouthOpen}
+              feeling={feeling} gaze={[gazeX, gazeY]} brow={acting?.browLift}
+              tired={tiredEyes} blink={acting?.eyeOpen ?? blink}
+            />
+          ) : <>
           {/* Relaxed / Half-Lidded Deadpan Eyes */}
           {[-0.108, 0.108].map((ex, idx) => (
             <group
@@ -750,8 +780,10 @@ export const LoleCharacter3D: React.FC<{
             lipColor={useS3 ? LOLE_SKIN : undefined}
             hugHead={useS3 ? LOLE_HEAD : undefined}
           />
+          </>}
         </group>
       </group>
+    </group>
     </group>
   );
 };

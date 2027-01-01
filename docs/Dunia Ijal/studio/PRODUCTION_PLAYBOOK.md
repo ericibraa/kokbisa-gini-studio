@@ -26,6 +26,16 @@ Mulai dari [brief episode](PRODUCTION_BRIEF.md), satu PRD pilihan Eric di [bank 
 
 Gunakan [IjalCharacter3D](../../../src/shared/three/IjalCharacter3D.tsx) dan ekspor [OfficeCharacters3D](../../../src/shared/three/OfficeCharacters3D.tsx) seperti `LoleCharacter3D` dan `RakaCharacter3D`. Ikuti [Cast P1](../../../src/episodes/dunia-ijal-mulai-dari-nol-p1/Cast.tsx) untuk `season3Quality`, outfit dan ekspresi per rig. Jaga geometri wajah, mata, proporsi dan siluet saat mengganti pakaian. Bandingkan frontal serta tiga perempat dengan referensi di cahaya setara. Tokoh dan relasi usulan tetap kandidat. Preset suara Ibu/Bapak pada pilot Paket tidak menetapkan identitas pemilik Warung Pagi.
 
+### Standar Ijal V2.5 untuk produksi baru
+
+Eric menyetujui [C Two-block](V2_5B_2_CLASSIC_TWO_BLOCK.md). Pilih `bodyVariant="premium" headStudy="twoBlock"` secara eksplisit. Contoh untuk kostum kasual di gang
+
+```tsx
+<IjalCharacter3D season3Quality outfit="casual" fittedHoodie bodyVariant="premium" headStudy="twoBlock" />
+```
+
+Pertahankan props dan default episode lama, termasuk master P1. [Lole Premium](V2_5C_1_LOLE.md) masih kandidat untuk review Eric.
+
 ## Audio, subtitle dan acting
 
 - Cocokkan `src/episodes/<slug>/{script,timing}.json` dengan `public/<audioFile>`, SFX dan status persetujuan. Cek file dapat didekode, scene ID, speaker, kata, durasi dan jeda. Audio bisa ada hanya di mesin produksi. Jika hilang, cari salinan take yang disetujui dan catat gap. Teruskan blocking yang independen dengan timing berlabel sementara.

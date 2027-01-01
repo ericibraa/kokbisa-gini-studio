@@ -446,6 +446,7 @@ export const ClaySneakerMesh3D: React.FC<{
 
 export const ClayLegsAndShoes3D: React.FC<{
   readonly isSitting: boolean;
+  readonly plantFeet?: boolean;
   readonly sitProgress?: number;
   readonly walkPhase?: number;
   readonly walkVelocity?: number;
@@ -460,6 +461,7 @@ export const ClayLegsAndShoes3D: React.FC<{
   readonly raisedKneeSide?: -1 | 1;
 }> = ({
   isSitting,
+  plantFeet,
   sitProgress,
   walkPhase = 0,
   walkVelocity = 0,
@@ -551,20 +553,20 @@ export const ClayLegsAndShoes3D: React.FC<{
           );
         }
 
-        if (hasSitBlend && sitT > 0.001) {
+        if (hasSitBlend && (plantFeet || sitT > 0.001)) {
           const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-          const hipY = lerp(0.5, 0.4, sitT);
+          const hipY = plantFeet ? .49 : lerp(0.5, 0.4, sitT);
           const thighPitch = swing * (1 - sitT) - (Math.PI / 2) * sitT;
-          const shinLen = lerp(0.14, 0.41, sitT);
-          const shoeDrop = lerp(0.19, 0.485, sitT);
+          const shinLen = plantFeet ? .14 : lerp(0.14, 0.41, sitT);
+          const shoeDrop = plantFeet ? .19 : lerp(0.19, 0.485, sitT);
           const cuffDrop = shoeDrop - 0.085;
           return (
-            <group key={side} position={[side * 0.12, hipY, 0]} rotation={[thighPitch, 0, 0]}>
+            <group key={side} position={[side * (plantFeet ? .108 : .12), hipY, 0]} rotation={[thighPitch, 0, 0]}>
               <mesh position={[0, -0.14, 0]} castShadow receiveShadow>
                 <capsuleGeometry args={[0.078, 0.22, 10, 18]} />
                 <meshStandardMaterial color={pantsColor} roughness={0.86} metalness={0.0} />
               </mesh>
-              <group position={[0, -0.25, 0]} rotation={[-thighPitch * sitT, 0, 0]}>
+              <group position={[0, -0.25, 0]} rotation={[-thighPitch * (plantFeet ? 1 : sitT), 0, 0]}>
                 <mesh position={[0, -shinLen * 0.45, 0]} castShadow receiveShadow>
                   <capsuleGeometry args={[0.074, shinLen, 10, 18]} />
                   <meshStandardMaterial color={pantsColor} roughness={0.86} metalness={0.0} />

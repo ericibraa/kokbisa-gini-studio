@@ -1,6 +1,6 @@
 """Blender 5.3: blender -b -t 2 --factory-startup -P scripts/author_ijal_organic.py
 
-Build just the two deformable garments. All dimensions below are in Ijal's
+Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
 Y-up rig space. No external textures, animation tracks or baked lighting.
 """
 from math import cos, sin, pi, tau
@@ -12,7 +12,12 @@ import sys
 
 OUTPUT = Path(__file__).resolve().parents[1] / "public/shared/ijal/organic-v1.glb"
 premium = "--premium" in sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else False
-if premium:
+lole = "--" in sys.argv and "--lole" in sys.argv[sys.argv.index("--")+1:]
+shoulder = .224 if lole else .212
+if lole:
+    OUTPUT = OUTPUT.parents[1] / "lole/flannel-v1.glb"
+    premium = True
+elif premium:
     OUTPUT = OUTPUT.with_name("premium-v2.glb")
 SPREAD = 0.60
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -22,8 +27,9 @@ def xyz(x, y, z):
     return x, -z, y
 
 
-arm = bpy.data.armatures.new("Ijal")
-rig = bpy.data.objects.new("Ijal", arm)
+character = "Lole" if lole else "Ijal"
+arm = bpy.data.armatures.new(character)
+rig = bpy.data.objects.new(character, arm)
 bpy.context.collection.objects.link(rig)
 bpy.context.view_layer.objects.active = rig
 bpy.ops.object.mode_set(mode="EDIT")
@@ -42,9 +48,9 @@ def joint(name, x, y, parent=None):
 joint("Top", 0, 0.52)
 joint("Hip", 0, 0.49)
 for side, suffix in [(-1, "L"), (1, "R")]:
-    joint("Upper" + suffix, side * 0.212, 0.942, "Top")
+    joint("Upper" + suffix, side * shoulder, 0.942, "Top")
     for part in ["Elbow", "Fore"]:
-        joint(part + suffix, side * (0.212 + 0.18 * sin(SPREAD)),
+        joint(part + suffix, side * (shoulder + 0.18 * sin(SPREAD)),
               0.942 - 0.18 * cos(SPREAD), "Upper" + suffix)
     joint("Thigh" + suffix, side * 0.108, 0.49, "Hip")
     for part in ["Knee", "Shin"]:
@@ -55,6 +61,7 @@ bpy.ops.object.mode_set(mode="OBJECT")
 
 class Garment:
     def __init__(self):
+        self.skin = []
         self.points, self.weights, self.faces, self.uv = [], [], [], []
 
     def point(self, x, y, z, weights):
@@ -62,15 +69,21 @@ class Garment:
         self.weights.append(weights)
         return len(self.points) - 1
 
-    def loft(self, a, b, v0=0, v1=0, skip=()):
+    def loft(self, a, b, v0=0, v1=0, skip=(), skin=False):
         assert len(a) == len(b)
         n = len(a)
         for i in range(n):
             if i in skip:
                 continue
             j = (i + 1) % n
+            if skin:
+                self.skin.append(len(self.faces))
             self.faces.append((a[i], a[j], b[j], b[i]))
-            self.uv.extend([(i/n, v0), ((i+1)/n, v0), ((i+1)/n, v1), (i/n, v1)])
+            u0, u1 = i/n, (i+1)/n
+            if lole and n == 40:
+                # Three repeats around the body. Put the seam at the opening.
+                u0, u1 = ((i-10)%40)*3/n, (((i-10)%40)+1)*3/n
+            self.uv.extend([(u0, v0), (u1, v0), (u1, v1), (u0, v1)])
 
     def finish(self, name, color):
         mesh = bpy.data.meshes.new(name)
@@ -86,6 +99,9 @@ class Garment:
             for i, weights in enumerate(self.weights):
                 if weights.get(bone.name, 0) > 0:
                     group.add([i], weights[bone.name], "REPLACE")
+        if self.skin:
+            for idx in self.skin:
+                mesh.polygons[idx].material_index = 1
         bm = bmesh.new()
         bm.from_mesh(mesh)
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
@@ -99,6 +115,11 @@ class Garment:
         mat.diffuse_color = (*color, 1)
         mat.roughness = 0.87
         mesh.materials.append(mat)
+        if self.skin:
+            mat.name = "Flannel"
+            skin_mat = bpy.data.materials.new("Forearms")
+            skin_mat.diffuse_color = (.604, .279, .117, 1)
+            mesh.materials.append(skin_mat)
         bpy.context.view_layer.objects.active = obj
         smooth = obj.modifiers.new("Clay", "SUBSURF")
         smooth.levels = 1
@@ -116,6 +137,8 @@ profile = [(0.070, .208), (.092, .213), (.125, .216), (.175, .219),
            (.24, .220), (.303, .215), (.339, .211), (.363, .209),
            (.39, .204), (.416, .198), (.44, .188), (.464, .168),
            (.485, .141), (.505, .110), (.517, .084)]
+if lole:
+    profile[:4] = [(-.009, .201), (.003, .217), (.046, .222), (.159, .224)]
 rings = []
 holes = {(center + i) % 40 for center in [0, 20] for i in range(-3, 3)}
 for k, (y, radius) in enumerate(profile):
@@ -123,11 +146,22 @@ for k, (y, radius) in enumerate(profile):
         # Soft roll over the waistband, shallow tension folds on either side.
         radius += [.001, .009, .014, .006, .003, .002, .002, .003,
                    .006, .009, .010, .009, .006, 0, 0][k]
-    ring = [s.point(1.04*radius*cos(tau*i/40), .52+y, .79*radius*sin(tau*i/40),
-                    {"Top": 1}) for i in range(40)]
+    ring = []
+    for i in range(40):
+        x, z = 1.04*radius*cos(tau*i/40), .79*radius*sin(tau*i/40)
+        if lole:
+            # Roll the open edges back behind the gray tee. Keep the
+            # placket width independent of the radius at the collar.
+            if i in (8, 12):
+                x = (-1 if i == 12 else 1)*(.082 - .016*sin(pi*y/.52))
+                z += .015
+            if i in (9, 11):
+                x = -.068 if i == 11 else .068
+                z -= .023
+        ring.append(s.point(x, .52+y, z, {"Top": 1}))
     if rings:
         s.loft(rings[-1], ring, (profile[k-1][0]-.088)/.427, (y-.088)/.427,
-               holes if 7 <= k <= 12 else ())
+               (holes if 7 <= k <= 12 else set()) | ({9, 10} if lole else set()))
     rings.append(ring)
 
 for side, suffix in [(-1, "L"), (1, "R")]:
@@ -158,6 +192,13 @@ for side, suffix in [(-1, "L"), (1, "R")]:
                 radius += .005
             elif dist > .24:
                 radius += .008 if dist == .288 else .003
+        if lole:
+            # A folded plaid cuff covers the transition to bare forearm.
+            radius = {.147:.066, .165:.075, .180:.076, .195:.072,
+                      .213:.051, .244:.049, .288:.045, .314:.041,
+                      .329:.039, .347:.036}.get(dist, radius)
+            if dist == .347:
+                dist = .38
         weights = {"Top": 1-upper-bend-fore, "Upper"+suffix: upper,
                    "Elbow"+suffix: bend, "Fore"+suffix: fore}
         ring = []
@@ -166,12 +207,12 @@ for side, suffix in [(-1, "L"), (1, "R")]:
             # Shorten the inside of the sleeve near the armpit.
             ease = max(0, -cos(angle)) * max(0, 1-dist/.115) if premium else 0
             lateral = radius*cos(angle) + .018*ease
-            ring.append(s.point(side*(.212 + dist*sin(SPREAD) + lateral*cos(SPREAD)),
+            ring.append(s.point(side*(shoulder + dist*sin(SPREAD) + lateral*cos(SPREAD)),
                                 .942 - dist*cos(SPREAD) + lateral*sin(SPREAD),
                                 radius*sin(angle), weights))
-        s.loft(prev, ring, last/.347, dist/.347)
+        s.loft(prev, ring, last/.347, dist/.347, skin=lole and last >= .213)
         prev, last = ring, dist
-s.finish("Sweater", (.153, .068, 1))
+s.finish("Sweater", (.37, .014, .014) if lole else (.153, .068, 1))
 
 # Continuous seat. Both legs share a short inseam across the saddle.
 p = Garment()
