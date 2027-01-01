@@ -2,7 +2,7 @@ import { DimasBody, DimasTrim, DimasCup, DimasHair, DimasFace, type DimasFeeling
 import { RakaBody, RakaTrim, RakaFace, RakaHair, type RakaFeeling } from "./RakaPremium";
 import { LoleBody, LoleTrim, LoleHair, LoleCheeks, LoleFace, type LoleFeeling } from "./LolePremium";
 import { wristReach } from "./castBlocking";
-import { stance } from "./ijalBlocking";
+import { diningStance, type Stance, stance } from "./ijalBlocking";
 import { CupGrip, cupRotation, FlannelDetails, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -277,6 +277,7 @@ export const LoleCharacter3D: React.FC<{
   readonly hairStyle?: "classic" | "fringe";
   readonly eyeStyle?: "classic" | "alert";
   readonly feeling?: LoleFeeling;
+  readonly dining?: {step?: Stance["step"]};
   readonly plantFeet?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
@@ -320,7 +321,7 @@ export const LoleCharacter3D: React.FC<{
   readonly tiredEyes?: boolean;
 }> = ({
   position = [0, 0, 0],
-  bodyVariant, headStudy, hairStyle, eyeStyle, feeling, plantFeet,
+  bodyVariant, headStudy, hairStyle, eyeStyle, feeling, plantFeet, dining,
   rotation = [0, 0, 0],
   scale = 1,
   expression = "flat",
@@ -432,7 +433,7 @@ export const LoleCharacter3D: React.FC<{
     leftArm = leftArmOverride;
   }
 
-  const feet = plantFeet && sitProgress !== undefined ? stance(sitBlend, 0) : undefined;
+  const feet = dining && premium ? diningStance(sitBlend, dining.step) : plantFeet && sitProgress !== undefined ? stance(sitBlend, 0) : undefined;
   const torsoBaseY = feet ? breathY : -0.12 * sitBlend + breathY;
   const eyelidDrop =
     expression === "shocked"
@@ -1360,6 +1361,7 @@ const RAKA_S3_SIDE_R = [0.02, 0.052, 0.028];
 export const RakaCharacter3D: React.FC<{
   readonly bodyVariant?: "legacy" | "premium";
   readonly feeling?: RakaFeeling;
+  readonly dining?: {step?: Stance["step"]};
   readonly plantFeet?: boolean;
   /** Target relative to the planted hip group. Scene supplies the gripping hand. */
   readonly rightWrist?: [number, number, number];
@@ -1389,7 +1391,7 @@ export const RakaCharacter3D: React.FC<{
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows, sleek quiff hair curve, seamless limbs & 4-finger hands, smooth blink). */
   readonly season3Quality?: boolean;
 }> = ({
-  bodyVariant, feeling, plantFeet, rightWrist,
+  bodyVariant, feeling, plantFeet, dining, rightWrist,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.05,
@@ -1458,7 +1460,7 @@ export const RakaCharacter3D: React.FC<{
     leftArm = { shoulder: [-0.14, 0, -0.12], elbowPitch: -0.3 };
   }
 
-  const feet = plantFeet && sitProgress !== undefined ? stance(sitAmt, 0) : undefined;
+  const feet = dining && premium ? diningStance(sitAmt, dining.step) : plantFeet && sitProgress !== undefined ? stance(sitAmt, 0) : undefined;
   const torsoBaseY = feet ? breathY : -0.12 * sitAmt + breathY;
   const phone = premium && pose === "sitting_phone";
   const right = rightWrist ? wristReach(rightWrist, torsoBaseY + 0.52, torsoPitch + torsoIdlePitch, 1) : rightArmOverride ?? (phone ? {shoulder: [-0.84, -0.21, 0.06], elbowPitch: -1.02} as ArmJointConfig : rightArm);

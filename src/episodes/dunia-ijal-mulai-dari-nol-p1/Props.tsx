@@ -1,3 +1,4 @@
+import { pullout } from "./journey";
 import {
   Form,
   Contact,
@@ -226,6 +227,7 @@ export const redMug: Point = [2.334, top + 0.075, 1.093];
 
 export function Patio({
   f,
+  premium,
   teal = tealMug,
   red = redMug,
   tilt = 0,
@@ -233,6 +235,7 @@ export function Patio({
   redAngle = -0.8,
 }: {
   f: number;
+  premium?: boolean;
   teal?: Point;
   red?: Point;
   tilt?: number;
@@ -248,7 +251,17 @@ export function Patio({
         color="#e2c199"
       />
       {seats.map((s, i) => (
-        <Chair key={i} at={s} yaw={((1 - i) * Math.PI) / 2} />
+        <Chair
+          key={i}
+          at={
+            premium && i === 0
+              ? [s[0] - pullout("raka", f), 0, s[2]]
+              : premium && i === 1
+                ? [s[0], 0, s[2] - pullout("ijal", f)]
+                : s
+          }
+          yaw={((1 - i) * Math.PI) / 2}
+        />
       ))}
       <Contact x={2} z={0.956} w={1.1} d={0.91} />
       <Form

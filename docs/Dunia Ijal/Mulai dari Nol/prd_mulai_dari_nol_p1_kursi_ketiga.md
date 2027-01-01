@@ -1,9 +1,9 @@
 # DUNIA IJAL — Mulai dari Nol • Part 1: Kursi Ketiga
 
-**Status:** naskah revisi disetujui Eric 31 Desember 2026; preview revisi tersedia dan Eric mengonfirmasi perbaikan lighting. Take B lama tetap terkunci; master final dan status tayang belum terverifikasi. Brief produksi di bawah tetap sebagai acuan QA, bukan perintah untuk mengulang sintesis.  
+**Status V2.5G** — Naskah revisi disetujui Eric 31 Desember 2026. Take B dan kedua tambahan tetap terkunci. Adaptasi [Premium QA](http://localhost:3000/DuniaIjal-MulaiDariNol-P1-Premium-QA) menunggu review opening dan blocking sebelum ekspor penuh. Master legacy dipertahankan.
 **Waktu cerita:** Sabtu, 2 Januari 2027, pagi setelah finale S4.  
 **Slug:** `dunia-ijal-mulai-dari-nol-p1` | **Composition:** `DuniaIjal-MulaiDariNol-P1` | 1080×1920, 30 fps.  
-**Target:** 105–115 detik, estimasi kerja 108,4 detik (3.252 frame); batas 90–120 detik. Ikuti durasi rekaman aktual.  
+**Durasi aktual** — 3.325 frame pada 30 fps (110,83 detik), dalam target 105–115 detik.
 **POV:** Raka. Drama keseharian dengan komedi hangat. Narator tidak diperlukan karena tindakan, dialog dan pesan layar sudah memberi konteks.
 
 ## 1. Arah editorial
@@ -27,12 +27,12 @@ Jam berikut ialah estimasi setelah dua scene baru. Seluruh dialogue lama per sce
 
 | Waktu (estimasi) | ID / beat | Naskah persis dan tindakan |
 |---|---|---|
-| 00:00–00:07.7 | `s1_sudah_dekat` / hook | MCU Raka di gang; tatap HP lalu ke rumah. **Raka:** “Gua harus bilang apa kalau ditanya kerjaan?” OTS layar grup: Lole `Senin gua mulai di kantor baru!`, Ijal `Mampir rumah gua aja. Jam sepuluh.` Raka ketik alasan palsu. **Raka:** “Bilang aja ada urusan. Beres.” |
-| 00:07.7–00:11.2 | `s1_ragu_di_gang` | Wide mengungkap gang dua sisi; Raka berhenti dan hampir mundur. Ambience natural, tidak berteleportasi. |
+| 00:00–00:07.7 | `s1_sudah_dekat` / hook | Tracking wajah dan HP Raka sejak langkah awal di mulut gang. Wide singkat pada f53 memperlihatkan kedalaman jalan di antara rumah warga. Kamera mengikuti HP mulai f87 sambil Raka terus berjalan, lalu kembali ke wajahnya pada f192. **Raka:** “Gua harus bilang apa kalau ditanya kerjaan?” OTS layar grup: Lole `Senin gua mulai di kantor baru!`, Ijal `Mampir rumah gua aja. Jam sepuluh.` Raka ketik alasan palsu. **Raka:** “Bilang aja ada urusan. Beres.” |
+| 00:07.7–00:11.2 | `s1_ragu_di_gang` | Reverse dari belakang Raka memperlihatkan jarak ke pagar makin pendek. Ia berhenti pada f289, mundur sedikit dan menunggu. Suara langkah ikut berhenti. Cut ke kursi kosong pada f336. |
 | 00:11.2–00:19.8 | `s2a_kursi_kosong` | Meja bundar dua kursi terisi, kursi ketiga kosong. **Lole:** “Jal, Raka udah bales belum?” **Ijal:** “Belum. Gua siapin kopinya dulu aja.” Ijal tuang/geser mug dengan kontak tangan. **Lole:** “Gua mau cerita soal kantor baru nih. Sekalian nanya kabar dia.” |
-| 00:19.8–00:24.3 | `s2b_pesan_ijal_silent` | Hening keputusan 4,5 detik tetap: pesan Ijal `Gua udah siapin kopi lu.` Raka hapus alasan, ketik `Gua udah di depan, Jal.` lalu send. |
-| 00:24.3–00:27.3 | `s2c_keputusan_raka` | **Raka:** “Ya udah. Masuk aja.” |
-| 00:27.3–00:32.3 | `s3a_sambut_pagar` | Ijal menyambut dengan gesture, Raka masuk. **Ijal:** “Woy, Rak! Sini, sini!” **Raka:** “Eh... gua bentar doang, ya.” |
+| 00:19.8–00:24.3 | `s2b_pesan_ijal_silent` | Di titik berhenti yang sama, kamera kembali ke HP. Hening keputusan 4,5 detik tetap: pesan Ijal `Gua udah siapin kopi lu.` Raka hapus alasan, ketik `Gua udah di depan, Jal.` lalu send. |
+| 00:24.3–00:27.3 | `s2c_keputusan_raka` | Tatapan naik dari layar ke rumah. Raka menurunkan HP dan mulai berjalan lagi pada f795. **Raka:** “Ya udah. Masuk aja.” |
+| 00:27.3–00:32.3 | `s3a_sambut_pagar` | Dari jalan terlihat Ijal mendekat ke pagar. Reverse dari halaman mengikuti Raka masuk. Ijal kembali mengitari kursi kosong, lalu duduk. Raka berbelok ke kursinya. **Ijal:** “Woy, Rak! Sini, sini!” **Raka:** “Eh... gua bentar doang, ya.” |
 | 00:32.3–00:43.1 | `s3b_kabar_masing_masing` | Three-shot. Raka duduk tegang; Lole tulus senang. **Lole:** “Gila, akhirnya lengkap. Gimana, Rak? Jadi mulai cari yang baru?” **Raka:** “Iya... lagi nyiapin. Lu kan Senin masuk, Ijal juga udah enak di tempat baru.” |
 | 00:43.1–01:00.3 | **BARU** `s3c_pertanyaan_keluarga` | Raka membuka lagi chat keluarga, kemudian menurunkan HP. **Raka:** “Tadi di grup keluarga ditanya, habis keluar mau kerja di mana. Gua belum bales.” Lole berhenti tersenyum, menatap Raka, tidak menyela. **Lole:** “Lu kan baru ngajuin resign, Rak. Belum harus punya jawabannya sekarang.” **Raka:** “Masalahnya, dulu gua selalu punya jawaban. Sekarang ditanya dikit aja gua takut.” Raka meletakkan HP telungkup dan akhirnya menatap kedua temannya; biarkan keputusan membuka diri terbaca. |
 | 01:00.3–01:15.5 | `s4_jujur_tanpa_dikasihani` | **Raka:** “Lu berdua udah punya kabar bagus. Gua mau cerita apa?” MCU Ijal mendorong mug. **Ijal:** “Rak, kita ngajak lu ngopi, bukan minta laporan pencapaian.” **Lole:** “Iya. Lagian tahun baru baru dua hari, lu udah bikin evaluasi tahunan aja.” Raka tertawa kecil/tersenyum, bahu turun; jangan buru-buru cut. |

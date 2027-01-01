@@ -823,3 +823,11 @@ Eric menyetujui Raka Premium V2.5D untuk produksi baru. [Playbook](PRODUCTION_PL
 ## V2.5F — Integrasi cast produksi
 
 Eric menyetujui Mas Dimas Premium. Keempat desain canon tersedia untuk produksi baru melalui `productionCast("premium")`. [Adegan dan QA](V2_5F_PRODUCTION_CAST.md) di `Shared-Cast-V25F` menunggu review sebelum Kursi Ketiga. P1 dan episode lama tetap memakai konfigurasi sebelumnya.
+
+## 1 Januari 2027 · V2.5G · Kursi Ketiga Premium QA
+
+[Komposisi Studio](http://localhost:3000/DuniaIjal-MulaiDariNol-P1-Premium-QA) terpisah dari P1 legacy, 3.325 frame / 110,83 detik. Raka berangkat dari mulut gang, berhenti sebelum pagar lalu masuk sesudah membalas Ijal. Jalur langkah dan foley berbagi data kontak. Tiga tokoh memakai cast Premium V2.5F dan penyesuaian untuk kursi teras S4. Take B, dialog tambahan, tawa dan subtitle dipertahankan.
+
+[Catatan QA dan lokasi klip](V2_5G_P1_PREMIUM.md) mencakup 1.474 frame Premium yang didekode, lag audio nol sampel dan 19 still regresi yang identik dengan V2.5F. Untuk 824 frame berpasangan, Turbo memerlukan 66,85 detik pada Premium dan 59,12 detik pada legacy. Lint, TypeScript dan tiga uji blocking lulus.
+
+Menunggu Eric menilai tempo kedatangan, sapaan di pagar, kontak tangan dengan HP dan mug, serta gerak merapat ke meja. Klip terpisah belum menguji ketahanan satu render panjang. Pertahankan komposisi lama dan fallback Swangle. Setelah persetujuan, lakukan ekspor QA Premium ke direktori unik lalu periksa seluruh frame dan mix sebelum mempertimbangkan penggantian master. Belum ada ekspor penuh atau publikasi V2.5G.

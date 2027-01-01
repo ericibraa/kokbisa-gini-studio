@@ -5,6 +5,8 @@ from pathlib import Path
 from random import Random
 import wave
 import json
+import sys
+premium = "--premium" in sys.argv
 
 RATE = 24000
 FPS = 30
@@ -74,7 +76,19 @@ def contacts(start, stop, steps):
 
 for frame in (*contacts(271,291,1), *contacts(795,873,13), *contacts(873,925,8),
               *contacts(925,954,5), *contacts(954,974,3), *contacts(789,826,3), *contacts(871,907,3)):
-    knock(frame, rng.uniform(98, 131), .054)
+    # Preserve all later random draws and original contact layers.
+    knock(frame, rng.uniform(98, 131), 0 if premium else .054)
+if premium:
+    saved = rng.getstate()
+    routes = json.loads((episode / "routes.json").read_text())
+    for actor, route in routes.items():
+        for previous, (end, _, _, _, count) in zip(route, route[1:]):
+            for i in range(1, count + 1):
+                frame = int(previous[0] + (end - previous[0]) * i / count + .5)
+                knock(frame, rng.uniform(98, 131), .036 if frame < 300 else .047)
+    for frame in (750, 763, 947, 959, 1012, 1024):
+        knock(frame, 105, .019)
+    rng.setstate(saved)
 for frame in (118, 127, 134, 148, 635, 641, 656, 662, 674, 679, 689, 703):
     knock(frame, 593, .024)
 for frame in (596, 602):
@@ -99,6 +113,8 @@ for i in range(len(track)):
     track[i] *= min(1, i/1200, (len(track)-i)/12000)
 
 output = Path(__file__).resolve().parents[1] / "public/episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-revisi.wav"
+if premium:
+    output = output.with_name("foley-premium.wav")
 output.parent.mkdir(exist_ok=True, parents=True)
 with wave.open(str(output), "wb") as wav:
     wav.setparams((1, 2, RATE, 0, "NONE", ""))

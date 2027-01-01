@@ -162,15 +162,41 @@ function sleeve(
 // Match the three shoe anchors in ClayLegsAndShoes3D. Only the cloth between
 // the knee and ankle stretches during a seated transition.
 function leg(side: number, { sit, phase, velocity, blended, planted }: Props) {
+  const foot = planted?.step?.[side < 0 ? 0 : 1];
+  if (foot && !planted?.angle) {
+    // Bend the knee into the swing. The shin stays vertical above the
+    // ankle. Ankle translation and toe rotation are solved separately.
+    const length = 0.44 - foot.lift;
+    const thigh = -Math.atan2(foot.z, 0.25);
+    const knee = new THREE.Vector3(foot.x, -length + 0.19, foot.z)
+      .applyAxisAngle(new THREE.Vector3(1, 0, 0), -thigh)
+      .toArray() as Point;
+    return {
+      x: side * 0.108,
+      y: 0.49,
+      thigh,
+      shin: -thigh,
+      knee,
+      cuff: 0.095,
+      shoeDrop: 0.19,
+      radius: 0.074,
+      yaw: foot.yaw,
+    };
+  }
   if (planted) {
+    const extra = planted.extra ?? 0;
+    const vertical = 0.19 + extra - (foot?.lift ?? 0);
+    const drop = foot ? Math.hypot(vertical, foot.z) : vertical;
+    const pitch = foot ? -Math.atan2(foot.z, vertical) : 0;
     return {
       x: side * 0.108,
       y: 0.49,
       thigh: -planted.angle,
-      shin: planted.angle,
+      shin: planted.angle + pitch,
       knee: [-planted.shift, -0.25, 0] as Point,
-      cuff: 0.095,
-      shoeDrop: 0.19,
+      cuff: foot ? drop - 0.095 : 0.095 + extra,
+      shoeDrop: drop,
+      pitch,
       radius: 0.074,
     };
   }
@@ -267,9 +293,20 @@ export function SkinnedClayBody(props: Props) {
               />
             </mesh>
             <group
-              {...(props.levelStride
-                ? levelShoe(pose.thigh, pose.shoeDrop)
-                : { position: [0, -pose.shoeDrop, 0.04] as Point })}
+              {...(pose.yaw !== undefined
+                ? {
+                    position: [
+                      0.04 * Math.sin(pose.yaw),
+                      -pose.shoeDrop,
+                      0.04 * Math.cos(pose.yaw),
+                    ] as Point,
+                    rotation: [0, pose.yaw, 0] as Point,
+                  }
+                : pose.pitch
+                  ? levelShoe(pose.pitch, pose.shoeDrop)
+                  : props.levelStride
+                    ? levelShoe(pose.thigh, pose.shoeDrop)
+                    : { position: [0, -pose.shoeDrop, 0.04] as Point })}
             >
               {props.premium && (
                 <mesh

@@ -20,7 +20,10 @@ export function stance(sit: number, shift: number) {
   ];
   return { root, angle, shift };
 }
-export type Stance = ReturnType<typeof stance>;
+export type Stance = ReturnType<typeof stance> & {
+  extra?: number;
+  step?: { x: number; z: number; yaw: number; lift: number }[];
+};
 
 // Aim upper arm and forearm in the same bend plane with an outward elbow pole.
 // Return local Euler controls so the regular cuff and garment still use FK.
@@ -125,3 +128,12 @@ export function levelShoe(angle: number, drop: number) {
 }
 export const strideHeight = (phase: number) =>
   soleY - 0.49 + 0.44 * Math.cos(phase * 0.36);
+
+// P1 dining chairs have a 0.469 cushion. Keep the seated shoulder at
+// the existing height so the original phone and coffee marks stay valid.
+export function diningStance(sit: number, step?: Stance["step"]): Stance {
+  const pose = stance(sit, 0);
+  const extra = 0.26524 * (1 - Math.cos(pose.angle));
+  pose.root[1] += extra;
+  return { ...pose, extra, step };
+}

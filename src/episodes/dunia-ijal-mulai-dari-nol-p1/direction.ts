@@ -1,3 +1,4 @@
+import { journey } from "./journey";
 import { Euler, Vector3 } from "three";
 import {
   walkToStop,
@@ -306,5 +307,122 @@ export function shots(f: number, phone: Point): [Shot, ...Shot[]] {
     { ...lole, start: 3065, from: [-2.03, 0.28, 1.26] },
     { ...close, start: 3164 },
     { ...master, start: 3234, to: [0.22, 1.66, 5.61] },
+  ];
+}
+
+export function premiumShots(f: number, phone: Point): [Shot, ...Shot[]] {
+  const { position: r, yaw } = journey("raka", f, 0);
+  const face = world(r, yaw, [0, 1.24, 0.05]);
+  const screen: Shot = {
+    start: 87,
+    framing: "ots",
+    target: world(r, yaw, phone),
+    from: world([0, 0, 0], yaw, [0.365, 0.27, -0.51]),
+    fov: 45,
+  };
+  const base = shots(f, phone);
+  return [
+    {
+      start: 0,
+      framing: "tracking",
+      target: face,
+      from: [-2.28, 0.066, 0.16],
+      to: [-2.29, 0.067, -0.11],
+      fov: 42,
+    },
+    {
+      start: 53,
+      framing: "wide",
+      target: world(r, 0, [0, 1, 0]),
+      from: [-5.91, 1.53, 1.53],
+      fov: 46,
+    },
+    screen,
+    {
+      start: 192,
+      framing: "closeUp",
+      target: face,
+      from: [-2.13, 0.13, -0.48],
+      fov: 40,
+    },
+    {
+      start: 231,
+      framing: "tracking",
+      target: world(r, 0, [-1.2, 1, 0.16]),
+      from: [7.66, 2.82, 0.81],
+      fov: 57,
+    },
+    {
+      start: 292,
+      framing: "medium",
+      target: face,
+      from: [-2.8, 0.22, 0.69],
+      to: [-2.3, 0.12, 0.51],
+      fov: 41,
+    },
+    {
+      start: 336,
+      framing: "wide",
+      target: [1.81, 1, 0.89],
+      from: [0.18, 1.24, 5.55],
+      fov: 48,
+    },
+    ...base.filter((s) => s.start > 336 && s.start < 593),
+    { ...screen, start: 593 },
+    {
+      start: 728,
+      framing: "closeUp",
+      target: face,
+      from: [-2.34, 0.14, -0.23],
+      to: [-1.77, 0.058, 0.16],
+      endTarget: world(r, yaw, [0, 1.36, 0.05]),
+      fov: 40,
+    },
+    {
+      start: 805,
+      framing: "wide",
+      target: [1.46, 1, 1.91],
+      endTarget: [0.86, 1, 1.97],
+      from: [-1.98, 1.37, 5.28],
+      fov: 55,
+    },
+    {
+      start: 837,
+      framing: "twoShot",
+      target: [0.58, 1.14, 2.04],
+      endTarget: [0.18, 1.14, 2.04],
+      from: [-1.91, 1.11, -3.36],
+      fov: 52,
+    },
+    {
+      start: 877,
+      framing: "tracking",
+      target: world(r, 0, [0, 1.06, 0]),
+      from: [-0.64, 0.52, -2.72],
+      fov: 52,
+    },
+    ...base
+      .filter((s) => s.start >= 919)
+      .map((s) => {
+        if (s.start === 949)
+          return {
+            ...s,
+            framing: "twoShot" as const,
+            target: [1.63, 1.18, 0.62] as Point,
+            from: [0.54, 0.52, 3.72] as Point,
+            fov: 47,
+          };
+        if (s.start === 990)
+          return {
+            ...s,
+            target: [1.79, 0.99, 0.91] as Point,
+            from: [-0.21, 1.16, 5.29] as Point,
+          };
+        if (s.start === 1754)
+          return { ...s, from: [0.28, 1.55, 4.91] as Point };
+        if (s.start === 1588) return { ...s, endFov: 36 };
+        if (s.start === 2464) return { ...s, to: [0.14, 0.12, 2.05] as Point };
+        return s;
+      }),
   ];
 }

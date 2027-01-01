@@ -21,7 +21,7 @@ import { Gardener } from "../../shared/three/sets/lane/Gardener";
 import { Neighborhood } from "../../shared/three/sets/lane/Neighborhood";
 import { FloatingCaptions } from "../../shared/components/FloatingCaptions";
 import { displayFont } from "../../shared/lib/fonts";
-import { seats, timeline, shots } from "./direction";
+import { seats, timeline, shots, premiumShots } from "./direction";
 import { Cast, handset } from "./Cast";
 import { Patio } from "./Props";
 import timing from "./timing.json";
@@ -53,10 +53,23 @@ function PorchBounce() {
   );
 }
 
-function Camera({ list, shot }: { list: [Shot, ...Shot[]]; shot: Shot }) {
+function Camera({
+  list,
+  shot,
+  premium,
+}: {
+  premium: boolean;
+  list: [Shot, ...Shot[]];
+  shot: Shot;
+}) {
   const camera = useThree((s) => s.camera);
   // Clear the porch behind the tracking lens, without slicing the tabletop.
-  camera.near = shot.start === 805 ? 1.35 : shot.start === 877 ? 1.52 : 0.1;
+  camera.near =
+    shot.start === (premium ? 837 : 805)
+      ? 1.35
+      : shot.start === 877
+        ? 1.52
+        : 0.1;
   camera.updateProjectionMatrix();
   return <ShotCamera shots={list} duration={duration} />;
 }
@@ -65,9 +78,11 @@ function Camera({ list, shot }: { list: [Shot, ...Shot[]]; shot: Shot }) {
 const streetAreas = ["home", "terrace", "corner", "frontage"] as const;
 const patioAreas = ["home", "terrace"] as const;
 
-export function KursiKetiga() {
+export const KursiKetiga = () => <Episode premium={false} />;
+export const PremiumQA = () => <Episode premium />;
+function Episode({ premium }: { premium: boolean }) {
   const f = useCurrentFrame();
-  const list = shots(f, handset(0));
+  const list = (premium ? premiumShots : shots)(f, handset(0, premium));
   const shot = list.filter((s) => s.start <= f).at(-1)!;
   const single = shot.framing === "closeUp" && shot.start >= 949;
   const profile = single || shot.framing === "ots" ? "cinematic" : "production";
@@ -89,7 +104,7 @@ export function KursiKetiga() {
           />
         }
       >
-        <Camera list={list} shot={shot} />
+        <Camera list={list} shot={shot} premium={premium} />
         <Neighborhood
           quality="pagi"
           profile={profile}
@@ -124,9 +139,17 @@ export function KursiKetiga() {
           <Gardener
             cue={{ frame: Math.max(0, f - 200), direction: 0, speech: 0 }}
           />
+          {premium && (
+            <directionalLight
+              position={[2, 2, 7]}
+              color="#ffead4"
+              intensity={street ? 0.56 : 0.34}
+            />
+          )}
           {!street && <PorchBounce />}
-          <Patio f={actionFrame(f)} />
+          <Patio f={actionFrame(f)} premium={premium} />
           <Cast
+            premium={premium}
             f={f}
             reverse={
               single
@@ -210,7 +233,9 @@ export function KursiKetiga() {
       ))}
       <Audio
         src={staticFile(
-          "episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-revisi.wav",
+          premium
+            ? "episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-premium.wav"
+            : "episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-revisi.wav",
         )}
       />
     </AbsoluteFill>

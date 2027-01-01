@@ -1,6 +1,6 @@
 import { StudyHair, type HeadStudy } from "./IjalHeadStudies";
 import { ClayFace, Expression, Fringe, HairCap, Hoodie, type Feeling } from "./IjalFinish";
-import { stance, strideHeight } from "./ijalBlocking";
+import { diningStance, type Stance, stance, strideHeight } from "./ijalBlocking";
 import { IjalOrganicBody, IjalOrganicHem } from "./IjalOrganicBody";
 import { IjalKnit, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
@@ -72,6 +72,7 @@ export type IjalCharacterProps = {
   readonly headStudy?: HeadStudy;
   readonly feeling?: Feeling;
   /** Grounded sitProgress uses a fixed seat and both soles as anchors. */
+  readonly dining?: {step?: Stance["step"]};
   readonly plantFeet?: boolean;
   readonly weightShift?: number;
   readonly customRightHand?: boolean;
@@ -452,7 +453,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   bodyVariant = "legacy",
   headStudy,
   feeling,
-  plantFeet,
+  plantFeet, dining,
   weightShift = 0,
   customRightHand,
   eyeGaze = [0, 0],
@@ -543,7 +544,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   const sitBlend = sitProgress !== undefined ? Math.max(0, Math.min(1, sitProgress)) : isSitting ? 1 : 0;
   const organic = bodyVariant !== "legacy" && useS3 && !onBed && !raisedKneeSide;
   const premium = organic && bodyVariant === "premium";
-  const planted = organic && (plantFeet ?? (premium && sitProgress !== undefined))
+  const planted = dining && premium ? diningStance(sitBlend, dining.step) : organic && (plantFeet ?? (premium && sitProgress !== undefined))
     ? stance(sitBlend, weightShift)
     : undefined;
   const isWalkingMotion = !planted &&
