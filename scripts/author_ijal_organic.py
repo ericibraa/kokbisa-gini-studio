@@ -8,8 +8,12 @@ from pathlib import Path
 
 import bmesh
 import bpy
+import sys
 
 OUTPUT = Path(__file__).resolve().parents[1] / "public/shared/ijal/organic-v1.glb"
+premium = "--premium" in sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else False
+if premium:
+    OUTPUT = OUTPUT.with_name("premium-v2.glb")
 SPREAD = 0.60
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -115,6 +119,10 @@ profile = [(0.070, .208), (.092, .213), (.125, .216), (.175, .219),
 rings = []
 holes = {(center + i) % 40 for center in [0, 20] for i in range(-3, 3)}
 for k, (y, radius) in enumerate(profile):
+    if premium:
+        # Soft roll over the waistband, shallow tension folds on either side.
+        radius += [.001, .009, .014, .006, .003, .002, .002, .003,
+                   .006, .009, .010, .009, .006, 0, 0][k]
     ring = [s.point(1.04*radius*cos(tau*i/40), .52+y, .79*radius*sin(tau*i/40),
                     {"Top": 1}) for i in range(40)]
     if rings:
@@ -141,12 +149,23 @@ for side, suffix in [(-1, "L"), (1, "R")]:
         (.213, .060, 0, .36, .64), (.244, .058, 0, .04, .96),
         (.288, .055, 0, 0, 1), (.314, .056, 0, 0, 1),
         (.329, .054, 0, 0, 1), (.347, .048, 0, 0, 1)]:
+        if premium:
+            # A fuller sleeve cap distributes shoulder rotation over three loops.
+            if dist < .1:
+                upper = { .014: .28, .048: .66, .085: .94 }[dist]
+                radius += .009
+            elif .14 < dist < .22:
+                radius += .005
+            elif dist > .24:
+                radius += .008 if dist == .288 else .003
         weights = {"Top": 1-upper-bend-fore, "Upper"+suffix: upper,
                    "Elbow"+suffix: bend, "Fore"+suffix: fore}
         ring = []
         for i in range(24):
             angle = tau*i/24
-            lateral = radius*cos(angle)
+            # Shorten the inside of the sleeve near the armpit.
+            ease = max(0, -cos(angle)) * max(0, 1-dist/.115) if premium else 0
+            lateral = radius*cos(angle) + .018*ease
             ring.append(s.point(side*(.212 + dist*sin(SPREAD) + lateral*cos(SPREAD)),
                                 .942 - dist*cos(SPREAD) + lateral*sin(SPREAD),
                                 radius*sin(angle), weights))
@@ -176,6 +195,10 @@ for side, suffix in [(-1, "L"), (1, "R")]:
         (.29, .074, .077, 0, .43, .49, .08), (.31, .074, .074, 0, .17, .38, .45),
         (.33, .074, .074, 0, 0, .14, .86), (.345, .073, .073, 0, 0, 0, 1),
         (.369, .067, .067, 0, 0, 0, 1)]:
+        if premium:
+            # Round knee and ease trousers into a narrower ankle.
+            rz += .006 * max(0, 1-abs(dist-.25)/.06)
+            rx += .004 if .13 < dist < .28 else 0
         weights = {"Hip": 1-thigh-bend-shin-ankle, "Thigh"+suffix: thigh,
                    "Knee"+suffix: bend, "Shin"+suffix: shin, "Ankle"+suffix: ankle}
         ring = [p.point(side*(.108 + rx*cos(tau*(i-8)/24)), .49-dist,

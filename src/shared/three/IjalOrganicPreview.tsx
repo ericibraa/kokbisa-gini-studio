@@ -13,7 +13,7 @@ import {
 } from "./ClayCharacterPrimitives";
 import { CameraRig, StudioCanvas3D } from "./StudioBase3D";
 
-type Variant = "legacy" | "organic";
+type Variant = "legacy" | "organic" | "premium";
 const labels = [
   "Depan",
   "Tiga perempat",
@@ -197,7 +197,8 @@ function Panel({
           <shadowMaterial transparent opacity={0.2} color="#463260" />
         </mesh>
         {seated && <Stool />}
-        <IjalCharacter3D {...pose} bodyVariant={variant} />
+        {/* Preserve the original tall stool and V2.5A poses in benchmark mode. */}
+        <IjalCharacter3D {...pose} bodyVariant={variant} plantFeet={false} />
       </StudioCanvas3D>
       <div
         style={{
@@ -227,9 +228,9 @@ function Panel({
             fontSize: 26,
           }}
         >
-          {variant === "organic" ? "B" : "A"}
+          {variant === "legacy" ? "A" : "B"}
         </span>
-        {variant === "organic" ? "Organik" : "Legacy S3"}
+        {variant === "premium" ? "Premium" : variant === "organic" ? "Organik" : "Legacy S3"}
       </div>
     </div>
   );

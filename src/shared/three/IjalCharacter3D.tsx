@@ -1,3 +1,5 @@
+import { ClayFace, Expression, Fringe, HairCap, Hoodie, type Feeling } from "./IjalFinish";
+import { stance } from "./ijalBlocking";
 import { IjalOrganicBody, IjalOrganicHem } from "./IjalOrganicBody";
 import { IjalKnit, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
@@ -65,7 +67,12 @@ export type IjalPose =
 
 export type IjalCharacterProps = {
   /** Experimental S3 clothing. Unsupported poses retain the original body. */
-  readonly bodyVariant?: "legacy" | "organic";
+  readonly bodyVariant?: "legacy" | "organic" | "premium";
+  readonly feeling?: Feeling;
+  /** Grounded sitProgress uses a fixed seat and both soles as anchors. */
+  readonly plantFeet?: boolean;
+  readonly weightShift?: number;
+  readonly customRightHand?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
   readonly scale?: number;
@@ -438,6 +445,10 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   season2Quality = false,
   season3Quality = false,
   bodyVariant = "legacy",
+  feeling,
+  plantFeet,
+  weightShift = 0,
+  customRightHand,
   eyeGaze = [0, 0],
   qnaGesture = "relaxed",
   squashY = 1,
@@ -524,7 +535,12 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
     pose === "sitting_qna_talk";
 
   const sitBlend = sitProgress !== undefined ? Math.max(0, Math.min(1, sitProgress)) : isSitting ? 1 : 0;
-  const isWalkingMotion =
+  const organic = bodyVariant !== "legacy" && useS3 && !onBed && !raisedKneeSide;
+  const premium = organic && bodyVariant === "premium";
+  const planted = organic && (plantFeet ?? (premium && sitProgress !== undefined))
+    ? stance(sitBlend, weightShift)
+    : undefined;
+  const isWalkingMotion = !planted &&
     sitBlend < 0.05 &&
     (pose === "walking" ||
       (walkPhaseOverride !== undefined && Math.abs(walkPhaseOverride) > 0.005));
@@ -736,7 +752,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
     } else {
       rightArm = { shoulder: [-0.42, -0.05, 0.08], elbowPitch: -0.58 };
     }
-  } else if (sitProgress !== undefined && sitBlend > 0.001) {
+  } else if (sitProgress !== undefined && (planted || sitBlend > 0.001)) {
     // Relaxed sitting arms resting comfortably toward knees/bench seat as sitBlend settles from 0 -> 1
     const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
     rightArm = {
@@ -764,21 +780,26 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   const hideTopHairAndTuft =
     wearingHelmet || (helmetPutOnProgress !== undefined && helmetPutOnProgress >= 0.36);
 
-  const torsoBaseY = -0.12 * sitBlend + breathY;
+  const torsoBaseY = planted ? breathY : -0.12 * sitBlend + breathY;
   const resolvedMouth = resolveMouthPreset(expression, mouthPreset);
   const topColor = onBed ? HOME_TEE : SWEATER;
   const topCuffColor = onBed ? HOME_TEE_CUFF : CUFF;
   const effectiveTorsoPitch = onBed && torsoPitch === 0 ? -0.16 : torsoPitch;
 
-  const organic = bodyVariant === "organic" && useS3 && !onBed && !raisedKneeSide;
+  const mood = feeling ?? {
+    smile: resolvedMouth === "smile" ? 0.7 : 0,
+    surprise: resolvedMouth === "shock_o" ? 1 : 0,
+    doubt: 0,
+    laugh: 0,
+  };
   const torsoRotation: [number, number, number] = [effectiveTorsoPitch + torsoIdlePitch + walkLeanPitch, walkTorsoTwist + (acting?.torsoYaw ?? 0), acting?.torsoRoll ?? 0];
   const invRootSq = 1 / Math.sqrt(Math.max(0.85, Math.min(1.15, squashY)));
 
   return (
     <group position={position} rotation={rotation} scale={[scale * invRootSq, scale * squashY, scale * invRootSq]}>
-      <group position={[0, strideDropY, 0]}>
+      <group position={planted?.root ?? [0, strideDropY, 0]}>
         {organic ? (
-          <IjalOrganicBody
+          <IjalOrganicBody premium={premium} planted={planted}
             torsoY={torsoBaseY + 0.52}
             torsoRotation={torsoRotation}
             left={leftArm}
@@ -815,8 +836,8 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         >
         {/* Cream Shirt Hem (oval-matched cleanly beneath barrel sweater rib hem when standing; tucked away when S3 seated so dark hips merge seamlessly with thighs) */}
         {!onBed &&
-          !(useS3 && isSitting) &&
-          (organic ? <IjalOrganicHem color={COLLAR} /> : useS3 ? (
+          !(useS3 && isSitting && !planted) &&
+          (organic ? <IjalOrganicHem color={COLLAR} tuck={planted ? sitBlend : 0} /> : useS3 ? (
             <mesh position={[0, 0.012, 0]} scale={[1.05, 1, 0.8]} castShadow receiveShadow>
               <cylinderGeometry args={[0.194, 0.204, 0.068, 36]} />
               <meshStandardMaterial color={COLLAR} roughness={0.85} metalness={0.0} />
@@ -881,11 +902,11 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         {useS3 && !onBed ? (
           <>
             <ClayRibbedBand3D
-              count={42}
+              count={premium ? 60 : 42}
               radiusX={0.216}
               radiusZ={0.165}
-              ribRadius={0.01}
-              ribHeight={0.044}
+              ribRadius={premium ? .006 : .01}
+              ribHeight={premium ? .023 : .044}
               color={topCuffColor}
               bumpMap={knitBumpTex}
               position={[0, 0.072, 0]}
@@ -924,7 +945,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         )}
 
         {/* Crisp Cream Shirt Collar (hidden in casual home tee mode) */}
-        {outfit && !onBed && <IjalKnit outfit={outfit} fittedHoodie={useFittedHoodie} />}
+        {outfit && !onBed && (premium && useFittedHoodie ? <Hoodie /> : <IjalKnit outfit={outfit} fittedHoodie={useFittedHoodie} />)}
         {!onBed && outfit !== "casual" &&
           (useS3 ? (
             <>
@@ -1068,6 +1089,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           attachmentsOnly={organic}
           side={1}
           config={rightArm}
+          hideDefaultHand={customRightHand}
           upperColor={topColor}
           upperBumpMap={useS2 ? knitBumpTex : undefined}
           fabricSheen={useS2}
@@ -1105,7 +1127,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           position={[0, 0.8, 0]}
           rotation={[headPitch + headTalkNod, headYaw, headExprTilt + headTiltIdleZ + (acting?.headRoll ?? 0)]}
         >
-          <mesh scale={[1.15, 0.95, 1.02]} castShadow receiveShadow>
+          {premium ? <ClayFace /> : <mesh scale={[1.15, 0.95, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.305, 48, 36]} />
             {useS2 ? (
               <meshPhysicalMaterial
@@ -1118,7 +1140,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
             ) : (
               <meshStandardMaterial color={SKIN} roughness={0.82} metalness={0.0} />
             )}
-          </mesh>
+          </mesh>}
 
           {/* Ears */}
           {[-0.33, 0.33].map((earX, i) => (
@@ -1133,10 +1155,10 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           ))}
 
           {/* Hair Cap & Side-Swept Bangs (upper bangs & `?` tuft hidden automatically under helmet) */}
-          <mesh position={[0, 0.08, -0.025]} scale={[1.165, 0.92, 1.025]} castShadow receiveShadow>
+          {premium ? <HairCap /> : <mesh position={[0, 0.08, -0.025]} scale={[1.165, 0.92, 1.025]} castShadow receiveShadow>
             <sphereGeometry args={[0.298, useS3 ? 96 : 36, useS3 ? 44 : 28, 0, Math.PI * 2, 0, Math.PI * 0.54]} />
             <meshStandardMaterial color={HAIR} roughness={0.88} metalness={0.0} />
-          </mesh>
+          </mesh>}
           {useS3 &&
             [-1, 1].map((side) => (
               <mesh
@@ -1150,9 +1172,10 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
                 <meshStandardMaterial color={HAIR} roughness={0.86} />
               </mesh>
             ))}
+          {premium && !hideTopHairAndTuft && <Fringe />}
           {!hideTopHairAndTuft && (
             <>
-              {useS3 ? (
+              {premium ? null : useS3 ? (
                 <>
                   <TaperedClayCurve3D
                     points={IJAL_S3_BANG_MAIN}
@@ -1246,7 +1269,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           )}
 
           {/* Soft Warm Blush Cheeks (always subtle flush in S3, stronger for Shy / Proud) */}
-          {(useS3 || expression === "shy" || expression === "proud") &&
+          {!premium && (useS3 || expression === "shy" || expression === "proud") &&
             [-0.17, 0.17].map((bx, i) => {
               if (useS3) {
                 const bl = evalHeadSurface(bx, -0.058, IJAL_HEAD, 0.002);
@@ -1288,7 +1311,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           </mesh>
 
           {/* Eyes (supports sleepy/tired drooping lids + shockFreeze stillness + smooth S3 skin eyelids) */}
-          {[-0.11, 0.11].map((ex, idx) => {
+          {!premium && [-0.11, 0.11].map((ex, idx) => {
             const opening = acting?.eyeOpen ?? blink;
             const eyeScaleY = shockFreeze ? 1.04 : tiredEyes ? Math.min(opening, 0.64) : opening;
             const lidClose = Math.max(0, Math.min(1, 1 - eyeScaleY));
@@ -1369,7 +1392,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           })}
 
           {/* Thick Expressive Horizontal Eyebrows (projected flush onto forehead curve in S3!) */}
-          {[
+          {!premium && [
             {
               x: -0.11,
               y:
@@ -1463,7 +1486,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
                   <meshStandardMaterial
                     color={useS3 ? GLASSES_GOLD_SATIN : GLASSES_GOLD}
                     roughness={useS3 ? 0.25 : 0.78}
-                    metalness={useS3 ? 0.76 : 0.05}
+                    metalness={premium ? .32 : useS3 ? 0.76 : 0.05}
                   />
                 </mesh>
                 {useS2 && !glassesReflection && !shockFreeze && (
@@ -1569,13 +1592,13 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           </group>
 
           {/* 4-Preset Clay Mouth + Amplitude Lip Sync (surface-hugging curved mouth in S3!) */}
-          <ClayMouth3D
+          {premium ? <Expression feel={mood} gaze={eyeGaze} open={acting?.eyeOpen ?? blink} mouth={animatedMouthOpen} brow={browLift} /> : <ClayMouth3D
             preset={mouthPreset ?? (shockFreeze ? "open_talk" : resolvedMouth)}
             mouthOpen={mouthPreset !== undefined ? animatedMouthOpen : shockFreeze ? 0.32 : animatedMouthOpen}
             skinTone={NOSE_SKIN}
             lipColor={useS3 ? SKIN : undefined}
             hugHead={useS3 ? IJAL_HEAD : undefined}
-          />
+          />}
         </group>
       </group>
     </group>

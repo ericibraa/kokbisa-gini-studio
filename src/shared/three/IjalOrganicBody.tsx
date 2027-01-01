@@ -9,8 +9,12 @@ import {
   type ArmJointConfig,
 } from "./ClayCharacterPrimitives";
 
+import type { Stance } from "./ijalBlocking";
+
 type Point = [number, number, number];
 type Props = {
+  planted?: Stance;
+  premium?: boolean;
   torsoY: number;
   torsoRotation: Point;
   left: ArmJointConfig;
@@ -81,9 +85,20 @@ const hem = [
   [0.19, 0.06],
 ].map(([r, y]) => new THREE.Vector2(r, y));
 
-export function IjalOrganicHem({ color }: { color: string }) {
+export function IjalOrganicHem({
+  color,
+  tuck = 0,
+}: {
+  color: string;
+  tuck?: number;
+}) {
   return (
-    <mesh scale={[1.05, 1, 0.8]} castShadow receiveShadow>
+    <mesh
+      position={[0, tuck * 0.09, 0]}
+      scale={[1.05, 1, 0.8]}
+      castShadow
+      receiveShadow
+    >
       <latheGeometry args={[hem, 40]} />
       <meshStandardMaterial color={color} roughness={0.85} />
     </mesh>
@@ -115,7 +130,19 @@ function sleeve(
 
 // Match the three shoe anchors in ClayLegsAndShoes3D. Only the cloth between
 // the knee and ankle stretches during a seated transition.
-function leg(side: number, { sit, phase, velocity, blended }: Props) {
+function leg(side: number, { sit, phase, velocity, blended, planted }: Props) {
+  if (planted) {
+    return {
+      x: side * 0.108,
+      y: 0.49,
+      thigh: -planted.angle,
+      shin: planted.angle,
+      knee: [-planted.shift, -0.25, 0] as Point,
+      cuff: 0.095,
+      shoeDrop: 0.19,
+      radius: 0.074,
+    };
+  }
   const swing = -side * phase * 0.36;
   const movingSeat = blended && sit > 0.001;
   const fixedSeat = !blended && sit === 1;
@@ -140,7 +167,11 @@ function leg(side: number, { sit, phase, velocity, blended }: Props) {
 export function IjalOrganicBody(props: Props) {
   const { scene } = useLoader(
     GLTFLoader,
-    staticFile("shared/ijal/organic-v1.glb"),
+    staticFile(
+      props.premium
+        ? "shared/ijal/premium-v2.glb"
+        : "shared/ijal/organic-v1.glb",
+    ),
   );
   const { knit, sweater, pants, torsoY, torsoRotation, sit, left, right } =
     props;
@@ -156,7 +187,7 @@ export function IjalOrganicBody(props: Props) {
     b.Top.rotation.set(...torsoRotation);
     sleeve(b, -1, left);
     sleeve(b, 1, right);
-    b.Hip.position.y = 0.49 - 0.09 * sit;
+    b.Hip.position.y = props.planted ? 0.49 : 0.49 - 0.09 * sit;
     legs.forEach((pose, i) => {
       const id = i === 0 ? "L" : "R";
       const thigh = b["Thigh" + id];
@@ -190,6 +221,16 @@ export function IjalOrganicBody(props: Props) {
               <meshStandardMaterial color="#293548" roughness={0.86} />
             </mesh>
             <group position={[0, -pose.shoeDrop, 0.04]}>
+              {props.premium && (
+                <mesh
+                  position={[0, -0.006, 0.014]}
+                  scale={[1, 1.72, 1]}
+                  rotation={[Math.PI / 2, 0, 0]}
+                >
+                  <torusGeometry args={[0.078, 0.004, 8, 40]} />
+                  <meshStandardMaterial color="#e7b574" />
+                </mesh>
+              )}
               <ClaySneakerMesh3D
                 sculpted
                 shoeMainColor={props.shoe}

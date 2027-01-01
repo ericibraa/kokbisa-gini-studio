@@ -791,3 +791,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.5A — Prototipe tubuh Ijal
 
 [Review A/B, sumber Blender dan benchmark](V2_5A_CHARACTER_REFINEMENT.md). Varian organik S3 tersedia secara opt-in di Shared-Ijal-Organic-V25A. Legacy tetap default. Menunggu review Eric sebelum migrasi.
+
+## V2.5B — Ijal Premium dan acting
+
+[Review visual, kontak kaki dan mug, benchmark](V2_5B_CHARACTER_POLISH.md). Shared-Ijal-Polish-V25B membandingkan V2.5A dengan Premium untuk lima emosi dan adegan kontinu 12 detik. Varian baru tetap opt-in sambil menunggu persetujuan Eric.
