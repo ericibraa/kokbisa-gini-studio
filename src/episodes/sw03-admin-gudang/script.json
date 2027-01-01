@@ -1,0 +1,178 @@
+[
+  {
+    "id": "s1_hook",
+    "name": "Scene 1 - Hook: Satu Jabatan, Segudang Kerja",
+    "vo_delay_frames": 6,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Energetic, candid, punchy Jakarta Gen-Z host opening a weekend story right away. Crisp conversational contrast between Jabatannya admin and cuma dia, lively and relatable without shouting.",
+        "text": "Jabatannya admin. Tapi yang ngurus satu gudang, cuma dia.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s2_hari_awal",
+    "name": "Scene 2 - Hari-Hari Awal di Gudang",
+    "vo_delay_frames": 12,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Curious, friendly young Indonesian host introducing an anonymous story conversationally. Clear pacing listing stok yang selisih, administrasi acak-acakan, and arsip yang berantakan.",
+        "text": "Ini cerita Ardi, nama samaran. Waktu pertama masuk, dia nemu stok yang selisih, administrasi acak-acakan, sama arsip yang berantakan.",
+        "pause_after_ms": 420
+      },
+      {
+        "speaker": "Ardi",
+        "voice": "Orus",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male warehouse admin in his mid-20s with a natural Jakarta accent. Takes a calm, steady breath before speaking; focused, practical resolve as he rolls up his sleeves to start fixing the mess.",
+        "text": "Oke. Yang ini kita beresin dulu.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s3_pelan_rapi",
+    "name": "Scene 3 - Pelan-Pelan Rapi",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, appreciative young Indonesian storyteller with steady rhythmic pacing matching methodical warehouse work, satisfied warmth on akhirnya kelar.",
+        "text": "Satu-satu dia cocokin. Barang dicek, data dibenerin, arsip diatur. Pelan-pelan, pekerjaan yang numpuk tadi akhirnya kelar.",
+        "pause_after_ms": 380
+      },
+      {
+        "speaker": "Ardi",
+        "voice": "Orus",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male warehouse admin exhaling with quiet pride and genuine relief. Warm, relaxed smile in his voice, everyday Jakarta Indonesian.",
+        "text": "Nah. Sekarang kalau nyari barang, nggak perlu bongkar semuanya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4_beban_bertambah",
+    "name": "Scene 4 - Jabatan Tetap, Beban Bertambah",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 45,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Incredulous, conversational Jakarta storyteller shaking his head lightly as the workload keeps stacking up. Clear natural stress on nggak punya kepala gudang and dia juga yang pegang.",
+        "text": "Masalahnya, di bagian gudang dia nggak punya kepala gudang atau manajer langsung. Jadi urusan stok, penyimpanan, sampai pembelian barang, dia juga yang pegang.",
+        "pause_after_ms": 450
+      },
+      {
+        "speaker": "Ardi",
+        "voice": "Orus",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male warehouse admin muttering in tired, dry disbelief under his breath when another task lands on his desk. Relatable, slightly exasperated Jakarta tone, never yelling.",
+        "text": "Lah, balik lagi ke gue semua?",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s5_pulang_malam",
+    "name": "Scene 5 - Pulang Malam Tanpa Lembur",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 60,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Empathetic, dryly bitter yet grounded young Indonesian host. Brief pointed pause on Uang lembur? then quieter, weary empathy on mulai jenuh, never preachy or melodramatic.",
+        "text": "Katanya, dia sering pulang malam buat beresin kerjaan itu. Uang lembur? Nggak pernah dia terima. Lama-lama, orang yang awalnya semangat pun mulai jenuh.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s6_pintu_baru",
+    "name": "Scene 6 - Kontrak Habis, Buka Pintu Baru",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 60,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Warm, genuinely relieved and uplifting Indonesian host sharing good news for a friend. Bright, grounded warmth on Jabatannya naik, gajinya juga lebih tinggi.",
+        "text": "Pas kontraknya habis, syukurnya Ardi dapat kerja di tempat lain. Jabatannya naik, gajinya juga lebih tinggi. Kali ini, dia punya kesempatan buat mulai lagi.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Ardi",
+        "voice": "Orus",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian male with a soft, sincere, grateful smile in his voice. Quiet, warm, heartfelt Indonesian pronunciation of Alhamdulillah.",
+        "text": "Alhamdulillah.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s7_twist_dua_orang",
+    "name": "Scene 7 - Twist: Ternyata Perlu Dua Orang",
+    "vo_delay_frames": 36,
+    "tail_padding_frames": 45,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Amused Jakarta storyteller holding back a grin as he builds up an unbelievable twist. Crisp comedic beats around pertama ada pengganti, Pergi, Pengganti berikutnya juga pergi, landing cleanly on diurus dua orang.",
+        "text": "Nah, ini bagian yang bikin gue bengong. Dari kabar yang Ardi terima, pertama ada pengganti. Pergi. Pengganti berikutnya juga pergi. Terakhir, katanya sekarang posisi dia diurus dua orang.",
+        "pause_after_ms": 750
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Dry deadpan Jakarta punchline with a slight amused eyebrow-raise in the voice. Crisp emphasis on Dua orang, bro, then calm wry contrast on Dulu, satu admin.",
+        "text": "Dua orang, bro. Dulu, satu admin.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s8_payoff_closing",
+    "name": "Scene 8 - Payoff dan Pertanyaan",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 95,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm, thoughtful, grounded young Indonesian host closing a weekend story like chatting with a close friend, never preachy. Friendly, open conversational lift on the final question.",
+        "text": "Kadang ukuran kerja seseorang baru kelihatan pas orangnya udah nggak ada. Kalau di tempat lu, ada satu jabatan tapi kerjaannya buat dua orang nggak?",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

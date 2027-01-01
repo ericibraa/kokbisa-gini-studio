@@ -199,6 +199,17 @@ import { Scene04ResignPulang as Sw02Scene04 } from "./episodes/sw02-jebakan-odp-
 import { Scene05PlotTwistHrd as Sw02Scene05 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene05PlotTwistHrd";
 import { Scene06DeadpanStreisand as Sw02Scene06 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene06DeadpanStreisand";
 import { Scene07EndingCta as Sw02Scene07 } from "./episodes/sw02-jebakan-odp-150jt/scenes/Scene07EndingCta";
+import { getSw03SceneTiming, SW03_TOTAL_FRAMES } from "./episodes/sw03-admin-gudang/data";
+import { Sw03Thumbnail } from "./episodes/sw03-admin-gudang/Thumbnail";
+import { Sw03AdminGudangVideo } from "./episodes/sw03-admin-gudang/Video";
+import { Scene01Hook as Sw03Scene01 } from "./episodes/sw03-admin-gudang/scenes/Scene01Hook";
+import { Scene02HariAwal as Sw03Scene02 } from "./episodes/sw03-admin-gudang/scenes/Scene02HariAwal";
+import { Scene03PelanRapi as Sw03Scene03 } from "./episodes/sw03-admin-gudang/scenes/Scene03PelanRapi";
+import { Scene04BebanBertambah as Sw03Scene04 } from "./episodes/sw03-admin-gudang/scenes/Scene04BebanBertambah";
+import { Scene05PulangMalam as Sw03Scene05 } from "./episodes/sw03-admin-gudang/scenes/Scene05PulangMalam";
+import { Scene06PintuBaru as Sw03Scene06 } from "./episodes/sw03-admin-gudang/scenes/Scene06PintuBaru";
+import { Scene07TwistDuaOrang as Sw03Scene07 } from "./episodes/sw03-admin-gudang/scenes/Scene07TwistDuaOrang";
+import { Scene08PayoffClosing as Sw03Scene08 } from "./episodes/sw03-admin-gudang/scenes/Scene08PayoffClosing";
 import {
   getS3Ep01SceneTiming,
   S3_EP01_TIMESKIP_FRAMES,
@@ -348,6 +359,14 @@ const SW02_S4 = getSw02SceneTiming("s4_resign_pulang");
 const SW02_S5 = getSw02SceneTiming("s5_plot_twist_hrd");
 const SW02_S6 = getSw02SceneTiming("s6_deadpan_streisand");
 const SW02_S7 = getSw02SceneTiming("s7_ending_cta");
+const SW03_S1 = getSw03SceneTiming("s1_hook");
+const SW03_S2 = getSw03SceneTiming("s2_hari_awal");
+const SW03_S3 = getSw03SceneTiming("s3_pelan_rapi");
+const SW03_S4 = getSw03SceneTiming("s4_beban_bertambah");
+const SW03_S5 = getSw03SceneTiming("s5_pulang_malam");
+const SW03_S6 = getSw03SceneTiming("s6_pintu_baru");
+const SW03_S7 = getSw03SceneTiming("s7_twist_dua_orang");
+const SW03_S8 = getSw03SceneTiming("s8_payoff_closing");
 const S2WK1_S2 = getS2WeekendEp01SceneTiming("s2_usul_rotasi");
 const S2WK1_S3 = getS2WeekendEp01SceneTiming("s3_efek_domino");
 const S2WK1_S4 = getS2WeekendEp01SceneTiming("s4_ditarik_balik_dan_punchline");
@@ -1906,6 +1925,32 @@ export const RemotionRoot: React.FC = () => {
           <Composition id="SW02-Scene05-PlotTwistHrd" component={Sw02Scene05} durationInFrames={SW02_S5.durationInFrames} fps={30} width={1080} height={1920} />
           <Composition id="SW02-Scene06-DeadpanStreisand" component={Sw02Scene06} durationInFrames={SW02_S6.durationInFrames} fps={30} width={1080} height={1920} />
           <Composition id="SW02-Scene07-EndingCta" component={Sw02Scene07} durationInFrames={SW02_S7.durationInFrames} fps={30} width={1080} height={1920} />
+        </Folder>
+      </Folder>
+      <Folder name="SW03-AdminGudang">
+        <Composition
+          id="SW03-AdminGudang"
+          component={Sw03AdminGudangVideo}
+          durationInFrames={SW03_TOTAL_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Still
+          id="SW03-Thumbnail"
+          component={Sw03Thumbnail}
+          width={1080}
+          height={1920}
+        />
+        <Folder name="Scenes">
+          <Composition id="SW03-Scene01-Hook" component={Sw03Scene01} durationInFrames={SW03_S1.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene02-HariAwal" component={Sw03Scene02} durationInFrames={SW03_S2.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene03-PelanRapi" component={Sw03Scene03} durationInFrames={SW03_S3.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene04-BebanBertambah" component={Sw03Scene04} durationInFrames={SW03_S4.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene05-PulangMalam" component={Sw03Scene05} durationInFrames={SW03_S5.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene06-PintuBaru" component={Sw03Scene06} durationInFrames={SW03_S6.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene07-TwistDuaOrang" component={Sw03Scene07} durationInFrames={SW03_S7.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-Scene08-PayoffClosing" component={Sw03Scene08} durationInFrames={SW03_S8.durationInFrames} fps={30} width={1080} height={1920} />
         </Folder>
       </Folder>
     </Folder>
