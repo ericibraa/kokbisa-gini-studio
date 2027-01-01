@@ -1,9 +1,10 @@
+import { IjalTwoBlock } from "./IjalTwoBlock";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { TaperedClayCurve3D as Curve } from "./ClaySculptHelpers";
 import type { Feeling } from "./IjalFinish";
 
-export type HeadStudy = "classic" | "wave";
+export type HeadStudy = "classic" | "wave" | "twoBlock";
 const pi = Math.PI;
 const clamp = THREE.MathUtils.clamp;
 const smooth = THREE.MathUtils.smoothstep;
@@ -47,6 +48,7 @@ function lids(
   sad: number,
   laugh: number,
   side: number,
+  soft: boolean,
 ) {
   const pos = [],
     colors = [],
@@ -98,10 +100,31 @@ function lids(
   g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   g.setIndex(indices);
   g.computeVertexNormals();
+  if (soft) {
+    // Blend the lid into the tangent of the cheek as the crease closes.
+    // Keep the physical occlusion and the circular iris intact.
+    const normals = g.getAttribute("normal");
+    const n = new THREE.Vector3();
+    const tangent = new THREE.Vector3();
+    const closed = 1 - smooth(opening, 0.02, 0.92);
+    for (let i = 0; i < normals.count; i++) {
+      n.fromBufferAttribute(normals, i);
+      const u = pos[i * 3],
+        v = pos[i * 3 + 1];
+      const amount =
+        closed * (0.855 + 0.14 * smooth(Math.hypot(u, v), 0.4, 0.96));
+      n.lerp(
+        tangent.set(0.074 * u + side * 0.027, 0.094 * v + 0.06, 1),
+        amount,
+      ).normalize();
+      normals.setXYZ(i, n.x, n.y, n.z);
+    }
+  }
   return g;
 }
 
 function Eye({
+  soft,
   classic,
   gaze,
   opening,
@@ -111,6 +134,7 @@ function Eye({
   side,
 }: {
   classic: boolean;
+  soft: boolean;
   gaze: readonly number[];
   opening: number;
   joy: number;
@@ -120,12 +144,16 @@ function Eye({
 }) {
   const ball = useMemo(() => globe(classic), [classic]);
   const skin = useMemo(
-    () => lids(classic, opening, joy, sad, laugh, side),
-    [classic, opening, joy, sad, laugh, side],
+    () => lids(classic, opening, joy, sad, laugh, side, soft),
+    [classic, opening, joy, sad, laugh, side, soft],
   );
   return (
     <group
-      position={[side * 0.11, 0.025, 0.289]}
+      position={[
+        side * 0.11,
+        0.025,
+        0.289 - (soft ? 0.011 * (1 - smooth(opening, 0.02, 0.68)) : 0),
+      ]}
       rotation={[0, side * 0.235, 0]}
       scale={classic ? [0.046, 0.046, 0.026] : [0.048, 0.045, 0.026]}
     >
@@ -155,7 +183,7 @@ export function StudyEyes({
   open: number;
   brow: number;
 }) {
-  const classic = study === "classic",
+  const classic = study !== "wave",
     joy = Math.max(0, feel.smile),
     sad = Math.max(0, -feel.smile);
   const { surprise, laugh, doubt } = feel;
@@ -173,7 +201,10 @@ export function StudyEyes({
         const width = classic ? 0.046 : 0.055;
         return (
           <group key={side}>
-            <Eye {...{ classic, gaze, opening, joy, sad, laugh, side }} />
+            <Eye
+              soft={study === "twoBlock"}
+              {...{ classic, gaze, opening, joy, sad, laugh, side }}
+            />
             <Curve
               points={[-1, -0.57, 0, 0.57, 1].map((u) => {
                 const x = 0.11 * side + width * u;
@@ -266,7 +297,10 @@ function sculpt(classic: boolean) {
   return g;
 }
 export function StudyHair({ study }: { study: HeadStudy }) {
-  const classic = study === "classic";
+  if (study === "twoBlock") return <IjalTwoBlock />;
+  return <OriginalHair classic={study === "classic"} />;
+}
+function OriginalHair({ classic }: { classic: boolean }) {
   const cap = useMemo(() => sculpt(classic), [classic]);
   return (
     <>

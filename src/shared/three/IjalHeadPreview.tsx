@@ -12,7 +12,7 @@ const cycle = duration * beats.length;
 export const headFrames = cycle * angles.length;
 const camera: [number, number, number] = [0, 1.421, 1.968];
 
-function pose(frame: number): IjalCharacterProps {
+export function classicReviewPose(frame: number): IjalCharacterProps {
   const f = frame % cycle;
   const rise = (a: number, b: number) => MathUtils.smoothstep(f, a, b);
   const gesture = (start: number) =>
@@ -50,7 +50,7 @@ function pose(frame: number): IjalCharacterProps {
 
 export function IjalHeadPreview() {
   const frame = useCurrentFrame(),
-    common = pose(frame);
+    common = classicReviewPose(frame);
   return (
     <AbsoluteFill
       style={{

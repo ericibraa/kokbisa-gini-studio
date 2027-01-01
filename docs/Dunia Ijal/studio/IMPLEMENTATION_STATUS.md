@@ -799,3 +799,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.5B.1 — Mata dan rambut Ijal
 
 [Perbandingan A/B/C/D dan QA](V2_5B_1_FACE_HAIR.md) di Shared-Ijal-Face-V25B1. C Klasik direkomendasikan untuk review Eric dan Queenly. Kedua pilihan baru tetap opt-in pada tubuh Premium.
+
+## V2.5B.2 — Ijal Klasik two-block
+
+[Review C asli dan two-block](V2_5B_2_CLASSIC_TWO_BLOCK.md) tersedia di Shared-Ijal-TwoBlock-V25B2. Eric memilih wajah C. Rambut dan kelopak baru dapat dipilih lewat headStudy pada tubuh Premium. Episode lama tetap memakai konfigurasi sebelumnya.
