@@ -17,8 +17,13 @@ export const timeline = timing.scenes.map((s, i) => ({
       ...c,
       text: c.text
         .replace(/^gua$/, "Gua")
+        .replace(/^ bilang(?= *$)/, c.startMs > 4000 ? " Bilang" : " bilang")
         .replace("Yo.", "Jal,")
-        .replace("Ra?", "Rak?"),
+        .replace(/Ra([?.])/, "Rak$1")
+        .replace(/^tadi$/, "Tadi")
+        .replace(/\bmasalahnya$/, "Masalahnya,")
+        .replace(/\bGue\b/g, "Gua")
+        .replace(/\bbalas\b/g, "bales"),
     })),
 }));
 export function dialogue(f: number) {
@@ -82,7 +87,7 @@ export function blocking(f: number) {
                 start: 954,
                 stop: 974,
               });
-  const sit = p(f, 974, 1000) - 0.42 * (p(f, 1280, 1312) - p(f, 1320, 1354));
+  const sit = p(f, 974, 1000);
   const phase = step.walkPhaseOverride * (f < 795 ? -1 : 1);
   const position: Point = [
     step.position[0] - (aisle[0] - seats[0][0]) * sit,
@@ -121,14 +126,14 @@ export function shots(f: number, phone: Point): [Shot, ...Shot[]] {
     fov: 48,
   };
   const reverse: Shot = {
-    start: 1430,
+    start: 2021,
     framing: "closeUp",
     target: [2, 1.24, 0.3],
     from: [0.08, 0.29, 2.46],
     fov: 41,
   };
   const lole: Shot = {
-    start: 1541,
+    start: 2141,
     framing: "closeUp",
     target: [2.71, 1.25, 1],
     from: [-2.22, 0.15, 0.97],
@@ -160,10 +165,10 @@ export function shots(f: number, phone: Point): [Shot, ...Shot[]] {
     {
       start: 231,
       framing: "wide",
-      target: [3.49, 1.15, 1.9],
-      from: [-4.3, 3.5, 10.3],
-      fov: 54,
-      to: [-3.7, 3.18, 9.9],
+      target: [2.72, 1.0, 3.79],
+      from: [8.7, 3.1, 0.51],
+      fov: 65,
+      to: [7.1, 2.12, 0.38],
     },
     master,
     {
@@ -221,14 +226,85 @@ export function shots(f: number, phone: Point): [Shot, ...Shot[]] {
       from: [0.21, 0.6, 3.86],
       fov: 46,
     },
-    { ...close, start: 1334, from: [2.02, 0.08, 0.54], fov: 41 },
-    reverse,
+    {
+      ...close,
+      start: 1286,
+      target: [1.39, 1.14, 1.05],
+      from: [2.03, 0.28, 1.24],
+      to: [1.89, 0.18, 1.09],
+      fov: 45,
+    },
+    // Raka reads the unanswered question. Look past his left shoulder.
+    {
+      start: 1340,
+      framing: "ots",
+      target: [1.64, 1.006, 1.398],
+      from: [-0.44, 0.27, 0.135],
+      to: [-0.421, 0.259, 0.115],
+      fov: 56,
+    },
+    { ...lole, start: 1437, to: [-2.02, 0.11, 0.92] },
+    {
+      ...close,
+      start: 1588,
+      from: [2.13, 0.12, 0.95],
+      to: [1.93, 0.08, 0.73],
+      fov: 40,
+    },
+    {
+      ...master,
+      start: 1754,
+      target: [1.9, 1.01, 0.91],
+      from: [-0.53, 1.46, 4.28],
+      fov: 51,
+    },
+    { ...close, start: 1825, from: [2.02, 0.08, 0.54], fov: 41 },
+    {
+      ...master,
+      start: 1962,
+      target: [2, 1.04, 0.79],
+      from: [0.25, 1.08, 4.69],
+      fov: 48,
+    },
+    {
+      ...reverse,
+      target: [1.96, 1.135, 0.42],
+      from: [0.11, 0.51, 2.66],
+      to: [0.13, 0.32, 2.51],
+      fov: 44,
+    },
     lole,
-    { ...close, start: 1693, from: [2.24, 0.53, 1.09], fov: 46 },
-    { ...master, start: 1800, from: [-0.34, 1.04, 4.88] },
-    { ...reverse, start: 1862, from: [0.03, 0.28, 2.35], fov: 39 },
-    { ...lole, start: 1942, from: [-2.03, 0.28, 1.26] },
-    { ...close, start: 2041 },
-    { ...master, start: 2111, to: [0.22, 1.66, 5.61] },
+    {
+      ...close,
+      start: 2267,
+      from: [2.24, 0.45, 1.09],
+      to: [2.02, 0.19, 0.76],
+      fov: 44,
+    },
+    { ...master, start: 2401, from: [0.38, 1.02, 4.96] },
+    { ...reverse, start: 2464, from: [-0.15, 0.18, 2.19], fov: 39 },
+    {
+      ...close,
+      start: 2543,
+      from: [2.24, 0.17, 1.21],
+      to: [1.94, 0.05, 0.81],
+      fov: 41,
+    },
+    { ...lole, start: 2665, from: [-2.13, 0.19, 1.03] },
+    { ...reverse, start: 2716, from: [0.03, 0.18, 2.29], fov: 41 },
+    {
+      ...close,
+      start: 2782,
+      target: [1.41, 1.055, 1.02],
+      from: [2.22, 0.59, 1.12],
+      to: [2.05, 0.22, 0.97],
+      endTarget: [1.34, 1.19, 1.02],
+      fov: 46,
+    },
+    { ...master, start: 2923, from: [-0.34, 1.04, 4.88] },
+    { ...reverse, start: 2985, from: [0.03, 0.28, 2.35], fov: 39 },
+    { ...lole, start: 3065, from: [-2.03, 0.28, 1.26] },
+    { ...close, start: 3164 },
+    { ...master, start: 3234, to: [0.22, 1.66, 5.61] },
   ];
 }

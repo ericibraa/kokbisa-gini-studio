@@ -763,3 +763,7 @@ Baseline `ed2a2e2` dengan `script.json`, `timing.json` dan audio Gemini lokal. K
 **QA preview.** Lint, TypeScript dan registry lulus. Dari 182 entri hanya durasi P1 yang berubah. Still swangle skala 0,4 untuk A f91, B f143, C ramai f173 dan S4 EP5 f30 identik byte dengan acuan V2.3. Perbandingan visual S4 EP5 f3030 dengan P1 f364 memperlihatkan tata letak teras yang sama. Sampling dua arah seluruh 3.325 frame memberi hasil sama untuk blocking, shot, HP, clock aksi, dialog dan tawa. Still P1 f1340 identik ketika diuji lagi setelah f1436 dan f1810. Ketinggian sudut bawah HP saat diletakkan sama dengan permukaan meja (Y 0,71).
 
 Playback Studio headless dari awal mencapai tawa f3301, lalu f3324 diperiksa langsung. Browser software melewatkan banyak frame. Setelah playback, framing, grip HP, tatapan dan level ambience disempurnakan dengan pemeriksaan terpilih. Semua MP3 dan WAV revisi yang disajikan Studio cocok dengan file lokal. Review berikutnya perlu menilai kelancaran gerak, sinkronisasi perseptual, VO baru terhadap Take B, tawa dan mix di headphone serta HP fisik. Belum ada render MP4.
+
+## V2.4A — Baseline playback dan ekspor GPU
+
+[Audit, benchmark dan checkpoint P1 3.325 frame](V2_4A_PERFORMANCE_BASELINE.md). Vulkan opt-in masih kehilangan subtitle pada sebagian frame. Swangle tetap default untuk master.

@@ -12,7 +12,7 @@ import type { Point } from "../../shared/three/universe/ShotCamera";
 import { seats } from "./direction";
 
 const blue = "#164957";
-export function Phone({ f }: { f: number }) {
+export function Phone({ f, familyPitch }: { f: number; familyPitch?: number }) {
   const sent = f >= 704,
     received = f >= 599;
   const draft =
@@ -21,7 +21,7 @@ export function Phone({ f }: { f: number }) {
       Math.round(26 * (p(f, 104, 159) - p(f, 627, 646))),
     ) + "Gua udah di depan, Jal.".slice(0, Math.round(23 * p(f, 650, 688)));
   const map = useCanvasTexture(
-    [draft, sent, received].join("/"),
+    familyPitch !== undefined ? "family" : [draft, sent, received].join("/"),
     600,
     1130,
     (c) => {
@@ -51,6 +51,21 @@ export function Phone({ f }: { f: number }) {
       };
       box(0, 0, 600, 1130, "#f6eddb", 0);
       box(0, 0, 600, 156, blue, 0);
+      if (familyPitch !== undefined) {
+        label("‹   Keluarga", 26, 73, 52, ivory);
+        label("Grup keluarga", 88, 124, 31, "#a8e3df");
+        box(194, 276, 212, 61, "#dfd6c6");
+        label("Hari ini", 238, 318, 34, blue);
+        box(22, 376, 555, 288, "white");
+        label("Habis keluar,", 45, 449, 53);
+        label("rencananya kerja", 45, 519, 53);
+        label("di mana, Rak?", 45, 589, 53);
+        label("09.24", 455, 642, 30, "#637381");
+        box(14, 912, 572, 108, "white");
+        label("Pesan", 46, 981, 42, "#72818a");
+        box(190, 1090, 220, 10, blue);
+        return;
+      }
       label("‹   Ngopi pagi, yuk", 26, 69, 49, ivory);
       label("Ijal, Lole, kamu", 84, 123, 31, "#a8e3df");
       box(22, 179, 515, 159, "white");
@@ -85,7 +100,13 @@ export function Phone({ f }: { f: number }) {
     },
   );
   return (
-    <group rotation={[0.47, Math.PI - 0.57, 0]}>
+    <group
+      rotation={
+        familyPitch !== undefined
+          ? [familyPitch, Math.PI, 0]
+          : [0.47, Math.PI - 0.57, 0]
+      }
+    >
       <Form at={[0, 0, 0]} size={[0.184, 0.34, 0.021]} color="#182638" />
       <Form
         at={[0.054, 0.124, -0.011]}

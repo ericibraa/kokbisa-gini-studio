@@ -1,3 +1,5 @@
+import { TutupBukuFinaleThumbnail } from "./episodes/s4-ep05-tutup-buku/Thumbnail";
+import { SatuKeluargaThumbnail } from "./episodes/s4-ep04-satu-keluarga/Thumbnail";
 import { TutupBuku } from "./episodes/s4-ep05-tutup-buku/Video";
 import { duration as s4Ep5Frames } from "./data/s4_ep5";
 import { SatuKeluarga } from "./episodes/s4-ep04-satu-keluarga/Video";
@@ -1270,6 +1272,18 @@ export const RemotionRoot: React.FC = () => {
       </Folder>
     </Folder>
     <Folder name="S4-TutupBuku">
+      <Still
+        id="S4-Ep05-Thumbnail"
+        component={TutupBukuFinaleThumbnail}
+        width={1080}
+        height={1920}
+      />
+      <Still
+        id="S4-Ep04-Thumbnail"
+        component={SatuKeluargaThumbnail}
+        width={1080}
+        height={1920}
+      />
       <Composition id="S4-Ep05-TutupBuku" component={TutupBuku} width={1080} height={1920} fps={30} durationInFrames={s4Ep5Frames} />
       <Composition
         id="S4-Ep04-SatuKeluarga"

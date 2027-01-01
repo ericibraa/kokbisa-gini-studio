@@ -8,12 +8,14 @@ export function TutupBukuThumbnail({
   headline,
   emphasis,
   headlineSize = 99,
+  morning = false,
   children,
 }: {
   episode: number;
   headline: string;
   emphasis: string;
   headlineSize?: number;
+  morning?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -24,8 +26,11 @@ export function TutupBukuThumbnail({
           target={[0.045, 1.46, 0]}
           fov={32}
         />
-        <color attach="background" args={["#17243a"]} />
-        <fog attach="fog" args={["#17243a", 4.8, 9.1]} />
+        <color attach="background" args={[morning ? "#91b9c9" : "#17243a"]} />
+        <fog
+          attach="fog"
+          args={morning ? ["#aec7cc", 6.8, 14] : ["#17243a", 4.8, 9.1]}
+        />
         <ambientLight color="#cadbfa" intensity={0.56} />
         <pointLight
           position={[-1.2, 2.36, 1.85]}
@@ -49,8 +54,9 @@ export function TutupBukuThumbnail({
       </StudioCanvas3D>
       <AbsoluteFill
         style={{
-          background:
-            "radial-gradient(ellipse 85% 43% at 50% 53%, transparent 38%, #091223b0 100%), linear-gradient(180deg, #081224 15%, #111c30ba 34%, transparent 49%, transparent 73%, #081224 100%)",
+          background: morning
+            ? "linear-gradient(180deg, #081224 15%, #142b3bb5 35%, transparent 50%, transparent 75%, #081224 100%)"
+            : "radial-gradient(ellipse 85% 43% at 50% 53%, transparent 38%, #091223b0 100%), linear-gradient(180deg, #081224 15%, #111c30ba 34%, transparent 49%, transparent 73%, #081224 100%)",
         }}
       />
       <div

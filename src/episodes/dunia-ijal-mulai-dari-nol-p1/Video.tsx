@@ -5,20 +5,53 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { useMemo } from "react";
+import { Object3D } from "three";
 import { Audio } from "@remotion/media";
 import { useThree } from "@react-three/fiber";
 import { StudioCanvas3D } from "../../shared/three/StudioBase3D";
 import { ShotCamera, type Shot } from "../../shared/three/universe/ShotCamera";
-import { Veranda } from "../../shared/three/sets/lane/Frontages";
+import { MiniatureLens } from "../../shared/three/universe/MiniatureLens";
+import { ResidentActivity } from "../../shared/three/sets/lane/Residents";
+import { Bicycle } from "../../shared/three/sets/lane/Bicycle";
+import { schoolRun } from "../../shared/three/sets/lane/mobility";
+import { lifeMarks } from "../../shared/three/sets/lane/map";
+import { actionFrame, chuckles } from "./performance";
 import { Gardener } from "../../shared/three/sets/lane/Gardener";
 import { Neighborhood } from "../../shared/three/sets/lane/Neighborhood";
 import { FloatingCaptions } from "../../shared/components/FloatingCaptions";
 import { displayFont } from "../../shared/lib/fonts";
-import { timeline, shots } from "./direction";
+import { seats, timeline, shots } from "./direction";
 import { Cast, handset } from "./Cast";
 import { Patio } from "./Props";
 import timing from "./timing.json";
 export const duration = timing.totalDurationInFrames;
+
+// The morning sun is behind the third chair. Fill from the open side
+// of the porch, fixed in world space even when the camera reverses.
+function PorchBounce() {
+  const target = useMemo(() => {
+    const aim = new Object3D();
+    const [x, , z] = seats[0];
+    aim.position.set(x + 0.12, 1.42, z);
+    return aim;
+  }, []);
+  return (
+    <>
+      <primitive object={target} />
+      <spotLight
+        target={target}
+        position={[3.86, 2.72, 1.71]}
+        color="#e0edff"
+        intensity={3.25}
+        penumbra={1}
+        angle={0.34}
+        decay={0.45}
+        distance={5}
+      />
+    </>
+  );
+}
 
 function Camera({ list, shot }: { list: [Shot, ...Shot[]]; shot: Shot }) {
   const camera = useThree((s) => s.camera);
@@ -32,6 +65,8 @@ export function KursiKetiga() {
   const list = shots(f, handset(0));
   const shot = list.filter((s) => s.start <= f).at(-1)!;
   const single = shot.framing === "closeUp" && shot.start >= 949;
+  const profile = single || shot.framing === "ots" ? "cinematic" : "production";
+  const street = f < 336 || (f >= 593 && f < 919);
   const { width, height } = useVideoConfig();
   return (
     <AbsoluteFill>
@@ -39,19 +74,54 @@ export function KursiKetiga() {
         width={width}
         height={height}
         cinematicToneMapping
-        toneMappingExposure={1.17}
+        toneMappingExposure={1.08}
       >
         <Camera list={list} shot={shot} />
-        <Neighborhood patio insideGate={(f >= 336 && f < 593) || f >= 919}>
-          {f >= 805 && (
-            <group position={[-0.14, 0, 8.91]} rotation={[0, Math.PI, 0]}>
-              <Veranda color="#78a6aa" />
-            </group>
+        <MiniatureLens
+          smoothAO
+          profile={profile}
+          focus={Math.hypot(...shot.from) * 0.95}
+        />
+        <Neighborhood
+          quality="pagi"
+          profile={profile}
+          areas={
+            street
+              ? ["home", "terrace", "corner", "frontage"]
+              : ["home", "terrace"]
+          }
+          patio
+          insideGate={(f >= 336 && f < 593) || f >= 919}
+        >
+          {street && (
+            <>
+              <ResidentActivity
+                cue={{
+                  activity: "sweep",
+                  position: lifeMarks.sweep,
+                  yaw: Math.PI + 0.24,
+                  start: 0,
+                  duration: 980,
+                  gazeYaw: 0.2,
+                  gesture: "wave",
+                }}
+              />
+              <Bicycle
+                cue={{
+                  ...schoolRun,
+                  start: 120,
+                  from: [-7.8, 4.92],
+                  slowSpeed: 0.074,
+                  visible: [120, 375],
+                }}
+              />
+            </>
           )}
           <Gardener
             cue={{ frame: Math.max(0, f - 200), direction: 0, speech: 0 }}
           />
-          <Patio f={f} />
+          {!street && <PorchBounce />}
+          <Patio f={actionFrame(f)} />
           <Cast
             f={f}
             reverse={
@@ -107,7 +177,8 @@ export function KursiKetiga() {
                 Lole: "#ffa58b",
               }}
               style={{
-                bottom: f >= 87 && f < 192 ? 1620 : 420,
+                bottom:
+                  f >= 87 && f < 192 ? 1620 : shot.start === 1340 ? 340 : 420,
                 left: 60,
                 right: 60,
                 filter: "drop-shadow(0 6px 14px rgba(0,0,0,.86))",
@@ -115,8 +186,28 @@ export function KursiKetiga() {
             />
           </Sequence>
         ))}
+      {chuckles.map((c) => (
+        <Sequence
+          layout="none"
+          key={c.speaker}
+          name={"Tawa " + c.speaker}
+          from={c.start}
+          durationInFrames={c.levels.length}
+        >
+          <Audio
+            src={staticFile(
+              "episodes/dunia-ijal-mulai-dari-nol-p1/audio/sfx_laugh_" +
+                c.speaker +
+                ".mp3",
+            )}
+            volume={(t) => c.volume * Math.min(1, (c.levels.length - t) / 5)}
+          />
+        </Sequence>
+      ))}
       <Audio
-        src={staticFile("episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley.wav")}
+        src={staticFile(
+          "episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-revisi.wav",
+        )}
       />
     </AbsoluteFill>
   );

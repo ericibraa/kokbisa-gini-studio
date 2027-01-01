@@ -33,6 +33,7 @@
   },
   "scripts": {
     "dev": "remotion studio",
+    "render:gpu": "echo V2.4A - Uji GPU saja. Subtitle bisa hilang. Gunakan Swangle untuk master. && remotion render --gl=vulkan --chrome-mode=chrome-for-testing --concurrency=2",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"

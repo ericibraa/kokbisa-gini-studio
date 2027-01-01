@@ -141,6 +141,41 @@
     ]
   },
   {
+    "id": "s3c_pertanyaan_keluarga",
+    "name": "S3C — Pertanyaan grup keluarga",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Tries to explain the concrete trigger for his worry, casual at first, then slightly embarrassed and quieter on Gua belum bales; clear and audible, no melodrama.",
+        "text": "Tadi di grup keluarga ditanya, habis keluar mau kerja di mana. Gua belum bales.",
+        "pause_after_ms": 300
+      },
+      {
+        "speaker": "Lole",
+        "voice": "id-id-assistant-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Young Indonesian close friend with a natural Jakarta accent. Warm and grounded as his smile softens into genuine concern; friendly factual reassurance, never lecturing, clearly pronouncing Rak.",
+        "text": "Lu kan baru ngajuin resign, Rak. Belum harus punya jawabannya sekarang.",
+        "pause_after_ms": 400
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_7pldml4ddt2p",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent opening up honestly to close friends. Slight natural beat after the first sentence, genuine quiet unease on takut, remaining clearly audible on phone speakers.",
+        "text": "Masalahnya, dulu gua selalu punya jawaban. Sekarang ditanya dikit aja gua takut.",
+        "pause_after_ms": 0,
+        "primary_voice": "voice_e48gckywmef2",
+        "preview_key_index": 2
+      }
+    ]
+  },
+  {
     "id": "s4_jujur_tanpa_dikasihani",
     "name": "S4 — Jujur tanpa dikasihani",
     "vo_delay_frames": 12,
@@ -170,6 +205,55 @@
         "style": "Close Indonesian friend with a natural Jakarta accent. Clearly speak the opening 'Iya.' before continuing smoothly with dry, affectionate deadpan comedy; snappy natural setup, a tiny comedic beat before 'evaluasi tahunan', playful and warm without mocking.",
         "text": "Iya. Lagian tahun baru baru dua hari, lu udah bikin evaluasi tahunan aja.",
         "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s4b_pilih_jalan_sendiri",
+    "name": "S4B — Pilih jalan sendiri",
+    "vo_delay_frames": 18,
+    "tail_padding_frames": 42,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_7pldml4ddt2p",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent confessing with a sheepish half-smile. Relief mixed with a trace of embarrassment, natural close-friend intimacy, clear everyday speech.",
+        "text": "Tadi gua hampir batal datang, lho. Udah sampai depan gang.",
+        "pause_after_ms": 350,
+        "primary_voice": "voice_e48gckywmef2",
+        "preview_key_index": 2
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_adu9ql2vr8jw",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent reacting with genuine surprise turning into dry affectionate teasing. Warm emphasis on tinggal buka pagar, friendly banter without ridicule.",
+        "text": "Lah, lu udah tinggal buka pagar! Kopi lu udah gua bikin.",
+        "pause_after_ms": 300,
+        "primary_voice": "voice_8mhh7inxn16e",
+        "preview_key_index": 3
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_7pldml4ddt2p",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent softening from light amusement into determined honesty. Grounded, calm conviction, neither ashamed of the past nor making a grand speech.",
+        "text": "Dulu gua kebanyakan ngandelin koneksi keluarga. Sekarang gua mau cari kerja sendiri.",
+        "pause_after_ms": 300,
+        "primary_voice": "voice_e48gckywmef2",
+        "preview_key_index": 2
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_adu9ql2vr8jw",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Matter-of-fact warm close friend giving practical, easygoing support without any motivational speech cadence.",
+        "text": "Ya lu yang cari. Kalau bingung, ngobrol sama kita aja.",
+        "pause_after_ms": 0,
+        "primary_voice": "voice_8mhh7inxn16e",
+        "preview_key_index": 3
       }
     ]
   },

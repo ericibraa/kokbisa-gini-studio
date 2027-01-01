@@ -1,3 +1,4 @@
+import { actionFrame, familyPhone, family, laughAt } from "./performance";
 import { IjalCharacter3D } from "../../shared/three/IjalCharacter3D";
 import {
   RakaCharacter3D,
@@ -28,19 +29,38 @@ export function handset(f: number): Point {
     0.424 - 0.42 * lower,
   ];
 }
-function Raka({ f }: { f: number }) {
+function Raka({ f: frame }: { f: number }) {
+  const f = actionFrame(frame);
+  const laugh = laughAt(frame, "raka");
   const { position, yaw, phase, velocity, sit } = blocking(f);
-  const speech = dialogue(f)("Raka");
+  const speech = dialogue(frame)("Raka");
   const idle = useClayIdleMotion(31, !!speech, false, true);
   const look =
     beat(f, 24, 43, 58, 81) + beat(f, 184, 217, 311, 334) + p(f, 736, 766);
-  const guard = 1 - p(f, 1540, 1740);
+  const reading = beat(frame, 1279, 1325, 1461, 1505);
+  const placement = beat(frame, 1752, 1792, 1814, 1844);
+  const guard = 1 - 0.55 * p(frame, 2270, 2338) - 0.45 * p(frame, 2624, 2690);
+  const phone = familyPhone(frame);
+  const holding = beat(frame, 1250, 1280, 1812, 1848);
+  const resolve = beat(frame, 2552, 2570, 2671, 2712);
+  const nod = beat(frame, 2785, 2796, 2799, 2814);
   const shame =
-    beat(f, 1113, 1157, 1171, 1198) + beat(f, 1314, 1359, 1386, 1435);
-  const jal = beat(f, 1195, 1230, 1538, 1564) + beat(f, 1778, 1814, 1930, 1966);
-  const laugh = p(f, 2111, 2135) * (0.5 + 0.5 * Math.sin(f * 0.51));
+    reading +
+    placement +
+    beat(frame, 1633, 1672, 1700, 1741) +
+    beat(frame, 2348, 2374, 2388, 2410) +
+    beat(f, 1113, 1157, 1171, 1198) +
+    beat(f, 1314, 1359, 1386, 1435);
+  const jal =
+    beat(frame, 1195, 1230, 1256, 1294) +
+    beat(frame, 1821, 1859, 2129, 2155) +
+    beat(frame, 2428, 2459, 2570, 2607) +
+    beat(frame, 2652, 2691, 2850, 2870) +
+    beat(f, 1778, 1814, 1930, 1966);
   const pitch =
     0.018 +
+    0.12 * placement -
+    0.03 * resolve +
     0.064 * guard +
     0.081 * shame +
     0.042 * laugh +
@@ -63,19 +83,25 @@ function Raka({ f }: { f: number }) {
         scale={1}
         season3Quality
         casual
-        worried={f < 756 || (f > 1129 && f < 1549)}
-        expression={f < 1699 ? "awkward" : "friendly"}
+        worried={f < 756 || (f > 1129 && f < 1549 && frame < 1840)}
+        expression={frame < 2278 || resolve > 0.2 ? "awkward" : "friendly"}
         pose={f >= 794 && f < 974 ? "walking" : "idle"}
         walkPhaseOverride={phase}
         walkVelocityOverride={velocity}
         sitProgress={sit}
-        mouthOpen={Math.max(speech, 0.48 * laugh)}
-        mouthPreset={f > 1698 || (f >= 985 && f < 1128) ? "smile" : "neutral"}
+        mouthOpen={Math.max(speech, laugh)}
+        mouthPreset={
+          (frame > 2278 && resolve < 0.2) || (f >= 985 && f < 1128)
+            ? "smile"
+            : "neutral"
+        }
         torsoPitch={pitch}
         headPitch={
+          0.14 * nod -
+          0.049 * resolve +
           0.155 * focus +
           0.098 * shame -
-          0.067 * jal +
+          0.036 * jal +
           0.06 * beat(f, 747, 753, 756, 767) -
           0.088 * laugh
         }
@@ -87,15 +113,17 @@ function Raka({ f }: { f: number }) {
             ? 0.21 * (1 - look) - 0.25 * look
             : f < 979
               ? -0.42 * beat(f, 863, 888, 910, 935)
-              : 0.61 * jal - 0.25 * shame
+              : 0.55 * jal - 0.25 * shame
         }
         gaze={[
-          0.009 * Math.max(jal, focus) - 0.007 * look * (f < 795 ? 1 : 0),
-          -0.008 * focus + 0.005 * look,
+          0.007 * (jal + (f < 795 ? focus : -focus)) -
+            0.007 * look * (f < 795 ? 1 : 0),
+          -0.011 * focus + (f < 795 ? 0.005 : 0.001) * look,
         ]}
         browLift={
           -0.024 +
           0.005 * guard +
+          0.018 * resolve +
           0.009 * beat(f, 596, 605, 612, 627) +
           0.014 * beat(f, 1750, 1764, 1785, 1800)
         }
@@ -124,10 +152,14 @@ function Raka({ f }: { f: number }) {
               )
             : f < 974
               ? undefined
-              : {
-                  shoulder: [-0.36 - 0.3 * speech, 0, -0.11],
-                  elbowPitch: -0.58 - 0.36 * speech,
-                }
+              : arm(
+                  blend(
+                    [-0.24, 0.47 + 0.14 * resolve, 0.16 + 0.11 * resolve],
+                    phone.grip,
+                    holding,
+                  ),
+                  -1,
+                )
         }
       />
       {f < 794 && (
@@ -138,8 +170,10 @@ function Raka({ f }: { f: number }) {
     </group>
   );
 }
-function Ijal({ f }: { f: number }) {
-  const speech = dialogue(f)("Ijal");
+function Ijal({ f: frame }: { f: number }) {
+  const f = actionFrame(frame);
+  const laugh = laughAt(frame, "ijal");
+  const speech = dialogue(frame)("Ijal");
   const idle = useClayIdleMotion(0, !!speech, false, true);
   const sit = 1 - beat(f, 763, 789, 907, 935);
   const walk =
@@ -161,8 +195,11 @@ function Ijal({ f }: { f: number }) {
   const push = beat(f, 1419, 1446, 1481, 1514);
   const type = beat(f, 534, 558, 595, 609);
   const { jug, cup, tip } = coffee(f);
-  const nod = beat(f, 1856, 1869, 1874, 1886) + beat(f, 1460, 1471, 1476, 1490);
-  const laugh = p(f, 2109, 2131) * (0.5 + 0.5 * Math.sin(f * 0.51 + 1.7));
+  const nod =
+    beat(frame, 1600, 1612, 1615, 1628) +
+    beat(frame, 2701, 2713, 2716, 2728) +
+    beat(f, 1856, 1869, 1874, 1886) +
+    beat(f, 1460, 1471, 1476, 1490);
   const lean = 0.112 * pours + 0.041 * nod + 0.365 * push + 0.05 * laugh;
   const hand: Point = [
     jug[0] - 2,
@@ -177,6 +214,7 @@ function Ijal({ f }: { f: number }) {
   left[1] +=
     0.111 * Math.sin(Math.PI * push) + 0.081 * Math.sin(Math.PI * pours);
   const towardLole =
+    beat(frame, 1471, 1500, 1611, 1642) +
     beat(f, 311, 336, 374, 409) +
     beat(f, 463, 492, 529, 562) +
     beat(f, 974, 999, 1070, 1110) +
@@ -197,7 +235,7 @@ function Ijal({ f }: { f: number }) {
       sitProgress={sit}
       walkPhaseOverride={walk.walkPhaseOverride * (f < 868 ? 1 : -1)}
       walkVelocityOverride={walk.walkVelocityOverride}
-      mouthOpen={Math.max(speech, 0.57 * laugh)}
+      mouthOpen={Math.max(speech, laugh)}
       mouthPreset={f >= 1111 && f < 1423 ? "neutral" : "smile"}
       torsoPitch={lean}
       headPitch={
@@ -209,7 +247,11 @@ function Ijal({ f }: { f: number }) {
         0.24 * pours +
         0.32 * type
       }
-      browLift={0.019 * welcome + 0.021 * beat(f, 1399, 1424, 1440, 1489)}
+      browLift={
+        0.018 * beat(frame, 2450, 2470, 2490, 2516) +
+        0.019 * welcome +
+        0.021 * beat(f, 1399, 1424, 1440, 1489)
+      }
       eyeGaze={[
         0.6 * towardLole - 0.42 * (1 - towardLole),
         -0.73 * (pours + type),
@@ -228,7 +270,14 @@ function Ijal({ f }: { f: number }) {
             }
       }
       rightArmOverride={{
-        shoulder: [-0.34 - 0.42 * type - 0.11 * speech, 0, 0.18],
+        shoulder: [
+          -0.34 -
+            0.42 * type -
+            0.51 * beat(frame, 2470, 2495, 2524, 2554) -
+            0.11 * speech,
+          0,
+          0.18,
+        ],
         elbowPitch: -0.53 - 0.66 * type,
       }}
       rightHandProp={
@@ -241,17 +290,22 @@ function Ijal({ f }: { f: number }) {
     />
   );
 }
-function Lole({ f }: { f: number }) {
-  const speech = dialogue(f)("Lole");
+function Lole({ f: frame }: { f: number }) {
+  const f = actionFrame(frame);
+  const laugh = laughAt(frame, "lole");
+  const speech = dialogue(frame)("Lole");
   const check = 1 - p(f, 356, 383);
   const jal =
+    beat(frame, 2459, 2486, 2535, 2566) +
+    beat(frame, 2711, 2746, 2814, 2845) +
     1 -
     p(f, 559, 585) +
     beat(f, 1413, 1443, 1519, 1560) +
     beat(f, 1850, 1882, 1909, 1942);
   const tease =
-    beat(f, 1570, 1610, 1690, 1730) + beat(f, 1939, 1956, 2039, 2061);
-  const laugh = p(f, 2106, 2130) * (0.5 + 0.5 * Math.sin(f * 0.51 + 3));
+    beat(frame, 2161, 2201, 2260, 2318) +
+    0.54 * beat(frame, 1490, 1526, 1590, 1624) +
+    beat(f, 1939, 1956, 2039, 2061);
   const glance = beat(f, 1932, 1953, 1980, 2006);
   return (
     <LoleCharacter3D
@@ -275,13 +329,15 @@ function Lole({ f }: { f: number }) {
       rotation={[0, -Math.PI / 2, 0]}
       expression={f >= 1112 && f < 1532 ? "serious" : "relaxed"}
       mouthPreset={f >= 1112 && f < 1532 ? "neutral" : "smile"}
-      mouthOpen={Math.max(speech, 0.59 * laugh)}
+      mouthOpen={Math.max(speech, laugh)}
       headYaw={
         0.68 * jal * (1 - check) +
         0.27 * check -
         0.31 * beat(f, 800, 837, 891, 933)
       }
       headPitch={
+        0.14 * beat(frame, 2661, 2679, 2684, 2700) +
+        0.09 * beat(frame, 1460, 1475, 1480, 1497) +
         0.36 * check +
         0.24 * glance -
         0.09 * laugh +
@@ -296,10 +352,22 @@ function Lole({ f }: { f: number }) {
     />
   );
 }
-// Keep the reverse lens clear of the opposite performer's head.
+function PlacedPhone({ frame }: { frame: number }) {
+  const { pos, pitch } = familyPhone(frame);
+  const { position, yaw } = blocking(actionFrame(frame));
+  return (
+    <group position={position} rotation={[0, yaw, 0]}>
+      <group position={pos}>
+        <Phone f={frame} familyPitch={pitch} />
+      </group>
+    </group>
+  );
+}
+// Keep the reverse lens clear while retaining the phone on the table.
 export function Cast({ f, reverse }: { f: number; reverse: number }) {
   return (
     <>
+      {f >= family - 6 && <PlacedPhone frame={f} />}
       {reverse >= 0 && <Raka f={f} />}
       <Ijal f={f} />
       {reverse <= 0 && <Lole f={f} />}
