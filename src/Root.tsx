@@ -203,6 +203,10 @@ import { getSw03SceneTiming, SW03_TOTAL_FRAMES } from "./episodes/sw03-admin-gud
 import { Sw03Thumbnail } from "./episodes/sw03-admin-gudang/Thumbnail";
 import { Sw03AdminGudangVideo } from "./episodes/sw03-admin-gudang/Video";
 import { Scene01Hook as Sw03Scene01 } from "./episodes/sw03-admin-gudang/scenes/Scene01Hook";
+import {
+  HostPreview as Sw03HostPreview,
+  SW03_HOST_PREVIEW_FRAMES,
+} from "./episodes/sw03-admin-gudang/scenes/HostPreview";
 import { Scene02HariAwal as Sw03Scene02 } from "./episodes/sw03-admin-gudang/scenes/Scene02HariAwal";
 import { Scene03PelanRapi as Sw03Scene03 } from "./episodes/sw03-admin-gudang/scenes/Scene03PelanRapi";
 import { Scene04BebanBertambah as Sw03Scene04 } from "./episodes/sw03-admin-gudang/scenes/Scene04BebanBertambah";
@@ -1944,6 +1948,7 @@ export const RemotionRoot: React.FC = () => {
         />
         <Folder name="Scenes">
           <Composition id="SW03-Scene01-Hook" component={Sw03Scene01} durationInFrames={SW03_S1.durationInFrames} fps={30} width={1080} height={1920} />
+          <Composition id="SW03-HostPreview" component={Sw03HostPreview} durationInFrames={SW03_HOST_PREVIEW_FRAMES} fps={30} width={1080} height={1920} />
           <Composition id="SW03-Scene02-HariAwal" component={Sw03Scene02} durationInFrames={SW03_S2.durationInFrames} fps={30} width={1080} height={1920} />
           <Composition id="SW03-Scene03-PelanRapi" component={Sw03Scene03} durationInFrames={SW03_S3.durationInFrames} fps={30} width={1080} height={1920} />
           <Composition id="SW03-Scene04-BebanBertambah" component={Sw03Scene04} durationInFrames={SW03_S4.durationInFrames} fps={30} width={1080} height={1920} />

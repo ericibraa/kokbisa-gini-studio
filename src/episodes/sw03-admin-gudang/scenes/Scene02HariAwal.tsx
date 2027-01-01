@@ -13,6 +13,7 @@ import {
   StudioCanvas3D,
   ThreePointLighting3D,
 } from "../../../shared/three/StudioBase3D";
+import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
 import { IjalHostV25, WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -24,7 +25,7 @@ import {
   SW03_SPEAKER_COLORS,
 } from "../data";
 import { BeatLabelPill } from "../Sw03Overlays";
-import { HostStudioSet3D, WarehouseSet3D } from "../WarehouseSet3D";
+import { HostStudioLighting3D, HostStudioSet3D, WarehouseSet3D } from "../WarehouseSet3D";
 
 const SCENE = getSw03SceneTiming("s2_hari_awal");
 const CUT_TO_WAREHOUSE = getSw03KeywordFrame(SCENE, "waktu", 85);
@@ -39,33 +40,41 @@ const Scene02World3D: React.FC = () => {
   const ardiMouth = getSw03MouthOpen(SCENE, "Ardi", frame);
   const ardiTalking = isSw03SpeakerActive(SCENE, "Ardi", frame);
 
-  // Beat 1: Brief Host Ijal V2.5 intro
+  // Beat 1: Brief Host Ijal V2.5 intro in warm sunlit studio with natural depth
   if (frame < CUT_TO_WAREHOUSE) {
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#e6ddd0"
         cinematicToneMapping
-        toneMappingExposure={1.08}
-        camera={{ position: [0.0, 1.44, 2.38], fov: 44 }}
+        toneMappingExposure={1.06}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={2.55} />}
+        camera={{ position: [0.14, 1.38, 2.78], fov: 41.5 }}
       >
         <CinematicCameraRig
-          fromPosition={[0.08, 1.46, 2.46]}
-          toPosition={[0.0, 1.43, 2.26]}
-          fromTarget={[0.0, 1.32, 0.14]}
-          toTarget={[0.0, 1.32, 0.14]}
+          fromPosition={[0.14, 1.38, 2.78]}
+          toPosition={[0.0, 1.35, 2.54]}
+          fromTarget={[0.0, 1.14, 0.08]}
+          toTarget={[0.0, 1.15, 0.08]}
+          fromFov={41.5}
+          toFov={40}
           startFrame={0}
           endFrame={CUT_TO_WAREHOUSE}
           easing="easeOut"
         />
-        <ThreePointLighting3D mood="tense_dim" tenseMix={0.2} keyPosition={[2.0, 4.2, 3.0]} />
-        <pointLight position={[-1.0, 1.9, 1.4]} intensity={1.2} distance={4.5} color="#14b8a6" />
+        <HostStudioLighting3D />
         <HostStudioSet3D />
         <IjalHostV25
+          position={[0, 0, 0.08]}
+          rotation={[0, -0.06, 0]}
+          pose="sitting_qna_talk"
+          qnaGesture="explain"
           isTalking={ijalTalking}
           mouthOpen={ijalMouth}
           expression="curious"
-          holdingPhone
+          feeling={{ smile: 0.36, surprise: 0.1, doubt: 0.08, laugh: 0 }}
         />
       </StudioCanvas3D>
     );
