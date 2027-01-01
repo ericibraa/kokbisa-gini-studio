@@ -7,7 +7,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | Folder | Isi |
 |---|---|
 | [Mulai dari Nol](Mulai%20dari%20Nol/) | Mini-arc yang sedang disiapkan: P1 produksi, P2 kandidat |
-| [bank-ide](bank-ide/) | 24 kandidat lain; belum dipilih/ditayangkan |
+| [bank-ide](bank-ide/) | 29 kandidat lain; belum dipilih/ditayangkan |
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |
 
@@ -28,6 +28,18 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 105–115s (est. 108,4s) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Preview revisi tersedia, Eric mengonfirmasi perbaikan lighting; final master/tayang belum terverifikasi |
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
+
+## 1 Januari 2027
+
+| Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [Resolusi Lari Pagi, Kok Sibuk Foto Sepatu?](bank-ide/prd_resolusi_lari_pagi.md) | Ijal + Lole | 110s | 46 | Gang V2, blocking jalan/jog, HP/timer, percik sepatu | Kandidat |
+| 2 | [Warung Udah Tutup, Kok Masih Pada Duduk?](bank-ide/prd_warung_tutup_masih_duduk.md) | Bu Narti (kandidat pemilik Warung Pagi) | 109s | 45 | Warung Pagi, acting owner, papan fisik, domino, rig pembeli | Kandidat |
+| 3 | [Katanya 15 Menit, Kok Rak Dibongkar Dua Kali?](bank-ide/prd_rak_baru_sekrup_sisa.md) | Ijal + Raka | 110s | 46 | Teras canon, rak rendah modular, booklet, kardus/sandal | Kandidat |
+| 4 | [Yang Paling Banyak Motret, Malah Nggak Pernah Masuk Foto](bank-ide/prd_yang_motret_ga_masuk_foto.md) | Mas Dimas + Ijal + Lole | 110s | 45 | Teras canon, HP/penyangga, album foto sintetis | Kandidat |
+| 5 | [Busnya Lewat Tiga Kali, Kok Nggak Berhenti?](bank-ide/prd_halte_pindah_tetap_nunggu.md) | Ijal + Lole | 111s | 45 | Halte V2, penanda sementara, bus generik, figuran/raket | Kandidat |
+
+**Rekomendasi editorial:** Resolusi Lari Pagi memanfaatkan momentum Januari dengan komedi fisik; Warung Udah Tutup memperkaya dunia karena pemilik warung, bukan Ijal, memilih sesuatu untuk dirinya dan menanggung biaya kesempatan. Rak Dibongkar Dua Kali relatif efisien untuk produksi dua karakter. Kelima pilihan berada di luar kantor. Variasi pembuka/ending: pose sepatu dan keputusan meninggalkan dokumentasi; batu gaple dan kemenangan pemilik; keyakinan merakit dan pertukaran peran; album tanpa fotografer dan foto inklusif; bus lewat dan perpindahan titik naik. Jangan pasangkan cerita Lari dan Motret berurutan: motivasi berbeda, tetapi properti foto serupa. Semua naskah 109–111 detik (estimasi dialog + aksi/jeda nonoverlap; belum TTS), full PRD dengan brief Gemini, Codex, QA dan sumber. Diskusi publik resolusi awal tahun dan konteks transportasi dibaca; isi komentar terbaru akun @kokbisa.gini belum dapat diverifikasi lewat akses riset ini. Sumber merupakan sinyal konteks, bukan survei audiens. Prioritas bukan jadwal tayang dan tidak menggantikan mini-arc Mulai dari Nol atau finale S4.
 
 ## 31 Desember 2026
 
