@@ -819,3 +819,7 @@ Pilihan Eric untuk Lole memakai rambut B dan mata B+. [Production Playbook](PROD
 ## V2.5E — Mas Dimas Premium
 
 Eric menyetujui Raka Premium V2.5D untuk produksi baru. [Playbook](PRODUCTION_PLAYBOOK.md) mencatat pilihan opt-in untuk Ijal, Lole dan Raka. [Studi Mas Dimas](V2_5E_DIMAS_PREMIUM.md) di `Shared-Dimas-Premium-V25E` menunggu review Eric sebelum integrasi cast.
+
+## V2.5F — Integrasi cast produksi
+
+Eric menyetujui Mas Dimas Premium. Keempat desain canon tersedia untuk produksi baru melalui `productionCast("premium")`. [Adegan dan QA](V2_5F_PRODUCTION_CAST.md) di `Shared-Cast-V25F` menunggu review sebelum Kursi Ketiga. P1 dan episode lama tetap memakai konfigurasi sebelumnya.

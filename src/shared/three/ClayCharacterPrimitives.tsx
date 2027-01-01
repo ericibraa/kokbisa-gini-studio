@@ -1,3 +1,4 @@
+import { levelShoe } from "./ijalBlocking";
 import React, { useMemo } from "react";
 import { useCurrentFrame } from "remotion";
 import type * as THREE from "three";
@@ -450,6 +451,7 @@ export const ClayLegsAndShoes3D: React.FC<{
   readonly sitProgress?: number;
   readonly walkPhase?: number;
   readonly walkVelocity?: number;
+  readonly levelStride?: boolean;
   readonly pantsColor: string;
   readonly cuffColor?: string;
   readonly shoeMainColor: string;
@@ -465,6 +467,7 @@ export const ClayLegsAndShoes3D: React.FC<{
   sitProgress,
   walkPhase = 0,
   walkVelocity = 0,
+  levelStride,
   pantsColor,
   cuffColor = "#1e293b",
   shoeMainColor,
@@ -614,7 +617,7 @@ export const ClayLegsAndShoes3D: React.FC<{
               <torusGeometry args={[cuffMajorR, cuffTubeR, 12, 24]} />
               <meshStandardMaterial color={effectiveCuff} roughness={0.86} metalness={0.0} />
             </mesh>
-            <group position={[0, -0.44, 0.04]}>
+            <group {...(levelStride ? levelShoe(swing, 0.44) : { position: [0, -0.44, 0.04] as [number, number, number] })}>
               <ClaySneakerMesh3D
                 shoeMainColor={shoeMainColor}
                 shoeToeColor={shoeToeColor}

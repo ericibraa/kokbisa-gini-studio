@@ -1,6 +1,6 @@
 import { StudyHair, type HeadStudy } from "./IjalHeadStudies";
 import { ClayFace, Expression, Fringe, HairCap, Hoodie, type Feeling } from "./IjalFinish";
-import { stance } from "./ijalBlocking";
+import { stance, strideHeight } from "./ijalBlocking";
 import { IjalOrganicBody, IjalOrganicHem } from "./IjalOrganicBody";
 import { IjalKnit, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
@@ -125,6 +125,8 @@ export type IjalCharacterProps = {
   readonly walkPhaseOverride?: number;
   /** Optional walk velocity derivative (-1..1) so only the forward-swinging foot lifts while stance foot stays planted. */
   readonly walkVelocityOverride?: number;
+  /** Keep S3 soles level for a distance-driven walk on flat ground. */
+  readonly levelStride?: boolean;
   /** Optional smooth sit blend 0 (standing) -> 1 (seated comfortably on bench) avoiding leg snap. */
   readonly sitProgress?: number;
   /** Enables Season 2 upgraded materials (knit wool sheen + bump map, skin sheen, clearcoat glass lenses) & tuft follow-through. */
@@ -443,6 +445,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   browLift = 0,
   walkPhaseOverride,
   walkVelocityOverride,
+  levelStride,
   sitProgress,
   season2Quality = false,
   season3Quality = false,
@@ -560,7 +563,8 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         ? Math.cos(frame * 0.22)
         : 0;
   // Match hip vertical height to stance leg foreshortening (-L * (1 - cos(swing))) so planted shoes never hover
-  const strideDropY =
+  const level = levelStride && useS3 && !planted && sitBlend === 0;
+  const strideDropY = level ? strideHeight(walkPhase) :
     sitBlend < 0.05 ? -0.49 * (1 - Math.cos(Math.abs(walkPhase) * 0.36)) : 0;
   const walkLeanPitch = isWalkingMotion ? 0.045 : 0;
   const walkTorsoTwist = isWalkingMotion ? walkPhase * 0.055 : 0;
@@ -812,6 +816,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
             blended={sitProgress !== undefined}
             phase={walkPhase}
             velocity={walkVelocity}
+            levelStride={level}
             knit={knitBumpTex}
             sweater={SWEATER}
             pants={PANTS}
@@ -824,6 +829,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
             sitProgress={sitProgress}
             walkPhase={walkPhase}
             walkVelocity={walkVelocity}
+            levelStride={level}
             pantsColor={PANTS}
             shoeMainColor={SHOE_AMBER}
             shoeToeColor={COLLAR}

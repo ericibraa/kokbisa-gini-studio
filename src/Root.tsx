@@ -251,6 +251,8 @@ import { Scene02NusantaraPagi as S3Ep05Scene02 } from "./episodes/s3-ep05-posisi
 import { Scene03SoreBersamaLole as S3Ep05Scene03 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene03SoreBersamaLole";
 import { Scene05PostCredit as S3Ep05Scene05 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene05PostCredit";
 import { TimeSkipCard as S2TimeSkipCard } from "./shared/components/Season2Overlays";
+import { CastReview } from "./shared/three/CastReview";
+import { castFrames } from "./shared/three/castBlocking";
 import { DimasPreview, dimasFrames } from "./shared/three/DimasPreview";
 import { RakaPreview, LoleLock, rakaFrames } from "./shared/three/RakaPreview";
 import { LolePreview, loleFrames, LoleFringePreview, fringeFrames } from "./shared/three/LolePreview";
@@ -497,6 +499,15 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           fps={30}
+        />
+        <Composition
+          id="Shared-Cast-V25F"
+          component={CastReview}
+          width={1080}
+          height={1920}
+          fps={30}
+          durationInFrames={castFrames}
+          defaultProps={{ view: "premium" }}
         />
         <Composition
           id="Shared-Dimas-Premium-V25E"

@@ -26,6 +26,22 @@ Mulai dari [brief episode](PRODUCTION_BRIEF.md), satu PRD pilihan Eric di [bank 
 
 Gunakan [IjalCharacter3D](../../../src/shared/three/IjalCharacter3D.tsx) dan ekspor [OfficeCharacters3D](../../../src/shared/three/OfficeCharacters3D.tsx) seperti `LoleCharacter3D` dan `RakaCharacter3D`. Ikuti [Cast P1](../../../src/episodes/dunia-ijal-mulai-dari-nol-p1/Cast.tsx) untuk `season3Quality`, outfit dan ekspresi per rig. Jaga geometri wajah, mata, proporsi dan siluet saat mengganti pakaian. Bandingkan frontal serta tiga perempat dengan referensi di cahaya setara. Tokoh dan relasi usulan tetap kandidat. Preset suara Ibu/Bapak pada pilot Paket tidak menetapkan identitas pemilik Warung Pagi.
 
+### Memilih cast produksi V2.5F
+
+Eric telah menyetujui keempat desain. Untuk adegan baru, pilih [preset bersama](../../../src/shared/three/productionCast.ts) sekali di tingkat adegan. Berikan posisi, rotasi, kostum, pose dan acting setelah spread. Lihat [adegan lengkap dan QA](V2_5F_PRODUCTION_CAST.md).
+
+```tsx
+const cast = productionCast("premium");
+return <>
+  <IjalCharacter3D {...cast.ijal} position={[-1.5,0,0]} outfit="casual" />
+  <RakaCharacter3D {...cast.raka} position={[-0.5,0,0]} casual />
+  <MasDimasCharacter3D {...cast.dimas} position={[0.5,0,0]} pose="idle" />
+  <LoleCharacter3D {...cast.lole} position={[1.5,0,0]} outfit="casual" pose="idle" />
+</>;
+```
+
+`productionCast()` memilih legacy S3. Untuk membandingkan satu tokoh, ganti seluruh spread tokoh itu dengan misalnya `{...productionCast("legacy").ijal}` agar opsi hoodie dan kepala juga kembali ke versi lama. Komponen yang sudah dipakai episode lama mempertahankan default masing-masing.
+
 ### Standar Ijal V2.5 untuk produksi baru
 
 Eric menyetujui [C Two-block](V2_5B_2_CLASSIC_TWO_BLOCK.md). Pilih `bodyVariant="premium" headStudy="twoBlock"` secara eksplisit. Contoh untuk kostum kasual di gang
@@ -55,7 +71,11 @@ Eric menyetujui Raka Premium V2.5D. Pilih tubuh Premium secara eksplisit dan gun
 <RakaCharacter3D season3Quality bodyVariant="premium" expression="neutral" pose="idle" />
 ```
 
-Jaga skala dan blocking sesuai shot. Untuk pose duduk di bangku rendah, uji `plantFeet` dengan `sitProgress={1}` dan periksa jarak tangan ke properti. Jangan mengubah props episode lama. [Mas Dimas Premium](V2_5E_DIMAS_PREMIUM.md) masih kandidat untuk review Eric.
+Jaga skala dan blocking sesuai shot. Untuk pose duduk di bangku rendah, uji `plantFeet` dengan `sitProgress={1}` dan periksa jarak tangan ke properti. Jangan mengubah props episode lama.
+
+### Standar Mas Dimas V2.5 untuk produksi baru
+
+Eric menyetujui [Mas Dimas Premium V2.5E](V2_5E_DIMAS_PREMIUM.md). Pilih `cast.dimas` atau `season3Quality bodyVariant="premium"`. Untuk bangku rendah, pakai `plantFeet` dan animasikan `sitProgress` dari 0 ke 1 lalu kembali ke 0. Jaga posisi pangkal rig tetap di titik kaki. Pilih `holdingTumbler` untuk genggaman biasa. Untuk serah terima dengan Raka, lihat kontrak target pergelangan di laporan V2.5F.
 
 ## Audio, subtitle dan acting
 

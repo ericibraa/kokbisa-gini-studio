@@ -28,6 +28,7 @@ export function reach(
   origin: Vector3,
   target: Vector3,
   pitch: number,
+  side: 1 | -1 = 1,
 ): ArmJointConfig {
   const axis = target
     .clone()
@@ -35,7 +36,7 @@ export function reach(
     .applyAxisAngle(new Vector3(1, 0, 0), -pitch);
   const distance = axis.length();
   axis.normalize();
-  const pole = new Vector3(0.57, -1, -0.45);
+  const pole = new Vector3(side * 0.57, -1, -0.45);
   pole.addScaledVector(axis, -pole.dot(axis)).normalize();
   const a = 0.18,
     b = 0.168;
@@ -109,3 +110,18 @@ export function blocking(t: number, breath: number, idle: number) {
     load,
   };
 }
+
+// The S3 ankle is 0.44 below the hip. Keep the shoe's forward offset
+// horizontal instead of swinging it through the ground with the shin.
+export function levelShoe(angle: number, drop: number) {
+  return {
+    position: [
+      0,
+      -drop + 0.04 * Math.sin(angle),
+      0.04 * Math.cos(angle),
+    ] as Point,
+    rotation: [-angle, 0, 0] as Point,
+  };
+}
+export const strideHeight = (phase: number) =>
+  soleY - 0.49 + 0.44 * Math.cos(phase * 0.36);

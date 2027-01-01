@@ -1,6 +1,7 @@
 import { DimasBody, DimasTrim, DimasCup, DimasHair, DimasFace, type DimasFeeling } from "./DimasPremium";
 import { RakaBody, RakaTrim, RakaFace, RakaHair, type RakaFeeling } from "./RakaPremium";
 import { LoleBody, LoleTrim, LoleHair, LoleCheeks, LoleFace, type LoleFeeling } from "./LolePremium";
+import { wristReach } from "./castBlocking";
 import { stance } from "./ijalBlocking";
 import { CupGrip, cupRotation, FlannelDetails, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
@@ -149,7 +150,8 @@ function buildRoundedRectExtrude(
 const ClayCleanPhoneGrip3D: React.FC<{
   readonly skinColor: string;
   readonly screenLit: boolean;
-}> = ({ skinColor, screenLit }) => {
+  readonly spill?: number;
+}> = ({ skinColor, screenLit, spill = 0.52 }) => {
   const bodyGeom = useMemo(() => buildRoundedRectExtrude(0.102, 0.194, 0.022, 0.01, 0.0024), []);
   const backGeom = useMemo(() => buildRoundedRectExtrude(0.092, 0.184, 0.019, 0.0108, 0.0018), []);
   const camGeom = useMemo(() => buildRoundedRectExtrude(0.032, 0.06, 0.012, 0.0038, 0.0014), []);
@@ -222,7 +224,7 @@ const ClayCleanPhoneGrip3D: React.FC<{
         {screenLit && (
           <pointLight
             position={[0, 0.03, -0.14]}
-            intensity={0.52}
+            intensity={spill}
             color="#bae6fd"
             decay={1.4}
             distance={1.5}
@@ -313,6 +315,7 @@ export const LoleCharacter3D: React.FC<{
   readonly holdingPhoneRight?: boolean;
   /** Lights the screen facing Lole when holdingPhoneRight is enabled (defaults to true). */
   readonly phoneScreenLit?: boolean;
+  readonly phoneLightIntensity?: number;
   /** Enables sleepy half-lidded "sayu" eyes for late-night overtime scenes (e.g. S3 Ep 3). Defaults to false (fresh eyes in S3). */
   readonly tiredEyes?: boolean;
 }> = ({
@@ -345,7 +348,7 @@ export const LoleCharacter3D: React.FC<{
   season3Quality = false,
   coffeeSleeveLabel,
   holdingPhoneRight = false,
-  phoneScreenLit = true,
+  phoneScreenLit = true, phoneLightIntensity,
   tiredEyes = false,
 }) => {
   const flannelTex = useFlannelPlaidTexture();
@@ -615,7 +618,7 @@ export const LoleCharacter3D: React.FC<{
                 position={[0, -0.174, 0]}
                 rotation={[-(rightArm.shoulder[0] + rightArm.elbowPitch), -0.34, -rightArm.shoulder[2]]}
               >
-                <ClayCleanPhoneGrip3D skinColor={LOLE_SKIN} screenLit={phoneScreenLit} />
+                <ClayCleanPhoneGrip3D skinColor={LOLE_SKIN} screenLit={phoneScreenLit} spill={phoneLightIntensity} />
               </group>
             ) : undefined
           }
@@ -1358,6 +1361,8 @@ export const RakaCharacter3D: React.FC<{
   readonly bodyVariant?: "legacy" | "premium";
   readonly feeling?: RakaFeeling;
   readonly plantFeet?: boolean;
+  /** Target relative to the planted hip group. Scene supplies the gripping hand. */
+  readonly rightWrist?: [number, number, number];
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
   readonly scale?: number;
@@ -1384,7 +1389,7 @@ export const RakaCharacter3D: React.FC<{
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows, sleek quiff hair curve, seamless limbs & 4-finger hands, smooth blink). */
   readonly season3Quality?: boolean;
 }> = ({
-  bodyVariant, feeling, plantFeet,
+  bodyVariant, feeling, plantFeet, rightWrist,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.05,
@@ -1456,7 +1461,7 @@ export const RakaCharacter3D: React.FC<{
   const feet = plantFeet && sitProgress !== undefined ? stance(sitAmt, 0) : undefined;
   const torsoBaseY = feet ? breathY : -0.12 * sitAmt + breathY;
   const phone = premium && pose === "sitting_phone";
-  const right = rightArmOverride ?? (phone ? {shoulder: [-0.84, -0.21, 0.06], elbowPitch: -1.02} as ArmJointConfig : rightArm);
+  const right = rightWrist ? wristReach(rightWrist, torsoBaseY + 0.52, torsoPitch + torsoIdlePitch, 1) : rightArmOverride ?? (phone ? {shoulder: [-0.84, -0.21, 0.06], elbowPitch: -1.02} as ArmJointConfig : rightArm);
   const left = leftArmOverride ?? (phone ? {shoulder: [-0.48,0,-0.14], elbowPitch: -0.54} as ArmJointConfig : leftArm);
   const resolvedMouth: MouthPreset =
     mouthPreset ??
@@ -1568,8 +1573,8 @@ export const RakaCharacter3D: React.FC<{
           side={1}
           shoulderX={useS3 ? 0.22 : 0.25}
           attachmentsOnly={premium} config={right}
-          hideDefaultHand={phone}
-          prop={phone ? (
+          hideDefaultHand={!!rightWrist || phone}
+          prop={phone && !rightWrist ? (
             <group>
               <mesh position={[0, -0.209, 0]} castShadow>
                 <capsuleGeometry args={[0.029, 0.041, 8, 16]} />
@@ -2329,6 +2334,9 @@ export const MasDimasCharacter3D: React.FC<{
   readonly headRoll?: number;
   readonly torsoPitch?: number;
   readonly plantFeet?: boolean;
+  readonly sitProgress?: number;
+  /** Target relative to the planted hip group. Scene supplies the gripping hand. */
+  readonly leftWrist?: [number, number, number];
   readonly holdingTumbler?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
@@ -2347,7 +2355,7 @@ export const MasDimasCharacter3D: React.FC<{
   readonly leftArmOverride?: ArmJointConfig;
   readonly rightArmOverride?: ArmJointConfig;
 }> = ({
-  bodyVariant, feeling, gaze = [0, 0], headRoll = 0, torsoPitch = 0, plantFeet, holdingTumbler,
+  bodyVariant, feeling, gaze = [0, 0], headRoll = 0, torsoPitch = 0, plantFeet, holdingTumbler, sitProgress, leftWrist,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.04,
@@ -2423,19 +2431,21 @@ export const MasDimasCharacter3D: React.FC<{
   const DIMAS_SHIRT = "#0f766e";
   const DIMAS_CUFF = "#115e59";
 
-  const feet = plantFeet ? stance(Number(isSitting), 0) : undefined;
-  const torsoY = (isSitting && !feet ? -0.12 : 0) + breathY + 0.52;
+  const sit = Math.min(1, Math.max(0, sitProgress ?? Number(isSitting)));
+  const feet = plantFeet ? stance(sit, 0) : undefined;
+  const torsoY = (feet ? 0 : -0.12 * sit) + breathY + 0.52;
   const torso: [number, number, number] = [torsoIdlePitch + torsoPitch, 0, 0];
+  if (leftWrist) leftArm = wristReach(leftWrist, torsoY, torso[0], -1);
   return (
     <group position={position} rotation={rotation} scale={scale}>
       <group position={feet?.root}>
       {premium ? (
         <DimasBody torsoY={torsoY} torsoRotation={torso} left={leftArm} right={rightArm}
-          sit={Number(isSitting)} blended={false} planted={feet}
+          sit={sit} blended={sitProgress !== undefined} planted={feet}
           phase={0} velocity={0} sweater={DIMAS_SHIRT} />
       ) : <ClayLegsAndShoes3D
         plantFeet={plantFeet}
-        sitProgress={feet ? Number(isSitting) : undefined}
+        sitProgress={feet ? sit : sitProgress}
         isSitting={isSitting}
         pantsColor="#1e293b"
         cuffColor="#334155"
@@ -2503,8 +2513,8 @@ export const MasDimasCharacter3D: React.FC<{
           shoulderX={useS3 ? 0.218 : 0.245}
           config={leftArm}
           attachmentsOnly={premium}
-          hideDefaultHand={holdingTumbler}
-          prop={holdingTumbler ? <DimasCup arm={leftArm} torso={torso} skin={DIMAS_SKIN} /> : undefined}
+          hideDefaultHand={!!leftWrist || holdingTumbler}
+          prop={holdingTumbler && !leftWrist ? <DimasCup arm={leftArm} torso={torso} skin={DIMAS_SKIN} /> : undefined}
           upperColor={DIMAS_SHIRT}
           cuffColor="#e2e8f0"
           skinColor={DIMAS_SKIN}

@@ -9,11 +9,12 @@ import {
   type ArmJointConfig,
 } from "./ClayCharacterPrimitives";
 
-import type { Stance } from "./ijalBlocking";
+import { levelShoe, type Stance } from "./ijalBlocking";
 
 type Point = [number, number, number];
 type Props = {
   planted?: Stance;
+  levelStride?: boolean;
   dressShirt?: boolean;
   overshirt?: boolean;
   flannel?: THREE.Texture;
@@ -265,7 +266,11 @@ export function SkinnedClayBody(props: Props) {
                 roughness={0.86}
               />
             </mesh>
-            <group position={[0, -pose.shoeDrop, 0.04]}>
+            <group
+              {...(props.levelStride
+                ? levelShoe(pose.thigh, pose.shoeDrop)
+                : { position: [0, -pose.shoeDrop, 0.04] as Point })}
+            >
               {props.premium && (
                 <mesh
                   position={[0, -0.006, 0.014]}
