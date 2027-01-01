@@ -233,7 +233,7 @@ const WoodPallet: React.FC<{
 /**
  * Tactile corrugated warehouse box with beveled MiniatureSet form, tape seam & stock tag.
  */
-const CorrugatedBoxForm: React.FC<{
+export const CorrugatedBoxForm: React.FC<{
   readonly position: [number, number, number];
   readonly size: [number, number, number];
   readonly color: string;

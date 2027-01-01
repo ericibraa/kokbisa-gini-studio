@@ -10,3 +10,14 @@ Per 1 Januari 2027, SW01–02 tayang terkonfirmasi; lihat [ledger tayang](../REL
 | 4 · usulan SW06 | Diberhentikan, Dana Tertahan, Malah Ditagih | 42/50 | 110s | Konflik berlapis, perlu verifikasi khusus dan risiko identifikasi | [PRD](prd_curhat_anonim_dana_tertahan.md) |
 
 Skor adalah opini editorial (relatability, originality, emotional impact, discussion potential, feasibility; masing-masing 1–10), bukan estimasi views. Target durasi mengikuti VO aktual; jangan menambah filler. Semua naskah bersumber dari versi pengirim, dramatisasi dan penyamaran, tidak memuat DM/dokumen asli. Review izin adaptasi dan fakta oleh Eric sebelum rilis; kasus sensitif perlu pemeriksaan ekstra. No posting tanpa persetujuan. Eksperimen SW03: satu workflow Neon Medium (jika tersedia) mengerjakan Gemini TTS, audio lock, visual Premium dan Studio QA. Bandingkan aset/shot yang sama dengan Astra atau Carbon hanya jika perlu.
+
+## Acuan visual thumbnail Spesial Weekend
+
+Gunakan [SW03-Thumbnail](../../src/episodes/sw03-admin-gudang/Thumbnail.tsx) sebagai contoh. [SpesialWeekendCover](../../src/shared/components/SpesialWeekendCover.tsx) menyediakan label teal, judul Fredoka putih dan kuning, garis tepi navy, vignette, serta kredit Curhat Anonim. Nomor episode tidak diperlukan. SW01 dan SW02 tetap memakai desain aslinya.
+
+- Isi `setup` dengan fakta paling konkret dari cerita dan `punchline` dengan reaksi pendek. Di SW03, “KERJAAN 2 ORANG” memberi konteks dan “SENDIRIAN?!” menyampaikan rasa heran. Cocokkan klaim dengan naskah.
+- Susun adegan khusus cover sebagai `children`. Pilih satu wajah ekspresif dan satu benda yang menjelaskan masalah. Arahkan tatapan ke benda tersebut. Di SW03 Ardi memegang kardus sambil melirik tumpukan di sebelahnya. Kamera dan pencahayaan cover terpisah dari video.
+- Di kanvas 1080 × 1920, pertahankan label seri, dua baris judul dan wajah di antara y 420–1500 untuk crop persegi. Crop 4:5 mencakup y 285–1635. Kredit bawah hanya tampil di versi vertikal penuh.
+- Cek hasil pada lebar 320 px di ketiga rasio. Pastikan judul bebas dari rambut, wajah dan tepi. Jika teks meluap, ringkas dulu lalu sesuaikan `setupSize` dan `punchlineSize` bila perlu. Kedua baris tidak membungkus otomatis.
+
+Untuk membuat ulang contoh, jalankan `npx remotion still SW03-Thumbnail out/SW03-Thumbnail.png --gl=vulkan` dari root proyek.

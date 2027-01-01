@@ -1,104 +1,118 @@
+import { MiniatureSet } from "../../shared/three/sets/lane/Surfaces";
 import React from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
-import { displayFont, monoFont } from "../../shared/lib/fonts";
+import { useVideoConfig } from "remotion";
+import { SpesialWeekendCover } from "../../shared/components/SpesialWeekendCover";
 import { CameraRig, StudioCanvas3D } from "../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../shared/three/universe/MiniatureLens";
 import { WarehouseWorker3D } from "./CastSamaran";
-import { WarehouseLighting3D, WarehouseSet3D } from "./WarehouseSet3D";
+import {
+  CorrugatedBoxForm,
+  WarehouseLighting3D,
+  WarehouseSet3D,
+} from "./WarehouseSet3D";
 
-/**
- * 9:16 Thumbnail with headline & subject centered safely for 1:1 / 4:5 crop.
- * Uses upgraded V2.5 Premium Ardi & sunlit MiniatureSet warehouse. No twist spoiler.
- */
 export const Sw03Thumbnail: React.FC = () => {
   const { width, height } = useVideoConfig();
-
+  const position: [number, number, number] = [0.05, 1.32, 3.24];
   return (
-    <AbsoluteFill style={{ backgroundColor: "#cfd6dd" }}>
+    <SpesialWeekendCover setup="KERJAAN 2 ORANG" punchline="SENDIRIAN?!">
       <StudioCanvas3D
         width={width}
         height={height}
-        backgroundColor="#cfd6dd"
+        backgroundColor="#182c43"
         cinematicToneMapping
-        toneMappingExposure={1.08}
+        toneMappingExposure={1.15}
         supportsFastPreview
-        fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={3.05} />}
-        camera={{ position: [0.24, 1.5, 3.8], fov: 43 }}
+        fullQualityPass={
+          <MiniatureLens smoothAO profile="cinematic" focus={2.23} />
+        }
+        camera={{ position, fov: 45.5 }}
       >
-        <CameraRig position={[0.24, 1.5, 3.8]} target={[0.04, 1.32, 0.72]} fov={43} />
-        <WarehouseLighting3D mood="day" />
-        <WarehouseSet3D tidiness={0.08} mood="day" clockProgress={0.18} deskLayout="side" />
+        <CameraRig position={position} target={[0, 1.523, 0.72]} fov={45.5} />
+        <WarehouseLighting3D mood="evening" />
+        <pointLight
+          position={[-0.68, 1.65, 0.54]}
+          intensity={3.3}
+          color="#26fff1"
+          distance={1.5}
+        />
+        <pointLight
+          position={[0.33, 1.83, 0.47]}
+          intensity={3.1}
+          color="#ff9936"
+          distance={1.5}
+        />
+        <pointLight
+          position={[-0.1, 1.45, 2.1]}
+          intensity={0.8}
+          color="#fff2df"
+          distance={2.5}
+        />
+        <WarehouseSet3D
+          tidiness={0.08}
+          mood="evening"
+          clockProgress={0.18}
+          deskLayout="side"
+        />
         <WarehouseWorker3D
           role="ardi"
-          position={[0.04, 0, 0.72]}
-          rotation={[0, 0.14, 0]}
+          position={[-0.125, 0, 0.72]}
+          rotation={[0, 0.24, 0]}
           pose="carrying_box"
           expression="annoyed"
-          feeling={{ annoyed: 0.78, tired: 0.2 }}
-          eyeGaze={[0.08, 0.04]}
+          feeling={{ surprise: 0.95, annoyed: 0.45, tired: 0.18 }}
+          headYaw={0.1}
+          headRoll={0.12}
+          headPitch={-0.07}
+          eyeGaze={[0.44, 0.18]}
+          isTalking
+          mouthOpen={0.81}
         />
+        <MiniatureSet>
+          <CorrugatedBoxForm
+            position={[0.62, 0.29, -0.13]}
+            size={[0.62, 0.58, 0.56]}
+            color="#ae693a"
+            rotY={0.08}
+          />
+          <CorrugatedBoxForm
+            position={[0.62, 0.82, -0.12]}
+            size={[0.52, 0.47, 0.49]}
+            color="#ca8446"
+            rotY={-0.47}
+            tagColor="#dc2626"
+          />
+          <CorrugatedBoxForm
+            position={[0.61, 1.3, -0.12]}
+            size={[0.45, 0.48, 0.44]}
+            color="#e4a15a"
+            rotY={-0.52}
+            tagColor="#dc2626"
+          />
+        </MiniatureSet>
       </StudioCanvas3D>
-
-      {/* Safe center-top headline (within 1:1 and 4:5 crop) */}
-      <div
+      <svg
+        viewBox="0 0 210 180"
         style={{
           position: "absolute",
-          top: 290,
-          left: 64,
-          right: 64,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          textAlign: "center",
-          pointerEvents: "none",
+          left: 675,
+          top: 798,
+          width: 193,
+          transform: "rotate(-6deg)",
+          filter: "drop-shadow(0 6px 2px #06132599)",
         }}
       >
-        <div
-          style={{
-            backgroundColor: "rgba(15, 23, 42, 0.90)",
-            border: "2px solid #14b8a6",
-            borderRadius: 999,
-            padding: "8px 22px",
-            marginBottom: 14,
-          }}
+        <g
+          fill="#ffd036"
+          stroke="#061325"
+          strokeWidth="9"
+          strokeLinejoin="round"
         >
-          <span
-            style={{
-              fontFamily: monoFont,
-              fontSize: 20,
-              fontWeight: 700,
-              color: "#14b8a6",
-              letterSpacing: "0.08em",
-            }}
-          >
-            SPESIAL WEEKEND • CURHAT ANONIM
-          </span>
-        </div>
-        <div
-          style={{
-            fontFamily: displayFont,
-            fontSize: 84,
-            fontWeight: 800,
-            color: "#f8fafc",
-            lineHeight: 1.02,
-            textShadow: "0 8px 28px rgba(0, 0, 0, 0.72)",
-          }}
-        >
-          ADMIN SATU
-        </div>
-        <div
-          style={{
-            fontFamily: displayFont,
-            fontSize: 74,
-            fontWeight: 800,
-            color: "#f59e0b",
-            lineHeight: 1.05,
-            textShadow: "0 8px 28px rgba(0, 0, 0, 0.72)",
-          }}
-        >
-          KERJAAN SEGUDANG
-        </div>
-      </div>
-    </AbsoluteFill>
+          <path d="M39 94 L47 10 L89 19 Z" />
+          <path d="M82 112 L148 24 L177 57 Z" />
+          <path d="M98 143 L196 107 L198 146 Z" />
+        </g>
+      </svg>
+    </SpesialWeekendCover>
   );
 };
