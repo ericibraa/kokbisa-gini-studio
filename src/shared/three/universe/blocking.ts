@@ -98,7 +98,7 @@ const shoe = (m: Mark, s: number) => ({
 
 // A contact belongs to the foot coming down. The other shoe holds its
 // previous world transform until its own swing starts, even around corners.
-export function footLock(path: readonly Mark[], f: number) {
+export function footLock(path: readonly Mark[], f: number, pivot = false) {
   let i = 1;
   while (i < path.length - 1 && f >= path[i].frame) i++;
   const a = path[i - 1],
@@ -106,7 +106,7 @@ export function footLock(path: readonly Mark[], f: number) {
   const t = Math.max(0, Math.min(1, (f - a.frame) / (b.frame - a.frame)));
   const pose = interpolate(a, b, t);
   const { x, z, yaw } = pose;
-  const still = (u: Mark, v: Mark) => u.x === v.x && u.z === v.z;
+  const still = (u: Mark, v: Mark) => u.x === v.x && u.z === v.z && (!pivot || u.yaw === v.yaw);
   const contact = (j: number) => {
     const here = path[j],
       next = path[j + 1];

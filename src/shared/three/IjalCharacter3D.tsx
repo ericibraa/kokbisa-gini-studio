@@ -73,6 +73,7 @@ export type IjalCharacterProps = {
   readonly feeling?: Feeling;
   /** Grounded sitProgress uses a fixed seat and both soles as anchors. */
   readonly dining?: {step?: Stance["step"]};
+  readonly motionFeet?: Stance;
   readonly plantFeet?: boolean;
   readonly weightShift?: number;
   readonly customRightHand?: boolean;
@@ -453,7 +454,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   bodyVariant = "legacy",
   headStudy,
   feeling,
-  plantFeet, dining,
+  plantFeet, motionFeet, dining,
   weightShift = 0,
   customRightHand,
   eyeGaze = [0, 0],
@@ -544,7 +545,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   const sitBlend = sitProgress !== undefined ? Math.max(0, Math.min(1, sitProgress)) : isSitting ? 1 : 0;
   const organic = bodyVariant !== "legacy" && useS3 && !onBed && !raisedKneeSide;
   const premium = organic && bodyVariant === "premium";
-  const planted = dining && premium ? diningStance(sitBlend, dining.step) : organic && (plantFeet ?? (premium && sitProgress !== undefined))
+  const planted = premium && motionFeet ? motionFeet : dining && premium ? diningStance(sitBlend, dining.step) : organic && (plantFeet ?? (premium && sitProgress !== undefined))
     ? stance(sitBlend, weightShift)
     : undefined;
   const isWalkingMotion = !planted &&

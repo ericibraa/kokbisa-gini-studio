@@ -269,6 +269,8 @@ import { TimeSkipCard as S2TimeSkipCard } from "./shared/components/Season2Overl
 import { CastReview } from "./shared/three/CastReview";
 import { SariReview } from "./shared/three/SariReview";
 import { CommonsPreview } from "./shared/three/universe/CommonsPreview";
+import { MotionPreview } from "./shared/three/MotionPreview";
+import { motionFrames } from "./shared/three/motionStudy";
 import { worldFrames } from "./shared/three/sets/lane/commonsMap";
 import { castFrames } from "./shared/three/castBlocking";
 import { DimasPreview, dimasFrames } from "./shared/three/DimasPreview";
@@ -547,6 +549,7 @@ export const RemotionRoot: React.FC = () => {
         />
         <Composition id="Shared-Sari-V26A" component={SariReview} width={1920} height={1080} fps={30} durationInFrames={475} />
         <Composition id="Universe-Kampung-V26B" component={CommonsPreview} width={1080} height={1920} fps={30} durationInFrames={worldFrames} />
+        <Composition id="Universe-Motion-V26C" component={MotionPreview} width={1920} height={1080} fps={30} durationInFrames={motionFrames} />
         <Still id="Shared-Lole-Canon-V25D" component={LoleLock} width={1600} height={900} />
         <Composition
           id="Shared-Raka-Premium-V25D"

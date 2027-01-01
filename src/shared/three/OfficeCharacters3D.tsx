@@ -278,6 +278,7 @@ export const LoleCharacter3D: React.FC<{
   readonly eyeStyle?: "classic" | "alert";
   readonly feeling?: LoleFeeling;
   readonly dining?: {step?: Stance["step"]};
+  readonly motionFeet?: Stance;
   readonly plantFeet?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
@@ -321,7 +322,7 @@ export const LoleCharacter3D: React.FC<{
   readonly tiredEyes?: boolean;
 }> = ({
   position = [0, 0, 0],
-  bodyVariant, headStudy, hairStyle, eyeStyle, feeling, plantFeet, dining,
+  bodyVariant, headStudy, hairStyle, eyeStyle, feeling, plantFeet, motionFeet, dining,
   rotation = [0, 0, 0],
   scale = 1,
   expression = "flat",
@@ -433,7 +434,7 @@ export const LoleCharacter3D: React.FC<{
     leftArm = leftArmOverride;
   }
 
-  const feet = dining && premium ? diningStance(sitBlend, dining.step) : plantFeet && sitProgress !== undefined ? stance(sitBlend, 0) : undefined;
+  const feet = premium && motionFeet ? motionFeet : dining && premium ? diningStance(sitBlend, dining.step) : plantFeet && sitProgress !== undefined ? stance(sitBlend, 0) : undefined;
   const torsoBaseY = feet ? breathY : -0.12 * sitBlend + breathY;
   const eyelidDrop =
     expression === "shocked"
@@ -1362,6 +1363,7 @@ export const RakaCharacter3D: React.FC<{
   readonly bodyVariant?: "legacy" | "premium";
   readonly feeling?: RakaFeeling;
   readonly dining?: {step?: Stance["step"]};
+  readonly motionFeet?: Stance;
   readonly plantFeet?: boolean;
   /** Target relative to the planted hip group. Scene supplies the gripping hand. */
   readonly rightWrist?: [number, number, number];
@@ -1391,7 +1393,7 @@ export const RakaCharacter3D: React.FC<{
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows, sleek quiff hair curve, seamless limbs & 4-finger hands, smooth blink). */
   readonly season3Quality?: boolean;
 }> = ({
-  bodyVariant, feeling, plantFeet, dining, rightWrist,
+  bodyVariant, feeling, plantFeet, motionFeet, dining, rightWrist,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.05,
@@ -1460,7 +1462,7 @@ export const RakaCharacter3D: React.FC<{
     leftArm = { shoulder: [-0.14, 0, -0.12], elbowPitch: -0.3 };
   }
 
-  const feet = dining && premium ? diningStance(sitAmt, dining.step) : plantFeet && sitProgress !== undefined ? stance(sitAmt, 0) : undefined;
+  const feet = premium && motionFeet ? motionFeet : dining && premium ? diningStance(sitAmt, dining.step) : plantFeet && sitProgress !== undefined ? stance(sitAmt, 0) : undefined;
   const torsoBaseY = feet ? breathY : -0.12 * sitAmt + breathY;
   const phone = premium && pose === "sitting_phone";
   const right = rightWrist ? wristReach(rightWrist, torsoBaseY + 0.52, torsoPitch + torsoIdlePitch, 1) : rightArmOverride ?? (phone ? {shoulder: [-0.84, -0.21, 0.06], elbowPitch: -1.02} as ArmJointConfig : rightArm);
@@ -2335,6 +2337,7 @@ export const MasDimasCharacter3D: React.FC<{
   readonly gaze?: [number, number];
   readonly headRoll?: number;
   readonly torsoPitch?: number;
+  readonly motionFeet?: Stance;
   readonly plantFeet?: boolean;
   readonly sitProgress?: number;
   /** Target relative to the planted hip group. Scene supplies the gripping hand. */
@@ -2357,7 +2360,7 @@ export const MasDimasCharacter3D: React.FC<{
   readonly leftArmOverride?: ArmJointConfig;
   readonly rightArmOverride?: ArmJointConfig;
 }> = ({
-  bodyVariant, feeling, gaze = [0, 0], headRoll = 0, torsoPitch = 0, plantFeet, holdingTumbler, sitProgress, leftWrist,
+  bodyVariant, feeling, gaze = [0, 0], headRoll = 0, torsoPitch = 0, plantFeet, motionFeet, holdingTumbler, sitProgress, leftWrist,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.04,
@@ -2434,7 +2437,7 @@ export const MasDimasCharacter3D: React.FC<{
   const DIMAS_CUFF = "#115e59";
 
   const sit = Math.min(1, Math.max(0, sitProgress ?? Number(isSitting)));
-  const feet = plantFeet ? stance(sit, 0) : undefined;
+  const feet = premium && motionFeet ? motionFeet : plantFeet ? stance(sit, 0) : undefined;
   const torsoY = (feet ? 0 : -0.12 * sit) + breathY + 0.52;
   const torso: [number, number, number] = [torsoIdlePitch + torsoPitch, 0, 0];
   if (leftWrist) leftArm = wristReach(leftWrist, torsoY, torso[0], -1);
