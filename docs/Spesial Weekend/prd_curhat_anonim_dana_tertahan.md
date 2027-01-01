@@ -25,55 +25,55 @@ Seorang pekerja bidang kredit mengaku punya rekam kerja baik, lalu menghadapi pe
 - Semua dialog dan ilustrasi kerja adalah rekonstruksi fiktif. Tampilkan `CURHAT ANONIM • DRAMATISASI` terbaca saat cerita mulai. Jangan menambah peristiwa yang tidak disebut pengirim. Jangan memberi kesimpulan hukum/diagnosis atau menebak motif pihak lain. Sebelum tayang, Eric memastikan persetujuan pengirim untuk adaptasi publik, hak privasi, akurasi fakta dan tingkat penyamaran; bila belum, tahan rilis. Tidak menampilkan bukti asli.
 
 ## Cast, aset, dan art direction
-Ijal host; Bayu samaran dengan desain generik berbeda cast utama. Set kantor generik tanpa signage; map PENGECEKAN, kartu data fiktif tanpa nama, UI status dana ‘BELUM DAPAT DIAKSES’ ilustratif, meja rumah; tidak tampilkan slip, rekening, nominal, kartu identitas, dokumen hukum asli atau logo bank. Tidak ada karakter korporat berbicara tuduhan langsung.
+Ijal host; Fikri samaran dengan desain generik berbeda cast utama. Set kantor generik tanpa signage; map PENGECEKAN, kartu data fiktif tanpa nama, UI status dana ‘BELUM DAPAT DIAKSES’ ilustratif, meja rumah; tidak tampilkan slip, rekening, nominal, kartu identitas, dokumen hukum asli atau logo bank. Tidak ada karakter korporat berbicara tuduhan langsung.
 
 ## Naskah lengkap & timeline (target 110s / 3300 frame)
 ### 000–005s · frame 0–149 · Hook
-**Visual/kamera:** Bayu duduk menghadap layar abstrak status dana belum dapat diakses. Hook ‘SUDAH PHK, DANA TERTAHAN?’ dengan label DRAMATISASI.
+**Visual/kamera:** Fikri duduk menghadap layar abstrak status dana belum dapat diakses. Hook ‘SUDAH PHK, DANA TERTAHAN?’ dengan label DRAMATISASI.
 
 **Ijal** (serius): “Udah kehilangan kerjaan, menurut curhatnya dana akhir kerja pun belum bisa diambil.”
 
 **Audio & acting:** Klik layar, napas hening.
 
 ### 005–018s · frame 150–539 · Awalnya berprestasi
-**Visual/kamera:** Host singkat, flashback Bayu menyusun berkas kredit fiktif; penghargaan abstrak tanpa tahun, lokasi dan peringkat; bukan klaim visual dokumen.
+**Visual/kamera:** Host singkat, flashback Fikri menyusun berkas kredit fiktif; penghargaan abstrak tanpa tahun, lokasi dan peringkat; bukan klaim visual dokumen.
 
-**Ijal** (netral): “Ini cerita Bayu, nama samaran. Dia dulu bekerja di bidang kredit. Menurut ceritanya, performanya pernah dapat penghargaan. Sampai kemudian sejumlah nasabah mengalami gagal bayar.”
+**Ijal** (netral): “Ini cerita Fikri, nama samaran. Dia dulu bekerja di bidang kredit. Menurut ceritanya, performanya pernah dapat penghargaan. Sampai kemudian sejumlah nasabah mengalami gagal bayar.”
 
 **Audio & acting:** Kertas, keyboard; jangan menampilkan uang fisik nasabah.
 
 ### 018–033s · frame 540–989 · Pemeriksaan
-**Visual/kamera:** Ruang pemeriksaan internal generik, folder diperiksa, Bayu duduk. Visual tidak menunjukkan identitas auditor, tidak ada bukti fraud sintetis yang terlihat nyata.
+**Visual/kamera:** Ruang pemeriksaan internal generik, folder diperiksa, Fikri duduk. Visual tidak menunjukkan identitas auditor, tidak ada bukti fraud sintetis yang terlihat nyata.
 
-**Ijal** (jelas): “Katanya, setelah itu dilakukan pemeriksaan internal atas kredit tersebut. Bayu membantah pernah menerima suap atau melakukan fraud. Tapi ada satu hal yang dia sendiri akui.”
+**Ijal** (jelas): “Katanya, setelah itu dilakukan pemeriksaan internal atas kredit tersebut. Fikri membantah pernah menerima suap atau melakukan fraud. Tapi ada satu hal yang dia sendiri akui.”
 
 **Audio & acting:** Kertas digeser, jeda sebelum pengakuan.
 
 ### 033–050s · frame 990–1499 · Pengakuan konflik kepentingan
 **Visual/kamera:** Dua kartu timeline 'sebelum bekerja' dan 'saat bekerja' dengan garis waktu abstrak tanpa tahun. Siluet pihak usaha, lalu indikator 'hubungan transaksi' bukan grafik rekening.
 
-**Ijal** (hati-hati): “Sebelum bekerja di lembaga itu, dia pernah punya hubungan usaha dengan salah satu nasabah. Dia cerita ada transaksi yang melibatkan namanya. Bayu menganggap transaksi itu bukan fraud, tetapi menurut ceritanya perusahaan menilai ada konflik kepentingan.”
+**Ijal** (hati-hati): “Sebelum bekerja di lembaga itu, dia pernah punya hubungan usaha dengan salah satu nasabah. Dia cerita ada transaksi yang melibatkan namanya. Fikri menganggap transaksi itu bukan fraud, tetapi menurut ceritanya perusahaan menilai ada konflik kepentingan.”
 
 **Audio & acting:** Transisi lembut, tanpa sirene atau stempel BERSALAH.
 
 ### 050–065s · frame 1500–1949 · PHK
-**Visual/kamera:** Bayu menaruh lanyard tanpa logo di atas meja, lalu keluar kantor dengan tas. Kamera netral, tidak memvisualkan penyitaan atau tindakan intimidasi.
+**Visual/kamera:** Fikri menaruh lanyard tanpa logo di atas meja, lalu keluar kantor dengan tas. Kamera netral, tidak memvisualkan penyitaan atau tindakan intimidasi.
 
-**Ijal** (tenang): “Menurut Bayu, pemeriksaan itu berujung pada pemberhentian. Dia bilang bisa menjelaskan transaksi tersebut. Pada akhirnya, dia menerima keputusan PHK itu.”
+**Ijal** (tenang): “Menurut Fikri, pemeriksaan itu berujung pada pemberhentian. Dia bilang bisa menjelaskan transaksi tersebut. Pada akhirnya, dia menerima keputusan PHK itu.”
 
 **Audio & acting:** Kain, langkah, pintu; jeda pandang ke belakang.
 
 ### 065–082s · frame 1950–2459 · Dana dan tuntutan
-**Visual/kamera:** Di rumah, Bayu melihat status dana abstrak ‘BELUM DAPAT DIAKSES’, kartu kedua ‘TUNTUTAN PENGEMBALIAN’ tanpa angka atau bentuk surat asli. Ekspresi kaget lalu berpikir.
+**Visual/kamera:** Di rumah, Fikri melihat status dana abstrak ‘BELUM DAPAT DIAKSES’, kartu kedua ‘TUNTUTAN PENGEMBALIAN’ tanpa angka atau bentuk surat asli. Ekspresi kaget lalu berpikir.
 
 **Ijal** (serius): “Tapi menurut curhatnya, gaji terakhir, kompensasi terkait akhir kerja dan sisa dana pensiun belum bisa dia ambil. Dia juga bilang menerima tuntutan pengembalian uang yang nilainya jauh lebih besar dari dana yang tertahan.”
 
-**Bayu** (bingung): “Kok jadi begini, ya?”
+**Fikri** (bingung): “Kok jadi begini, ya?”
 
 **Audio & acting:** Bunyi HP lembut, hening; dialog ilustratif bukan kutipan.
 
 ### 082–098s · frame 2460–2939 · Belum ada penyelesaian yang diketahui
-**Visual/kamera:** Host dan Bayu di meja terpisah. Bayu menutup map dan layar; kartu 'VERSI PENGIRIM • BELUM TERVERIFIKASI' terlihat.
+**Visual/kamera:** Host dan Fikri di meja terpisah. Fikri menutup map dan layar; kartu 'VERSI PENGIRIM • BELUM TERVERIFIKASI' terlihat.
 
 **Ijal** (tidak menghakimi): “Katanya dia nggak membayar tuntutan itu, dan sampai dia mengirim cerita, dana tersebut masih belum bisa dia ambil. Kita belum punya dokumen maupun penjelasan pihak perusahaan, jadi kita nggak bisa menentukan siapa yang benar.”
 
@@ -92,17 +92,17 @@ Nama file relatif di folder VO episode yang disetujui. Teks ini sama persis deng
 | File | Speaker / arahan | Teks |
 |---|---|---|
 | `s01_ijal.wav` | Ijal · serius | Udah kehilangan kerjaan, menurut curhatnya dana akhir kerja pun belum bisa diambil. |
-| `s02_ijal.wav` | Ijal · netral | Ini cerita Bayu, nama samaran. Dia dulu bekerja di bidang kredit. Menurut ceritanya, performanya pernah dapat penghargaan. Sampai kemudian sejumlah nasabah mengalami gagal bayar. |
-| `s03_ijal.wav` | Ijal · jelas | Katanya, setelah itu dilakukan pemeriksaan internal atas kredit tersebut. Bayu membantah pernah menerima suap atau melakukan fraud. Tapi ada satu hal yang dia sendiri akui. |
-| `s04_ijal.wav` | Ijal · hati-hati | Sebelum bekerja di lembaga itu, dia pernah punya hubungan usaha dengan salah satu nasabah. Dia cerita ada transaksi yang melibatkan namanya. Bayu menganggap transaksi itu bukan fraud, tetapi menurut ceritanya perusahaan menilai ada konflik kepentingan. |
-| `s05_ijal.wav` | Ijal · tenang | Menurut Bayu, pemeriksaan itu berujung pada pemberhentian. Dia bilang bisa menjelaskan transaksi tersebut. Pada akhirnya, dia menerima keputusan PHK itu. |
+| `s02_ijal.wav` | Ijal · netral | Ini cerita Fikri, nama samaran. Dia dulu bekerja di bidang kredit. Menurut ceritanya, performanya pernah dapat penghargaan. Sampai kemudian sejumlah nasabah mengalami gagal bayar. |
+| `s03_ijal.wav` | Ijal · jelas | Katanya, setelah itu dilakukan pemeriksaan internal atas kredit tersebut. Fikri membantah pernah menerima suap atau melakukan fraud. Tapi ada satu hal yang dia sendiri akui. |
+| `s04_ijal.wav` | Ijal · hati-hati | Sebelum bekerja di lembaga itu, dia pernah punya hubungan usaha dengan salah satu nasabah. Dia cerita ada transaksi yang melibatkan namanya. Fikri menganggap transaksi itu bukan fraud, tetapi menurut ceritanya perusahaan menilai ada konflik kepentingan. |
+| `s05_ijal.wav` | Ijal · tenang | Menurut Fikri, pemeriksaan itu berujung pada pemberhentian. Dia bilang bisa menjelaskan transaksi tersebut. Pada akhirnya, dia menerima keputusan PHK itu. |
 | `s06_ijal.wav` | Ijal · serius | Tapi menurut cerhatnya, gaji terakhir, kompensasi terkait akhir kerja dan sisa dana pensiun belum bisa dia ambil. Dia juga bilang menerima tuntutan pengembalian uang yang nilainya jauh lebih besar dari dana yang tertahan. |
-| `s07_bayu.wav` | Bayu · bingung | Kok jadi begini, ya? |
+| `s07_bayu.wav` | Fikri · bingung | Kok jadi begini, ya? |
 | `s08_ijal.wav` | Ijal · tidak menghakimi | Katanya dia nggak membayar tuntutan itu, dan sampai dia mengirim cerita, dana tersebut masih belum bisa dia ambil. Kita belum punya dokumen maupun penjelasan pihak perusahaan, jadi kita nggak bisa menentukan siapa yang benar. |
 | `s09_ijal.wav` | Ijal · hangat tegas | Buat gue, ketika keputusan sebesar itu berdampak ke hidup seseorang, penjelasan yang jelas itu penting. Menurut lu, apa yang harus diperjelas supaya adil bagi semua pihak? |
 
 ## Brief Codex / Gemini Visual
-Tidak ada rekonstruksi rekening, surat tuntutan, tanda tangan, dashboard bank atau screenshot asli. Gunakan icon/kartu abstrak dan acting, bukan membangun alat bukti visual. Bayu bukan tokoh Ijal; jangan membuat lembaga/atasan disebut fraud, pencuri, pemeras atau terbukti salah. Pertahankan semua qualifier di subtitle/caption/thumbnail. Sebelum produksi publik konfirmasi izin dan review risiko reidentifikasi atas rangkaian peristiwa; jika belum yakin, simpan sebagai draft saja.
+Tidak ada rekonstruksi rekening, surat tuntutan, tanda tangan, dashboard bank atau screenshot asli. Gunakan icon/kartu abstrak dan acting, bukan membangun alat bukti visual. Fikri bukan tokoh Ijal; jangan membuat lembaga/atasan disebut fraud, pencuri, pemeras atau terbukti salah. Pertahankan semua qualifier di subtitle/caption/thumbnail. Sebelum produksi publik konfirmasi izin dan review risiko reidentifikasi atas rangkaian peristiwa; jika belum yakin, simpan sebagai draft saja.
 
 ## Paket distribusi (draft, belum disetujui untuk publish)
 **Thumbnail:** PHK / DANA TERTAHAN?.
