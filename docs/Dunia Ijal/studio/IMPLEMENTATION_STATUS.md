@@ -767,3 +767,7 @@ Playback Studio headless dari awal mencapai tawa f3301, lalu f3324 diperiksa lan
 ## V2.4A — Baseline playback dan ekspor GPU
 
 [Audit, benchmark dan checkpoint P1 3.325 frame](V2_4A_PERFORMANCE_BASELINE.md). Vulkan opt-in masih kehilangan subtitle pada sebagian frame. Swangle tetap default untuk master.
+
+## V2.4A.1 — Keandalan overlay Vulkan
+
+[Diagnosis, benchmark dan uji regresi](V2_4A_1_OVERLAY_RELIABILITY.md). Jalur opt-in pindah ke Chrome Headless Shell dengan Vulkan. Empat putaran pada lima rentang lulus tanpa kehilangan overlay yang teramati. GPU tetap eksperimental dan Swangle tetap default.
