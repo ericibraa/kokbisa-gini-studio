@@ -80,7 +80,7 @@ export function MobilityPreview({ density }: { density: Density }) {
     },
   ];
   return (
-    <StudioCanvas3D width={width} height={height} cinematicToneMapping toneMappingExposure={1.17}>
+    <StudioCanvas3D supportsFastPreview width={width} height={height} cinematicToneMapping toneMappingExposure={1.17}>
       <ShotCamera shots={shots} duration={durationInFrames} />
       <Neighborhood areas={areas} openShop>
         <StreetLife density={density} />

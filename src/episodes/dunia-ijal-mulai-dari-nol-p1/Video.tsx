@@ -60,6 +60,11 @@ function Camera({ list, shot }: { list: [Shot, ...Shot[]]; shot: Shot }) {
   camera.updateProjectionMatrix();
   return <ShotCamera shots={list} duration={duration} />;
 }
+
+// Keep the memoized neighborhood stable between changes of location.
+const streetAreas = ["home", "terrace", "corner", "frontage"] as const;
+const patioAreas = ["home", "terrace"] as const;
+
 export function KursiKetiga() {
   const f = useCurrentFrame();
   const list = shots(f, handset(0));
@@ -75,21 +80,20 @@ export function KursiKetiga() {
         height={height}
         cinematicToneMapping
         toneMappingExposure={1.08}
+        supportsFastPreview
+        fullQualityPass={
+          <MiniatureLens
+            smoothAO
+            profile={profile}
+            focus={Math.hypot(...shot.from) * 0.95}
+          />
+        }
       >
         <Camera list={list} shot={shot} />
-        <MiniatureLens
-          smoothAO
-          profile={profile}
-          focus={Math.hypot(...shot.from) * 0.95}
-        />
         <Neighborhood
           quality="pagi"
           profile={profile}
-          areas={
-            street
-              ? ["home", "terrace", "corner", "frontage"]
-              : ["home", "terrace"]
-          }
+          areas={street ? streetAreas : patioAreas}
           patio
           insideGate={(f >= 336 && f < 593) || f >= 919}
         >

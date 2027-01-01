@@ -771,3 +771,7 @@ Playback Studio headless dari awal mencapai tawa f3301, lalu f3324 diperiksa lan
 ## V2.4A.1 — Keandalan overlay Vulkan
 
 [Diagnosis, benchmark dan uji regresi](V2_4A_1_OVERLAY_RELIABILITY.md). Jalur opt-in pindah ke Chrome Headless Shell dengan Vulkan. Empat putaran pada lima rentang lulus tanpa kehilangan overlay yang teramati. GPU tetap eksperimental dan Swangle tetap default.
+
+## V2.4B — Fast Preview di Studio
+
+Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fast Preview dan Full Quality. [Panduan dan hasil uji](V2_4B_FAST_PREVIEW.md). Median playback teras berubah dari 12,55 ke 24,44 FPS. Empat PNG dan empat MP4 hasil ekspor sampel tetap identik dengan baseline masing-masing.

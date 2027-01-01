@@ -155,8 +155,14 @@ function Plate({
 }) {
   const { width, height } = useVideoConfig();
   return (
-    <StudioCanvas3D width={width} height={height} cinematicToneMapping toneMappingExposure={time ? 1.08 : 1.17}>
-      {time && lens && <MiniatureLens profile={profile} focus={take.focus} />}
+    <StudioCanvas3D
+      width={width}
+      height={height}
+      cinematicToneMapping
+      toneMappingExposure={time ? 1.08 : 1.17}
+      supportsFastPreview
+      fullQualityPass={time && lens && <MiniatureLens profile={profile} focus={take.focus} />}
+    >
       <ShotCamera shots={[{ ...take.shot, start: take.start }]} duration={take.start + length} />
       <Neighborhood
         profile={profile}

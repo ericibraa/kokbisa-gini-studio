@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useLayoutEffect, useMemo } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { useStudioFastPreview } from "./useStudioFastPreview";
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 
@@ -31,11 +32,22 @@ const SceneToneMapping3D: React.FC<{ readonly exposure?: number }> = ({ exposure
   return null;
 };
 
+// A camera can move imperatively without changing a mesh prop. Schedule a
+// draw after the R3F commit, including paused seeks and backward jumps.
+function PreviewFrame() {
+  const frame = useCurrentFrame();
+  const invalidate = useThree((state) => state.invalidate);
+  useLayoutEffect(() => invalidate(), [frame, invalidate]);
+  return null;
+}
+
 export const StudioCanvas3D: React.FC<{
   readonly width: number;
   readonly height: number;
   readonly camera?: { readonly position: [number, number, number]; readonly fov?: number };
   readonly backgroundColor?: string;
+  readonly supportsFastPreview?: boolean;
+  readonly fullQualityPass?: React.ReactNode;
   readonly cinematicToneMapping?: boolean;
   readonly toneMappingExposure?: number;
   readonly children: React.ReactNode;
@@ -44,20 +56,27 @@ export const StudioCanvas3D: React.FC<{
   height,
   camera = { position: [0, 1.5, 3], fov: 44 },
   backgroundColor,
+  supportsFastPreview = false,
+  fullQualityPass,
   cinematicToneMapping = false,
   toneMappingExposure = 1.06,
   children,
 }) => {
+  const fast = useStudioFastPreview(supportsFastPreview);
   return (
     <ThreeCanvas
+      key={fast ? "fast" : "full"}
+      dpr={fast ? 0.5 : undefined}
+      frameloop={fast ? "demand" : undefined}
       width={width}
       height={height}
-      shadows="soft"
-      gl={{ antialias: true }}
+      shadows={fast ? false : "soft"}
+      gl={{ antialias: !fast }}
       camera={camera}
       style={backgroundColor ? { backgroundColor } : undefined}
     >
       {cinematicToneMapping && <SceneToneMapping3D exposure={toneMappingExposure} />}
+      {fast ? <PreviewFrame /> : fullQualityPass}
       {children}
     </ThreeCanvas>
   );
