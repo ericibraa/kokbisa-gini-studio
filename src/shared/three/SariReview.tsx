@@ -112,8 +112,10 @@ export function SariReview() {
     lineup = f >= 50 && f < 90,
     close = f >= 90 && f < 204;
   const turntable = f >= 370;
+  const spin =
+    -Math.PI * (0.25 * p(373, 391) + 0.25 * p(397, 417) + 0.5 * p(424, 462));
   const distance = turntable
-    ? 1.92
+    ? 2.48
     : compare
       ? 2.75
       : lineup
@@ -122,7 +124,7 @@ export function SariReview() {
           ? 2.02
           : 4.04;
   const target = turntable
-    ? 1.275
+    ? 1.08
     : compare
       ? 1.196
       : lineup
@@ -167,16 +169,14 @@ export function SariReview() {
         <meshStandardMaterial color="#e3be92" />
       </mesh>
       {turntable ? (
-        <group
-          rotation={[
-            0,
-            -Math.PI *
-              (0.25 * p(373, 391) + 0.25 * p(397, 417) + 0.5 * p(424, 462)),
-            0,
-          ]}
-        >
-          <SariCharacter3D smile={0.24} />
-        </group>
+        <>
+          <group position={[-0.52, 0, 0]} rotation={[0, spin + 0.207, 0]}>
+            <SariCharacter3D smile={0.24} />
+          </group>
+          <group position={[0.52, 0, 0]} rotation={[0, spin - 0.207, 0]}>
+            <MiraCharacter3D smile={0.24} />
+          </group>
+        </>
       ) : compare ? (
         <>
           <group position={[-0.52, 0, 0]}>

@@ -4,7 +4,7 @@ Use -- --sari or -- --mira for the cardigan and blouse.
 Use -- --dimas for the teal overshirt, -- --raka for Raka’s shirt and chinos. Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
 Y-up rig space. No external textures, animation tracks or baked lighting.
 """
-from math import cos, sin, pi, tau
+from math import cos, sin, pi, tau, exp
 from pathlib import Path
 
 import bmesh
@@ -139,6 +139,22 @@ class Garment:
         smooth.uv_smooth = 'PRESERVE_BOUNDARIES'
         bpy.ops.object.modifier_apply(modifier=smooth.name)
         if duo and name == "Sweater":
+            # Drape the continuous front panel over the bust before creating
+            # the seated key. The looser blouse bridges more across the centre.
+            for vertex in mesh.vertices:
+                x, depth, height = vertex.co
+                y = height - .52
+                if depth >= 0 or abs(x) >= .20 or not .09 < y < .49:
+                    continue
+                front = min(1, -depth/.12)
+                side = min(1, (.20-abs(x))/.102)
+                envelope = front**2*(3-2*front) * side**2*(3-2*side)
+                centre = exp(-(x/.062)**2)
+                bridge = 1 - (.27 if sari else .20)*centre
+                peak = .306 if sari else .296
+                t = (y - peak) / (.184 if y > peak else .196)
+                fullness = max(0, 1-t*t)**3
+                vertex.co.y -= (.068 if sari else .061)*bridge*fullness*envelope
             # Roll the front hem up onto the lap. Leave sleeves, back and
             # collar untouched, even when a forearm shares the same height.
             obj.shape_key_add(name="Basis")

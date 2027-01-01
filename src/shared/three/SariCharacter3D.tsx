@@ -69,7 +69,12 @@ const Jacket = memo(function Jacket({ sit }: { sit: number }) {
       const v = Math.floor(i / 13) / 16,
         u = (i % 13) / 6 - 1;
       const x = u * 0.098 * Math.sin(v * 1.57);
-      p.setXYZ(i, x, 0.326 + 0.169 * v, 0.18 - 0.08 * v ** 4 - 2.0 * x * x);
+      p.setXYZ(
+        i,
+        x,
+        0.326 + 0.169 * v,
+        0.222 - 0.052 * v - 0.066 * v ** 2 - 0.9 * x * x,
+      );
     }
     g.computeVertexNormals();
     return g;
@@ -90,8 +95,8 @@ const Jacket = memo(function Jacket({ sit }: { sit: number }) {
           key={s}
           color={edge}
           points={[
-            [0.004 * s, 0.325, 0.174],
-            [0.06 * s, 0.395, 0.172],
+            [0.004 * s, 0.325, 0.221],
+            [0.06 * s, 0.395, 0.191],
             [0.094 * s, 0.45, 0.14],
             [0.093 * s, 0.495, 0.081],
             [0.07 * s, 0.51, -0.054],
@@ -103,23 +108,29 @@ const Jacket = memo(function Jacket({ sit }: { sit: number }) {
       <Curve
         color={edge}
         points={[
-          [0, 0.329, 0.174],
-          [0, hem(0.205), 0.173],
+          [0, 0.329, 0.22],
+          [0, 0.289, 0.222],
+          [0, 0.247, 0.209],
+          [0, hem(0.181), 0.182],
           [0, hem(0.054), 0.17],
           [0, hem(0.015), 0.161],
         ]}
-        radii={[0.012, 0.011, 0.011, 0.009]}
+        radii={[0.012, 0.011, 0.011, 0.011, 0.011, 0.009]}
         flattenZ={0.5}
       />
-      {[0.076, 0.181, 0.285].map((y) => (
+      {[
+        [0.076, 0.176],
+        [0.181, 0.188],
+        [0.285, 0.228],
+      ].map(([y, z]) => (
         <Clay
           key={y}
-          at={[0, hem(y), 0.18]}
+          at={[0, hem(y), z]}
           size={[0.012, 0.012, 0.006]}
           color="#ffe5ac"
         />
       ))}
-      <group position={[-0.117, 0.321, 0.149]} rotation={[0, -0.4, 0.24]}>
+      <group position={[-0.117, 0.321, 0.21]} rotation={[-0.1, -0.74, 0.24]}>
         {Array.from({ length: 5 }, (_, i) => (
           <group key={i} rotation={[0, 0, i * Math.PI * 0.4]}>
             <Clay at={[0, 0.016, 0]} size={[0.01, 0.016, 0.007]} color={gold} />

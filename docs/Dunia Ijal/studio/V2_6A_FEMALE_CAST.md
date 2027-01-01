@@ -4,7 +4,7 @@
 
 Eric memilih desain A untuk Sari dan desain B untuk Mira. Keduanya punya identitas dan kontrol sendiri. Pekerjaan, suara dan relasi mereka masih terbuka. Belum ada integrasi episode atau perubahan pada `productionCast`.
 
-[Buka Shared-Sari-V26A di Studio](http://localhost:3000/Shared-Sari-V26A) dengan `npm run dev`. [MP4 lokal](../../../out/face-0XKv1x/Sari-Mira.mp4) dan [lembar pembanding sebelum polish wajah](../../../out/duo-wQ9xAp/finalQA/Sari-Mira-review.jpg) tersedia di mesin QA. Preview tanpa suara berdurasi 15,83 detik, 1920×1080 pada 30 fps. 105 frame terakhir memperlihatkan rambut Sari.
+[Buka Shared-Sari-V26A di Studio](http://localhost:3000/Shared-Sari-V26A) dengan `npm run dev`. [MP4 lokal](../../../out/drape-t9GEZO/Sari-Mira.mp4) dan [lembar pembanding sebelum polish wajah](../../../out/duo-wQ9xAp/finalQA/Sari-Mira-review.jpg) tersedia di mesin QA. Preview tanpa suara berdurasi 15,83 detik, 1920×1080 pada 30 fps. 105 frame terakhir memperlihatkan siluet kedua karakter.
 
 ## Desain dan acting
 
@@ -24,7 +24,7 @@ Sari mengamati sebelum bereaksi. Mata mendahului kepala, satu alis naik, telapak
 | 50–89 | Ijal, Raka, Sari, Mira, Lole, Mas Dimas. Satu kamera, lantai dan pencahayaan pagi yang sama. |
 | 90–203 | Close-up Sari dan Mira berdampingan. Netral f95, bukaan ringan f105, bicara sambil tersenyum f123 dan f142, kesal f145, kedip Mira f119 dan Sari f152, respons sedih f175 dan f188. |
 | 204–369 | Sari duduk f216–244, merespons dengan tangan f241–266, bangkit f264–292 lalu berjalan empat langkah f300–352. Mira memakai rute kedua dengan jeda tujuh frame dan gestur tangan yang lebih kecil. |
-| 370–474 | Studi putar Sari. Frontal f370, tiga perempat f391, profil kiri f417, ikat f442 dan belakang f462. |
+| 370–474 | Studi putar Sari dan Mira. Frontal f370, tiga perempat f391, profil kiri f417, ikat dan bob f442, belakang f462. |
 
 ## API bersama
 
@@ -54,6 +54,12 @@ blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/author_female_
 ```
 
 `cardigan-v1.glb` dan `blouse-v1.glb` memakai kerangka yang sama, dengan pola pinggang, manset dan lipatan lengan masing-masing. Bob dan poni memakai `locks-v1.glb`. Three.js tetap mengatur ikat, ayunan rambut, pose, warna dan ekspresi. Jangan lepaskan shape key `SeatedHem` ketika mengekspor ulang. Pengaruhnya mengikuti `sitProgress` bersama kancing kardigan agar paha tidak menembus tepi pakaian.
+
+## Siluet pakaian setelah eb78ed9
+
+Panel depan cardigan Sari mengikuti kontur dada dengan transisi halus ke pinggang. Blus Mira lebih longgar di tengah. Blender membentuk kain sebelum membuat `SeatedHem`, sehingga perubahan posisi duduk tetap memakai rig yang sama. Kerah, lapisan dalam, bros, kancing dan tepi saku mengikuti permukaan kain baru.
+
+Periksa siluet dari samping di f417 dan posisi aksesori di f15, f252, f326 serta f391. Uji blocking tetap mencatat empat langkah dan 21 frame duduk penuh per tokoh.
 
 ## Acting wajah setelah d8dee0f
 
