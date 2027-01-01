@@ -1,3 +1,4 @@
+import { IjalOrganicBody, IjalOrganicHem } from "./IjalOrganicBody";
 import { IjalKnit, type BodyActing, type Outfit } from "./CharacterDetails";
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -63,6 +64,8 @@ export type IjalPose =
   | "stretch";
 
 export type IjalCharacterProps = {
+  /** Experimental S3 clothing. Unsupported poses retain the original body. */
+  readonly bodyVariant?: "legacy" | "organic";
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
   readonly scale?: number;
@@ -434,6 +437,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   sitProgress,
   season2Quality = false,
   season3Quality = false,
+  bodyVariant = "legacy",
   eyeGaze = [0, 0],
   qnaGesture = "relaxed",
   squashY = 1,
@@ -766,12 +770,30 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   const topCuffColor = onBed ? HOME_TEE_CUFF : CUFF;
   const effectiveTorsoPitch = onBed && torsoPitch === 0 ? -0.16 : torsoPitch;
 
+  const organic = bodyVariant === "organic" && useS3 && !onBed && !raisedKneeSide;
+  const torsoRotation: [number, number, number] = [effectiveTorsoPitch + torsoIdlePitch + walkLeanPitch, walkTorsoTwist + (acting?.torsoYaw ?? 0), acting?.torsoRoll ?? 0];
   const invRootSq = 1 / Math.sqrt(Math.max(0.85, Math.min(1.15, squashY)));
 
   return (
     <group position={position} rotation={rotation} scale={[scale * invRootSq, scale * squashY, scale * invRootSq]}>
       <group position={[0, strideDropY, 0]}>
-        {!onBed && (
+        {organic ? (
+          <IjalOrganicBody
+            torsoY={torsoBaseY + 0.52}
+            torsoRotation={torsoRotation}
+            left={leftArm}
+            right={rightArm}
+            sit={sitBlend}
+            blended={sitProgress !== undefined}
+            phase={walkPhase}
+            velocity={walkVelocity}
+            knit={knitBumpTex}
+            sweater={SWEATER}
+            pants={PANTS}
+            shoe={SHOE_AMBER}
+            cream={COLLAR}
+          />
+        ) : !onBed && (
           <ClayLegsAndShoes3D
             isSitting={isSitting}
             sitProgress={sitProgress}
@@ -789,12 +811,12 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         {/* Upper Body Group (pivots cleanly around hips for slump/nod/idle breathing) */}
         <group
           position={[0, torsoBaseY + 0.52, 0]}
-          rotation={[effectiveTorsoPitch + torsoIdlePitch + walkLeanPitch, walkTorsoTwist + (acting?.torsoYaw ?? 0), acting?.torsoRoll ?? 0]}
+          rotation={torsoRotation}
         >
         {/* Cream Shirt Hem (oval-matched cleanly beneath barrel sweater rib hem when standing; tucked away when S3 seated so dark hips merge seamlessly with thighs) */}
         {!onBed &&
           !(useS3 && isSitting) &&
-          (useS3 ? (
+          (organic ? <IjalOrganicHem color={COLLAR} /> : useS3 ? (
             <mesh position={[0, 0.012, 0]} scale={[1.05, 1, 0.8]} castShadow receiveShadow>
               <cylinderGeometry args={[0.194, 0.204, 0.068, 36]} />
               <meshStandardMaterial color={COLLAR} roughness={0.85} metalness={0.0} />
@@ -806,7 +828,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
             </mesh>
           ))}
         {/* Horizontal trouser hip capsule centered EXACTLY on both leg axes (±0.108, r=0.079) — zero corners, zero clipping, seamless merge! */}
-        {useS3 && !onBed && (
+        {!organic && useS3 && !onBed && (
           <mesh
             position={[0, -0.032, 0]}
             rotation={[0, 0, Math.PI / 2]}
@@ -819,7 +841,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
         )}
 
         {/* Purple Knitted Sweater / Casual Home Tee Torso (smooth barrel LatheGeometry in S3 = zero waist shelf!) */}
-        {useS3 && !onBed ? (
+        {organic ? null : useS3 && !onBed ? (
           <mesh
             geometry={sweaterTorsoGeom}
             scale={[1.04, 1, 0.79]}
@@ -1018,6 +1040,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
 
         {/* Articulated Arms with Overlapping Shoulder/Elbow Sphere Joints */}
         <ClayArm3D
+          attachmentsOnly={organic}
           side={-1}
           config={leftArm}
           upperColor={topColor}
@@ -1042,6 +1065,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           }
         />
         <ClayArm3D
+          attachmentsOnly={organic}
           side={1}
           config={rightArm}
           upperColor={topColor}

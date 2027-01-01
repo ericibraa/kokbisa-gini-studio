@@ -787,3 +787,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.4E — Validasi produksi P1 penuh
 
 [PASS teknis dan master QA](V2_4E_PRODUCTION_VALIDATION.md). Turbo merender 3325 frame dalam 193,79 detik, ditambah bundling 2,89 detik. Seluruh frame didekode dan 398 pasangan dibandingkan dengan sampel Swangle. Turbo direkomendasikan sebagai jalur pertama pada mesin uji, dengan fallback Swangle. Menunggu review Eric. Belum dipublikasikan.
+
+## V2.5A — Prototipe tubuh Ijal
+
+[Review A/B, sumber Blender dan benchmark](V2_5A_CHARACTER_REFINEMENT.md). Varian organik S3 tersedia secara opt-in di Shared-Ijal-Organic-V25A. Legacy tetap default. Menunggu review Eric sebelum migrasi.

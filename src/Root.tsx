@@ -251,6 +251,7 @@ import { Scene02NusantaraPagi as S3Ep05Scene02 } from "./episodes/s3-ep05-posisi
 import { Scene03SoreBersamaLole as S3Ep05Scene03 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene03SoreBersamaLole";
 import { Scene05PostCredit as S3Ep05Scene05 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene05PostCredit";
 import { TimeSkipCard as S2TimeSkipCard } from "./shared/components/Season2Overlays";
+import { IjalOrganicPreview, organicPreviewFrames } from "./shared/three/IjalOrganicPreview";
 import { IjalPolishCompare } from "./shared/three/IjalPolishCompare";
 import { AllCastPolishPreview } from "./shared/three/AllCastPolishPreview";
 import { BrandCastCardS3, BrandCastLineupS3 } from "./shared/three/BrandCastSheetS3";
@@ -490,6 +491,15 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           fps={30}
+        />
+        <Composition
+          id="Shared-Ijal-Organic-V25A"
+          component={IjalOrganicPreview}
+          width={1600}
+          height={1080}
+          fps={30}
+          durationInFrames={organicPreviewFrames}
+          defaultProps={{ view: "both" }}
         />
         <Still
           id="Shared-Ijal-Polish-Compare"

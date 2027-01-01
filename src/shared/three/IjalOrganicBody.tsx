@@ -1,0 +1,205 @@
+import { useLayoutEffect, useMemo } from "react";
+import { useLoader } from "@react-three/fiber";
+import { staticFile } from "remotion";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { clone } from "three/examples/jsm/utils/SkeletonUtils.js";
+import {
+  ClaySneakerMesh3D,
+  type ArmJointConfig,
+} from "./ClayCharacterPrimitives";
+
+type Point = [number, number, number];
+type Props = {
+  torsoY: number;
+  torsoRotation: Point;
+  left: ArmJointConfig;
+  right: ArmJointConfig;
+  sit: number;
+  blended: boolean;
+  phase: number;
+  velocity: number;
+  knit: THREE.Texture;
+  sweater: string;
+  pants: string;
+  shoe: string;
+  cream: string;
+};
+
+function makeRig(
+  source: THREE.Group,
+  knit: THREE.Texture,
+  sweater: string,
+  pants: string,
+) {
+  // Share the loaded geometry, never the pose or the bone texture.
+  const scene = clone(source);
+  const bones: Record<string, THREE.Bone> = {};
+  const skins = new Set<THREE.Skeleton>();
+  const wool = new THREE.MeshPhysicalMaterial({
+    color: sweater,
+    bumpMap: knit,
+    bumpScale: 0.0055,
+    roughness: 0.88,
+    sheen: 0.58,
+    sheenColor: "#c4b5fd",
+  });
+  const cloth = new THREE.MeshStandardMaterial({
+    color: pants,
+    roughness: 0.86,
+  });
+  scene.traverse((node) => {
+    if (node instanceof THREE.Bone) bones[node.name] = node;
+    if (node instanceof THREE.SkinnedMesh) {
+      node.material = node.name === "Sweater" ? wool : cloth;
+      node.castShadow = true;
+      // A rest-pose bounding sphere does not include a raised arm or seated leg.
+      node.frustumCulled = false;
+      skins.add(node.skeleton);
+    }
+  });
+  return {
+    scene,
+    bones,
+    dispose() {
+      wool.dispose();
+      cloth.dispose();
+      skins.forEach((skeleton) => skeleton.dispose());
+    },
+  };
+}
+
+// Rolled edge under the ribbing, in the same local shirt space as S3.
+const hem = [
+  [0.16, -0.021],
+  [0.181, -0.021],
+  [0.191, -0.019],
+  [0.196, -0.014],
+  [0.198, -0.005],
+  [0.198, 0.012],
+  [0.195, 0.036],
+  [0.19, 0.06],
+].map(([r, y]) => new THREE.Vector2(r, y));
+
+export function IjalOrganicHem({ color }: { color: string }) {
+  return (
+    <mesh scale={[1.05, 1, 0.8]} castShadow receiveShadow>
+      <latheGeometry args={[hem, 40]} />
+      <meshStandardMaterial color={color} roughness={0.85} />
+    </mesh>
+  );
+}
+
+const z = new THREE.Vector3(0, 0, 1);
+function sleeve(
+  bones: Record<string, THREE.Bone>,
+  side: number,
+  arm: ArmJointConfig,
+) {
+  const id = side < 0 ? "L" : "R";
+  // Transform from the authored A-pose to the legacy vertical arm basis.
+  const spread = new THREE.Quaternion().setFromAxisAngle(z, side * 0.6);
+  const inverse = spread.clone().invert();
+  bones["Upper" + id].quaternion
+    .setFromEuler(new THREE.Euler(...arm.shoulder))
+    .multiply(inverse);
+  const bend = new THREE.Quaternion().setFromEuler(
+    new THREE.Euler(arm.elbowPitch, arm.elbowYaw ?? 0, arm.elbowRoll ?? 0),
+  );
+  const fore = bones["Fore" + id].quaternion
+    .copy(spread)
+    .multiply(bend)
+    .multiply(inverse);
+  bones["Elbow" + id].quaternion.identity().slerp(fore, 0.5);
+}
+
+// Match the three shoe anchors in ClayLegsAndShoes3D. Only the cloth between
+// the knee and ankle stretches during a seated transition.
+function leg(side: number, { sit, phase, velocity, blended }: Props) {
+  const swing = -side * phase * 0.36;
+  const movingSeat = blended && sit > 0.001;
+  const fixedSeat = !blended && sit === 1;
+  const thigh = fixedSeat
+    ? -Math.PI / 2
+    : movingSeat
+      ? swing * (1 - sit) - (Math.PI / 2) * sit
+      : swing;
+  const lift = sit < 0.05 ? Math.max(0, side * velocity) * 0.032 : 0;
+  return {
+    x: side * (movingSeat || fixedSeat ? 0.12 : 0.108),
+    y: movingSeat ? 0.5 - 0.1 * sit : fixedSeat ? 0.4 : 0.49 + lift,
+    thigh,
+    shin: fixedSeat ? Math.PI / 2 : movingSeat ? -thigh * sit : 0,
+    knee: fixedSeat ? ([0, -0.26, -0.02] as Point) : ([0, -0.25, 0] as Point),
+    cuff: fixedSeat ? 0.31 : movingSeat ? 0.105 + 0.295 * sit : 0.095,
+    shoeDrop: fixedSeat ? 0.39 : movingSeat ? 0.19 + 0.295 * sit : 0.19,
+    radius: fixedSeat ? 0.07 : movingSeat ? 0.072 : 0.074,
+  };
+}
+
+export function IjalOrganicBody(props: Props) {
+  const { scene } = useLoader(
+    GLTFLoader,
+    staticFile("shared/ijal/organic-v1.glb"),
+  );
+  const { knit, sweater, pants, torsoY, torsoRotation, sit, left, right } =
+    props;
+  const rig = useMemo(
+    () => makeRig(scene, knit, sweater, pants),
+    [scene, knit, sweater, pants],
+  );
+  const legs = [leg(-1, props), leg(1, props)];
+  useLayoutEffect(() => () => rig.dispose(), [rig]);
+  useLayoutEffect(() => {
+    const b = rig.bones;
+    b.Top.position.y = torsoY;
+    b.Top.rotation.set(...torsoRotation);
+    sleeve(b, -1, left);
+    sleeve(b, 1, right);
+    b.Hip.position.y = 0.49 - 0.09 * sit;
+    legs.forEach((pose, i) => {
+      const id = i === 0 ? "L" : "R";
+      const thigh = b["Thigh" + id];
+      thigh.position.set(pose.x, pose.y - b.Hip.position.y, 0);
+      thigh.rotation.x = pose.thigh;
+      for (const part of ["Knee", "Shin"]) {
+        const bone = b[part + id];
+        bone.position.set(...pose.knee);
+        bone.rotation.x = pose.shin * (part === "Knee" ? 0.5 : 1);
+      }
+      b["Ankle" + id].position.y = -pose.cuff;
+    });
+  });
+
+  return (
+    <>
+      <primitive object={rig.scene} />
+      {legs.map((pose) => (
+        <group
+          key={pose.x < 0 ? "L" : "R"}
+          position={[pose.x, pose.y, 0]}
+          rotation={[pose.thigh, 0, 0]}
+        >
+          <group position={pose.knee} rotation={[pose.shin, 0, 0]}>
+            <mesh
+              position={[0, -pose.cuff, 0]}
+              rotation={[Math.PI / 2, 0, 0]}
+              castShadow
+            >
+              <torusGeometry args={[pose.radius, 0.014, 12, 24]} />
+              <meshStandardMaterial color="#293548" roughness={0.86} />
+            </mesh>
+            <group position={[0, -pose.shoeDrop, 0.04]}>
+              <ClaySneakerMesh3D
+                sculpted
+                shoeMainColor={props.shoe}
+                shoeToeColor={props.cream}
+                soleColor={props.cream}
+              />
+            </group>
+          </group>
+        </group>
+      ))}
+    </>
+  );
+}

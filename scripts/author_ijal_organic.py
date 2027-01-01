@@ -1,0 +1,190 @@
+"""Blender 5.3: blender -b -t 2 --factory-startup -P scripts/author_ijal_organic.py
+
+Build just the two deformable garments. All dimensions below are in Ijal's
+Y-up rig space. No external textures, animation tracks or baked lighting.
+"""
+from math import cos, sin, pi, tau
+from pathlib import Path
+
+import bmesh
+import bpy
+
+OUTPUT = Path(__file__).resolve().parents[1] / "public/shared/ijal/organic-v1.glb"
+SPREAD = 0.60
+bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def xyz(x, y, z):
+    return x, -z, y
+
+
+arm = bpy.data.armatures.new("Ijal")
+rig = bpy.data.objects.new("Ijal", arm)
+bpy.context.collection.objects.link(rig)
+bpy.context.view_layer.objects.active = rig
+bpy.ops.object.mode_set(mode="EDIT")
+
+
+def joint(name, x, y, parent=None):
+    # Uniform rest axes so the runtime can drive the joints in XYZ order.
+    bone = arm.edit_bones.new(name)
+    bone.head = xyz(x, y, 0)
+    bone.tail = xyz(x, y + 0.06, 0)
+    bone.align_roll((0, -1, 0))
+    if parent:
+        bone.parent = arm.edit_bones[parent]
+
+
+joint("Top", 0, 0.52)
+joint("Hip", 0, 0.49)
+for side, suffix in [(-1, "L"), (1, "R")]:
+    joint("Upper" + suffix, side * 0.212, 0.942, "Top")
+    for part in ["Elbow", "Fore"]:
+        joint(part + suffix, side * (0.212 + 0.18 * sin(SPREAD)),
+              0.942 - 0.18 * cos(SPREAD), "Upper" + suffix)
+    joint("Thigh" + suffix, side * 0.108, 0.49, "Hip")
+    for part in ["Knee", "Shin"]:
+        joint(part + suffix, side * 0.108, 0.24, "Thigh" + suffix)
+    joint("Ankle" + suffix, side * 0.108, 0.145, "Shin" + suffix)
+bpy.ops.object.mode_set(mode="OBJECT")
+
+
+class Garment:
+    def __init__(self):
+        self.points, self.weights, self.faces, self.uv = [], [], [], []
+
+    def point(self, x, y, z, weights):
+        self.points.append(xyz(x, y, z))
+        self.weights.append(weights)
+        return len(self.points) - 1
+
+    def loft(self, a, b, v0=0, v1=0, skip=()):
+        assert len(a) == len(b)
+        n = len(a)
+        for i in range(n):
+            if i in skip:
+                continue
+            j = (i + 1) % n
+            self.faces.append((a[i], a[j], b[j], b[i]))
+            self.uv.extend([(i/n, v0), ((i+1)/n, v0), ((i+1)/n, v1), (i/n, v1)])
+
+    def finish(self, name, color):
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(self.points, [], self.faces)
+        if name == "Sweater":
+            uv = mesh.uv_layers.new()
+            for loop, coord in zip(uv.data, self.uv):
+                loop.uv = coord
+        obj = bpy.data.objects.new(name, mesh)
+        bpy.context.collection.objects.link(obj)
+        for bone in arm.bones:
+            group = obj.vertex_groups.new(name=bone.name)
+            for i, weights in enumerate(self.weights):
+                if weights.get(bone.name, 0) > 0:
+                    group.add([i], weights[bone.name], "REPLACE")
+        bm = bmesh.new()
+        bm.from_mesh(mesh)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+        assert all(e.is_boundary or e.is_manifold for e in bm.edges)
+        bm.to_mesh(mesh)
+        bm.free()
+        for poly in mesh.polygons:
+            poly.use_smooth = True
+        mat = bpy.data.materials.new(name)
+        mat.diffuse_color = (*color, 1)
+        mat.roughness = 0.87
+        mesh.materials.append(mat)
+        bpy.context.view_layer.objects.active = obj
+        smooth = obj.modifiers.new("Clay", "SUBSURF")
+        smooth.levels = 1
+        smooth.uv_smooth = 'PRESERVE_BOUNDARIES'
+        bpy.ops.object.modifier_apply(modifier=smooth.name)
+        obj.parent = rig
+        obj.modifiers.new("Skin", "ARMATURE").object = rig
+        print(name, len(mesh.vertices), "vertices", len(mesh.polygons), "quads")
+
+
+# Two six-by-six openings become sleeve sockets. The cuff and neck openings
+# terminate inside the existing knit trims. No spherical caps at the shoulders.
+s = Garment()
+profile = [(0.070, .208), (.092, .213), (.125, .216), (.175, .219),
+           (.24, .220), (.303, .215), (.339, .211), (.363, .209),
+           (.39, .204), (.416, .198), (.44, .188), (.464, .168),
+           (.485, .141), (.505, .110), (.517, .084)]
+rings = []
+holes = {(center + i) % 40 for center in [0, 20] for i in range(-3, 3)}
+for k, (y, radius) in enumerate(profile):
+    ring = [s.point(1.04*radius*cos(tau*i/40), .52+y, .79*radius*sin(tau*i/40),
+                    {"Top": 1}) for i in range(40)]
+    if rings:
+        s.loft(rings[-1], ring, (profile[k-1][0]-.088)/.427, (y-.088)/.427,
+               holes if 7 <= k <= 12 else ())
+    rings.append(ring)
+
+for side, suffix in [(-1, "L"), (1, "R")]:
+    def socket(j, k):
+        return rings[k][((0 if side == 1 else 20) + j*side) % 40]
+
+    prev = ([socket(i, 12) for i in range(3)] +
+            [socket(3, k) for k in range(12, 6, -1)] +
+            [socket(i, 6) for i in range(3, -3, -1)] +
+            [socket(-3, k) for k in range(6, 12)] +
+            [socket(i, 12) for i in range(-3, 0)])
+    # Half-angle helper keeps the elbow round when the hand reaches the mug.
+    last = 0
+    for dist, radius, upper, bend, fore in [
+        (.014, .071, .40, 0, 0), (.048, .068, .80, 0, 0),
+        (.085, .064, 1, 0, 0), (.122, .060, .94, .06, 0),
+        (.147, .060, .64, .36, 0), (.165, .061, .30, .70, 0),
+        (.180, .061, 0, 1, 0), (.195, .061, 0, .70, .30),
+        (.213, .060, 0, .36, .64), (.244, .058, 0, .04, .96),
+        (.288, .055, 0, 0, 1), (.314, .056, 0, 0, 1),
+        (.329, .054, 0, 0, 1), (.347, .048, 0, 0, 1)]:
+        weights = {"Top": 1-upper-bend-fore, "Upper"+suffix: upper,
+                   "Elbow"+suffix: bend, "Fore"+suffix: fore}
+        ring = []
+        for i in range(24):
+            angle = tau*i/24
+            lateral = radius*cos(angle)
+            ring.append(s.point(side*(.212 + dist*sin(SPREAD) + lateral*cos(SPREAD)),
+                                .942 - dist*cos(SPREAD) + lateral*sin(SPREAD),
+                                radius*sin(angle), weights))
+        s.loft(prev, ring, last/.347, dist/.347)
+        prev, last = ring, dist
+s.finish("Sweater", (.153, .068, 1))
+
+# Continuous seat. Both legs share a short inseam across the saddle.
+p = Garment()
+belt = []
+for y, rx, rz in [(.596, .164, .115), (.56, .185, .13),
+                  (.51, .195, .126), (.465, .192, .111)]:
+    ring = [p.point(rx*sin(tau*i/32), y, -rz*cos(tau*i/32),
+                    {"Hip": 1}) for i in range(32)]
+    if belt:
+        p.loft(belt, ring)
+    belt = ring
+seam = [p.point(0, .465-.046*sin(pi*i/8), .111*cos(pi*i/8),
+                {"Hip": 1}) for i in range(1, 8)]
+for side, suffix in [(-1, "L"), (1, "R")]:
+    prev = [belt[side*i] for i in range(17)] + seam
+    for dist, rx, rz, thigh, bend, shin, ankle in [
+        (.060, .088, .099, .46, 0, 0, 0), (.097, .084, .089, .86, 0, 0, 0),
+        (.139, .081, .083, 1, 0, 0, 0), (.174, .078, .079, .94, .06, 0, 0),
+        (.21, .075, .078, .57, .43, 0, 0), (.23, .076, .080, .29, .71, 0, 0),
+        (.25, .077, .081, 0, 1, 0, 0), (.27, .076, .080, 0, .71, .29, 0),
+        (.29, .074, .077, 0, .43, .49, .08), (.31, .074, .074, 0, .17, .38, .45),
+        (.33, .074, .074, 0, 0, .14, .86), (.345, .073, .073, 0, 0, 0, 1),
+        (.369, .067, .067, 0, 0, 0, 1)]:
+        weights = {"Hip": 1-thigh-bend-shin-ankle, "Thigh"+suffix: thigh,
+                   "Knee"+suffix: bend, "Shin"+suffix: shin, "Ankle"+suffix: ankle}
+        ring = [p.point(side*(.108 + rx*cos(tau*(i-8)/24)), .49-dist,
+                        rz*sin(tau*(i-8)/24), weights) for i in range(24)]
+        p.loft(prev, ring)
+        prev = ring
+p.finish("Trousers", (.033, .053, .089))
+
+OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+bpy.ops.export_scene.gltf(filepath=str(OUTPUT), export_format="GLB", export_yup=True,
+                          export_animations=False, export_skins=True, export_cameras=False,
+                          export_lights=False, export_extras=False)

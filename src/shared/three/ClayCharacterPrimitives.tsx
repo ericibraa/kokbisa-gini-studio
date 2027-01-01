@@ -332,7 +332,7 @@ const SHOE_LACE_ARC_BACK: [number, number, number][] = [
 ];
 const SHOE_LACE_RADII = [0.0072, 0.0088, 0.0072];
 
-const ClaySneakerMesh3D: React.FC<{
+export const ClaySneakerMesh3D: React.FC<{
   readonly shoeMainColor: string;
   readonly shoeToeColor: string;
   readonly soleColor: string;
@@ -647,6 +647,8 @@ export const ClayArm3D: React.FC<{
   readonly ribbedCuff?: boolean;
   /** Hides the default palm/fingers when a prop renders its own custom grip hand (e.g. holding a smartphone). */
   readonly hideDefaultHand?: boolean;
+  /** Keep the FK anchors, cuff and hand when a skin supplies the sleeve. */
+  readonly attachmentsOnly?: boolean;
   readonly prop?: React.ReactNode;
 }> = ({
   side,
@@ -665,6 +667,7 @@ export const ClayArm3D: React.FC<{
   sculpted = false,
   ribbedCuff = false,
   hideDefaultHand = false,
+  attachmentsOnly = false,
   prop,
 }) => {
   const armMatProps = (color: string, applyMap: boolean) => ({
@@ -678,89 +681,97 @@ export const ClayArm3D: React.FC<{
 
   return (
     <group position={[side * shoulderX, 0.422, 0]} rotation={config.shoulder}>
-      {/* Shoulder Sphere Joint — exact tangent match into tapered cylinder sleeve for C1-smooth zero-crease silhouette */}
-      <mesh scale={sculpted ? [1.0, 1.0, 1.0] : [1.02, 0.94, 0.94]} castShadow receiveShadow={!sculpted}>
-        <sphereGeometry args={[(sculpted ? 0.062 : 0.062) * radiusScale, sculpted ? 28 : 18, sculpted ? 22 : 16]} />
-        {fabricSheen ? (
-          <meshPhysicalMaterial {...armMatProps(upperColor, true)} sheen={0.55} sheenColor="#c4b5fd" />
-        ) : (
-          <meshStandardMaterial {...armMatProps(upperColor, true)} />
-        )}
-      </mesh>
+      {!attachmentsOnly && (
+        <>
+          {/* Shoulder Sphere Joint — exact tangent match into tapered cylinder sleeve for C1-smooth zero-crease silhouette */}
+          <mesh scale={sculpted ? [1.0, 1.0, 1.0] : [1.02, 0.94, 0.94]} castShadow receiveShadow={!sculpted}>
+            <sphereGeometry args={[(sculpted ? 0.062 : 0.062) * radiusScale, sculpted ? 28 : 18, sculpted ? 22 : 16]} />
+            {fabricSheen ? (
+              <meshPhysicalMaterial {...armMatProps(upperColor, true)} sheen={0.55} sheenColor="#c4b5fd" />
+            ) : (
+              <meshStandardMaterial {...armMatProps(upperColor, true)} />
+            )}
+          </mesh>
 
-      {/* Upper Sleeve (tapered cylinder in sculpted mode = zero horizontal capsule seam rings!) */}
-      <mesh position={[0, -0.09, 0]} castShadow receiveShadow={!sculpted}>
-        {sculpted ? (
-          <cylinderGeometry args={[0.062 * radiusScale, 0.057 * radiusScale, 0.18, 28, 1, true]} />
-        ) : (
-          <capsuleGeometry args={[0.06 * radiusScale, 0.12, 10, 16]} />
-        )}
-        {fabricSheen ? (
-          <meshPhysicalMaterial {...armMatProps(upperColor, true)} sheen={0.55} sheenColor="#c4b5fd" />
-        ) : (
-          <meshStandardMaterial {...armMatProps(upperColor, true)} />
-        )}
-      </mesh>
+          {/* Upper Sleeve (tapered cylinder in sculpted mode = zero horizontal capsule seam rings!) */}
+          <mesh position={[0, -0.09, 0]} castShadow receiveShadow={!sculpted}>
+            {sculpted ? (
+              <cylinderGeometry args={[0.062 * radiusScale, 0.057 * radiusScale, 0.18, 28, 1, true]} />
+            ) : (
+              <capsuleGeometry args={[0.06 * radiusScale, 0.12, 10, 16]} />
+            )}
+            {fabricSheen ? (
+              <meshPhysicalMaterial {...armMatProps(upperColor, true)} sheen={0.55} sheenColor="#c4b5fd" />
+            ) : (
+              <meshStandardMaterial {...armMatProps(upperColor, true)} />
+            )}
+          </mesh>
+        </>
+      )}
 
       {/* Elbow Pivot with Tangent-Matched Sphere Joint */}
       <group
         position={[0, -0.18, 0]}
         rotation={[config.elbowPitch, config.elbowYaw ?? 0, config.elbowRoll ?? 0]}
       >
-        <mesh castShadow receiveShadow={!sculpted}>
-          <sphereGeometry args={[(sculpted ? 0.057 : 0.06) * radiusScale, sculpted ? 26 : 16, sculpted ? 20 : 14]} />
-          {fabricSheen && (rolledElbowSleeve || forearmColor === upperColor) ? (
-            <meshPhysicalMaterial
-              {...armMatProps(elbowJointColor, rolledElbowSleeve || forearmColor === upperColor)}
-              sheen={0.55}
-              sheenColor="#c4b5fd"
-            />
-          ) : (
-            <meshStandardMaterial
-              {...armMatProps(elbowJointColor, rolledElbowSleeve || forearmColor === upperColor)}
-            />
-          )}
-        </mesh>
+        {!attachmentsOnly && (
+          <>
+            <mesh castShadow receiveShadow={!sculpted}>
+              <sphereGeometry args={[(sculpted ? 0.057 : 0.06) * radiusScale, sculpted ? 26 : 16, sculpted ? 20 : 14]} />
+              {fabricSheen && (rolledElbowSleeve || forearmColor === upperColor) ? (
+                <meshPhysicalMaterial
+                  {...armMatProps(elbowJointColor, rolledElbowSleeve || forearmColor === upperColor)}
+                  sheen={0.55}
+                  sheenColor="#c4b5fd"
+                />
+              ) : (
+                <meshStandardMaterial
+                  {...armMatProps(elbowJointColor, rolledElbowSleeve || forearmColor === upperColor)}
+                />
+              )}
+            </mesh>
 
-        {/* Rolled Sleeve Cuff Ring (e.g. Lole's rolled flannel) */}
-        {rolledElbowSleeve && (
-          <mesh position={[0, -0.015, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
-            <torusGeometry args={[0.059 * radiusScale, 0.016 * radiusScale, 10, 20]} />
-            <meshStandardMaterial color={elbowJointColor} map={upperMap} roughness={0.85} metalness={0.0} />
-          </mesh>
-        )}
+            {/* Rolled Sleeve Cuff Ring (e.g. Lole's rolled flannel) */}
+            {rolledElbowSleeve && (
+              <mesh position={[0, -0.015, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+                <torusGeometry args={[0.059 * radiusScale, 0.016 * radiusScale, 10, 20]} />
+                <meshStandardMaterial color={elbowJointColor} map={upperMap} roughness={0.85} metalness={0.0} />
+              </mesh>
+            )}
 
-        {/* Forearm (tapered cylinder in sculpted mode; tapers watertight to wrist when bare-skin with no cuff!) */}
-        <mesh position={[0, sculpted ? (!cuffColor ? -0.088 : -0.084) : -0.09, 0]} castShadow receiveShadow={!sculpted}>
-          {sculpted ? (
-            <cylinderGeometry
-              args={[
-                0.057 * radiusScale,
-                (!cuffColor ? 0.034 : 0.051) * radiusScale,
-                !cuffColor ? 0.176 : 0.168,
-                28,
-                1,
-                Boolean(cuffColor),
-              ]}
-            />
-          ) : (
-            <capsuleGeometry args={[0.056 * radiusScale, 0.12, 10, 16]} />
-          )}
-          {fabricSheen && forearmColor === upperColor ? (
-            <meshPhysicalMaterial
-              {...armMatProps(forearmColor, true)}
-              sheen={0.55}
-              sheenColor="#c4b5fd"
-            />
-          ) : (
-            <meshStandardMaterial {...armMatProps(forearmColor, forearmColor === upperColor)} />
-          )}
-        </mesh>
-        {sculpted && !cuffColor && (
-          <mesh position={[0, -0.174, 0]} castShadow receiveShadow={false}>
-            <sphereGeometry args={[0.034 * radiusScale, 20, 16]} />
-            <meshStandardMaterial {...armMatProps(forearmColor, forearmColor === upperColor)} />
-          </mesh>
+            {/* Forearm (tapered cylinder in sculpted mode; tapers watertight to wrist when bare-skin with no cuff!) */}
+            <mesh position={[0, sculpted ? (!cuffColor ? -0.088 : -0.084) : -0.09, 0]} castShadow receiveShadow={!sculpted}>
+              {sculpted ? (
+                <cylinderGeometry
+                  args={[
+                    0.057 * radiusScale,
+                    (!cuffColor ? 0.034 : 0.051) * radiusScale,
+                    !cuffColor ? 0.176 : 0.168,
+                    28,
+                    1,
+                    Boolean(cuffColor),
+                  ]}
+                />
+              ) : (
+                <capsuleGeometry args={[0.056 * radiusScale, 0.12, 10, 16]} />
+              )}
+              {fabricSheen && forearmColor === upperColor ? (
+                <meshPhysicalMaterial
+                  {...armMatProps(forearmColor, true)}
+                  sheen={0.55}
+                  sheenColor="#c4b5fd"
+                />
+              ) : (
+                <meshStandardMaterial {...armMatProps(forearmColor, forearmColor === upperColor)} />
+              )}
+            </mesh>
+            {sculpted && !cuffColor && (
+              <mesh position={[0, -0.174, 0]} castShadow receiveShadow={false}>
+                <sphereGeometry args={[0.034 * radiusScale, 20, 16]} />
+                <meshStandardMaterial {...armMatProps(forearmColor, forearmColor === upperColor)} />
+              </mesh>
+            )}
+          </>
         )}
 
         {/* Optional Wrist Cuff (ribbed knit for sweaters, sleek tailored cylinder for shirts/blazers — slightly wider radius eliminates z-fighting!) */}
