@@ -267,6 +267,7 @@ import { Scene03SoreBersamaLole as S3Ep05Scene03 } from "./episodes/s3-ep05-posi
 import { Scene05PostCredit as S3Ep05Scene05 } from "./episodes/s3-ep05-posisi-berbalik/scenes/Scene05PostCredit";
 import { TimeSkipCard as S2TimeSkipCard } from "./shared/components/Season2Overlays";
 import { CastReview } from "./shared/three/CastReview";
+import { SariReview } from "./shared/three/SariReview";
 import { castFrames } from "./shared/three/castBlocking";
 import { DimasPreview, dimasFrames } from "./shared/three/DimasPreview";
 import { RakaPreview, LoleLock, rakaFrames } from "./shared/three/RakaPreview";
@@ -542,6 +543,7 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={dimasFrames}
           defaultProps={{ view: "both" }}
         />
+        <Composition id="Shared-Sari-V26A" component={SariReview} width={1920} height={1080} fps={30} durationInFrames={370} />
         <Still id="Shared-Lole-Canon-V25D" component={LoleLock} width={1600} height={900} />
         <Composition
           id="Shared-Raka-Premium-V25D"
