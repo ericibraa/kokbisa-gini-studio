@@ -779,3 +779,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.4C — Efisiensi scene Three.js
 
 [Profil dan verifikasi Full Quality](V2_4C_SCENE_EFFICIENCY.md). Median timeline teras 19,92 → 22,54 FPS pada pengukuran ulang. Alokasi buffer dan redraw saat pause turun. Empat rentang MP4 Vulkan identik dengan baseline, tanpa percepatan ekspor yang meyakinkan.
+
+## V2.4D — Turbo Render
+
+[Hasil benchmark dan QA](V2_4D_TURBO_RENDER.md). `npm run render:turbo` memakai Vulkan Headless Shell concurrency 4 secara opt-in. Median dialog 300 frame 20,50 detik, hemat 11,5% dari Vulkan 2. Seluruh 2940 frame pembanding lulus terhadap Swangle. Hasil terbatas pada RADV Rembrandt mesin uji. Swangle tetap default dan ekspor episode penuh menunggu review Eric.

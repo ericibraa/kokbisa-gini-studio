@@ -34,6 +34,7 @@
   "scripts": {
     "dev": "remotion studio",
     "render:gpu": "echo V2.4A.1 - Vulkan eksperimental. Periksa overlay sebelum memakai hasil. Fallback Swangle. && remotion render --gl=vulkan --chrome-mode=headless-shell --concurrency=2",
+    "render:turbo": "echo V2.4D - Vulkan eksperimental. Periksa overlay sebelum memakai hasil. Fallback Swangle. && remotion render --gl=vulkan --chrome-mode=headless-shell --concurrency=4",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
