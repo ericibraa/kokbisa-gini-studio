@@ -23,7 +23,7 @@ export type ArmJointConfig = {
 
 export function useClayIdleMotion(
   seed: number,
-  isSpeaking: boolean,
+  isSpeaking: boolean | number,
   isSleepy = false,
   smoothMotion = false,
 ) {
@@ -39,6 +39,7 @@ export function useClayIdleMotion(
   const headTiltIdleZ = smoothMotion
     ? Math.sin(phase * 0.038 - 0.65) * 0.017 + Math.sin(phase * 0.019 + 1.1) * 0.008
     : Math.sin(phase * 0.04) * 0.016;
+  const weight = Number(isSpeaking);
   const headTalkNod = isSpeaking
     ? smoothMotion
       ? Math.sin(phase * 0.3 - 0.3) * 0.028 + Math.sin(phase * 0.14) * 0.014
@@ -73,8 +74,8 @@ export function useClayIdleMotion(
     frame,
     breathY,
     torsoIdlePitch,
-    headTiltIdleZ: headTiltIdleZ + headTalkTilt,
-    headTalkNod,
+    headTiltIdleZ: headTiltIdleZ + weight * headTalkTilt,
+    headTalkNod: weight * headTalkNod,
     blink,
   };
 }

@@ -152,6 +152,12 @@ const mira: FemaleProfile = {
   shoe: "#29757b",
   cuff: "#d36146",
   faceScale: [1.045, 0.96, 1],
+  mouth: {
+    halfWidth: 0.043,
+    centerY: -0.105,
+    jawTravel: 0.028,
+    smileLift: 0.019,
+  },
   eyeX: 0.111,
   eyeYRadius: 0.04,
   Hair: Bob,

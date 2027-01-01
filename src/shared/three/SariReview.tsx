@@ -119,7 +119,7 @@ export function SariReview() {
       : lineup
         ? 5.42
         : close
-          ? 2.34
+          ? 2.02
           : 4.04;
   const target = turntable
     ? 1.275
@@ -204,7 +204,12 @@ export function SariReview() {
               annoyed={annoyed}
               sad={sad}
               gesture={gesture}
-              mouthOpen={beat(119, 123, 125, 129) * 0.55}
+              mouthOpen={
+                0.06 * beat(102, 105, 106, 109) +
+                0.36 * beat(109, 113, 114, 118) +
+                0.78 * beat(118, 123, 125, 130) +
+                0.42 * beat(170, 175, 176, 181)
+              }
             />
           </group>
           <group position={[0.47, 0, 0]}>
@@ -215,7 +220,12 @@ export function SariReview() {
               annoyed={beat(143, 157, 166, 177)}
               sad={beat(171, 189, 194, 203)}
               gesture={0.82 * beat(129, 146, 152, 171)}
-              mouthOpen={0.48 * beat(137, 141, 143, 148)}
+              mouthOpen={
+                0.52 * beat(130, 134, 135, 138) +
+                0.82 * beat(138, 142, 143, 148) +
+                0.28 * beat(150, 153, 155, 159) +
+                0.46 * beat(183, 188, 189, 194)
+              }
             />
           </group>
         </>

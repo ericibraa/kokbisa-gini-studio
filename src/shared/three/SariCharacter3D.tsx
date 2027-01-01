@@ -142,6 +142,12 @@ const sari: FemaleProfile = {
   shoe: "#b45037",
   cuff: "#419b88",
   faceScale: [1, 1, 1],
+  mouth: {
+    halfWidth: 0.041,
+    centerY: -0.103,
+    jawTravel: 0.026,
+    smileLift: 0.022,
+  },
   eyeX: 0.102,
   eyeYRadius: 0.045,
   Hair: SweptHair,

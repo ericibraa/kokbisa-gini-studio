@@ -1,15 +1,15 @@
-import { memo, useEffect, useMemo } from "react";
+import { memo, useEffect, useLayoutEffect, useMemo } from "react";
 import { useLoader } from "@react-three/fiber";
 import { staticFile } from "remotion";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as THREE from "three";
 import {
   ClayArm3D,
-  ClayMouth3D,
   useClayIdleMotion,
   type ArmJointConfig,
 } from "./ClayCharacterPrimitives";
 import { TaperedClayCurve3D as Curve } from "./ClaySculptHelpers";
+import { shapeSpeech, speechPatch, type MouthShape } from "./claySpeech";
 import { iris, eyelids } from "./clayEyes";
 import { SkinnedClayBody } from "./IjalOrganicBody";
 import { useKnitFabricBumpTexture } from "./StudioBase3D";
@@ -28,6 +28,7 @@ export type FemaleProfile = {
   shoe: string;
   cuff: string;
   faceScale: Point;
+  mouth: MouthShape;
   eyeX: number;
   eyeYRadius: number;
   Hair: React.ComponentType<{ sway: number }>;
@@ -160,6 +161,11 @@ function Face({
   sway: number;
 }) {
   const { skin, Hair, Details } = profile;
+  const mouth = useMemo(speechPatch, []);
+  useLayoutEffect(() => {
+    shapeSpeech(mouth, surface, profile.mouth, speech, smile, sad, annoyed);
+  }, [mouth, profile.mouth, speech, smile, sad, annoyed]);
+  useEffect(() => () => mouth.dispose(), [mouth]);
   const ball = useMemo(iris, []);
   const lids = useMemo(
     () =>
@@ -201,10 +207,10 @@ function Face({
               position={[
                 cx,
                 0.019,
-                surface(cx, 0.019) - 0.004 - 0.008 * (1 - blink),
+                surface(cx, 0.019) - 0.005 - 0.009 * (1 - blink),
               ]}
               rotation={[0, s * 0.34, 0]}
-              scale={[0.045, profile.eyeYRadius, 0.025]}
+              scale={[0.045, profile.eyeYRadius, 0.02]}
             >
               <mesh
                 geometry={ball}
@@ -237,29 +243,9 @@ function Face({
         );
       })}
       <Clay at={[0, -0.027, 0.282]} size={[0.03, 0.022, 0.023]} color={skin} />
-      {speech > 0.06 ? (
-        <ClayMouth3D
-          hugHead={head}
-          position={[0, -0.105, 0.26]}
-          mouthOpen={speech}
-          preset="open_talk"
-          skinTone={skin}
-          lipColor="#984733"
-        />
-      ) : (
-        <Curve
-          color="#712d27"
-          radii={[0.003, 0.006, 0.007, 0.006, 0.003]}
-          points={[-1, -0.5, 0, 0.5, 1].map((u) => {
-            const x = u * (0.041 + 0.013 * smile),
-              y =
-                -0.103 +
-                (0.021 * smile - 0.014 * sad + 0.002) * u * u +
-                0.008 * annoyed * u;
-            return [x, y, surface(x, y) + 0.003];
-          })}
-        />
-      )}
+      <mesh name="ExpressionMouth" geometry={mouth}>
+        <meshStandardMaterial vertexColors roughness={0.84} />
+      </mesh>
     </group>
   );
 }
@@ -290,7 +276,13 @@ export function FemaleClayRig({
   ...feeling
 }: FemaleActing & { profile: FemaleProfile }) {
   const { skin, fabric, Trim } = profile;
-  const idle = useClayIdleMotion(profile.seed, mouthOpen > 0.06, false, true);
+  const speech = THREE.MathUtils.clamp(mouthOpen, 0, 1);
+  const idle = useClayIdleMotion(
+    profile.seed,
+    THREE.MathUtils.smoothstep(speech, 0, 0.6),
+    false,
+    true,
+  );
   const knit = useKnitFabricBumpTexture(7, 6);
   const sit = THREE.MathUtils.clamp(sitProgress, 0, 1);
   const planted = feet ?? lowSeatStance(sit);
@@ -362,9 +354,9 @@ export function FemaleClayRig({
         >
           <Face
             {...feeling}
-            blink={idle.blink}
+            blink={Math.max(0, (idle.blink - 0.08) / 0.92)}
             gaze={gaze}
-            speech={mouthOpen}
+            speech={speech}
             profile={profile}
             sway={stride * 0.095 + gesture * 0.042}
           />
