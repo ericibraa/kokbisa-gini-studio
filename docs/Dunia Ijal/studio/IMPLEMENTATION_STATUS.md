@@ -783,3 +783,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.4D — Turbo Render
 
 [Hasil benchmark dan QA](V2_4D_TURBO_RENDER.md). `npm run render:turbo` memakai Vulkan Headless Shell concurrency 4 secara opt-in. Median dialog 300 frame 20,50 detik, hemat 11,5% dari Vulkan 2. Seluruh 2940 frame pembanding lulus terhadap Swangle. Hasil terbatas pada RADV Rembrandt mesin uji. Swangle tetap default dan ekspor episode penuh menunggu review Eric.
+
+## V2.4E — Validasi produksi P1 penuh
+
+[PASS teknis dan master QA](V2_4E_PRODUCTION_VALIDATION.md). Turbo merender 3325 frame dalam 193,79 detik, ditambah bundling 2,89 detik. Seluruh frame didekode dan 398 pasangan dibandingkan dengan sampel Swangle. Turbo direkomendasikan sebagai jalur pertama pada mesin uji, dengan fallback Swangle. Menunggu review Eric. Belum dipublikasikan.
