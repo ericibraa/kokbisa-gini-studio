@@ -1,3 +1,4 @@
+import { RakaBody, RakaTrim, RakaFace, RakaHair, type RakaFeeling } from "./RakaPremium";
 import { LoleBody, LoleTrim, LoleHair, LoleCheeks, LoleFace, type LoleFeeling } from "./LolePremium";
 import { stance } from "./ijalBlocking";
 import { CupGrip, cupRotation, FlannelDetails, type BodyActing, type Outfit } from "./CharacterDetails";
@@ -268,7 +269,10 @@ export type LoleGesture = "default" | "wave" | "point_camera" | "adjust_tripod" 
 
 export const LoleCharacter3D: React.FC<{
   readonly bodyVariant?: "legacy" | "premium";
+  /** headStudy preserves the original B+ preset. Explicit choices take precedence. */
   readonly headStudy?: "fringe";
+  readonly hairStyle?: "classic" | "fringe";
+  readonly eyeStyle?: "classic" | "alert";
   readonly feeling?: LoleFeeling;
   readonly plantFeet?: boolean;
   readonly position?: [number, number, number];
@@ -312,7 +316,7 @@ export const LoleCharacter3D: React.FC<{
   readonly tiredEyes?: boolean;
 }> = ({
   position = [0, 0, 0],
-  bodyVariant, headStudy, feeling, plantFeet,
+  bodyVariant, headStudy, hairStyle, eyeStyle, feeling, plantFeet,
   rotation = [0, 0, 0],
   scale = 1,
   expression = "flat",
@@ -638,7 +642,7 @@ export const LoleCharacter3D: React.FC<{
             </mesh>
           ))}
 
-          {premium && !wearingHelmet && (helmetPutOnProgress ?? 0) < 0.62 ? <LoleHair fringe={headStudy === "fringe"} /> : <>
+          {premium && !wearingHelmet && (helmetPutOnProgress ?? 0) < 0.62 ? <LoleHair fringe={(hairStyle ?? headStudy) === "fringe"} /> : <>
           {/* Base Hair Dome + Back Hair */}
           <mesh position={[0, 0.085, -0.03]} scale={[1.15, 0.94, 1.04]} castShadow receiveShadow>
             <sphereGeometry args={[0.298, useS3 ? 72 : 34, useS3 ? 36 : 26, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
@@ -695,7 +699,7 @@ export const LoleCharacter3D: React.FC<{
 
           {premium ? (
             <LoleFace
-              fringe={headStudy === "fringe"}
+              alertEyes={eyeStyle ? eyeStyle === "alert" : headStudy === "fringe"}
               expression={expression} preset={resolvedMouth} speech={animatedMouthOpen}
               feeling={feeling} gaze={[gazeX, gazeY]} brow={acting?.browLift}
               tired={tiredEyes} blink={acting?.eyeOpen ?? blink}
@@ -1350,6 +1354,9 @@ const RAKA_S3_SIDE: [number, number, number][] = [
 const RAKA_S3_SIDE_R = [0.02, 0.052, 0.028];
 
 export const RakaCharacter3D: React.FC<{
+  readonly bodyVariant?: "legacy" | "premium";
+  readonly feeling?: RakaFeeling;
+  readonly plantFeet?: boolean;
   readonly position?: [number, number, number];
   readonly rotation?: [number, number, number];
   readonly scale?: number;
@@ -1376,6 +1383,7 @@ export const RakaCharacter3D: React.FC<{
   /** Enables Season 3 sculpted polish (surface-hugging mouth/brows, sleek quiff hair curve, seamless limbs & 4-finger hands, smooth blink). */
   readonly season3Quality?: boolean;
 }> = ({
+  bodyVariant, feeling, plantFeet,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1.05,
@@ -1402,6 +1410,7 @@ export const RakaCharacter3D: React.FC<{
   season3Quality = false,
 }) => {
   const useS3 = season3Quality;
+  const premium = useS3 && bodyVariant === "premium";
   const isSpeaking = isTalking || (mouthOpen !== undefined && mouthOpen > 0.12);
   const { frame, breathY, torsoIdlePitch, headTiltIdleZ, headTalkNod, blink } = useClayIdleMotion(
     idleSeed,
@@ -1443,7 +1452,11 @@ export const RakaCharacter3D: React.FC<{
     leftArm = { shoulder: [-0.14, 0, -0.12], elbowPitch: -0.3 };
   }
 
-  const torsoBaseY = -0.12 * sitAmt + breathY;
+  const feet = plantFeet && sitProgress !== undefined ? stance(sitAmt, 0) : undefined;
+  const torsoBaseY = feet ? breathY : -0.12 * sitAmt + breathY;
+  const phone = premium && pose === "sitting_phone";
+  const right = rightArmOverride ?? (phone ? {shoulder: [-0.84, -0.21, 0.06], elbowPitch: -1.02} as ArmJointConfig : rightArm);
+  const left = leftArmOverride ?? (phone ? {shoulder: [-0.48,0,-0.14], elbowPitch: -0.54} as ArmJointConfig : leftArm);
   const resolvedMouth: MouthPreset =
     mouthPreset ??
     (expression === "shocked"
@@ -1458,7 +1471,11 @@ export const RakaCharacter3D: React.FC<{
 
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      <ClayLegsAndShoes3D
+      <group position={feet?.root}>
+      {premium ? <RakaBody torsoY={torsoBaseY + 0.52} torsoRotation={[torsoPitch+torsoIdlePitch,0,0]}
+        left={left} right={right} sit={sitAmt} blended={sitProgress !== undefined} planted={feet}
+        phase={walkPhase} velocity={walkVelocityOverride} pants={RAKA_CHINO} sweater={RAKA_SHIRT} shoe={RAKA_SHOE} /> :
+      <ClayLegsAndShoes3D plantFeet={!!feet}
         isSitting={sitAmt > 0.5}
         sitProgress={sitProgress}
         walkPhase={walkPhase}
@@ -1469,9 +1486,10 @@ export const RakaCharacter3D: React.FC<{
         shoeToeColor="#ffffff"
         soleColor="#94a3b8"
         sculpted={useS3}
-      />
+      />}
 
       <group position={[0, torsoBaseY + 0.52, 0]} rotation={[torsoPitch + torsoIdlePitch, 0, 0]}>
+        {premium ? <RakaTrim /> : <>
         {useS3 && (
           <mesh
             position={[0, sitAmt > 0.5 ? 0 : -0.032, 0]}
@@ -1512,10 +1530,11 @@ export const RakaCharacter3D: React.FC<{
           </mesh>
         ))}
 
+        </>}
         {!casual && <ClayLanyardBadge3D strapColor="#0284c7" badgeZ={0.188} />}
 
         {/* Handheld Smartphone when chilling at desk */}
-        {pose === "sitting_phone" && (
+        {!premium && pose === "sitting_phone" && (
           <group position={[0, 0.4, 0.29]} rotation={[-0.45, 0, 0]}>
             <mesh castShadow receiveShadow>
               <boxGeometry args={[0.104, 0.19, 0.014]} />
@@ -1538,7 +1557,7 @@ export const RakaCharacter3D: React.FC<{
         <ClayArm3D
           side={-1}
           shoulderX={useS3 ? 0.22 : 0.25}
-          config={leftArmOverride ?? leftArm}
+          attachmentsOnly={premium} config={left}
           upperColor={RAKA_SHIRT}
           cuffColor={RAKA_CUFF}
           skinColor={RAKA_SKIN}
@@ -1547,7 +1566,19 @@ export const RakaCharacter3D: React.FC<{
         <ClayArm3D
           side={1}
           shoulderX={useS3 ? 0.22 : 0.25}
-          config={rightArmOverride ?? rightArm}
+          attachmentsOnly={premium} config={right}
+          hideDefaultHand={phone}
+          prop={phone ? (
+            <group>
+              <mesh position={[0, -0.209, 0]} castShadow>
+                <capsuleGeometry args={[0.029, 0.041, 8, 16]} />
+                <meshStandardMaterial color={RAKA_SKIN} roughness={0.82} />
+              </mesh>
+              <group position={[0, -0.245, 0]} rotation={[-(right.shoulder[0] + right.elbowPitch) - 0.18, -0.23, -right.shoulder[2]]}>
+                <ClayCleanPhoneGrip3D skinColor={RAKA_SKIN} screenLit />
+              </group>
+            </group>
+          ) : undefined}
           upperColor={RAKA_SHIRT}
           cuffColor={RAKA_CUFF}
           skinColor={RAKA_SKIN}
@@ -1592,6 +1623,7 @@ export const RakaCharacter3D: React.FC<{
             </group>
           )}
 
+          {premium ? <RakaHair headset={headset}/> : <>
           {/* Tapered Clean Modern Hair Cap + Swept-Up Volume Front */}
           <mesh position={[0, 0.085, -0.025]} scale={[1.12, 0.92, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.294, useS3 ? 72 : 34, useS3 ? 36 : 24, 0, Math.PI * 2, 0, Math.PI * 0.53]} />
@@ -1625,6 +1657,7 @@ export const RakaCharacter3D: React.FC<{
             </>
           )}
 
+          </>}
           {/* Nose */}
           <mesh position={[0, -0.02, 0.294]} scale={[1.15, 0.9, 0.9]} castShadow>
             <sphereGeometry args={[0.035, 16, 14]} />
@@ -1635,6 +1668,8 @@ export const RakaCharacter3D: React.FC<{
             )}
           </mesh>
 
+          {premium ? <RakaFace expression={expression} feeling={feeling} blink={blink} gaze={gaze}
+            worried={worried} speech={animatedMouthOpen} preset={resolvedMouth} brow={browLift} skin={RAKA_SKIN}/> : <>
           {/* Bright Friendly Eyes (or Wide Shocked Eyes for Ep 5 Finale) */}
           {[-0.106, 0.106].map((ex, idx) => (
             <group
@@ -1724,6 +1759,8 @@ export const RakaCharacter3D: React.FC<{
               hugHead={useS3 ? RAKA_HEAD : undefined}
             />
           )}
+          </>}
+        </group>
         </group>
       </group>
     </group>

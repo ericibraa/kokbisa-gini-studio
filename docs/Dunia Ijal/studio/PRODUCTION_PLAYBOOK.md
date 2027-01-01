@@ -34,7 +34,18 @@ Eric menyetujui [C Two-block](V2_5B_2_CLASSIC_TWO_BLOCK.md). Pilih `bodyVariant=
 <IjalCharacter3D season3Quality outfit="casual" fittedHoodie bodyVariant="premium" headStudy="twoBlock" />
 ```
 
-Pertahankan props dan default episode lama, termasuk master P1. [Lole Premium](V2_5C_1_LOLE.md) masih kandidat untuk review Eric.
+Pertahankan props dan default episode lama, termasuk master P1.
+
+### Standar Lole V2.5 untuk produksi baru
+
+Eric memilih rambut B asli V2.5C.1 dan kelopak netral B+ V2.5C.2. Gunakan kedua pilihan secara eksplisit pada tubuh Premium.
+
+```tsx
+<LoleCharacter3D season3Quality outfit="casual" bodyVariant="premium"
+  hairStyle="classic" eyeStyle="alert" />
+```
+
+Pilih `outfit` sesuai adegan. `hairStyle` dan `eyeStyle` independen. Untuk regresi, tubuh Premium tanpa kedua pilihan memakai B. Tambahkan `headStudy="fringe"` untuk B+ lama. Pilihan eksplisit lebih diutamakan per fitur. [Still Lole dan kandidat Raka Premium](V2_5D_RAKA_PREMIUM.md) tersedia untuk review. Raka belum dikunci.
 
 ## Audio, subtitle dan acting
 

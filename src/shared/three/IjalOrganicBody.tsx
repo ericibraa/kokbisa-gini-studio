@@ -14,6 +14,7 @@ import type { Stance } from "./ijalBlocking";
 type Point = [number, number, number];
 type Props = {
   planted?: Stance;
+  dressShirt?: boolean;
   flannel?: THREE.Texture;
   skin?: string;
   toe?: string;
@@ -77,7 +78,9 @@ function makeRig(
       node.material =
         material === "Forearms" && bare
           ? bare
-          : material === "Flannel" || node.name === "Sweater"
+          : material === "Flannel" ||
+              node.name === "Sweater" ||
+              node.name === "Shirt"
             ? wool
             : cloth;
       node.castShadow = true;
@@ -194,11 +197,13 @@ export function SkinnedClayBody(props: Props) {
   const { scene } = useLoader(
     GLTFLoader,
     staticFile(
-      props.flannel
-        ? "shared/lole/flannel-v1.glb"
-        : props.premium
-          ? "shared/ijal/premium-v2.glb"
-          : "shared/ijal/organic-v1.glb",
+      props.dressShirt
+        ? "shared/raka/shirt-v1.glb"
+        : props.flannel
+          ? "shared/lole/flannel-v1.glb"
+          : props.premium
+            ? "shared/ijal/premium-v2.glb"
+            : "shared/ijal/organic-v1.glb",
     ),
   );
   const { knit, sweater, pants, torsoY, torsoRotation, sit, left, right } =
@@ -246,7 +251,10 @@ export function SkinnedClayBody(props: Props) {
               castShadow
             >
               <torusGeometry args={[pose.radius, 0.014, 12, 24]} />
-              <meshStandardMaterial color="#293548" roughness={0.86} />
+              <meshStandardMaterial
+                color={props.dressShirt ? "#b89b72" : "#293548"}
+                roughness={0.86}
+              />
             </mesh>
             <group position={[0, -pose.shoeDrop, 0.04]}>
               {props.premium && (

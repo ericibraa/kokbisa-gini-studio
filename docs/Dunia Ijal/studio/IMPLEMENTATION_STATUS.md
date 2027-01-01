@@ -811,3 +811,7 @@ Eric menyetujui C Two-block sebagai standar Ijal V2.5 untuk produksi baru. Konfi
 ## V2.5C.2 — Poni dan tatapan Lole
 
 [Perbandingan B dan B+](V2_5C_2_LOLE_FRINGE.md) di `Shared-Lole-Fringe-V25C2` menampilkan pilihan rambut bertekstur dan kelopak netral yang lebih terbuka. B+ masih opt-in dan menunggu review Eric. Desain Ijal dan cast episode tetap.
+
+## V2.5D — Lole final dan Raka Premium
+
+Pilihan Eric untuk Lole memakai rambut B dan mata B+. [Production Playbook](PRODUCTION_PLAYBOOK.md) memuat konfigurasi opt-in. [Raka Premium dan hasil QA](V2_5D_RAKA_PREMIUM.md) di `Shared-Raka-Premium-V25D` menunggu review. Episode lama dan master P1 tetap memakai rig yang sudah disetujui.

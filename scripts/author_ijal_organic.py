@@ -1,6 +1,6 @@
 """Blender 5.3: blender -b -t 2 --factory-startup -P scripts/author_ijal_organic.py
 
-Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
+Use -- --raka for Raka’s shirt and chinos. Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
 Y-up rig space. No external textures, animation tracks or baked lighting.
 """
 from math import cos, sin, pi, tau
@@ -13,8 +13,12 @@ import sys
 OUTPUT = Path(__file__).resolve().parents[1] / "public/shared/ijal/organic-v1.glb"
 premium = "--premium" in sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else False
 lole = "--" in sys.argv and "--lole" in sys.argv[sys.argv.index("--")+1:]
-shoulder = .224 if lole else .212
-if lole:
+raka = "--" in sys.argv and "--raka" in sys.argv[sys.argv.index("--")+1:]
+shoulder = .220 if raka else .224 if lole else .212
+if raka:
+    OUTPUT = OUTPUT.parents[1] / "raka/shirt-v1.glb"
+    premium = True
+elif lole:
     OUTPUT = OUTPUT.parents[1] / "lole/flannel-v1.glb"
     premium = True
 elif premium:
@@ -27,7 +31,7 @@ def xyz(x, y, z):
     return x, -z, y
 
 
-character = "Lole" if lole else "Ijal"
+character = "Raka" if raka else "Lole" if lole else "Ijal"
 arm = bpy.data.armatures.new(character)
 rig = bpy.data.objects.new(character, arm)
 bpy.context.collection.objects.link(rig)
@@ -137,6 +141,9 @@ profile = [(0.070, .208), (.092, .213), (.125, .216), (.175, .219),
            (.24, .220), (.303, .215), (.339, .211), (.363, .209),
            (.39, .204), (.416, .198), (.44, .188), (.464, .168),
            (.485, .141), (.505, .110), (.517, .084)]
+if raka:
+    # Narrow waist with a shallow roll tucked into the chinos.
+    profile[:5] = [(-.018,.188),(-.002,.193),(.027,.204),(.065,.203),(.23,.206)]
 if lole:
     profile[:4] = [(-.009, .201), (.003, .217), (.046, .222), (.159, .224)]
 rings = []
@@ -192,6 +199,10 @@ for side, suffix in [(-1, "L"), (1, "R")]:
                 radius += .005
             elif dist > .24:
                 radius += .008 if dist == .288 else .003
+        if raka:
+            radius *= .9
+            if dist == .314:
+                radius += .004
         if lole:
             # A folded plaid cuff covers the transition to bare forearm.
             radius = {.147:.066, .165:.075, .180:.076, .195:.072,
@@ -212,7 +223,7 @@ for side, suffix in [(-1, "L"), (1, "R")]:
                                 radius*sin(angle), weights))
         s.loft(prev, ring, last/.347, dist/.347, skin=lole and last >= .213)
         prev, last = ring, dist
-s.finish("Sweater", (.37, .014, .014) if lole else (.153, .068, 1))
+s.finish("Shirt" if raka else "Sweater", (.23,.65,.97) if raka else (.37, .014, .014) if lole else (.153, .068, 1))
 
 # Continuous seat. Both legs share a short inseam across the saddle.
 p = Garment()
