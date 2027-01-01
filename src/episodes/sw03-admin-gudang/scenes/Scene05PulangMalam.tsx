@@ -15,6 +15,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { atDesk } from "../blocking";
 import { WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -127,8 +128,7 @@ const Scene05World3D: React.FC = () => {
       {/* Ardi seated cleanly behind front-facing desk, genuinely typing then slowly burning out */}
       <WarehouseWorker3D
         role="ardi"
-        position={[-0.12, 0, 0.08]}
-        rotation={[0, 0.08, 0]}
+        {...atDesk(-0.12, 0.64, 0.08, -0.075)}
         pose={inExhaustedCu ? "exhausted_desk" : "working_desk"}
         expression="tired"
         feeling={

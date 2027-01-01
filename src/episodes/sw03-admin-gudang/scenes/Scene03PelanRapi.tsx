@@ -2,7 +2,6 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
-  Easing,
   interpolate,
   Sequence,
   staticFile,
@@ -15,6 +14,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { warehouseWalk } from "../blocking";
 import { WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03MouthOpen,
@@ -49,16 +49,6 @@ const Scene03World3D: React.FC = () => {
 
   // Beat 1: Side-3/4 front rack scanning motion (ZERO back-of-head!)
   const scanHeadLook = Math.sin(frame * 0.085) * 0.22;
-
-  // Beat 2: Ardi briskly walking across open aisle carrying a neat carton toward the receiving pallet
-  const carryT = interpolate(frame, [SCAN_END, ARDI_TURN_START], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.quad),
-  });
-  const boxCarryX = interpolate(carryT, [0, 1], [-0.34, 0.34]);
-  const carryWalkPhase = (frame - SCAN_END) * 0.25;
-  const carryWalkVel = Math.cos(carryWalkPhase);
 
   const focusDist = inScanBeat ? 1.85 : inArdiRelief ? 2.25 : 3.25;
 
@@ -160,13 +150,10 @@ const Scene03World3D: React.FC = () => {
       ) : (
         <WarehouseWorker3D
           role="ardi"
-          position={[boxCarryX, 0, 0.74]}
-          rotation={[0, 0.58, 0]}
+          walk={warehouseWalk("stock", frame, SCAN_END, ARDI_TURN_START)}
           pose="carrying_box"
           expression="focused"
           feeling={{ focus: 0.75, smile: 0.25 }}
-          walkPhase={carryWalkPhase}
-          walkVelocity={carryWalkVel}
           headYaw={-0.18}
           eyeGaze={[-0.14, 0.0]}
         />

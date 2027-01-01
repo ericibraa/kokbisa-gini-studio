@@ -15,6 +15,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { atDesk, warehouseWalk } from "../blocking";
 import { IjalHostV25, WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -95,15 +96,6 @@ const Scene07World3D: React.FC = () => {
 
   // Beat 2: Replacement #1 leaving — clean open-aisle front-3/4 walk clearly showing curly hair, glasses, bag & tired face!
   if (frame < REP2_START) {
-    const t = interpolate(frame, [REP1_START, REP2_START], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.quad),
-    });
-    const walkX = interpolate(t, [0, 1], [-0.42, 0.44]);
-    const walkZ = interpolate(t, [0, 1], [0.58, 0.86]);
-    const walkPhase = (frame - REP1_START) * 0.28;
-
     return (
       <StudioCanvas3D
         width={width}
@@ -130,14 +122,11 @@ const Scene07World3D: React.FC = () => {
         <WarehouseSet3D tidiness={0.5} mood="day" doorOpenProgress={0.82} deskLayout="side" />
         <WarehouseWorker3D
           role="pengganti1"
-          position={[walkX, 0, walkZ]}
-          rotation={[0, 0.62, 0]}
+          walk={warehouseWalk("first", frame, REP1_START, REP2_START)}
           pose="walking_out"
           expression="tired"
           feeling={{ tired: 0.72, annoyed: 0.35 }}
           showLanyard={false}
-          walkPhase={walkPhase}
-          walkVelocity={Math.cos(walkPhase)}
           headYaw={-0.18}
           headPitch={0.07}
         />
@@ -147,15 +136,6 @@ const Scene07World3D: React.FC = () => {
 
   // Beat 3: Replacement #2 leaving — opposite open-aisle front-3/4 walk clearly showing navy shirt & buzz-cut identity!
   if (frame < DUAL_REVEAL) {
-    const t = interpolate(frame, [REP2_START, DUAL_REVEAL], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.quad),
-    });
-    const walkX = interpolate(t, [0, 1], [0.42, -0.44]);
-    const walkZ = interpolate(t, [0, 1], [0.58, 0.86]);
-    const walkPhase = (frame - REP2_START) * 0.28;
-
     return (
       <StudioCanvas3D
         width={width}
@@ -182,14 +162,11 @@ const Scene07World3D: React.FC = () => {
         <WarehouseSet3D tidiness={0.45} mood="evening" doorOpenProgress={0.82} deskLayout="side" />
         <WarehouseWorker3D
           role="pengganti2"
-          position={[walkX, 0, walkZ]}
-          rotation={[0, -0.62, 0]}
+          walk={warehouseWalk("second", frame, REP2_START, DUAL_REVEAL)}
           pose="walking_out"
           expression="annoyed"
           feeling={{ tired: 0.52, annoyed: 0.58 }}
           showLanyard={false}
-          walkPhase={walkPhase}
-          walkVelocity={Math.cos(walkPhase)}
           headYaw={0.18}
           headPitch={0.06}
         />
@@ -229,8 +206,7 @@ const Scene07World3D: React.FC = () => {
         {/* Worker A (foreground-left station) — front-3/4 unoccluded, actively typing & checking stock */}
         <WarehouseWorker3D
           role="pekerjaA"
-          position={[-0.46, 0, 0.4]}
-          rotation={[0, 0.16, 0]}
+          {...atDesk(-0.46, 0.96, 0.16)}
           pose="working_desk"
           expression="focused"
           feeling={{ focus: 0.85 }}
@@ -241,8 +217,7 @@ const Scene07World3D: React.FC = () => {
         {/* Worker B (midground-right station) — front-3/4 unoccluded, distinctly styled (bob hair + glasses) */}
         <WarehouseWorker3D
           role="pekerjaB"
-          position={[0.52, 0, -0.48]}
-          rotation={[0, -0.18, 0]}
+          {...atDesk(0.52, 0.08, -0.18)}
           pose="working_desk"
           expression="focused"
           feeling={{ focus: 0.82, smile: 0.12 }}

@@ -18,9 +18,10 @@ import {
 } from "../../shared/three/IjalCharacter3D";
 import type { Feeling } from "../../shared/three/IjalFinish";
 import { SkinnedClayBody } from "../../shared/three/IjalOrganicBody";
-import { stance } from "../../shared/three/ijalBlocking";
+import { wristReach } from "../../shared/three/castBlocking";
 import { productionCast } from "../../shared/three/productionCast";
 import { useKnitFabricBumpTexture } from "../../shared/three/StudioBase3D";
+import { workerStance, type warehouseWalk } from "./blocking";
 
 const { sin, cos, PI, sqrt, exp } = Math;
 const bell = (x: number) => exp(-x * x);
@@ -254,8 +255,7 @@ export type WarehouseWorkerProps = {
   readonly mouthOpen?: number;
   readonly isTalking?: boolean;
   readonly showLanyard?: boolean;
-  readonly walkPhase?: number;
-  readonly walkVelocity?: number;
+  readonly walk?: ReturnType<typeof warehouseWalk>;
   readonly headYaw?: number;
   readonly headPitch?: number;
   readonly headRoll?: number;
@@ -654,7 +654,7 @@ const WorkerPremiumFace: React.FC<{
  * Realistic corrugated cardboard box prop held cleanly between both sculpted hands.
  */
 const HeldCorrugatedBoxProp: React.FC = () => (
-  <group position={[0, 0.285, 0.345]} rotation={[0.03, 0, 0]}>
+  <group position={[0, 0.285, 0.38]} rotation={[0.03, 0, 0]}>
     {/* Main corrugated carton */}
     <mesh castShadow receiveShadow>
       <boxGeometry args={[0.38, 0.26, 0.29]} />
@@ -738,7 +738,7 @@ const HeldClipboardProp: React.FC = () => (
  * Slim warehouse marker pen gripped cleanly in the right hand while checking stock.
  */
 const HeldPenProp: React.FC = () => (
-  <group position={[-0.018, -0.228, 0.035]} rotation={[1.05, -0.25, 0.32]}>
+  <group position={[-0.018, -0.224, 0.024]} rotation={[1.05, -0.25, 0.32]}>
     <mesh castShadow>
       <cylinderGeometry args={[0.008, 0.006, 0.135, 12]} />
       <meshStandardMaterial color="#1e293b" roughness={0.48} />
@@ -754,7 +754,7 @@ const HeldPenProp: React.FC = () => (
  * Handheld barcode scanner attached to right hand for scanning_rack pose.
  */
 const HeldScannerProp: React.FC = () => (
-  <group position={[0, -0.228, 0.045]} rotation={[0.06, 0.08, 0]}>
+  <group position={[0, -0.218, 0.014]} rotation={[1.06, -0.14, 0]}>
     <mesh castShadow>
       <boxGeometry args={[0.044, 0.115, 0.048]} />
       <meshStandardMaterial color="#1e293b" roughness={0.48} />
@@ -769,8 +769,8 @@ const HeldScannerProp: React.FC = () => (
       <meshStandardMaterial color="#eab308" roughness={0.5} />
     </mesh>
     {/* Crisp red scan beam reaching directly onto rack carton */}
-    <mesh position={[0, 0.05, 0.31]}>
-      <boxGeometry args={[0.012, 0.008, 0.42]} />
+    <mesh position={[0, 0.05, 0.385]}>
+      <boxGeometry args={[0.012, 0.008, 0.57]} />
       <meshStandardMaterial
         color="#ef4444"
         emissive="#ef4444"
@@ -786,15 +786,17 @@ const HeldScannerProp: React.FC = () => (
  * Commuter work bag gripped cleanly by right hand when walking out.
  */
 const HeldWorkBagProp: React.FC = () => (
-  <group position={[0.025, -0.355, 0.02]}>
-    <mesh castShadow receiveShadow>
-      <boxGeometry args={[0.14, 0.25, 0.32]} />
-      <meshStandardMaterial color="#27313d" roughness={0.8} />
-    </mesh>
-    <mesh position={[0, 0.14, 0]} castShadow>
-      <torusGeometry args={[0.052, 0.012, 8, 16, PI]} />
-      <meshStandardMaterial color="#171d24" roughness={0.76} />
-    </mesh>
+  <group position={[0, -0.218, 0.006]} rotation={[0.04, 0, -0.24]}>
+    <group position={[0, -0.192, 0]}>
+      <mesh castShadow receiveShadow>
+        <boxGeometry args={[0.14, 0.25, 0.32]} />
+        <meshStandardMaterial color="#27313d" roughness={0.8} />
+      </mesh>
+      <mesh position={[0, 0.14, 0]} castShadow>
+        <torusGeometry args={[0.052, 0.012, 8, 16, PI]} />
+        <meshStandardMaterial color="#171d24" roughness={0.76} />
+      </mesh>
+    </group>
   </group>
 );
 
@@ -813,8 +815,7 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
   mouthOpen = 0,
   isTalking = false,
   showLanyard = true,
-  walkPhase = 0,
-  walkVelocity = 0,
+  walk,
   headYaw = 0,
   headPitch = 0,
   headRoll = 0,
@@ -837,8 +838,10 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
   const isSittingPose =
     pose === "working_desk" || pose === "exhausted_desk" || pose === "new_office_smile";
   const sitAmt = clamp(sitProgress ?? Number(isSittingPose), 0, 1);
-  const feet = stance(sitAmt, 0);
-  const torsoY = breathY + 0.52;
+  const feet = workerStance(sitAmt, pose === "new_office_smile", walk);
+  const velocity = walk?.velocity ?? 0;
+  const phase = walk ? (walk.step[1].z - walk.step[0].z) / 0.32 : 0;
+  const torsoY = breathY + 0.52 + 0.012 * velocity ** 2;
 
   const baseTorsoPitch =
     torsoPitchOverride ??
@@ -864,17 +867,14 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
   };
 
   if (pose === "carrying_box") {
-    const stepBob = Math.sin(walkPhase * 2) * 0.015;
     leftArm = {
-      shoulder: [-0.46 + stepBob, 0.12, 0.14],
-      elbowPitch: -1.16,
-      elbowYaw: 0.22,
+      shoulder: [-0.65, 0, -0.055],
+      elbowPitch: -0.97,
       handOpen: 0.25,
     };
     rightArm = {
-      shoulder: [-0.46 + stepBob, -0.12, -0.14],
-      elbowPitch: -1.16,
-      elbowYaw: -0.22,
+      shoulder: [-0.65, 0, 0.055],
+      elbowPitch: -0.97,
       handOpen: 0.25,
     };
   } else if (pose === "standing_clipboard") {
@@ -892,7 +892,7 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
       handOpen: 0.15,
     };
   } else if (pose === "scanning_rack") {
-    const scanSweep = Math.sin(frame * 0.16) * 0.11;
+    const scanSweep = Math.sin(frame * 0.16) * 0.045;
     leftArm = {
       shoulder: [-0.34, 0.18, 0.1],
       elbowPitch: -1.14,
@@ -900,62 +900,39 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
       handOpen: 0.2,
     };
     rightArm = {
-      shoulder: [-0.84 + scanSweep, -0.14, -0.08],
+      shoulder: [-1.14 + scanSweep, -0.14, -0.08],
       elbowPitch: -0.54,
       elbowYaw: -0.12,
       handOpen: 0.15,
     };
-  } else if (pose === "working_desk") {
-    const typeWave = Math.sin(frame * 0.42) * 0.055;
-    leftArm = {
-      shoulder: [-0.38 + typeWave, 0.12, 0.1],
-      elbowPitch: -1.16,
-      elbowYaw: 0.22,
-      handOpen: 0.42,
+  } else if (isSittingPose) {
+    // Keep the cuffs above the near edge as the torso leans and breathes.
+    const office = pose === "new_office_smile";
+    const typing = pose === "working_desk";
+    const deskArm = (side: -1 | 1): ArmJointConfig => {
+      const tap = typing ? 0.004 * (1 + side * sin(frame * 0.42)) : 0;
+      const height = torsoY + feet.root[1];
+      return {
+        ...wristReach(
+          [side * (office ? 0.165 : 0.105), (office ? 0.71 : 0.726) + tap, office ? 0.268 : 0.294],
+          height,
+          torsoRotation[0],
+          side,
+        ),
+        handOpen: typing ? 0.42 : 0.6,
+      };
     };
-    rightArm = {
-      shoulder: [-0.38 - typeWave, -0.12, -0.1],
-      elbowPitch: -1.16,
-      elbowYaw: -0.22,
-      handOpen: 0.42,
-    };
-  } else if (pose === "exhausted_desk") {
-    const slowSigh = Math.sin(frame * 0.06) * 0.02;
-    leftArm = {
-      shoulder: [-0.32 + slowSigh, 0.14, 0.14],
-      elbowPitch: -1.04,
-      elbowYaw: 0.24,
-      handOpen: 0.65,
-    };
-    rightArm = {
-      shoulder: [-0.32 + slowSigh, -0.14, -0.14],
-      elbowPitch: -1.04,
-      elbowYaw: -0.24,
-      handOpen: 0.65,
-    };
-  } else if (pose === "new_office_smile") {
-    const gentleRest = Math.sin(frame * 0.11) * 0.03;
-    leftArm = {
-      shoulder: [-0.3 + gentleRest, 0.14, 0.12],
-      elbowPitch: -1.08,
-      elbowYaw: 0.2,
-      handOpen: 0.48,
-    };
-    rightArm = {
-      shoulder: [-0.3 - gentleRest, -0.14, -0.12],
-      elbowPitch: -1.08,
-      elbowYaw: -0.2,
-      handOpen: 0.48,
-    };
+    leftArm = deskArm(-1);
+    rightArm = deskArm(1);
   } else if (pose === "walking_out") {
-    const swing = Math.sin(walkPhase) * 0.42;
+    const swing = -phase * 0.46;
     leftArm = {
-      shoulder: [swing * 0.6, 0, 0.12],
+      shoulder: [swing * 0.6, 0, -0.16],
       elbowPitch: -0.26,
       handOpen: 0.45,
     };
     rightArm = {
-      shoulder: [-0.14, 0, -0.14],
+      shoulder: [0.18 - swing * 0.25, 0, 0.24],
       elbowPitch: -0.22,
       handOpen: 0.15,
     };
@@ -969,7 +946,11 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
   const speechAmount = isTalking ? clamp(Math.max(0.16, mouthOpen), 0, 1) : 0;
 
   return (
-    <group position={position} rotation={rotation} scale={scale}>
+    <group
+      position={walk ? [walk.x, 0, walk.z] : position}
+      rotation={walk ? [0, walk.yaw, 0] : rotation}
+      scale={scale}
+    >
       <group position={feet.root}>
         {/* Premium V2.5 SkinnedClayBody GLB foundation */}
         <SkinnedClayBody
@@ -983,9 +964,8 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
           sit={sitAmt}
           blended={sitProgress !== undefined}
           planted={feet}
-          phase={walkPhase}
-          velocity={walkVelocity}
-          levelStride
+          phase={phase}
+          velocity={velocity}
           sweater={cfg.shirt}
           pants={cfg.pants}
           shoe={cfg.shoe}

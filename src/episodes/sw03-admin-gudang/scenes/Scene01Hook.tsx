@@ -15,6 +15,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { warehouseWalk } from "../blocking";
 import { WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03SceneTiming,
@@ -34,17 +35,6 @@ const Scene01World3D: React.FC = () => {
   const { width, height } = useVideoConfig();
 
   const isClose = frame >= CUT_TO_MCU;
-
-  // Shot A (0..65): Ardi walks steadily across the sunlit open aisle carrying a heavy carton
-  const walkT = interpolate(frame, [0, CUT_TO_MCU - 1], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const ardiCarryX = interpolate(walkT, [0, 1], [0.58, 0.12]);
-  const ardiCarryZ = interpolate(walkT, [0, 1], [0.84, 0.72]);
-  const walkPhase = frame * 0.24 * (1 - walkT * 0.35);
-  const walkVel = Math.cos(walkPhase) * (1 - walkT * 0.5);
 
   // Shot B (66..163): Ardi checks red-flagged stock clipboard -> glances up at towering racks on "cuma dia"
   const glanceUp = interpolate(frame, [100, 122], [0, 1], {
@@ -136,13 +126,10 @@ const Scene01World3D: React.FC = () => {
       ) : (
         <WarehouseWorker3D
           role="ardi"
-          position={[ardiCarryX, 0, ardiCarryZ]}
-          rotation={[0, -0.44, 0]}
+          walk={warehouseWalk("hook", frame, 0, CUT_TO_MCU)}
           pose="carrying_box"
           expression="focused"
           feeling={{ focus: 0.85, tired: 0.12 }}
-          walkPhase={walkPhase}
-          walkVelocity={walkVel}
           headYaw={0.22}
           headPitch={0.04}
           eyeGaze={[0.16, -0.04]}

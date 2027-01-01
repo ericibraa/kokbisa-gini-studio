@@ -13,6 +13,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { atDesk } from "../blocking";
 import { IjalHostV25, WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -72,8 +73,7 @@ const Scene08World3D: React.FC = () => {
         <WarehouseSet3D tidiness={1} mood="day" dualDeskMode />
         <WarehouseWorker3D
           role="pekerjaA"
-          position={[-0.46, 0, 0.4]}
-          rotation={[0, 0.16, 0]}
+          {...atDesk(-0.46, 0.96, 0.16)}
           pose="working_desk"
           expression="focused"
           feeling={{ focus: 0.85 }}
@@ -82,8 +82,7 @@ const Scene08World3D: React.FC = () => {
         />
         <WarehouseWorker3D
           role="pekerjaB"
-          position={[0.52, 0, -0.48]}
-          rotation={[0, -0.18, 0]}
+          {...atDesk(0.52, 0.08, -0.18)}
           pose="working_desk"
           expression="focused"
           feeling={{ focus: 0.82, smile: 0.15 }}
@@ -166,7 +165,7 @@ const Scene08World3D: React.FC = () => {
       <NewWorkplaceSet3D />
       <WarehouseWorker3D
         role="ardi"
-        position={[0, 0, -0.02]}
+        position={[0.02, 0, 0.29]}
         rotation={[0, 0.08, 0]}
         pose="new_office_smile"
         expression="relieved"

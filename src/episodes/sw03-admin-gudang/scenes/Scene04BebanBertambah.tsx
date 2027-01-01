@@ -15,6 +15,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { atDesk, warehouseWalk } from "../blocking";
 import { WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -54,14 +55,6 @@ const Scene04World3D: React.FC = () => {
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
-
-  // Beat 2a: Ardi hustling across aisle carrying heavy stock carton
-  const hustleT = interpolate(frame, [CUT_CARRY_HUSTLE, CUT_PURCHASING], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const hustleX = interpolate(hustleT, [0, 1], [0.65, -0.35]);
-  const hustleWalk = (frame - CUT_CARRY_HUSTLE) * 0.3;
 
   // Beat 3: Ardi looks down at the dropped workload stack, then up with dry exasperated disbelief
   const sighUp = interpolate(frame, [ARDI_TURN_START, ARDI_TURN_START + 26], [0, 1], {
@@ -159,21 +152,17 @@ const Scene04World3D: React.FC = () => {
       {inCarryHustle ? (
         <WarehouseWorker3D
           role="ardi"
-          position={[hustleX, 0, 0.76]}
-          rotation={[0, -0.58, 0]}
+          walk={warehouseWalk("rush", frame, CUT_CARRY_HUSTLE, CUT_PURCHASING)}
           pose="carrying_box"
           expression="annoyed"
           feeling={{ focus: 0.5, annoyed: 0.55, tired: 0.22 }}
-          walkPhase={hustleWalk}
-          walkVelocity={Math.cos(hustleWalk)}
           headYaw={0.22}
           eyeGaze={[0.18, -0.04]}
         />
       ) : (
         <WarehouseWorker3D
           role="ardi"
-          position={[-0.36, 0, 0.1]}
-          rotation={[0, 0.1, 0]}
+          {...atDesk(-0.36, 0.66, 0.1)}
           pose={inArdiAnnoyed ? "exhausted_desk" : "working_desk"}
           expression={inArdiAnnoyed || inPurchasingOverload ? "annoyed" : "focused"}
           feeling={

@@ -15,6 +15,7 @@ import {
   StudioCanvas3D,
 } from "../../../shared/three/StudioBase3D";
 import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
+import { warehouseWalk } from "../blocking";
 import { WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -53,19 +54,11 @@ const Scene06World3D: React.FC = () => {
 
   // Beat 1: Open-aisle front-3/4 exit walk — Ardi carries his work bag (lanyard off) across the sunlit aisle toward the exit with warm golden light behind!
   if (frame < DOOR_CUT) {
-    const walkT = interpolate(frame, [0, DOOR_CUT], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.quad),
-    });
-    const walkX = interpolate(walkT, [0, 1], [-0.46, 0.42]);
-    const walkZ = interpolate(walkT, [0, 1], [0.46, 0.86]);
     const doorOpen = interpolate(frame, [Math.max(0, DOOR_CUT - 72), DOOR_CUT - 6], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
       easing: Easing.out(Easing.cubic),
     });
-    const walkPhase = frame * 0.25;
 
     return (
       <StudioCanvas3D
@@ -99,14 +92,11 @@ const Scene06World3D: React.FC = () => {
         />
         <WarehouseWorker3D
           role="ardi"
-          position={[walkX, 0, walkZ]}
-          rotation={[0, 0.56, 0]}
+          walk={warehouseWalk("exit", frame, 0, DOOR_CUT)}
           pose="walking_out"
           expression="relieved"
           feeling={{ smile: 0.54 + doorOpen * 0.28 }}
           showLanyard={false}
-          walkPhase={walkPhase}
-          walkVelocity={Math.cos(walkPhase)}
           headYaw={-0.14}
           eyeGaze={[-0.12, 0.05]}
         />
@@ -154,7 +144,7 @@ const Scene06World3D: React.FC = () => {
       <NewWorkplaceSet3D />
       <WarehouseWorker3D
         role="ardi"
-        position={[0, 0, -0.02]}
+        position={[0.02, 0, 0.29]}
         rotation={[0, 0.08, 0]}
         pose="new_office_smile"
         expression="happy"
