@@ -4,6 +4,7 @@ import { TaperedClayCurve3D as Curve } from "./ClaySculptHelpers";
 import {
   Clay,
   FemaleClayRig,
+  SculptedLocks,
   hairShell,
   sides,
   surface,
@@ -25,18 +26,7 @@ const SweptHair = memo(function SweptHair({ sway }: { sway: number }) {
           roughness={0.84}
         />
       </mesh>
-      <Clay
-        at={[-0.06, 0.215, 0.184]}
-        size={[0.202, 0.076, 0.078]}
-        roll={0.22}
-        color={color}
-      />
-      <Clay
-        at={[0.198, 0.184, 0.15]}
-        size={[0.124, 0.065, 0.072]}
-        roll={-0.67}
-        color={color}
-      />
+      <SculptedLocks name="Sari" color={color} />
       <Curve
         color={color}
         points={[
@@ -68,7 +58,9 @@ const LeftCheek = memo(function LeftCheek() {
     </mesh>
   );
 });
-const Jacket = memo(function Jacket() {
+const Jacket = memo(function Jacket({ sit }: { sit: number }) {
+  // Match the Blender SeatedHem shape key along the centre front.
+  const hem = (y: number) => y + 0.49 * Math.max(0, 0.24 - y) * sit;
   // A curved triangular inset follows the shirt front, tucked under both lapels.
   const insert = useMemo(() => {
     const g = new THREE.PlaneGeometry(1, 1, 12, 16);
@@ -112,9 +104,9 @@ const Jacket = memo(function Jacket() {
         color={edge}
         points={[
           [0, 0.329, 0.174],
-          [0, 0.205, 0.173],
-          [0, 0.054, 0.17],
-          [0, 0.015, 0.161],
+          [0, hem(0.205), 0.173],
+          [0, hem(0.054), 0.17],
+          [0, hem(0.015), 0.161],
         ]}
         radii={[0.012, 0.011, 0.011, 0.009]}
         flattenZ={0.5}
@@ -122,7 +114,7 @@ const Jacket = memo(function Jacket() {
       {[0.076, 0.181, 0.285].map((y) => (
         <Clay
           key={y}
-          at={[0, y, 0.18]}
+          at={[0, hem(y), 0.18]}
           size={[0.012, 0.012, 0.006]}
           color="#ffe5ac"
         />
@@ -141,6 +133,7 @@ const Jacket = memo(function Jacket() {
 
 const sari: FemaleProfile = {
   name: "Sari",
+  garment: "cardigan",
   seed: 23,
   skin: "#efb992",
   blush: "#f5927a",

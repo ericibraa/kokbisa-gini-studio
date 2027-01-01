@@ -1,5 +1,6 @@
 """Blender 5.3: blender -b -t 2 --factory-startup -P scripts/author_ijal_organic.py
 
+Use -- --sari or -- --mira for the cardigan and blouse.
 Use -- --dimas for the teal overshirt, -- --raka for Raka’s shirt and chinos. Use -- --lole for Lole's open flannel and jeans. All dimensions below are in Ijal's
 Y-up rig space. No external textures, animation tracks or baked lighting.
 """
@@ -13,12 +14,18 @@ import sys
 OUTPUT = Path(__file__).resolve().parents[1] / "public/shared/ijal/organic-v1.glb"
 args = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
 lole, raka, dimas = (flag in args for flag in ("--lole", "--raka", "--dimas"))
-if sum((lole, raka, dimas)) > 1:
+sari, mira = "--sari" in args, "--mira" in args
+duo = sari or mira
+if sum((lole, raka, dimas, sari, mira)) > 1:
     raise ValueError("Choose one character per export")
-premium = "--premium" in args or lole or raka or dimas
+premium = "--premium" in args or lole or raka or dimas or duo
 character = "Dimas" if dimas else "Raka" if raka else "Lole" if lole else "Ijal"
-shoulder = {"Dimas": .218, "Raka": .220, "Lole": .224, "Ijal": .212}[character]
-if dimas:
+if duo:
+    character = "Sari" if sari else "Mira"
+shoulder = {"Sari": .220, "Mira": .220, "Dimas": .218, "Raka": .220, "Lole": .224, "Ijal": .212}[character]
+if duo:
+    OUTPUT = OUTPUT.parents[1] / "female" / ("cardigan-v1.glb" if sari else "blouse-v1.glb")
+elif dimas:
     OUTPUT = OUTPUT.parents[1] / "dimas/overshirt-v1.glb"
 elif raka:
     OUTPUT = OUTPUT.parents[1] / "raka/shirt-v1.glb"
@@ -131,6 +138,16 @@ class Garment:
         smooth.levels = 1
         smooth.uv_smooth = 'PRESERVE_BOUNDARIES'
         bpy.ops.object.modifier_apply(modifier=smooth.name)
+        if duo and name == "Sweater":
+            # Roll the front hem up onto the lap. Leave sleeves, back and
+            # collar untouched, even when a forearm shares the same height.
+            obj.shape_key_add(name="Basis")
+            lap = obj.shape_key_add(name="SeatedHem")
+            for point in lap.data:
+                x, depth, height = point.co
+                front = min(1, max(0, (.018-depth)/.12))
+                if abs(x) < .24 and front > 0:
+                    point.co.z += .49*max(0, .76-height)*front**2*(3-2*front)
         obj.parent = rig
         obj.modifiers.new("Skin", "ARMATURE").object = rig
         print(name, len(mesh.vertices), "vertices", len(mesh.polygons), "quads")
@@ -147,6 +164,10 @@ if dimas:
     # Straight untucked hem, fuller chest and shoulder yoke.
     profile[:8] = [(-.037,.201),(-.027,.211),(.006,.208),(.11,.213),
                    (.22,.216),(.29,.221),(.33,.223),(.365,.219)]
+if duo:
+    # A turned hem over the waistband. Preserve the centre depth under the
+    # cardigan placket and the blouse pocket while shaping the side seams.
+    profile[:5] = [(-.024,.196),(-.012,.205),(.014,.201),(.071,.201),(.215,.207)]
 if raka:
     # Narrow waist with a shallow roll tucked into the chinos.
     profile[:5] = [(-.018,.188),(-.002,.193),(.027,.204),(.065,.203),(.23,.206)]
@@ -162,6 +183,18 @@ for k, (y, radius) in enumerate(profile):
     ring = []
     for i in range(40):
         x, z = 1.04*radius*cos(tau*i/40), .79*radius*sin(tau*i/40)
+        if duo:
+            a = tau*i/40
+            side = cos(a)**2
+            x *= 1 - side*(.069 if sari else .052)*sin(pi*y/.52)**2
+            if y < .23:
+                ripple = cos(7*a+.8*sin(3*a)+5*y)
+                z += .009*side*ripple*(1-y/.23)
+                y_offset = (.006 if sari else .012)*side*cos(2*a)*(1-y/.23)
+            else:
+                y_offset = 0
+            if sari:
+                z -= .022*max(0,1-abs(i-10)/3)*max(0,(y-.36)/.16)
         if dimas:
             # Sink the front under the V-neck insert.
             z -= max(0, 1-abs(i-10)/3) * max(0, y-.36)*.29
@@ -174,11 +207,22 @@ for k, (y, radius) in enumerate(profile):
             if i in (9, 11):
                 x = -.068 if i == 11 else .068
                 z -= .023
-        ring.append(s.point(x, .52+y, z, {"Top": 1}))
+        # Blend the socket into the deltoid before the sleeve loops start.
+        weights = {"Top": 1}
+        if duo and 6 <= k <= 12:
+            w = .18*max(0, 1-abs(sin(a))/.65)
+            weights = {"Top": 1-w, "Upper"+("L" if x<0 else "R"): w}
+        ring.append(s.point(x, .52+y+(y_offset if duo else 0), z, weights))
     if rings:
         s.loft(rings[-1], ring, (profile[k-1][0]-.088)/.427, (y-.088)/.427,
                (holes if 7 <= k <= 12 else set()) | ({9, 10} if lole else set()))
     rings.append(ring)
+
+if duo:
+    # Turn the lower edge under so the seated shape has a finished underside.
+    inner = [s.point(.152*cos(tau*i/40), .505, .092*sin(tau*i/40),
+                     {"Top": 1}) for i in range(40)]
+    s.loft(inner, rings[0], -.28, -.262)
 
 for side, suffix in [(-1, "L"), (1, "R")]:
     def socket(j, k):
@@ -212,6 +256,13 @@ for side, suffix in [(-1, "L"), (1, "R")]:
             radius *= .97 if dist < .24 else .9
             if dist in (.244, .314):
                 radius += .004
+        if duo:
+            # Ease the sleeve into the armhole. Preserve material outside
+            # the elbow and gather the blouse above its fitted cuff.
+            upper = {.014:.34, .048:.70, .085:.95}.get(dist, upper)
+            radius *= .95 if sari else .97
+            if dist >= .244:
+                radius += { .244:.002, .288:.003, .314:.006, .329:-.003 }.get(dist,0) * (1 if sari else 1.55)
         if raka:
             radius *= .9
             if dist == .314:
@@ -230,21 +281,29 @@ for side, suffix in [(-1, "L"), (1, "R")]:
             angle = tau*i/24
             # Shorten the inside of the sleeve near the armpit.
             ease = max(0, -cos(angle)) * max(0, 1-dist/.115) if premium else 0
-            lateral = radius*cos(angle) + .018*ease
+            width = radius
+            if duo:
+                width += .006*max(0,1-abs(dist-.18)/.06)*max(0,-sin(angle))
+                width += .0035*max(0,1-abs(dist-.30)/.075)*cos(5*angle+14*dist)
+            lateral = width*cos(angle) + .018*ease
             ring.append(s.point(side*(shoulder + dist*sin(SPREAD) + lateral*cos(SPREAD)),
                                 .942 - dist*cos(SPREAD) + lateral*sin(SPREAD),
-                                radius*sin(angle), weights))
+                                width*sin(angle), weights))
         s.loft(prev, ring, last/.347, dist/.347, skin=lole and last >= .213)
         prev, last = ring, dist
-colors = {"Dimas": (.005,.181,.156), "Raka": (.23,.65,.97),
+colors = {"Sari": (.003,.19,.175), "Mira": (.46,.056,.035), "Dimas": (.005,.181,.156), "Raka": (.23,.65,.97),
           "Lole": (.37,.014,.014), "Ijal": (.153,.068,1)}
 s.finish("Shirt" if raka or dimas else "Sweater", colors[character])
 
 # Continuous seat. Both legs share a short inseam across the saddle.
 p = Garment()
 belt = []
-for y, rx, rz in [(.596, .164, .115), (.56, .185, .13),
-                  (.51, .195, .126), (.465, .192, .111)]:
+# Extend the waistband inside the lifted front, clear of the back during lean.
+waist = [(.596, .164, .115), (.56, .185, .13),
+         (.51, .195, .126), (.465, .192, .111)]
+if duo:
+    waist.insert(0, (.708, .135, .083))
+for y, rx, rz in waist:
     ring = [p.point(rx*sin(tau*i/32), y, -rz*cos(tau*i/32),
                     {"Hip": 1}) for i in range(32)]
     if belt:

@@ -15,6 +15,7 @@ type Point = [number, number, number];
 type Props = {
   planted?: Stance;
   levelStride?: boolean;
+  garment?: "blouse" | "cardigan";
   dressShirt?: boolean;
   overshirt?: boolean;
   flannel?: THREE.Texture;
@@ -73,9 +74,11 @@ function makeRig(
   const bare = skin
     ? new THREE.MeshStandardMaterial({ color: skin, roughness: 0.84 })
     : null;
+  let hem: THREE.SkinnedMesh | undefined;
   scene.traverse((node) => {
     if (node instanceof THREE.Bone) bones[node.name] = node;
     if (node instanceof THREE.SkinnedMesh) {
+      if (node.morphTargetDictionary?.SeatedHem !== undefined) hem = node;
       const material = node.material.name;
       node.material =
         material === "Forearms" && bare
@@ -94,6 +97,7 @@ function makeRig(
   return {
     scene,
     bones,
+    hem,
     dispose() {
       wool.dispose();
       plaid?.dispose();
@@ -225,15 +229,17 @@ export function SkinnedClayBody(props: Props) {
   const { scene } = useLoader(
     GLTFLoader,
     staticFile(
-      props.overshirt
-        ? "shared/dimas/overshirt-v1.glb"
-        : props.dressShirt
-          ? "shared/raka/shirt-v1.glb"
-          : props.flannel
-            ? "shared/lole/flannel-v1.glb"
-            : props.premium
-              ? "shared/ijal/premium-v2.glb"
-              : "shared/ijal/organic-v1.glb",
+      props.garment
+        ? `shared/female/${props.garment}-v1.glb`
+        : props.overshirt
+          ? "shared/dimas/overshirt-v1.glb"
+          : props.dressShirt
+            ? "shared/raka/shirt-v1.glb"
+            : props.flannel
+              ? "shared/lole/flannel-v1.glb"
+              : props.premium
+                ? "shared/ijal/premium-v2.glb"
+                : "shared/ijal/organic-v1.glb",
     ),
   );
   const { knit, sweater, pants, torsoY, torsoRotation, sit, left, right } =
@@ -246,6 +252,10 @@ export function SkinnedClayBody(props: Props) {
   useLayoutEffect(() => () => rig.dispose(), [rig]);
   useLayoutEffect(() => {
     const b = rig.bones;
+    if (rig.hem?.morphTargetInfluences && rig.hem.morphTargetDictionary) {
+      rig.hem.morphTargetInfluences[rig.hem.morphTargetDictionary.SeatedHem] =
+        sit;
+    }
     b.Top.position.y = torsoY;
     b.Top.rotation.set(...torsoRotation);
     sleeve(b, -1, left);

@@ -1,4 +1,7 @@
 import { memo, useEffect, useMemo } from "react";
+import { useLoader } from "@react-three/fiber";
+import { staticFile } from "remotion";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as THREE from "three";
 import {
   ClayArm3D,
@@ -10,11 +13,13 @@ import { TaperedClayCurve3D as Curve } from "./ClaySculptHelpers";
 import { iris, eyelids } from "./clayEyes";
 import { SkinnedClayBody } from "./IjalOrganicBody";
 import { useKnitFabricBumpTexture } from "./StudioBase3D";
-import { stance, type Stance } from "./ijalBlocking";
+import { lowSeatStance } from "./sariBlocking";
+import { type Stance } from "./ijalBlocking";
 
 type Point = [number, number, number];
 export type FemaleProfile = {
-  name: string;
+  name: "Sari" | "Mira";
+  garment: "blouse" | "cardigan";
   seed: number;
   skin: string;
   blush: string;
@@ -27,8 +32,28 @@ export type FemaleProfile = {
   eyeYRadius: number;
   Hair: React.ComponentType<{ sway: number }>;
   Details: React.ComponentType;
-  Trim: React.ComponentType;
+  Trim: React.ComponentType<{ sit: number }>;
 };
+export function SculptedLocks({
+  name,
+  color,
+}: {
+  name: FemaleProfile["name"];
+  color: string;
+}) {
+  const { scene } = useLoader(
+    GLTFLoader,
+    staticFile("shared/female/locks-v1.glb"),
+  );
+  const locks = scene.getObjectByName(name);
+  if (!(locks instanceof THREE.Mesh))
+    throw new Error("Missing hair mesh for " + name);
+  return (
+    <mesh geometry={locks.geometry} castShadow>
+      <meshStandardMaterial color={color} roughness={0.86} />
+    </mesh>
+  );
+}
 const gold = "#f2af38";
 const head = { rx: 0.302, ry: 0.285, rz: 0.284 };
 export const surface = (x: number, y: number) =>
@@ -268,7 +293,7 @@ export function FemaleClayRig({
   const idle = useClayIdleMotion(profile.seed, mouthOpen > 0.06, false, true);
   const knit = useKnitFabricBumpTexture(7, 6);
   const sit = THREE.MathUtils.clamp(sitProgress, 0, 1);
-  const planted = feet ?? stance(sit, 0);
+  const planted = feet ?? lowSeatStance(sit);
   const y = 0.52 + idle.breathY;
   const rotation: Point = [
     idle.torsoIdlePitch + 0.24 * lean + 0.045 * (feeling.sad ?? 0),
@@ -292,6 +317,7 @@ export function FemaleClayRig({
   return (
     <group name={profile.name} position={planted.root}>
       <SkinnedClayBody
+        garment={profile.garment}
         dressShirt
         planted={planted}
         torsoY={y}
@@ -309,7 +335,7 @@ export function FemaleClayRig({
         cream="#e9d6b2"
       />
       <group position={[0, y, 0]} rotation={rotation}>
-        <Trim />
+        <Trim sit={sit} />
         <Clay at={[0, 0.513, 0]} size={[0.082, 0.097, 0.081]} color={skin} />
         {sides.map((s) => (
           <ClayArm3D

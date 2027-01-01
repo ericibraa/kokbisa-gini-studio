@@ -1,10 +1,10 @@
 # V2.6A · Sari dan Mira
 
-2 Januari 2027 · Revisi dari `7ee8fdb` · Menunggu review visual Eric
+2 Januari 2027 · Premium dari `c48b69d` · Desain disetujui Eric, QA dua karakter
 
 Eric memilih desain A untuk Sari dan desain B untuk Mira. Keduanya punya identitas dan kontrol sendiri. Pekerjaan, suara dan relasi mereka masih terbuka. Belum ada integrasi episode atau perubahan pada `productionCast`.
 
-[Buka Shared-Sari-V26A di Studio](http://localhost:3000/Shared-Sari-V26A) dengan `npm run dev`. [MP4 lokal](../../../out/sari-mira-K3ogEo/Sari-Mira.mp4) dan [lembar pembanding](../../../out/sari-mira-K3ogEo/Sari-Mira-review.jpg) tersedia di mesin QA. Preview tanpa suara berdurasi 15,83 detik, 1920×1080 pada 30 fps. Penambahan 105 frame di akhir memberi waktu khusus untuk melihat rambut.
+[Buka Shared-Sari-V26A di Studio](http://localhost:3000/Shared-Sari-V26A) dengan `npm run dev`. [MP4 lokal](../../../out/duo-wQ9xAp/finalQA/Sari-Mira.mp4) dan [lembar pembanding](../../../out/duo-wQ9xAp/finalQA/Sari-Mira-review.jpg) tersedia di mesin QA. Preview tanpa suara berdurasi 15,83 detik, 1920×1080 pada 30 fps. 105 frame terakhir memperlihatkan rambut Sari.
 
 ## Desain dan acting
 
@@ -22,8 +22,8 @@ Sari mengamati sebelum bereaksi. Mata mendahului kepala, satu alis naik, telapak
 |---|---|
 | 0–49 | Sari di kiri dan Mira di kanan. Frontal lalu saling menoleh. |
 | 50–89 | Ijal, Raka, Sari, Mira, Lole, Mas Dimas. Satu kamera, lantai dan pencahayaan pagi yang sama. |
-| 90–203 | Netral f95, senyum f115, uji mulut tanpa VO f119–129, kesal f145, kedip sekitar f151 dan sedih f181. |
-| 204–369 | Sari duduk f216–244, merespons dengan tangan f241–266, bangkit f264–292 lalu berjalan empat langkah f300–352. |
+| 90–203 | Close-up Sari dan Mira berdampingan. Netral f95, senyum f115, uji mulut tanpa VO f119–129, kesal f145, kedip sekitar f151 dan sedih f181. |
+| 204–369 | Sari duduk f216–244, merespons dengan tangan f241–266, bangkit f264–292 lalu berjalan empat langkah f300–352. Mira memakai rute kedua dengan jeda tujuh frame dan gestur tangan yang lebih kecil. |
 | 370–474 | Studi putar Sari. Frontal f370, tiga perempat f391, profil kiri f417, ikat f442 dan belakang f462. |
 
 ## API bersama
@@ -41,12 +41,24 @@ Gunakan [SariCharacter3D](../../../src/shared/three/SariCharacter3D.tsx) dan [Mi
 
 Setiap komponen membawa profil desain berisi proporsi, palet, rambut, detail wajah, pakaian dan seed. [FemaleClayRig](../../../src/shared/three/FemaleClayRig.tsx) menangani mesh shirt-v1, sendi, manset, tangan, iris, kelopak, mulut dan pose. Kontrol `FemaleActing` menerima `smile`, `annoyed`, `sad`, `gesture`, `mouthOpen` dan `sitProgress` pada rentang 0–1. `headYaw` dan `gaze` memakai radian. Kedua override lengan menerima `ArmJointConfig`.
 
-Untuk duduk statis gunakan `sitProgress`. Saat berjalan, ikuti [sariMotion](../../../src/shared/three/sariBlocking.ts) dan pola SW03 `28f6563`. Teruskan `feet`, `sitProgress={sit}`, `lean`, `stride` serta transform grup dari sampel yang sama. Gunakan skala 1 tanpa interpolasi tambahan setelah footLock. Bangku rendah memakai stance dengan permukaan Y 0,17.
+Untuk duduk statis gunakan `sitProgress`. Saat berjalan, ikuti [sariMotion](../../../src/shared/three/sariBlocking.ts) dan pola SW03 `28f6563`. Teruskan `feet`, `sitProgress={sit}`, `lean`, `stride` serta transform grup dari sampel yang sama. Gunakan skala 1 tanpa interpolasi tambahan setelah footLock. Untuk bangku rendah dengan permukaan Y 0,17 gunakan `lowSeatStance`. Koreksi panggul dan panjang betis mempertahankan posisi sol selama duduk.
+
+## Aset produksi
+
+Blender 5.3.1 menghasilkan tiga GLB di `public/shared/female/`. Jalankan dari akar repo untuk membuat ulang aset.
+
+```sh
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/author_ijal_organic.py -- --sari
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/author_ijal_organic.py -- --mira
+blender -b -t 2 --factory-startup --python-exit-code 1 -P scripts/author_female_hair.py
+```
+
+`cardigan-v1.glb` dan `blouse-v1.glb` memakai kerangka yang sama, dengan pola pinggang, manset dan lipatan lengan masing-masing. Bob dan poni memakai `locks-v1.glb`. Three.js tetap mengatur ikat, ayunan rambut, pose, warna dan ekspresi. Jangan lepaskan shape key `SeatedHem` ketika mengekspor ulang. Pengaruhnya mengikuti `sitProgress` bersama kancing kardigan agar paha tidak menembus tepi pakaian.
 
 ## QA dan batasan
 
-- Lint, TypeScript dan uji blocking Sari, SW03, Ijal, cast serta P1 lulus. `node scripts/check_sari_blocking.mjs` pada Node 24 menguji 166 frame. Empat ayunan kaki bergantian, 21 frame duduk penuh, drift maksimum kaki tumpu di bawah 6 × 10⁻¹⁷ dan perpindahan panggul maksimum 0,02154 satuan/frame.
-- Turbo Vulkan Headless Shell c4 menyelesaikan preview dalam 23,88 detik dari bundle siap pakai. Puncak VRAM perangkat 1.551 MiB dengan polling 200 ms. Semua 475 frame H.264 berhasil didekode. Proses uji lain sempat berjalan bersamaan, sehingga angka ini hanya catatan satu render.
-- Inspeksi sampel meliputi gestur, pakaian, kontak bangku, keempat langkah, pergantian ekspresi dan putaran kepala bersama badan. Tidak tampak rambut menembus bahu pada sampel. Gerak rambut mengikuti pose. Belum ada simulasi tumbukan, pengujian gerak ekstrem, properti atau VO. Mira diuji pada shot berdua dan lineup. Uji gerak seluruh tubuh memakai Sari.
-- Studio Chrome Full Quality dan Fast Preview berhasil seek f391 → 15 → 71 → 145 → 252 → 326 → 417 → 462 → 391. Tangkapan f391 identik pada pengulangan dalam setiap mode. Graf Three.js mencatat satu penanda SariLeftCheek pada X lokal +0,235. Full Quality dipulihkan setelah tes. Statistik viewport menunjukkan 58 draw call pada close-up, 98 saat berjalan dan 648 pada lineup enam karakter.
-- Dibandingkan dengan bundle `7ee8fdb`, hanya durasi Shared-Sari-V26A berubah pada registri. PNG Vulkan identik per byte pada Shared-Cast-V25F f315, SW03 f34, P1 Premium QA f826, P1 legacy f1375 dan S4 EP1 f1160.
+- `npm run lint`, `tsc --noEmit` dan uji blocking Sari/Mira, SW03, Ijal, cast dan P1 lulus. `node scripts/check_sari_blocking.mjs` di Node 24 memeriksa 166 frame per tokoh. Masing-masing punya empat ayunan kaki bergantian dan 21 frame duduk penuh. Pergeseran maksimum kaki tumpu di bawah 4 × 10⁻¹⁶ satuan.
+- Pemeriksaan vertex celana pada kedua GLB menemukan penetrasi awal 0,01117 satuan. Setelah kalibrasi, jarak terendah ke bidang bangku saat duduk penuh kurang dari 0,0001. Kamera sampel mencakup tatapan, angkat tangan, bahu, manset, lipatan duduk, bangkit dan langkah. Tidak terlihat clipping mencolok pada sampel akhir. Pengujian belum mencakup semua pose ekstrem, tinggi kursi lain, properti atau VO.
+- Turbo Vulkan Headless Shell c4 menyelesaikan preview dari bundle siap pakai dalam 25,69 detik. Puncak VRAM perangkat 1.647 MiB pada polling 200 ms. Semua 475 frame H.264 berhasil didekode. Lint berjalan bersamaan sebagian waktu, jadi hasil ini hanya catatan satu render.
+- Direct seek f252 → 71 → 145 → 326 → 252 di Studio Full Quality dan Fast Preview lulus. Tangkapan f252 identik pada pengulangan masing-masing mode. Full Quality dipulihkan. Statistik Three.js mencatat 128 draw call pada close-up, 199 pada gerak bersama bangku dan 644 pada lineup.
+- Registri sama dengan `c48b69d`. Lima PNG Vulkan identik per byte pada Shared-Cast-V25F f315, SW03 f34, P1 Premium QA f826, P1 legacy f1375 dan S4 EP1 f1160.

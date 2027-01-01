@@ -13,7 +13,7 @@ import {
 import { productionCast } from "./productionCast";
 import { MiraCharacter3D } from "./MiraCharacter3D";
 import { SariCharacter3D } from "./SariCharacter3D";
-import { sariMotion, stool } from "./sariBlocking";
+import { duoStage, sariMotion, stool } from "./sariBlocking";
 import { progress } from "./universe/blocking";
 const cast = productionCast("premium");
 function Lineup() {
@@ -73,12 +73,41 @@ function Seat() {
     </group>
   );
 }
+// Rotate the entire route including its seat around a fixed origin.
+// Re-sampling after a constant time offset keeps both planted soles fixed.
+function Motion({ frame, mira = false }: { frame: number; mira?: boolean }) {
+  const stage = mira ? duoStage.mira : duoStage.sari;
+  const f = frame - stage.delay;
+  const { walk, sit, feet, lean, stride } = sariMotion(f);
+  const beat = (a: number, b: number, c: number, d: number) =>
+    progress(f, a, b) - progress(f, c, d);
+  const Actor = mira ? MiraCharacter3D : SariCharacter3D;
+  const side = mira ? -1 : 1;
+  return (
+    <group position={[stage.x, 0, 0]} rotation={[0, stage.yaw, 0]}>
+      <Seat />
+      <group position={[walk.x, 0, walk.z]} rotation={[0, walk.yaw, 0]}>
+        <Actor
+          feet={feet}
+          sitProgress={sit}
+          lean={lean}
+          stride={stride}
+          gesture={
+            mira ? 0.74 * beat(248, 258, 264, 278) : beat(241, 250, 255, 266)
+          }
+          headYaw={-side * 0.37 * beat(230, 247, 267, 289)}
+          smile={0.72 * beat(235, 249, 265, 289) + 0.57 * progress(f, 338, 361)}
+        />
+      </group>
+    </group>
+  );
+}
 export function SariReview() {
   const f = useCurrentFrame();
   const p = (a: number, b: number) => progress(f, a, b);
   const beat = (a: number, b: number, c: number, d: number) =>
     p(a, b) - p(c, d);
-  const { walk, sit, feet, lean, stride } = sariMotion(f);
+
   const compare = f < 50,
     lineup = f >= 50 && f < 90,
     close = f >= 90 && f < 204;
@@ -90,7 +119,7 @@ export function SariReview() {
       : lineup
         ? 5.42
         : close
-          ? 2.21
+          ? 2.34
           : 4.04;
   const target = turntable
     ? 1.275
@@ -166,29 +195,34 @@ export function SariReview() {
       ) : lineup ? (
         <Lineup />
       ) : close ? (
-        <SariCharacter3D
-          headYaw={-0.61 * turn + 0.19 * sad}
-          gaze={[-0.163 * glance - 0.11 * sad, -0.26 * sad]}
-          smile={smile}
-          annoyed={annoyed}
-          sad={sad}
-          gesture={gesture}
-          mouthOpen={beat(119, 123, 125, 129) * 0.55}
-        />
-      ) : (
         <>
-          <Seat />
-          <group position={[walk.x, 0, walk.z]} rotation={[0, walk.yaw, 0]}>
+          <group position={[-0.47, 0, 0]}>
             <SariCharacter3D
-              feet={feet}
-              sitProgress={sit}
-              lean={lean}
-              stride={stride}
-              gesture={beat(241, 250, 255, 266)}
-              headYaw={-0.37 * beat(230, 247, 267, 289)}
-              smile={0.72 * beat(235, 249, 265, 289) + 0.57 * p(338, 361)}
+              headYaw={-0.61 * turn + 0.19 * sad}
+              gaze={[-0.163 * glance - 0.11 * sad, -0.26 * sad]}
+              smile={smile}
+              annoyed={annoyed}
+              sad={sad}
+              gesture={gesture}
+              mouthOpen={beat(119, 123, 125, 129) * 0.55}
             />
           </group>
+          <group position={[0.47, 0, 0]}>
+            <MiraCharacter3D
+              headYaw={0.49 * turn - 0.3 * sad}
+              gaze={[0.14 * glance, -0.23 * sad]}
+              smile={beat(111, 128, 135, 149)}
+              annoyed={beat(143, 157, 166, 177)}
+              sad={beat(171, 189, 194, 203)}
+              gesture={0.82 * beat(129, 146, 152, 171)}
+              mouthOpen={0.48 * beat(137, 141, 143, 148)}
+            />
+          </group>
+        </>
+      ) : (
+        <>
+          <Motion frame={f} />
+          <Motion frame={f} mira />
         </>
       )}
     </StudioCanvas3D>

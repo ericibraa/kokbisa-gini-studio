@@ -4,6 +4,7 @@ import { TaperedClayCurve3D as Curve } from "./ClaySculptHelpers";
 import {
   Clay,
   FemaleClayRig,
+  SculptedLocks,
   hairShell,
   sides,
   surface,
@@ -24,22 +25,7 @@ const Bob = memo(function Bob() {
           roughness={0.84}
         />
       </mesh>
-      {sides.map((s) => (
-        <group key={s}>
-          <Clay
-            at={[s * 0.29, 0.014, -0.035]}
-            size={[0.094, 0.228, 0.213]}
-            color={color}
-            roll={s * 0.12}
-          />
-          <Clay
-            at={[s * 0.16, 0.193, 0.182]}
-            size={[0.159, 0.079, 0.072]}
-            color={color}
-            roll={-s * 0.47}
-          />
-        </group>
-      ))}
+      <SculptedLocks name="Mira" color={color} />
       {[0, 0.029].map((y) => (
         <Clay
           key={y}
@@ -157,6 +143,7 @@ const Blouse = memo(function Blouse() {
 
 const mira: FemaleProfile = {
   name: "Mira",
+  garment: "blouse",
   seed: 36,
   skin: "#ce885e",
   blush: "#e16a53",
