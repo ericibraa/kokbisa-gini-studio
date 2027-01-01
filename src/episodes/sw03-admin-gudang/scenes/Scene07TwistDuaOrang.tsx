@@ -2,6 +2,7 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
+  Easing,
   interpolate,
   Sequence,
   staticFile,
@@ -12,8 +13,8 @@ import { FloatingCaptions } from "../../../shared/components/FloatingCaptions";
 import {
   CinematicCameraRig,
   StudioCanvas3D,
-  ThreePointLighting3D,
 } from "../../../shared/three/StudioBase3D";
+import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
 import { IjalHostV25, WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -25,13 +26,21 @@ import {
   SW03_SPEAKER_COLORS,
 } from "../data";
 import { BeatLabelPill } from "../Sw03Overlays";
-import { HostStudioSet3D, WarehouseSet3D } from "../WarehouseSet3D";
+import {
+  HostStudioLighting3D,
+  HostStudioSet3D,
+  WarehouseLighting3D,
+  WarehouseSet3D,
+} from "../WarehouseSet3D";
 
 const SCENE = getSw03SceneTiming("s7_twist_dua_orang");
 const REP1_START = getSw03KeywordFrame(SCENE, "pertama", 130);
 const REP2_START = getSw03KeywordFrame(SCENE, "berikutnya", 225);
 const DUAL_REVEAL = getSw03KeywordFrame(SCENE, "terakhir", 315);
-const PUNCHLINE_START = Math.max(DUAL_REVEAL + 60, (SCENE.speakerTurns[1]?.startFrame ?? 455) - 10);
+const PUNCHLINE_START = Math.max(
+  DUAL_REVEAL + 60,
+  (SCENE.speakerTurns[1]?.startFrame ?? 455) - 10,
+);
 
 const Scene07World3D: React.FC = () => {
   const frame = useCurrentFrame();
@@ -40,174 +49,260 @@ const Scene07World3D: React.FC = () => {
   const ijalMouth = getSw03MouthOpen(SCENE, "Ijal", frame);
   const ijalTalking = isSw03SpeakerActive(SCENE, "Ijal", frame);
 
-  // Beat 1: Host Ijal reading phone with amused grin ("Nah, ini bagian yang bikin gue bengong...")
+  // Beat 1: Host Ijal V2.5 in consistent warm slate-teal studio ("Nah, ini bagian yang bikin gue bengong...")
   if (frame < REP1_START) {
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#e6ddd0"
         cinematicToneMapping
-        toneMappingExposure={1.08}
-        camera={{ position: [0.0, 1.44, 2.38], fov: 44 }}
+        toneMappingExposure={1.06}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={2.55} />}
+        camera={{ position: [-0.1, 1.38, 2.74], fov: 41.5 }}
       >
         <CinematicCameraRig
-          fromPosition={[-0.08, 1.46, 2.46]}
-          toPosition={[0.04, 1.43, 2.26]}
-          fromTarget={[0.0, 1.32, 0.14]}
-          toTarget={[0.0, 1.32, 0.14]}
+          fromPosition={[-0.12, 1.38, 2.76]}
+          toPosition={[0.04, 1.35, 2.52]}
+          fromTarget={[0.0, 1.15, 0.08]}
+          toTarget={[0.0, 1.15, 0.08]}
+          fromFov={41.5}
+          toFov={40}
           startFrame={0}
           endFrame={REP1_START}
           easing="easeOut"
+          handheldDrift={0.01}
         />
-        <ThreePointLighting3D mood="tense_dim" tenseMix={0.18} keyPosition={[2.0, 4.2, 3.0]} />
-        <pointLight position={[1.0, 1.9, 1.4]} intensity={1.2} distance={4.5} color="#14b8a6" />
+        <HostStudioLighting3D />
         <HostStudioSet3D />
-        <IjalHostV25 isTalking={ijalTalking} mouthOpen={ijalMouth} expression="proud" holdingPhone />
+        <IjalHostV25
+          position={[0, 0, 0.08]}
+          rotation={[0, -0.04, 0]}
+          pose="sitting_qna_talk"
+          qnaGesture={frame < 70 ? "explain" : "nod_chuckle"}
+          isTalking={ijalTalking}
+          mouthOpen={ijalMouth}
+          expression="proud"
+          feeling={{ smile: 0.56, surprise: 0.24, doubt: 0.14, laugh: 0.08 }}
+          browLift={0.018}
+          headYaw={Math.sin(frame * 0.08) * 0.07}
+          eyeGaze={[0.02, 0.04]}
+        />
       </StudioCanvas3D>
     );
   }
 
-  // Beat 2: Replacement #1 sequentially leaves through exit door (clearly one at a time!)
+  // Beat 2: Replacement #1 leaving — clean open-aisle front-3/4 walk clearly showing curly hair, glasses, bag & tired face!
   if (frame < REP2_START) {
-    const walkZ = interpolate(frame, [REP1_START, REP2_START], [0.2, -2.55], {
+    const t = interpolate(frame, [REP1_START, REP2_START], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
+      easing: Easing.inOut(Easing.quad),
     });
+    const walkX = interpolate(t, [0, 1], [-0.42, 0.44]);
+    const walkZ = interpolate(t, [0, 1], [0.58, 0.86]);
+    const walkPhase = (frame - REP1_START) * 0.28;
+
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#cfd6dd"
         cinematicToneMapping
-        toneMappingExposure={1.04}
-        camera={{ position: [-0.45, 1.56, 2.7], fov: 46 }}
+        toneMappingExposure={1.06}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="production" focus={2.95} />}
+        camera={{ position: [0.06, 1.48, 3.68], fov: 43 }}
       >
         <CinematicCameraRig
-          fromPosition={[-0.45, 1.56, 2.75]}
-          toPosition={[-0.2, 1.52, 2.2]}
-          fromTarget={[0.15, 1.2, -0.8]}
-          toTarget={[0.25, 1.2, -2.4]}
+          fromPosition={[0.02, 1.48, 3.72]}
+          toPosition={[0.42, 1.46, 3.38]}
+          fromTarget={[-0.32, 1.15, 0.6]}
+          toTarget={[0.36, 1.15, 0.84]}
+          fov={43}
           startFrame={REP1_START}
           endFrame={REP2_START}
           easing="easeOut"
+          handheldDrift={0.012}
         />
-        <ThreePointLighting3D mood="office_day" keyPosition={[2.0, 4.6, 3.2]} />
-        <WarehouseSet3D tidiness={0.5} mood="day" doorOpenProgress={0.75} />
+        <WarehouseLighting3D mood="day" />
+        <WarehouseSet3D tidiness={0.5} mood="day" doorOpenProgress={0.82} deskLayout="side" />
         <WarehouseWorker3D
           role="pengganti1"
-          position={[0.22, 0, walkZ]}
-          rotation={[0, Math.PI, 0]}
+          position={[walkX, 0, walkZ]}
+          rotation={[0, 0.62, 0]}
           pose="walking_out"
-          expression="neutral"
+          expression="tired"
+          feeling={{ tired: 0.72, annoyed: 0.35 }}
           showLanyard={false}
-          walkPhase={(frame - REP1_START) * 0.28}
+          walkPhase={walkPhase}
+          walkVelocity={Math.cos(walkPhase)}
+          headYaw={-0.18}
+          headPitch={0.07}
         />
       </StudioCanvas3D>
     );
   }
 
-  // Beat 3: Replacement #2 sequentially leaves (different silhouette & outfit)
+  // Beat 3: Replacement #2 leaving — opposite open-aisle front-3/4 walk clearly showing navy shirt & buzz-cut identity!
   if (frame < DUAL_REVEAL) {
-    const walkZ = interpolate(frame, [REP2_START, DUAL_REVEAL], [0.2, -2.55], {
+    const t = interpolate(frame, [REP2_START, DUAL_REVEAL], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
+      easing: Easing.inOut(Easing.quad),
     });
+    const walkX = interpolate(t, [0, 1], [0.42, -0.44]);
+    const walkZ = interpolate(t, [0, 1], [0.58, 0.86]);
+    const walkPhase = (frame - REP2_START) * 0.28;
+
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#b4a798"
         cinematicToneMapping
-        toneMappingExposure={1.04}
-        camera={{ position: [0.55, 1.56, 2.7], fov: 46 }}
+        toneMappingExposure={1.06}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="production" focus={2.95} />}
+        camera={{ position: [-0.06, 1.48, 3.68], fov: 43 }}
       >
         <CinematicCameraRig
-          fromPosition={[0.55, 1.56, 2.75]}
-          toPosition={[0.35, 1.52, 2.2]}
-          fromTarget={[0.2, 1.2, -0.8]}
-          toTarget={[0.25, 1.2, -2.4]}
+          fromPosition={[-0.02, 1.48, 3.72]}
+          toPosition={[-0.42, 1.46, 3.38]}
+          fromTarget={[0.32, 1.15, 0.6]}
+          toTarget={[-0.36, 1.15, 0.84]}
+          fov={43}
           startFrame={REP2_START}
           endFrame={DUAL_REVEAL}
           easing="easeOut"
+          handheldDrift={0.012}
         />
-        <ThreePointLighting3D mood="office_day" keyPosition={[2.0, 4.6, 3.2]} />
-        <WarehouseSet3D tidiness={0.45} mood="evening" doorOpenProgress={0.75} />
+        <WarehouseLighting3D mood="evening" />
+        <WarehouseSet3D tidiness={0.45} mood="evening" doorOpenProgress={0.82} deskLayout="side" />
         <WarehouseWorker3D
           role="pengganti2"
-          position={[0.22, 0, walkZ]}
-          rotation={[0, Math.PI, 0]}
+          position={[walkX, 0, walkZ]}
+          rotation={[0, -0.62, 0]}
           pose="walking_out"
-          expression="neutral"
+          expression="annoyed"
+          feeling={{ tired: 0.52, annoyed: 0.58 }}
           showLanyard={false}
-          walkPhase={(frame - REP2_START) * 0.28}
+          walkPhase={walkPhase}
+          walkVelocity={Math.cos(walkPhase)}
+          headYaw={0.18}
+          headPitch={0.06}
         />
       </StudioCanvas3D>
     );
   }
 
-  // Beat 4: Payoff reveal — TWO desks & TWO workers handling the former single-admin role
+  // Beat 4: MAIN CLIMAX PAYOFF — Dramatic dolly-out reveal framing BOTH workers & desks 100% UTUH inside 9:16!
   if (frame < PUNCHLINE_START) {
+    const revealEnd = Math.min(PUNCHLINE_START - 20, DUAL_REVEAL + 62);
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#cfd6dd"
         cinematicToneMapping
         toneMappingExposure={1.08}
-        camera={{ position: [0.0, 1.72, 3.85], fov: 48 }}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="production" focus={4.5} />}
+        camera={{ position: [-0.28, 1.54, 3.45], fov: 44 }}
       >
         <CinematicCameraRig
-          fromPosition={[0.0, 1.78, 4.15]}
-          toPosition={[0.0, 1.62, 3.45]}
-          fromTarget={[0.0, 1.15, 0.25]}
-          toTarget={[0.0, 1.18, 0.25]}
+          fromPosition={[-0.3, 1.54, 3.48]}
+          toPosition={[0.04, 1.72, 4.98]}
+          fromTarget={[-0.26, 1.12, 0.38]}
+          toTarget={[0.02, 1.08, 0.1]}
+          fromFov={43.5}
+          toFov={46.5}
           startFrame={DUAL_REVEAL}
-          endFrame={PUNCHLINE_START}
+          endFrame={revealEnd}
           easing="easeOut"
+          handheldDrift={0.01}
         />
-        <ThreePointLighting3D mood="office_day" keyPosition={[2.4, 4.8, 3.6]} />
+        <WarehouseLighting3D mood="day" />
         <WarehouseSet3D tidiness={1} mood="day" dualDeskMode />
+
+        {/* Worker A (foreground-left station) — front-3/4 unoccluded, actively typing & checking stock */}
         <WarehouseWorker3D
           role="pekerjaA"
-          position={[-0.86, 0, 0.65]}
-          rotation={[0, Math.PI + 0.12, 0]}
+          position={[-0.46, 0, 0.4]}
+          rotation={[0, 0.16, 0]}
           pose="working_desk"
           expression="focused"
+          feeling={{ focus: 0.85 }}
+          headYaw={Math.sin((frame - DUAL_REVEAL) * 0.11) * 0.14 - 0.1}
+          headPitch={0.06}
+          eyeGaze={[-0.24, -0.1]}
         />
+        {/* Worker B (midground-right station) — front-3/4 unoccluded, distinctly styled (bob hair + glasses) */}
         <WarehouseWorker3D
           role="pekerjaB"
-          position={[0.86, 0, 0.65]}
-          rotation={[0, Math.PI - 0.12, 0]}
+          position={[0.52, 0, -0.48]}
+          rotation={[0, -0.18, 0]}
           pose="working_desk"
           expression="focused"
+          feeling={{ focus: 0.82, smile: 0.12 }}
+          headYaw={Math.cos((frame - DUAL_REVEAL) * 0.1) * 0.14 + 0.1}
+          headPitch={0.05}
+          eyeGaze={[0.24, -0.1]}
         />
       </StudioCanvas3D>
     );
   }
 
-  // Beat 5: Host Ijal V2.5 deadpan punchline ("Dua orang, bro. Dulu, satu admin.")
+  // Beat 5: Host Ijal V2.5 deadpan comedic punchline ("Dua orang, bro. Dulu, satu admin.") in consistent warm slate-teal studio
+  const punchBeat = interpolate(frame, [PUNCHLINE_START, PUNCHLINE_START + 42], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+
   return (
     <StudioCanvas3D
       width={width}
       height={height}
+      backgroundColor="#e6ddd0"
       cinematicToneMapping
-      toneMappingExposure={1.08}
-      camera={{ position: [0.0, 1.44, 2.22], fov: 42 }}
+      toneMappingExposure={1.06}
+      supportsFastPreview
+      fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={2.45} />}
+      camera={{ position: [0.06, 1.37, 2.68], fov: 40.5 }}
     >
       <CinematicCameraRig
-        fromPosition={[0.0, 1.44, 2.28]}
-        toPosition={[0.0, 1.42, 2.08]}
-        fromTarget={[0.0, 1.33, 0.14]}
-        toTarget={[0.0, 1.33, 0.14]}
+        fromPosition={[0.06, 1.37, 2.68]}
+        toPosition={[0.0, 1.35, 2.42]}
+        fromTarget={[0.0, 1.15, 0.08]}
+        toTarget={[0.0, 1.16, 0.08]}
+        fromFov={40.5}
+        toFov={38.5}
         startFrame={PUNCHLINE_START}
         endFrame={SCENE.durationInFrames}
         easing="easeOut"
+        handheldDrift={0.008}
       />
-      <ThreePointLighting3D mood="tense_dim" tenseMix={0.18} keyPosition={[2.0, 4.2, 3.0]} />
-      <pointLight position={[-1.0, 1.9, 1.4]} intensity={1.3} distance={4.5} color="#f59e0b" />
+      <HostStudioLighting3D />
       <HostStudioSet3D />
       <IjalHostV25
+        position={[0, 0, 0.08]}
+        rotation={[0, -0.04, 0]}
+        pose="sitting_qna_talk"
+        qnaGesture={frame < PUNCHLINE_START + 48 ? "shrug" : "explain"}
         isTalking={ijalTalking}
         mouthOpen={ijalMouth}
         expression="curious"
-        browLift={0.025}
+        feeling={{
+          smile: 0.24,
+          surprise: 0.34 * punchBeat,
+          doubt: 0.36,
+          laugh: 0,
+        }}
+        browLift={0.024}
+        headYaw={interpolate(punchBeat, [0, 1], [-0.08, 0.06])}
+        eyeGaze={[0.02, 0.05]}
       />
     </StudioCanvas3D>
   );
@@ -215,14 +310,13 @@ const Scene07World3D: React.FC = () => {
 
 export const Scene07TwistDuaOrang: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0f172a" }}>
+    <AbsoluteFill style={{ backgroundColor: "#cfd6dd" }}>
       <Scene07World3D />
 
       {SCENE.audioFile ? (
         <Audio from={SCENE.voDelayFrames} src={staticFile(SCENE.audioFile)} volume={1.0} />
       ) : null}
 
-      {/* Two symbolic walking-out footsteps for the two sequential replacements */}
       <Sequence from={REP1_START + 4} durationInFrames={54}>
         <Audio src={staticFile("episodes/sw03-admin-gudang/sfx/sfx_footstep_concrete.wav")} volume={0.34} />
       </Sequence>

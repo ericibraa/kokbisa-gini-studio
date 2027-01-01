@@ -1,41 +1,41 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { displayFont, monoFont } from "../../shared/lib/fonts";
-import {
-  StudioCanvas3D,
-  ThreePointLighting3D,
-} from "../../shared/three/StudioBase3D";
+import { CameraRig, StudioCanvas3D } from "../../shared/three/StudioBase3D";
+import { MiniatureLens } from "../../shared/three/universe/MiniatureLens";
 import { WarehouseWorker3D } from "./CastSamaran";
-import { WarehouseSet3D } from "./WarehouseSet3D";
+import { WarehouseLighting3D, WarehouseSet3D } from "./WarehouseSet3D";
 
 /**
  * 9:16 Thumbnail with headline & subject centered safely for 1:1 / 4:5 crop.
- * No twist spoiler.
+ * Uses upgraded V2.5 Premium Ardi & sunlit MiniatureSet warehouse. No twist spoiler.
  */
 export const Sw03Thumbnail: React.FC = () => {
   const { width, height } = useVideoConfig();
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0f172a" }}>
+    <AbsoluteFill style={{ backgroundColor: "#cfd6dd" }}>
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#cfd6dd"
         cinematicToneMapping
         toneMappingExposure={1.08}
-        camera={{ position: [0.22, 1.54, 3.1], fov: 44 }}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={3.05} />}
+        camera={{ position: [0.24, 1.5, 3.8], fov: 43 }}
       >
-        <ThreePointLighting3D
-          mood="office_day"
-          keyPosition={[2.4, 4.8, 3.4]}
-          rimPosition={[-2.2, 3.6, -2.0]}
-        />
-        <WarehouseSet3D tidiness={0.12} mood="day" clockProgress={0.18} />
+        <CameraRig position={[0.24, 1.5, 3.8]} target={[0.04, 1.32, 0.72]} fov={43} />
+        <WarehouseLighting3D mood="day" />
+        <WarehouseSet3D tidiness={0.08} mood="day" clockProgress={0.18} deskLayout="side" />
         <WarehouseWorker3D
           role="ardi"
-          position={[-0.08, 0, 0.62]}
-          rotation={[0, 0.15, 0]}
+          position={[0.04, 0, 0.72]}
+          rotation={[0, 0.14, 0]}
           pose="carrying_box"
           expression="annoyed"
+          feeling={{ annoyed: 0.78, tired: 0.2 }}
+          eyeGaze={[0.08, 0.04]}
         />
       </StudioCanvas3D>
 
@@ -43,7 +43,7 @@ export const Sw03Thumbnail: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 430,
+          top: 290,
           left: 64,
           right: 64,
           display: "flex",

@@ -11,8 +11,8 @@ import { FloatingCaptions } from "../../../shared/components/FloatingCaptions";
 import {
   CinematicCameraRig,
   StudioCanvas3D,
-  ThreePointLighting3D,
 } from "../../../shared/three/StudioBase3D";
+import { MiniatureLens } from "../../../shared/three/universe/MiniatureLens";
 import { IjalHostV25, WarehouseWorker3D } from "../CastSamaran";
 import {
   getSw03KeywordFrame,
@@ -24,11 +24,18 @@ import {
   SW03_SPEAKER_COLORS,
 } from "../data";
 import { ClosingCardSw03, OneVsTwoStrip } from "../Sw03Overlays";
-import { HostStudioSet3D, NewWorkplaceSet3D, WarehouseSet3D } from "../WarehouseSet3D";
+import {
+  HostStudioLighting3D,
+  HostStudioSet3D,
+  NewWorkplaceLighting3D,
+  NewWorkplaceSet3D,
+  WarehouseLighting3D,
+  WarehouseSet3D,
+} from "../WarehouseSet3D";
 
 const SCENE = getSw03SceneTiming("s8_payoff_closing");
 const CUT_TO_HOST = getSw03KeywordFrame(SCENE, "kalau", Math.round(SCENE.durationInFrames * 0.38));
-const CUT_TO_ARDI_FINAL = Math.max(CUT_TO_HOST + 90, SCENE.durationInFrames - 100);
+const CUT_TO_ARDI_FINAL = Math.max(CUT_TO_HOST + 96, SCENE.durationInFrames - 96);
 
 const Scene08World3D: React.FC = () => {
   const frame = useCurrentFrame();
@@ -37,100 +44,136 @@ const Scene08World3D: React.FC = () => {
   const ijalMouth = getSw03MouthOpen(SCENE, "Ijal", frame);
   const ijalTalking = isSw03SpeakerActive(SCENE, "Ijal", frame);
 
-  // Beat 1: Clear visual payoff of 2 workers at 2 desks
+  // Beat 1: Full UTUH 2-worker payoff framed cleanly beneath OneVsTwoStrip (1 Admin vs 2 Orang)
   if (frame < CUT_TO_HOST) {
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#cfd6dd"
         cinematicToneMapping
         toneMappingExposure={1.08}
-        camera={{ position: [0.0, 1.68, 3.65], fov: 48 }}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="production" focus={4.65} />}
+        camera={{ position: [0.06, 1.72, 4.98], fov: 46.5 }}
       >
         <CinematicCameraRig
-          fromPosition={[-0.18, 1.68, 3.75]}
-          toPosition={[0.18, 1.62, 3.45]}
-          fromTarget={[0.0, 1.18, 0.25]}
-          toTarget={[0.0, 1.18, 0.25]}
+          fromPosition={[0.1, 1.72, 5.02]}
+          toPosition={[-0.08, 1.68, 4.82]}
+          fromTarget={[0.02, 1.1, 0.1]}
+          toTarget={[0.02, 1.1, 0.1]}
+          fov={46.5}
           startFrame={0}
           endFrame={CUT_TO_HOST}
           easing="easeOut"
+          handheldDrift={0.01}
         />
-        <ThreePointLighting3D mood="office_day" keyPosition={[2.4, 4.8, 3.4]} />
+        <WarehouseLighting3D mood="day" />
         <WarehouseSet3D tidiness={1} mood="day" dualDeskMode />
         <WarehouseWorker3D
           role="pekerjaA"
-          position={[-0.86, 0, 0.65]}
-          rotation={[0, Math.PI + 0.14, 0]}
+          position={[-0.46, 0, 0.4]}
+          rotation={[0, 0.16, 0]}
           pose="working_desk"
           expression="focused"
+          feeling={{ focus: 0.85 }}
+          headYaw={Math.sin(frame * 0.1) * 0.12 - 0.08}
+          headPitch={0.05}
         />
         <WarehouseWorker3D
           role="pekerjaB"
-          position={[0.86, 0, 0.65]}
-          rotation={[0, Math.PI - 0.14, 0]}
+          position={[0.52, 0, -0.48]}
+          rotation={[0, -0.18, 0]}
           pose="working_desk"
           expression="focused"
+          feeling={{ focus: 0.82, smile: 0.15 }}
+          headYaw={Math.cos(frame * 0.09) * 0.12 + 0.08}
+          headPitch={0.05}
         />
       </StudioCanvas3D>
     );
   }
 
-  // Beat 2: Host Ijal V2.5 warm closing question
+  // Beat 2: Host Ijal V2.5 in consistent warm slate-teal studio asking closing question
   if (frame < CUT_TO_ARDI_FINAL) {
     return (
       <StudioCanvas3D
         width={width}
         height={height}
+        backgroundColor="#e6ddd0"
         cinematicToneMapping
-        toneMappingExposure={1.08}
-        camera={{ position: [0.0, 1.44, 2.34], fov: 44 }}
+        toneMappingExposure={1.06}
+        supportsFastPreview
+        fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={2.55} />}
+        camera={{ position: [0.1, 1.38, 2.76], fov: 41.5 }}
       >
         <CinematicCameraRig
-          fromPosition={[0.04, 1.45, 2.4]}
-          toPosition={[0.0, 1.43, 2.22]}
-          fromTarget={[0.0, 1.32, 0.14]}
-          toTarget={[0.0, 1.32, 0.14]}
+          fromPosition={[0.1, 1.38, 2.76]}
+          toPosition={[0.0, 1.35, 2.52]}
+          fromTarget={[0.0, 1.15, 0.08]}
+          toTarget={[0.0, 1.15, 0.08]}
+          fromFov={41.5}
+          toFov={40}
           startFrame={CUT_TO_HOST}
           endFrame={CUT_TO_ARDI_FINAL}
           easing="easeOut"
+          handheldDrift={0.01}
         />
-        <ThreePointLighting3D mood="sunset_orange" keyPosition={[2.0, 4.2, 3.0]} />
-        <pointLight position={[-1.0, 1.9, 1.4]} intensity={1.1} distance={4.5} color="#14b8a6" />
+        <HostStudioLighting3D />
         <HostStudioSet3D />
-        <IjalHostV25 isTalking={ijalTalking} mouthOpen={ijalMouth} expression="proud" />
+        <IjalHostV25
+          position={[0, 0, 0.08]}
+          rotation={[0, -0.05, 0]}
+          pose="sitting_qna_talk"
+          qnaGesture="explain"
+          isTalking={ijalTalking}
+          mouthOpen={ijalMouth}
+          expression="proud"
+          feeling={{ smile: 0.56, surprise: 0.12, doubt: 0.1, laugh: 0 }}
+          browLift={0.016}
+          headYaw={Math.sin((frame - CUT_TO_HOST) * 0.07) * 0.06}
+          eyeGaze={[0.02, 0.04]}
+        />
       </StudioCanvas3D>
     );
   }
 
-  // Beat 3: Close warmly on Ardi at his new bright desk (calm & dignified, not gloating)
+  // Beat 3: Warm dignified closing on Ardi at his bright new unoccluded desk
   return (
     <StudioCanvas3D
       width={width}
       height={height}
+      backgroundColor="#efe7d8"
       cinematicToneMapping
-      toneMappingExposure={1.12}
-      camera={{ position: [0.15, 1.46, 2.38], fov: 44 }}
+      toneMappingExposure={1.08}
+      supportsFastPreview
+      fullQualityPass={<MiniatureLens smoothAO profile="cinematic" focus={2.55} />}
+      camera={{ position: [0.16, 1.4, 2.8], fov: 41 }}
     >
       <CinematicCameraRig
-        fromPosition={[0.2, 1.48, 2.48]}
-        toPosition={[0.08, 1.45, 2.24]}
-        fromTarget={[0.0, 1.24, 0.45]}
-        toTarget={[0.0, 1.26, 0.48]}
+        fromPosition={[0.18, 1.4, 2.84]}
+        toPosition={[0.04, 1.37, 2.56]}
+        fromTarget={[0.0, 1.12, 0.02]}
+        toTarget={[0.0, 1.14, 0.02]}
+        fromFov={41}
+        toFov={39.5}
         startFrame={CUT_TO_ARDI_FINAL}
         endFrame={SCENE.durationInFrames}
         easing="easeOut"
+        handheldDrift={0.008}
       />
-      <ThreePointLighting3D mood="sunset_orange" keyPosition={[2.2, 4.8, 3.4]} />
-      <pointLight position={[1.1, 2.1, -1.2]} intensity={1.3} distance={5} color="#fef08a" />
+      <NewWorkplaceLighting3D />
       <NewWorkplaceSet3D />
       <WarehouseWorker3D
         role="ardi"
-        position={[0, 0, 0.54]}
-        rotation={[0, 0.12, 0]}
+        position={[0, 0, -0.02]}
+        rotation={[0, 0.08, 0]}
         pose="new_office_smile"
         expression="relieved"
+        feeling={{ smile: 0.78 }}
         showLanyard={false}
+        headYaw={Math.sin((frame - CUT_TO_ARDI_FINAL) * 0.05) * 0.05}
+        eyeGaze={[0.04, 0.04]}
       />
     </StudioCanvas3D>
   );
@@ -138,7 +181,7 @@ const Scene08World3D: React.FC = () => {
 
 export const Scene08PayoffClosing: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: "#0f172a" }}>
+    <AbsoluteFill style={{ backgroundColor: "#cfd6dd" }}>
       <Scene08World3D />
 
       {SCENE.audioFile ? (
@@ -159,7 +202,7 @@ export const Scene08PayoffClosing: React.FC = () => {
         speakerColors={SW03_SPEAKER_COLORS}
         emphasisWords={SW03_EMPHASIS_WORDS}
         emphasisPhrases={SW03_EMPHASIS_PHRASES}
-        style={{ bottom: 430, left: 64, right: 148 }}
+        style={{ bottom: 440, left: 64, right: 148 }}
       />
     </AbsoluteFill>
   );

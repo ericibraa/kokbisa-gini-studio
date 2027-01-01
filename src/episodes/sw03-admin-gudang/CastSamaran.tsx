@@ -754,23 +754,29 @@ const HeldPenProp: React.FC = () => (
  * Handheld barcode scanner attached to right hand for scanning_rack pose.
  */
 const HeldScannerProp: React.FC = () => (
-  <group position={[0, -0.228, 0.045]} rotation={[0.28, 0, 0]}>
+  <group position={[0, -0.228, 0.045]} rotation={[0.06, 0.08, 0]}>
     <mesh castShadow>
-      <boxGeometry args={[0.042, 0.11, 0.046]} />
+      <boxGeometry args={[0.044, 0.115, 0.048]} />
       <meshStandardMaterial color="#1e293b" roughness={0.48} />
     </mesh>
-    <mesh position={[0, 0.048, 0.045]} rotation={[0.18, 0, 0]} castShadow>
-      <boxGeometry args={[0.052, 0.042, 0.092]} />
-      <meshStandardMaterial color="#334155" roughness={0.44} />
+    <mesh position={[0, 0.05, 0.048]} rotation={[0.06, 0, 0]} castShadow>
+      <boxGeometry args={[0.056, 0.044, 0.098]} />
+      <meshStandardMaterial color="#334155" roughness={0.42} />
     </mesh>
-    <mesh position={[0, 0.048, 0.17]}>
-      <boxGeometry args={[0.008, 0.008, 0.16]} />
+    {/* Yellow industrial bumper trim on scanner head */}
+    <mesh position={[0, 0.052, 0.094]}>
+      <boxGeometry args={[0.06, 0.048, 0.014]} />
+      <meshStandardMaterial color="#eab308" roughness={0.5} />
+    </mesh>
+    {/* Crisp red scan beam reaching directly onto rack carton */}
+    <mesh position={[0, 0.05, 0.31]}>
+      <boxGeometry args={[0.012, 0.008, 0.42]} />
       <meshStandardMaterial
         color="#ef4444"
         emissive="#ef4444"
-        emissiveIntensity={1.5}
+        emissiveIntensity={2.0}
         transparent
-        opacity={0.62}
+        opacity={0.76}
       />
     </mesh>
   </group>
@@ -886,58 +892,60 @@ export const WarehouseWorker3D: React.FC<WarehouseWorkerProps> = ({
       handOpen: 0.15,
     };
   } else if (pose === "scanning_rack") {
-    const scanSweep = Math.sin(frame * 0.14) * 0.09;
+    const scanSweep = Math.sin(frame * 0.16) * 0.11;
     leftArm = {
-      shoulder: [-0.32, 0.14, 0.1],
-      elbowPitch: -1.12,
-      elbowYaw: 0.3,
+      shoulder: [-0.34, 0.18, 0.1],
+      elbowPitch: -1.14,
+      elbowYaw: 0.34,
       handOpen: 0.2,
     };
     rightArm = {
-      shoulder: [-0.88 + scanSweep, -0.08, -0.08],
-      elbowPitch: -0.48,
-      elbowYaw: -0.1,
+      shoulder: [-0.84 + scanSweep, -0.14, -0.08],
+      elbowPitch: -0.54,
+      elbowYaw: -0.12,
       handOpen: 0.15,
     };
   } else if (pose === "working_desk") {
-    const typeWave = Math.sin(frame * 0.34) * 0.045;
+    const typeWave = Math.sin(frame * 0.42) * 0.055;
     leftArm = {
-      shoulder: [-0.45 + typeWave, 0.12, 0.1],
-      elbowPitch: -1.02,
-      elbowYaw: 0.18,
-      handOpen: 0.45,
+      shoulder: [-0.38 + typeWave, 0.12, 0.1],
+      elbowPitch: -1.16,
+      elbowYaw: 0.22,
+      handOpen: 0.42,
     };
     rightArm = {
-      shoulder: [-0.45 - typeWave, -0.12, -0.1],
-      elbowPitch: -1.02,
-      elbowYaw: -0.18,
-      handOpen: 0.45,
+      shoulder: [-0.38 - typeWave, -0.12, -0.1],
+      elbowPitch: -1.16,
+      elbowYaw: -0.22,
+      handOpen: 0.42,
     };
   } else if (pose === "exhausted_desk") {
+    const slowSigh = Math.sin(frame * 0.06) * 0.02;
     leftArm = {
-      shoulder: [-0.38, 0.14, 0.14],
-      elbowPitch: -0.92,
-      elbowYaw: 0.2,
-      handOpen: 0.6,
+      shoulder: [-0.32 + slowSigh, 0.14, 0.14],
+      elbowPitch: -1.04,
+      elbowYaw: 0.24,
+      handOpen: 0.65,
     };
     rightArm = {
-      shoulder: [-0.38, -0.14, -0.14],
-      elbowPitch: -0.92,
-      elbowYaw: -0.2,
-      handOpen: 0.6,
+      shoulder: [-0.32 + slowSigh, -0.14, -0.14],
+      elbowPitch: -1.04,
+      elbowYaw: -0.24,
+      handOpen: 0.65,
     };
   } else if (pose === "new_office_smile") {
+    const gentleRest = Math.sin(frame * 0.11) * 0.03;
     leftArm = {
-      shoulder: [-0.36, 0.12, 0.12],
-      elbowPitch: -0.94,
-      elbowYaw: 0.16,
-      handOpen: 0.45,
+      shoulder: [-0.3 + gentleRest, 0.14, 0.12],
+      elbowPitch: -1.08,
+      elbowYaw: 0.2,
+      handOpen: 0.48,
     };
     rightArm = {
-      shoulder: [-0.36, -0.12, -0.12],
-      elbowPitch: -0.94,
-      elbowYaw: -0.16,
-      handOpen: 0.45,
+      shoulder: [-0.3 - gentleRest, -0.14, -0.12],
+      elbowPitch: -1.08,
+      elbowYaw: -0.2,
+      handOpen: 0.48,
     };
   } else if (pose === "walking_out") {
     const swing = Math.sin(walkPhase) * 0.42;
