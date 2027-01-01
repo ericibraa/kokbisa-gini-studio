@@ -795,3 +795,7 @@ Tekan **Alt+P** pada P1, Life C atau Visual Polish V2.2 untuk beralih antara Fas
 ## V2.5B — Ijal Premium dan acting
 
 [Review visual, kontak kaki dan mug, benchmark](V2_5B_CHARACTER_POLISH.md). Shared-Ijal-Polish-V25B membandingkan V2.5A dengan Premium untuk lima emosi dan adegan kontinu 12 detik. Varian baru tetap opt-in sambil menunggu persetujuan Eric.
+
+## V2.5B.1 — Mata dan rambut Ijal
+
+[Perbandingan A/B/C/D dan QA](V2_5B_1_FACE_HAIR.md) di Shared-Ijal-Face-V25B1. C Klasik direkomendasikan untuk review Eric dan Queenly. Kedua pilihan baru tetap opt-in pada tubuh Premium.

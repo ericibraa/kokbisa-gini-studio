@@ -1,3 +1,4 @@
+import { StudyHair, type HeadStudy } from "./IjalHeadStudies";
 import { ClayFace, Expression, Fringe, HairCap, Hoodie, type Feeling } from "./IjalFinish";
 import { stance } from "./ijalBlocking";
 import { IjalOrganicBody, IjalOrganicHem } from "./IjalOrganicBody";
@@ -68,6 +69,7 @@ export type IjalPose =
 export type IjalCharacterProps = {
   /** Experimental S3 clothing. Unsupported poses retain the original body. */
   readonly bodyVariant?: "legacy" | "organic" | "premium";
+  readonly headStudy?: HeadStudy;
   readonly feeling?: Feeling;
   /** Grounded sitProgress uses a fixed seat and both soles as anchors. */
   readonly plantFeet?: boolean;
@@ -445,6 +447,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   season2Quality = false,
   season3Quality = false,
   bodyVariant = "legacy",
+  headStudy,
   feeling,
   plantFeet,
   weightShift = 0,
@@ -780,6 +783,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
   const hideTopHairAndTuft =
     wearingHelmet || (helmetPutOnProgress !== undefined && helmetPutOnProgress >= 0.36);
 
+  const study = premium && !hideTopHairAndTuft ? headStudy : undefined;
   const torsoBaseY = planted ? breathY : -0.12 * sitBlend + breathY;
   const resolvedMouth = resolveMouthPreset(expression, mouthPreset);
   const topColor = onBed ? HOME_TEE : SWEATER;
@@ -1127,7 +1131,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           position={[0, 0.8, 0]}
           rotation={[headPitch + headTalkNod, headYaw, headExprTilt + headTiltIdleZ + (acting?.headRoll ?? 0)]}
         >
-          {premium ? <ClayFace /> : <mesh scale={[1.15, 0.95, 1.02]} castShadow receiveShadow>
+          {premium ? <ClayFace study={study} /> : <mesh scale={[1.15, 0.95, 1.02]} castShadow receiveShadow>
             <sphereGeometry args={[0.305, 48, 36]} />
             {useS2 ? (
               <meshPhysicalMaterial
@@ -1155,7 +1159,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           ))}
 
           {/* Hair Cap & Side-Swept Bangs (upper bangs & `?` tuft hidden automatically under helmet) */}
-          {premium ? <HairCap /> : <mesh position={[0, 0.08, -0.025]} scale={[1.165, 0.92, 1.025]} castShadow receiveShadow>
+          {study ? <StudyHair study={study} /> : premium ? <HairCap /> : <mesh position={[0, 0.08, -0.025]} scale={[1.165, 0.92, 1.025]} castShadow receiveShadow>
             <sphereGeometry args={[0.298, useS3 ? 96 : 36, useS3 ? 44 : 28, 0, Math.PI * 2, 0, Math.PI * 0.54]} />
             <meshStandardMaterial color={HAIR} roughness={0.88} metalness={0.0} />
           </mesh>}
@@ -1172,7 +1176,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
                 <meshStandardMaterial color={HAIR} roughness={0.86} />
               </mesh>
             ))}
-          {premium && !hideTopHairAndTuft && <Fringe />}
+          {premium && !study && !hideTopHairAndTuft && <Fringe />}
           {!hideTopHairAndTuft && (
             <>
               {premium ? null : useS3 ? (
@@ -1485,8 +1489,8 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
                   <torusGeometry args={[0.088, useS3 ? 0.0092 : 0.011, 14, 36]} />
                   <meshStandardMaterial
                     color={useS3 ? GLASSES_GOLD_SATIN : GLASSES_GOLD}
-                    roughness={useS3 ? 0.25 : 0.78}
-                    metalness={premium ? .32 : useS3 ? 0.76 : 0.05}
+                    roughness={study ? .51 : useS3 ? 0.25 : 0.78}
+                    metalness={study ? .43 : premium ? .32 : useS3 ? 0.76 : 0.05}
                   />
                 </mesh>
                 {useS2 && !glassesReflection && !shockFreeze && (
@@ -1495,7 +1499,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
                     <meshPhysicalMaterial
                       color="#e0f2fe"
                       transparent
-                      opacity={useS3 ? 0.1 : 0.11}
+                      opacity={study ? .036 : useS3 ? 0.1 : 0.11}
                       roughness={useS3 ? 0.05 : 0.08}
                       clearcoat={1.0}
                       clearcoatRoughness={useS3 ? 0.04 : 0.1}
@@ -1592,7 +1596,7 @@ export const IjalCharacter3D: React.FC<IjalCharacterProps> = ({
           </group>
 
           {/* 4-Preset Clay Mouth + Amplitude Lip Sync (surface-hugging curved mouth in S3!) */}
-          {premium ? <Expression feel={mood} gaze={eyeGaze} open={acting?.eyeOpen ?? blink} mouth={animatedMouthOpen} brow={browLift} /> : <ClayMouth3D
+          {premium ? <Expression study={study} feel={mood} gaze={eyeGaze} open={acting?.eyeOpen ?? blink} mouth={animatedMouthOpen} brow={browLift} /> : <ClayMouth3D
             preset={mouthPreset ?? (shockFreeze ? "open_talk" : resolvedMouth)}
             mouthOpen={mouthPreset !== undefined ? animatedMouthOpen : shockFreeze ? 0.32 : animatedMouthOpen}
             skinTone={NOSE_SKIN}

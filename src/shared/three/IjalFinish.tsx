@@ -1,3 +1,4 @@
+import { StudyEyes, type HeadStudy } from "./IjalHeadStudies";
 import { useMemo } from "react";
 import * as THREE from "three";
 import { TaperedClayCurve3D as Curve } from "./ClaySculptHelpers";
@@ -31,7 +32,7 @@ export function Pebble({
 }
 
 // Tint in linear space so the blush follows cheek curvature and the key light.
-export function ClayFace() {
+export function ClayFace({ study }: { study?: HeadStudy }) {
   const surface = useMemo(() => {
     const g = new THREE.SphereGeometry(0.305, 80, 56);
     const p = g.attributes.position,
@@ -55,14 +56,14 @@ export function ClayFace() {
       colors.push(
         ...base
           .clone()
-          .lerp(warm, 0.68 * blush)
+          .lerp(warm, (study ? 0.37 : 0.68) * blush)
           .toArray(),
       );
     }
     g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
     g.computeVertexNormals();
     return g;
-  }, []);
+  }, [study]);
   return (
     <mesh
       geometry={surface}
@@ -145,12 +146,14 @@ export function Fringe() {
   );
 }
 export function Expression({
+  study,
   feel,
   gaze,
   open,
   brow,
   mouth,
 }: {
+  study?: HeadStudy;
   feel: Feeling;
   gaze: readonly number[];
   open: number;
@@ -202,81 +205,85 @@ export function Expression({
   }, [curve, doubt, width, height, mouth, joy]);
   return (
     <>
-      {[-1, 1].map((side) => {
-        const x = side * 0.11,
-          y =
-            0.123 +
-            brow +
-            0.017 * surprise +
-            0.004 * joy +
-            side * 0.016 * doubt;
-        const slope = -side * (0.024 * sad + 0.015 * doubt) + 0.007 * doubt;
-        const pupil = 0.024 - 0.005 * surprise;
-        return (
-          <group key={side}>
-            <Curve
-              points={[-1, -0.52, 0, 0.52, 1].map((u) => [
-                x + 0.052 * u,
-                y + slope * u + 0.012 * (1 - u * u),
-                0.278 - 0.017 * u * side - 0.015 * surprise,
-              ])}
-              radii={
-                side === 1
-                  ? [0.009, 0.012, 0.012, 0.009, 0.003]
-                  : [0.003, 0.009, 0.012, 0.012, 0.009]
-              }
-              color="#38221b"
-            />
-            <group
-              position={[x, 0.026 + 0.006 * joy, 0.284]}
-              scale={[1, aperture, 1]}
-              visible={aperture > 0.1}
-            >
-              <Pebble
-                at={[0, 0, 0]}
-                size={[0.046, 0.047, 0.036]}
-                color="#fff7e8"
+      {study ? (
+        <StudyEyes {...{ study, feel, gaze, open, brow }} />
+      ) : (
+        [-1, 1].map((side) => {
+          const x = side * 0.11,
+            y =
+              0.123 +
+              brow +
+              0.017 * surprise +
+              0.004 * joy +
+              side * 0.016 * doubt;
+          const slope = -side * (0.024 * sad + 0.015 * doubt) + 0.007 * doubt;
+          const pupil = 0.024 - 0.005 * surprise;
+          return (
+            <group key={side}>
+              <Curve
+                points={[-1, -0.52, 0, 0.52, 1].map((u) => [
+                  x + 0.052 * u,
+                  y + slope * u + 0.012 * (1 - u * u),
+                  0.278 - 0.017 * u * side - 0.015 * surprise,
+                ])}
+                radii={
+                  side === 1
+                    ? [0.009, 0.012, 0.012, 0.009, 0.003]
+                    : [0.003, 0.009, 0.012, 0.012, 0.009]
+                }
+                color="#38221b"
               />
-              <group position={[0.011 * gaze[0], 0.008 * gaze[1], 0.032]}>
+              <group
+                position={[x, 0.026 + 0.006 * joy, 0.284]}
+                scale={[1, aperture, 1]}
+                visible={aperture > 0.1}
+              >
                 <Pebble
                   at={[0, 0, 0]}
-                  size={[pupil * 1.19, pupil * 1.29, 0.011]}
-                  color="#75412a"
-                  gloss={0.38}
+                  size={[0.046, 0.047, 0.036]}
+                  color="#fff7e8"
                 />
-                <Pebble
-                  at={[0, 0.002, 0.006]}
-                  size={[pupil * 0.91, pupil * 1.02, 0.009]}
-                  color="#251814"
-                  gloss={0.32}
-                />
-                <Pebble
-                  at={[-0.009, 0.011, 0.015]}
-                  size={[0.0075, 0.008, 0.003]}
-                  color="#fffef4"
-                />
-                <Pebble
-                  at={[0.01, -0.008, 0.015]}
-                  size={[0.0035, 0.0035, 0.002]}
-                  color="#ffd996"
-                />
+                <group position={[0.011 * gaze[0], 0.008 * gaze[1], 0.032]}>
+                  <Pebble
+                    at={[0, 0, 0]}
+                    size={[pupil * 1.19, pupil * 1.29, 0.011]}
+                    color="#75412a"
+                    gloss={0.38}
+                  />
+                  <Pebble
+                    at={[0, 0.002, 0.006]}
+                    size={[pupil * 0.91, pupil * 1.02, 0.009]}
+                    color="#251814"
+                    gloss={0.32}
+                  />
+                  <Pebble
+                    at={[-0.009, 0.011, 0.015]}
+                    size={[0.0075, 0.008, 0.003]}
+                    color="#fffef4"
+                  />
+                  <Pebble
+                    at={[0.01, -0.008, 0.015]}
+                    size={[0.0035, 0.0035, 0.002]}
+                    color="#ffd996"
+                  />
+                </group>
               </group>
+              <Curve
+                points={[-1, -0.55, 0, 0.55, 1].map((u) => [
+                  x + 0.045 * u,
+                  0.026 +
+                    0.006 * joy +
+                    (0.041 * aperture + 0.013) * (1 - u * u) ** 0.55 -
+                    0.009 * aperture,
+                  0.32 - 0.024 * u * u,
+                ])}
+                radii={[0.001, 0.004, 0.0045, 0.004, 0.001]}
+                color="#502c22"
+              />
             </group>
-            <Curve
-              points={[-1, -0.55, 0, 0.55, 1].map((u) => [
-                x + 0.045 * u,
-                0.026 +
-                  0.006 * joy +
-                  (0.041 * aperture + 0.013) * (1 - u * u) ** 0.55 -
-                  0.009 * aperture,
-                0.32 - 0.024 * u * u,
-              ])}
-              radii={[0.001, 0.004, 0.0045, 0.004, 0.001]}
-              color="#502c22"
-            />
-          </group>
-        );
-      })}
+          );
+        })
+      )}
       <mesh geometry={smilePatch}>
         <meshStandardMaterial vertexColors roughness={0.8} />
       </mesh>
