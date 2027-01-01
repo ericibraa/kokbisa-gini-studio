@@ -1,6 +1,6 @@
 # Status produksi & tayang — @kokbisa.gini
 
-Snapshot **1 Januari 2027, 19.02 WIB**. [Kembali ke dashboard](README.md).
+Snapshot publikasi **1 Januari 2027, 19.02 WIB**; status produksi P1 diperbarui berdasarkan konfirmasi Eric pukul 21.18 WIB. [Kembali ke dashboard](README.md).
 
 - **Tayang**: ditemukan posting atau konfirmasi publikasi yang spesifik. Tautan per platform di bawah merupakan bukti yang tersedia; platform yang tidak tercantum **belum terverifikasi**, bukan otomatis gagal upload.
 - **Terjadwal**: master dan jadwal auto-publish terverifikasi di Metricool; belum berarti sudah tayang.
@@ -53,7 +53,7 @@ EP5 master final 105,579 detik; IG/FB/YT terkonfirmasi tayang pada 1 Jan. TikTok
 
 | Konten | Tahap | Rencana / tindakan berikutnya | PRD atau indeks |
 |---|---|---|---|
-| Dunia Ijal — Mulai dari Nol P1: Kursi Ketiga | Preview revisi tersedia; Eric menyatakan lighting sudah bagus. Final master belum terverifikasi | Review master; rilis setelah finale S4, hanya dengan izin Eric | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) |
+| Dunia Ijal — Mulai dari Nol P1: Kursi Ketiga | Render Premium selesai dan hasil pemutaran disetujui Eric pada 1 Jan 21.18 WIB; file master dan waktu render aktual belum diverifikasi terpisah. Belum terjadwal/tayang | Siapkan master dan cover untuk slot setelah Spesial Weekend; jadwalkan hanya dengan izin Eric | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) |
 | Dunia Ijal — Mulai dari Nol P2: Jabatan Apa? | Kandidat, belum dipilih/diproduksi | Review naskah ke standar durasi baru sebelum VO, konflik berbeda dari P1 | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) |
 | Spesial Weekend — 4 kandidat | PRD lengkap, belum VO/produksi/tayang terverifikasi | Rekomendasi SW03: Admin Gudang; usulan SW04: Istri Mau Operasi; SW05: Kontrak Kreator; SW06: Dana Tertahan. Nomor belum dikunci. Review consent dan fakta sebelum rilis. | [Indeks SW](Spesial%20Weekend/README.md) |
 | IG Story Q&A | Ada PRD; bukti publikasi story spesifik belum dipetakan | Jangan anggap tayang hanya karena ada PRD | [PRD](Story/prd_story_ijal_qna.md) |
