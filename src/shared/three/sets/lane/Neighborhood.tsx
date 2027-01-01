@@ -1,3 +1,4 @@
+import { Commons } from "./Commons";
 import type { QualityProfile } from "./quality";
 import { DetailedPackaging } from "./Packaging";
 import { Sunlight, daylight, type Daytime } from "./Daylight";
@@ -21,7 +22,7 @@ function Parcel({ lot, children }: PropsWithChildren<{ lot: Lot }>) {
 }
 
 // Top of paths, bridge slabs and alley share Y=0. The gutter stops at the junction.
-function Street({ expanded, polished }: { expanded?: boolean; polished: boolean }) {
+function Street({ commons, expanded, polished }: { commons: boolean; expanded?: boolean; polished: boolean }) {
   const { edge, drainEnd, farEdge, junction } = lane;
   const left = -12;
   const center = (left + junction) / 2;
@@ -108,10 +109,10 @@ function Street({ expanded, polished }: { expanded?: boolean; polished: boolean 
       )}
       <Form at={[4.9, -0.07, 10]} size={[4.18, 0.133, 8]} color="#cfbba3" shadow={false} />
       <Form at={[center, -0.13, 11]} size={[width, 0.25, 10]} color="#9ba563" shadow={false} />
-      <Form at={[junction + 2.25, -0.114, 0]} size={[4.5, 0.22, 34]} color="#635e68" shadow={false} />
+      <Form at={[junction + 2.25, commons ? -0.11 : -0.114, 0]} size={[4.5, 0.22, 34]} color="#635e68" shadow={false} />
       <Form at={[20, -0.11, 0]} size={[7.5, 0.22, 34]} color="#ceb79b" shadow={false} />
       {range(12).map((i) => (
-        <Form key={i} at={[14, 0, i * 2.75 - 15]} size={[0.08, 0.004, 1.36]} color={ivory} shadow={false} />
+        <Form key={i} at={[14, commons ? 0.002 : 0, i * 2.75 - 15]} size={[0.08, 0.004, 1.36]} color={ivory} shadow={false} />
       ))}
       {(expanded ? [0, 2, 5] : [0, 1, 2, 5]).map((i) => (
         <group key={i} position={[i * 2.1 - 2.45, 0, 6.34]}>
@@ -197,11 +198,13 @@ function Streetscape({ areas }: { areas: readonly Area[] }) {
 }
 
 function Morning({
+  commons,
   time,
   shop,
   close,
   profile,
 }: {
+  commons: boolean;
   profile?: QualityProfile;
   time?: Daytime;
   shop: boolean;
@@ -219,7 +222,7 @@ function Morning({
   return (
     <>
       {time ? (
-        <Sunlight profile={profile} time={time} shop={shop} close={close} />
+        <Sunlight commons={commons} profile={profile} time={time} shop={shop} close={close} />
       ) : (
         <>
           <fog attach="fog" args={["#fae1bb", 16, 42]} />
@@ -241,7 +244,7 @@ function Morning({
         </>
       )}
       <mesh>
-        <sphereGeometry args={[47, 32, 20]} />
+        <sphereGeometry args={[commons ? 72 : 47, 32, 20]} />
         <meshBasicMaterial map={sky} side={BackSide} fog={false} />
       </mesh>
       {sides.map((s) => (
@@ -276,7 +279,7 @@ function Morning({
       ))}
       <Form at={[0, -0.51, 0]} size={[65, 0.28, 65]} color="#92aa63" shadow={false} />
       {range(12).map((i) => (
-        <group key={i} position={[-17 + i * 3.3, 0, -9 - (i % 3)]}>
+        <group key={i} position={[-17 + i * 3.3, 0, (commons && (i === 9 || i === 10) ? -19 : -9) - (i % 3)]}>
           <Form
             at={[0, 1.54, 0]}
             size={[3.32, 3.3 + (i % 4), 4]}
@@ -287,13 +290,13 @@ function Morning({
         </group>
       ))}
       {[-9, -5, 0, 4, 9, 13, 18].map((x, i) => (
-        <Tree key={x} at={[x, -0.3, -6.52]} scale={1.3 + 0.22 * (i % 3)} />
+        <Tree key={x} at={[x, -0.3, commons && x === 13 ? -16.4 : -6.52]} scale={1.3 + 0.22 * (i % 3)} />
       ))}
     </>
   );
 }
 
-export type Area = "home" | "terrace" | "corner" | "frontage";
+export type Area = "commons" | "home" | "terrace" | "corner" | "frontage";
 const all: Area[] = ["home", "terrace", "corner"];
 const Block = memo(function Block({
   areas,
@@ -312,16 +315,22 @@ const Block = memo(function Block({
   clearCounter?: boolean;
   openShop?: boolean;
 }) {
+  // The extension dresses the existing corner veranda and joins both frontages.
+  const commons = areas.includes("commons");
+  const frontage = commons || areas.includes("frontage");
+  const corner = commons || areas.includes("corner");
   return (
     <>
       <Morning
+        commons={commons}
         profile={profile}
         time={quality}
-        shop={!!openShop && areas.includes("corner")}
+        shop={!!openShop && corner}
         close={areas.length === 1 && areas[0] === "corner"}
       />
-      <Street polished={!!quality} expanded={areas.includes("frontage")} />
-      {areas.includes("frontage") && <Frontage />}
+      <Street commons={commons} polished={!!quality} expanded={frontage} />
+      {commons && <Commons />}
+      {frontage && <Frontage commons={commons} />}
       {areas.includes("home") && (
         <Parcel lot={lots.home}>
           <CourtyardHouse compact patio={patio} insideGate={insideGate} />
@@ -332,7 +341,7 @@ const Block = memo(function Block({
           <TerraceHouse />
         </Parcel>
       )}
-      {areas.includes("corner") && (
+      {corner && (
         <>
           <Parcel lot={lots.shop}>
             <CornerShop polished={!!quality} open={openShop} clearCounter={clearCounter} />

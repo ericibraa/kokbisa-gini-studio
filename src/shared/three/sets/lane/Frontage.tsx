@@ -67,7 +67,7 @@ function Door({ x, color }: { x: number; color: string }) {
   );
 }
 
-function Gable() {
+export function Gable() {
   return (
     <>
       <Form at={[0, 1.49, -2]} size={[4.84, 2.98, 4]} color="#f4b555" />
@@ -114,7 +114,7 @@ function Gable() {
   );
 }
 
-function Balcony() {
+export function Balcony() {
   return (
     <>
       <Form at={[0, 2.91, -1.92]} size={[4.46, 5.82, 3.84]} color="#ed8765" />
@@ -200,7 +200,7 @@ function CanopyHouse() {
   );
 }
 
-function Plot({ lot, children }: { lot: Lot; children: React.ReactNode }) {
+export function Plot({ lot, children }: { lot: Lot; children: React.ReactNode }) {
   return (
     <group position={lot.origin} rotation={[0, lot.yaw, 0]}>
       {children}
@@ -208,7 +208,7 @@ function Plot({ lot, children }: { lot: Lot; children: React.ReactNode }) {
   );
 }
 
-export function Frontage() {
+export function Frontage({ commons = false }: { commons?: boolean }) {
   return (
     <>
       <group position={[18.6, 0, 10.46]} rotation={[0, -Math.PI / 2, 0]}>
@@ -240,7 +240,7 @@ export function Frontage() {
       <Tree at={[-8, 0, 7.04]} scale={1.13} />
       <Tree at={[-14.91, 0, 7.76]} scale={1.58} />
       <Tree at={[-3.73, 0, 7.49]} scale={0.77} />
-      {range(9).map((i) => (
+      {range(commons ? 6 : 9).map((i) => (
         <group key={i} position={[-14 + i * 3.18, 0, 15.7]}>
           <Form
             at={[0, 1.51, 0]}

@@ -44,11 +44,13 @@ export const daylight = {
 export type Daytime = keyof typeof daylight;
 
 export function Sunlight({
+  commons,
   time,
   shop,
   close,
   profile = "cinematic",
 }: {
+  commons?: boolean;
   profile?: QualityProfile;
   time: Daytime;
   shop: boolean;
@@ -57,12 +59,12 @@ export function Sunlight({
   const p = daylight[time];
   const target = useMemo(() => {
     const obj = new Object3D();
-    obj.position.set(...((close ? [10, 1, 0.3] : [1, 1, 3]) as Point));
+    obj.position.set(...((commons ? [13, 1, 13] : close ? [10, 1, 0.3] : [1, 1, 3]) as Point));
     return obj;
-  }, [close]);
+  }, [close, commons]);
   const config = profiles[profile];
   const resolution = close ? config.counterMap : config.streetMap;
-  const span = close ? 4.6 : 16;
+  const span = commons ? 20 : close ? 4.6 : 16;
   return (
     <>
       <primitive object={target} />
