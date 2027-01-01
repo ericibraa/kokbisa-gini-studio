@@ -55,7 +55,7 @@ EP5 master final 105,579 detik; IG/FB/YT terkonfirmasi tayang pada 1 Jan. TikTok
 |---|---|---|---|
 | Dunia Ijal — Mulai dari Nol P1: Kursi Ketiga | Preview revisi tersedia; Eric menyatakan lighting sudah bagus. Final master belum terverifikasi | Review master; rilis setelah finale S4, hanya dengan izin Eric | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) |
 | Dunia Ijal — Mulai dari Nol P2: Jabatan Apa? | Kandidat, belum dipilih/diproduksi | Review naskah ke standar durasi baru sebelum VO, konflik berbeda dari P1 | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) |
-| Spesial Weekend #03 | Naskah tersedia; status produksi/rilis belum terverifikasi | Review Eric sebelum produksi atau jadwal | [PRD](Spesial%20Weekend/master_prd_spesial_weekend_03.md) |
+| Spesial Weekend — 4 kandidat | PRD lengkap, belum VO/produksi/tayang terverifikasi | Rekomendasi SW03: Admin Gudang; usulan SW04: Istri Mau Operasi; SW05: Kontrak Kreator; SW06: Dana Tertahan. Nomor belum dikunci. Review consent dan fakta sebelum rilis. | [Indeks SW](Spesial%20Weekend/README.md) |
 | IG Story Q&A | Ada PRD; bukti publikasi story spesifik belum dipetakan | Jangan anggap tayang hanya karena ada PRD | [PRD](Story/prd_story_ijal_qna.md) |
 | Kandidat Dunia Ijal lainnya | 24 naskah di bank ide, belum dipilih/ditayangkan | Seleksi berdasarkan riset dan kesiapan aset; revisi durasi lama bila dipilih | [Bank ide & skor](Dunia%20Ijal/README.md) |
 | Paket Salah Alamat | Benchmark internal, bukan episode publik pembuka | Referensi QA saja | [Pilot](Dunia%20Ijal/pilot-internal/prd_paket_salah_alamat.md) |
