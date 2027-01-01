@@ -1,6 +1,6 @@
 # V2.6C · Motion Library
 
-[Buka Universe-Motion-V26C di Studio](http://localhost:3000/Universe-Motion-V26C) atau [MP4 QA lokal](../../../out/motion-dWqEBJ/Motion.mp4). Tiga latihan tanpa audio di Kampung V2.6B. Durasi 16,2 detik, 1920 × 1080, 30 fps. Tidak ada migrasi episode.
+[Buka Universe-Motion-V26C di Studio](http://localhost:3000/Universe-Motion-V26C) atau [MP4 QA lokal](../../../out/gait-nFl03v/Motion.mp4). Tiga latihan tanpa audio di Kampung V2.6B. Durasi 16,2 detik, 1920 × 1080, 30 fps. Tidak ada migrasi episode.
 
 | Frame | Periksa |
 |---|---|
@@ -65,7 +65,23 @@ Delapan waktu handoff menandai awal dan akhir menyodorkan, sentuhan dan genggama
 - Pasang `<Tumbler cup={pass.point} />` sekali. Pasang `<Palm actor={pass.giver} skin={giverSkin} />` dan padanannya untuk penerima. Gunakan `pass.giver.target` pada leftWrist Dimas serta `pass.receiver.target` pada rightWrist Raka. Teruskan pitch yang sama ke torso dan solver.
 - Tangan contoh dikalibrasi untuk tumbler tegak dan genggaman dari ±X dengan jarak 0,122. Kontrol kontak dapat dipakai terpisah. Untuk properti dengan gagang, orientasi berbeda atau rig lain, kalibrasi attachment, titik bahu, telapak dan penyembunyian tangan bawaan. API tidak memperpanjang lengan atau menjamin semua target terjangkau.
 
-## QA lokal
+## Revisi langkah dan pivot
+
+[Buka Universe-Gait-V26C](http://localhost:3000/Universe-Gait-V26C) atau [MP4 enam rig](../../../out/gait-nFl03v/Gait.mp4). Baris atas Sari, Mira dan Ijal. Baris bawah Lole, Raka dan Dimas. Semua memakai lintasan lokal dan tempo sama. Bandingkan jalan samping f8–85 (1,56 satuan), berhenti, putar 135° f96–160, lalu jalan tiga perempat f168–248 (1,84 satuan). Kamera kampung dan durasi cue lama tetap.
+
+Pada 6c9c435, tulang kering vertikal mengikuti target pergelangan. Ketika kaki tertinggal, lutut ikut mundur. Di track Sari lama f0–131 rotasi relatif mencapai −45,7° dan jarak panggul ke lutut bertambah hingga 41,4%. Itu ukuran antarsendi, bukan regangan kain. P1 Premium dan Kampung V2.6B juga memakai solver vertikal. Keduanya tetap memakai jalur lama. Sebagai pembanding, offset Z maksimum pergelangan terhadap panggul pada Raka P1 f0–289 sebesar 0,343 dan Sari V2.6B f0–900 sebesar 0,338. Pada Sari V2.6C turun dari 0,256 ke 0,154.
+
+Untuk motionTrack, panggul bergeser ke kaki penumpu dan turun mengikuti jangkauan kedua kaki. IK mempertahankan panjang 0,25 dan 0,19, membagi rotasi pivot antara panggul dan pergelangan, serta meratakan sol saat menapak. Root melambat saat berhenti. Kaki yang berayun terangkat sesuai jarak, lengan mengimbangi langkah dan siku menyerap sebagian gerakan saat membawa tumbler. Tidak perlu prop baru. Sisakan satu langkah untuk merapatkan kaki. Jika langkah manual terlalu jauh, tambah steps dan sesuaikan durasi.
+
+### QA revisi
+
+- Inspeksi urutan 254 frame, pembesaran kontak dan pivot serta sampel kampung sebelum/sesudah. Tidak terlihat lutut terbalik, selip atau puntiran mencolok. Seek ulang f30 identik di masing-masing mode Studio Full dan Fast.
+- `node scripts/check_motion.mjs` menghitung ulang posisi sol dari sendi. Drift maksimum 2,50 × 10⁻¹⁶, galat tinggi sol 1,81 × 10⁻¹⁶. Fleksi maksimum 54,9°, yaw relatif kaki 14,8°, penurunan panggul 0,0303. Perpindahan maksimum tumbler 0,0215 dan pergelangan tangan 0,0302 per frame.
+- Tiap GLB diuji pada 254 pose. Vertex celana di bawah Y 0,32 saat bind tetap di sisi masing-masing dengan jarak minimum 0,016 dari bidang tengah. Uji ini tidak mencakup semua kemungkinan tabrakan kain atau medan miring.
+- Turbo Vulkan Headless Shell c4 dari bundle siap pakai. Gait 16,57 detik dan Motion 31,77 detik. Keduanya terdekode lengkap, H.264 1920 × 1080 30 fps, 254 dan 486 frame.
+- Lint, tsc dan delapan pemeriksaan di bawah lulus. Registry hanya menambah Gait. Sepuluh komposisi lama diuji terhadap 6c9c435 pada frame di bawah dengan P1 Premium f66 dan f105 menggantikan f826. PNG identik per byte.
+
+## QA awal sebelum revisi (6c9c435)
 
 Jalankan `node scripts/check_motion.mjs` di Node 24. Uji menyapu keenam track dan satu track gabungan berskala 1,17. Selisih maksimum sol, pergeseran tumpuan dan hasil FK kedua pergelangan di bawah 10⁻¹⁵ satuan, termasuk ekstrem napas. Sisa ruang minimum 0,1649 antartubuh dan 0,0365 terhadap meja berdasarkan pendekatan radius. Perpindahan terbesar tumbler 0,0168 dan pergelangan 0,0302 satuan per frame. Pemeriksaan geometri ini dilengkapi inspeksi visual sampel. Belum ada deteksi tabrakan otomatis untuk semua vertex pakaian dan jari.
 

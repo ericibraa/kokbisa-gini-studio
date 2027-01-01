@@ -1,4 +1,5 @@
 import { Euler, Quaternion, Vector3 } from "three";
+import type { GaitLeg } from "./gait";
 import type { ArmJointConfig } from "./ClayCharacterPrimitives";
 
 type Point = [number, number, number];
@@ -21,6 +22,7 @@ export function stance(sit: number, shift: number) {
   return { root, angle, shift };
 }
 export type Stance = ReturnType<typeof stance> & {
+  gait?: [GaitLeg, GaitLeg];
   extra?: number;
   step?: { x: number; z: number; yaw: number; lift: number }[];
 };

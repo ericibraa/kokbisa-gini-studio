@@ -1,4 +1,5 @@
 // Frame-pure Premium motion. Coordinates are in a common stage, +Z forward.
+import { loadPelvis } from "./gait";
 import { Vector3 } from "three";
 import { footLock, planSteps, progress } from "./universe/blocking";
 import { beat } from "./universe/acting";
@@ -44,7 +45,7 @@ export function motionTrack({ start, scale = 1, seat = "stool", cues }: Track) {
         cue.steps ??
         Math.max(
           2,
-          Math.ceil(distance / 0.29),
+          Math.ceil(distance / 0.29) + 1,
           Math.ceil(Math.abs(delta) / 0.32),
         );
       if (!Number.isInteger(steps) || steps < 2)
@@ -71,12 +72,14 @@ export function motionTrack({ start, scale = 1, seat = "stool", cues }: Track) {
   let index = 0;
   for (let i = 1; i < route.length; i++) {
     const n = route[i][4];
-    if (n >= 4 && !route[i - 1][4] && !route[i + 1]?.[4]) {
+    const isolated = (j: number) =>
+      !route[j]?.[4] || cues[j - 1].kind !== cues[i - 1].kind;
+    if (n >= 3 && isolated(i - 1) && isolated(i + 1)) {
       const a = path[index],
         b = path[index + n];
       for (let j = 1; j < n; j++) {
         const mark = path[index + j],
-          t = (j - 0.5) / (n - 1);
+          t = n === 3 ? (j === 1 ? 0.3 : 0.7) : (j - 0.5) / (n - 1);
         mark.x = a.x + (b.x - a.x) * t;
         mark.z = a.z + (b.z - a.z) * t;
         mark.yaw = a.yaw + (b.yaw - a.yaw) * t;
@@ -103,6 +106,7 @@ export function motionTrack({ start, scale = 1, seat = "stool", cues }: Track) {
           ? lowSeatStance(sit)
           : stance(sit, 0);
     feet.step = walk.step;
+    loadPelvis(feet, walk.velocity);
     const stride = (walk.step[1].z - walk.step[0].z) / 0.32;
     const pitch = 0.055 * sit + 0.207 * load;
     const position: Point = [walk.x * scale, 0, walk.z * scale];
@@ -125,7 +129,7 @@ export function motionTrack({ start, scale = 1, seat = "stool", cues }: Track) {
         motionFeet: feet,
         sitProgress: sit,
         torsoPitch: pitch,
-        walkPhaseOverride: stride,
+        walkPhaseOverride: -stride,
         walkVelocityOverride: walk.velocity,
       },
       clay: { feet, sitProgress: sit, stride, lean: pitch / 0.24 },
@@ -146,7 +150,20 @@ export function reaction(f: number, start: number, direction: number) {
 }
 
 export function carry(p: MotionPose, side: 1 | -1) {
-  return contactActor({ ...p, side, offset: p.feet.root });
+  const actor = contactActor({ ...p, side, offset: p.feet.root });
+  if (p.feet.gait) {
+    // The bent arm absorbs most of the pelvic bob while carrying.
+    const [sway, height] = p.feet.root;
+    const bob = height - stance(0, 0).root[1];
+    actor.hold.sub(
+      new Vector3(
+        sway * Math.cos(p.yaw),
+        bob,
+        -sway * Math.sin(p.yaw),
+      ).multiplyScalar(0.85 * p.scale),
+    );
+  }
+  return actor;
 }
 type Carrier = ReturnType<typeof carry>;
 export function reach(

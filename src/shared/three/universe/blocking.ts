@@ -21,7 +21,8 @@ function groundOffset(phase: number, velocity: number) {
   const angle = phase * 0.36;
   const sin = Math.sin(angle);
   const cos = Math.cos(angle);
-  const sole = 0.0594 * Math.abs(sin) + Math.hypot(0.03276 * cos, 0.08424 * sin);
+  const sole =
+    0.0594 * Math.abs(sin) + Math.hypot(0.03276 * cos, 0.08424 * sin);
   const left = 0.054 * sin - 0.032 * Math.max(0, -velocity);
   const right = -0.054 * sin - 0.032 * Math.max(0, velocity);
   return sole + Math.max(left, right) - 0.024 * cos;
@@ -37,7 +38,11 @@ export function walkToStop(frame: number, walk: Walk) {
   // Constant approach speed, then brake over the final fifth of the walk.
   const brake = Math.max(0, (t - 0.8) / 0.2);
   const travel = t === 1 ? 1 : (t - 0.1 * brake * brake) / 0.9;
-  const steps = Math.max(1, Math.ceil(length / 0.325), Math.ceil(walk.minimumSteps ?? 1));
+  const steps = Math.max(
+    1,
+    Math.ceil(length / 0.325),
+    Math.ceil(walk.minimumSteps ?? 1),
+  );
   const cycle = Math.PI * travel * steps;
   // A triangular stroke keeps the supporting ankle moving backwards at ground speed.
   const stroke = travel === 1 ? 0 : Math.asin(Math.sin(cycle)) / Math.PI;
@@ -105,8 +110,31 @@ export function footLock(path: readonly Mark[], f: number, pivot = false) {
     b = path[i];
   const t = Math.max(0, Math.min(1, (f - a.frame) / (b.frame - a.frame)));
   const pose = interpolate(a, b, t);
+  if (pivot) {
+    // Monotone Hermite root motion. Ease into stops and direction
+    // changes without moving the world-space shoe contacts.
+    const tangent = (j: number, axis: "x" | "z" | "yaw") => {
+      const prev = path[j - 1],
+        here = path[j],
+        next = path[j + 1];
+      if (!prev || !next) return 0;
+      const before = (here[axis] - prev[axis]) / (here.frame - prev.frame);
+      const after = (next[axis] - here[axis]) / (next.frame - here.frame);
+      return before * after > 0 ? (2 * before * after) / (before + after) : 0;
+    };
+    for (const axis of ["x", "z", "yaw"] as const) {
+      const dt = b.frame - a.frame;
+      pose[axis] =
+        mix(a[axis], b[axis], progress(t, 0, 1)) +
+        t *
+          (1 - t) *
+          dt *
+          ((1 - t) * tangent(i - 1, axis) - t * tangent(i, axis));
+    }
+  }
   const { x, z, yaw } = pose;
-  const still = (u: Mark, v: Mark) => u.x === v.x && u.z === v.z && (!pivot || u.yaw === v.yaw);
+  const still = (u: Mark, v: Mark) =>
+    u.x === v.x && u.z === v.z && (!pivot || u.yaw === v.yaw);
   const contact = (j: number) => {
     const here = path[j],
       next = path[j + 1];
@@ -122,13 +150,19 @@ export function footLock(path: readonly Mark[], f: number, pivot = false) {
     const from = shoe(contact(Math.max(0, i - (moving ? 2 : 1))), s);
     const to = shoe(contact(moving ? i : i - 1), s);
     const foot = interpolate(from, to, progress(t, 0, 1));
+    const clearance = pivot
+      ? Math.min(
+          0.046,
+          0.012 + 0.082 * Math.hypot(to.x - from.x, to.z - from.z),
+        ) * lift
+      : 0.052;
     const dx = foot.x - x,
       dz = foot.z - z;
     return {
       x: dx * Math.cos(yaw) - dz * Math.sin(yaw) - 0.108 * s,
       z: dx * Math.sin(yaw) + dz * Math.cos(yaw),
       yaw: foot.yaw - yaw,
-      lift: moving ? 0.052 * lift : 0,
+      lift: moving ? clearance * lift : 0,
     };
   });
   return { x, z, yaw, step, velocity: swing * lift };

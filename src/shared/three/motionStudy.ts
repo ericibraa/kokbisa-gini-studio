@@ -71,3 +71,19 @@ export function transfer(f: number) {
   });
   return { ...action, d, r, look };
 }
+
+// Same floor marks and timing for each actor. The second walk comes back
+// diagonally so the swing is visible both in profile and from three quarters.
+export const gaitFrames = 254;
+export const gaitStudy = motionTrack({
+  start: [-0.78, -0.65, Math.PI / 2],
+  cues: [
+    { kind: "stop", end: 8 },
+    { kind: "walk", x: 0.78, z: -0.65, steps: 7, end: 85 },
+    { kind: "stop", end: 96 },
+    { kind: "turn", yaw: -Math.PI / 4, steps: 8, end: 160 },
+    { kind: "stop", end: 168 },
+    { kind: "walk", x: -0.52, z: 0.65, steps: 8, end: 248 },
+    { kind: "stop", end: gaitFrames },
+  ],
+});

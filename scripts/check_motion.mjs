@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { registerHooks } from "node:module";
-import { Euler, Vector3 } from "three";
+import { Euler, Quaternion, Vector3 } from "three";
 import { soleY } from "../src/shared/three/ijalBlocking.ts";
 const hooks = registerHooks({
   resolve(id, ctx, next) {
@@ -14,6 +16,8 @@ const { motionTrack, wristReach } =
   await import("../src/shared/three/motion.ts");
 const {
   transfer,
+  gaitFrames,
+  gaitStudy,
   tableMark,
   sariPath,
   miraPath,
@@ -24,7 +28,10 @@ const {
 } = await import("../src/shared/three/motionStudy.ts");
 hooks.deregister();
 const { cos, sin, max, min, hypot } = Math;
-let drift = 0,
+let bend = 0,
+  twist = 0,
+  drop = 0,
+  drift = 0,
   sole = 0,
   wrist = 0,
   spacing = Infinity,
@@ -51,9 +58,10 @@ for (const path of [
   dimasPath,
   rakaPath,
   combined,
+  gaitStudy,
 ]) {
   const last = [];
-  for (let f = 0; f < 202; f++) {
+  for (let f = 0; f < gaitFrames; f++) {
     const {
       position: [x, , z],
       yaw,
@@ -63,16 +71,61 @@ for (const path of [
     const { root, angle, step, extra = 0 } = feet;
     assert.ok(step.some((p) => p.lift < 1e-8));
     for (const [i, p] of step.entries()) {
-      const side = (i ? 1 : -1) * 0.108 + p.x;
-      const forward = root[2] + 0.25 * sin(angle) + p.z;
+      // Reconstruct the actual chain used by the trouser bones and shoe
+      // group. A planted ankle target by itself does not verify the mesh.
+      let center = new Vector3((i ? 1 : -1) * 0.108 + p.x, soleY + p.lift, p.z);
+      let rotation = new Quaternion().setFromAxisAngle(
+        new Vector3(0, 1, 0),
+        p.yaw,
+      );
+      if (feet.gait) {
+        const leg = feet.gait[i];
+        const upper = new Quaternion().setFromEuler(leg.hip);
+        const lower = upper
+          .clone()
+          .multiply(
+            new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), leg.bend),
+          );
+        const knee = new Vector3(0, -0.25, 0).applyQuaternion(upper);
+        const ankle = knee
+          .clone()
+          .add(new Vector3(0, -0.19, 0).applyQuaternion(lower));
+        assert.ok(leg.bend >= 0 && knee.z >= (ankle.z * 0.25) / 0.44 - 1e-9);
+        const hip = new Vector3(...root).add(
+          new Vector3((i ? 1 : -1) * 0.108, 0.49, 0),
+        );
+        assert.ok(ankle.add(hip).distanceTo(center) < 1e-8);
+        center = knee
+          .add(hip)
+          .add(new Vector3(...leg.shoe.position).applyQuaternion(lower));
+        rotation = lower.multiply(leg.shoe.quaternion);
+        bend = max(bend, leg.bend);
+        twist = max(twist, Math.abs(p.yaw));
+        drop = max(drop, soleY - 0.05 - root[1]);
+      } else {
+        assert.ok(angle > 0);
+        center.y = root[1] + 0.49 - 0.25 * cos(angle) - 0.19 - extra + p.lift;
+        center.z += root[2] + 0.25 * sin(angle);
+        center.add(new Vector3(0, 0, 0.04).applyQuaternion(rotation));
+      }
+      const axis = new Vector3(0, 0, 1).applyQuaternion(rotation);
+      const up = new Vector3(0, 1, 0).applyQuaternion(rotation);
+      const bottom =
+        center.y -
+        0.026 * up.y +
+        0.014 * axis.y -
+        0.055 * 1.08 * Math.abs(axis.y) -
+        0.078 * hypot(0.42 * up.y, 1.08 * axis.y);
+      assert.ok(bottom >= -1e-8);
+      if (p.lift < 1e-8) {
+        sole = max(sole, Math.abs(bottom));
+        assert.ok(Math.abs(up.y - 1) < 1e-8);
+      }
       const shoe = [
-        x + scale * (side * cos(yaw) + forward * sin(yaw)),
-        z + scale * (forward * cos(yaw) - side * sin(yaw)),
-        yaw + p.yaw,
+        x + scale * (center.x * cos(yaw) + center.z * sin(yaw)),
+        z + scale * (center.z * cos(yaw) - center.x * sin(yaw)),
+        yaw + Math.atan2(axis.x, axis.z),
       ];
-      const y =
-        root[1] + 0.49 - 0.25 * cos(angle) - 0.19 - extra - soleY + p.lift;
-      sole = max(sole, Math.abs(y - p.lift));
       if (last[i]?.down && p.lift < 1e-8)
         drift = max(drift, hypot(...shoe.map((v, j) => v - last[i].shoe[j])));
       last[i] = { shoe, down: p.lift < 1e-8 };
@@ -154,6 +207,8 @@ const held = transfer(143);
 transfer(0);
 assert.deepEqual(transfer(143), held);
 console.log({ sole, drift, wrist, spacing, clearance, cupStep, handStep });
+console.log({ bend, twist, drop });
+assert.ok(bend < 1.1 && twist < 0.6 && drop < 0.04);
 assert.ok(
   sole < 1e-8 &&
     drift < 1e-8 &&
@@ -180,3 +235,56 @@ assert.throws(
     motionTrack({ start: [0, 0, 0], cues: [{ kind: "turn", yaw: 1, end: 1 }] }),
   /one frame per step/,
 );
+
+// Skin the lower trousers and check that each leg stays on its side
+// of the sagittal plane. This supplements the sole/ankle checks.
+for (const path of [
+  "female/cardigan-v1",
+  "female/blouse-v1",
+  "ijal/premium-v2",
+  "lole/flannel-v1",
+  "raka/shirt-v1",
+  "dimas/overshirt-v1",
+]) {
+  const bytes = fs.readFileSync("public/shared/" + path + ".glb");
+  const { scene } = await new GLTFLoader().parseAsync(
+    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length),
+    "",
+  );
+  scene.updateMatrixWorld(true);
+  const trousers = scene.getObjectByName("Trousers");
+  const v = new Vector3();
+  const side = Array.from(
+    { length: trousers.geometry.attributes.position.count },
+    (_, i) => {
+      trousers.getVertexPosition(i, v).applyMatrix4(trousers.matrixWorld);
+      return v.y < 0.32 ? Math.sign(v.x) : 0;
+    },
+  );
+  let gap = Infinity;
+  const b = Object.fromEntries(trousers.skeleton.bones.map((n) => [n.name, n]));
+  for (let f = 0; f < gaitFrames; f++) {
+    const { feet } = gaitStudy(f);
+    b.Hip.position.y = 0.49;
+    feet.gait.forEach(({ hip, bend }, i) => {
+      const id = i ? "R" : "L",
+        thigh = b["Thigh" + id];
+      thigh.position.set(i ? 0.108 : -0.108, 0, 0);
+      thigh.rotation.copy(hip);
+      for (const part of ["Knee", "Shin"]) {
+        const bone = b[part + id];
+        bone.position.set(0, -0.25, 0);
+        bone.rotation.x = bend * (part === "Knee" ? 0.5 : 1);
+      }
+      b["Ankle" + id].position.y = -0.095;
+    });
+    scene.updateMatrixWorld(true);
+    side.forEach((s, i) => {
+      if (!s) return;
+      trousers.getVertexPosition(i, v).applyMatrix4(trousers.matrixWorld);
+      gap = Math.min(gap, v.x * s);
+    });
+  }
+  assert.ok(Number.isFinite(gap) && gap > 0, path + " trouser crossing");
+  console.log(path, gap);
+}

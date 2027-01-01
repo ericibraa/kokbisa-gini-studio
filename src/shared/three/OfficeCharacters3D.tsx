@@ -2417,6 +2417,11 @@ export const MasDimasCharacter3D: React.FC<{
     leftArm = { shoulder: [-0.56 + typeL, 0.09, -0.08], elbowPitch: -0.78 - typeL * 0.4 };
     rightArm = { shoulder: [-0.56 + typeR, -0.09, 0.08], elbowPitch: -0.78 - typeR * 0.4 };
   }
+  if (motionFeet?.gait && motionFeet.step && pose === "idle") {
+    const stride = (motionFeet.step[1].z - motionFeet.step[0].z) / 0.32;
+    rightArm.shoulder[0] += 0.28 * stride;
+    leftArm.shoulder[0] -= 0.28 * stride;
+  }
   if (holdingTumbler) {
     leftArm = { shoulder: [-0.45, 0.08, -0.16], elbowPitch: -0.96 };
   }

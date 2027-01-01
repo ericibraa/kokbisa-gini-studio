@@ -38,7 +38,7 @@ function Passing({ f }: { f: number }) {
           headYaw={wave.headYaw - 0.31 * beat(f, 75, 91, 105, 128)}
           gaze={wave.gaze}
           smile={wave.smile}
-          leftArmOverride={gesture(f, 13, -0.37 * a.stride)}
+          leftArmOverride={gesture(f, 13, 0.37 * a.stride)}
         />
       </group>
       <group position={b.position} rotation={b.rotation}>
@@ -128,7 +128,7 @@ function Delivery({ f }: { f: number }) {
         headPitch={0.21 * beat(f, 0, 22, 39, 72) + 0.13 * look}
         feeling={{ smile: 0.22 + 0.45 * look }}
         rightArmOverride={{
-          shoulder: [-0.11 - 0.28 * d.stride, 0, 0.16],
+          shoulder: [-0.11 + 0.28 * d.stride, 0, 0.16],
           elbowPitch: -0.29,
         }}
       />
