@@ -10,7 +10,7 @@ Satu pintu untuk **naskah, status tayang, dan produksi**, tanpa mencari satu per
 | [S2 — Susahnya Jadi Mantan Anak Rajin](S2%20-%20Susahnya%20Jadi%20Mantan%20Anak%20Rajin/) | 5/5 | — |
 | [S3 — Posisi Berbalik](S3%20-%20Posisi%20Berbalik/) | 5/5 | — |
 | [S4 — Tutup Buku](S4%20-%20Tutup%20Buku/) | EP1–4 (empat platform), EP5 (IG/FB/YT) | EP5 TikTok menunggu konfirmasi |
-| [Spesial Weekend](Spesial%20Weekend/) | SW01–02 | SW03 (PRD) |
+| [Spesial Weekend](Spesial%20Weekend/README.md) | SW01–02 | 4 kandidat PRD (usulan SW03–06); nomor belum ditetapkan |
 | [Dunia Ijal](Dunia%20Ijal/README.md) | Belum ada yang terverifikasi | Kursi Ketiga (preview), Jabatan Apa? + 24 ide (kandidat); pilot internal terpisah |
 | [Q&A / Story](RELEASE_STATUS.md#tayang-terkonfirmasi) | Reels Q&A di FB/YT | Story Q&A belum terverifikasi |
 
