@@ -2,7 +2,7 @@
 
 Satu pintu untuk **naskah, status tayang, dan produksi**, tanpa mencari satu per satu di folder lama.
 
-## Status per 2 Januari 2027 (pagi WIB)
+## Status per 2 Januari 2027 (19.05 WIB)
 
 | Jalur | Tayang terkonfirmasi | Belum tayang / belum terverifikasi |
 |---|---|---|
@@ -10,8 +10,8 @@ Satu pintu untuk **naskah, status tayang, dan produksi**, tanpa mencari satu per
 | [S2 — Susahnya Jadi Mantan Anak Rajin](S2%20-%20Susahnya%20Jadi%20Mantan%20Anak%20Rajin/) | 5/5 | — |
 | [S3 — Posisi Berbalik](S3%20-%20Posisi%20Berbalik/) | 5/5 | — |
 | [S4 — Tutup Buku](S4%20-%20Tutup%20Buku/) | EP1–5 (empat platform) | — |
-| [Spesial Weekend](Spesial%20Weekend/README.md) | SW01–02 | SW03 (VO terkunci, visual dikoreksi; master final/jadwal belum terverifikasi); 3 kandidat PRD (usulan SW04–06) |
-| [Dunia Ijal](Dunia%20Ijal/README.md) | Belum ada yang terverifikasi | Kursi Ketiga (render selesai; disetujui Eric, belum terjadwal/tayang), Jabatan Apa? (master Astra disetujui Eric, belum tayang), 34 kandidat dan pilot internal terpisah |
+| [Spesial Weekend](Spesial%20Weekend/README.md) | SW01–03 (SW03 empat platform) | 3 kandidat PRD (usulan SW04–06) |
+| [Dunia Ijal](Dunia%20Ijal/README.md) | Belum ada yang terverifikasi | Mulai dari Nol P1/P2 (master individual disetujui; recut gabungan direncanakan), Patungan (master FlickerFix siap, izin rilis belum ada), bank 34 PRD dan pilot internal terpisah |
 | [Q&A / Story](RELEASE_STATUS.md#tayang-terkonfirmasi) | Reels Q&A di FB/YT | Story Q&A belum terverifikasi |
 
 **[Buka peta status lengkap — per episode & link tayang](RELEASE_STATUS.md)**. Tayang berarti ada bukti minimal satu platform; lihat tabel detail untuk tiap platform, bukan asumsi semua kanal.

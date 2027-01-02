@@ -1,6 +1,6 @@
 # Status produksi & tayang — @kokbisa.gini
 
-Snapshot publikasi **2 Januari 2027, 05.36 WIB**; status produksi P1 berdasarkan konfirmasi Eric 1 Januari pukul 21.18 WIB. [Kembali ke dashboard](README.md).
+Snapshot publikasi **2 Januari 2027, 19.05 WIB**; status produksi P1 berdasarkan konfirmasi Eric 1 Januari pukul 21.18 WIB. [Kembali ke dashboard](README.md).
 
 - **Tayang**: ditemukan posting atau konfirmasi publikasi yang spesifik. Tautan per platform di bawah merupakan bukti yang tersedia; platform yang tidak tercantum **belum terverifikasi**, bukan otomatis gagal upload.
 - **Terjadwal**: master dan jadwal auto-publish terverifikasi di Metricool; belum berarti sudah tayang.
@@ -8,7 +8,7 @@ Snapshot publikasi **2 Januari 2027, 05.36 WIB**; status produksi P1 berdasarkan
 - **Kandidat/naskah**: PRD tersedia, belum dipilih atau belum ada bukti produksi; tidak otomatis canon atau jadwal tayang.
 - **Internal**: benchmark/demonstrasi, bukan episode untuk rilis.
 
-Sumber: snapshot Metricool 31 Desember 09.03 WIB (IG, FB, TikTok, YouTube; cutoff sinkronisasi native tidak diketahui), konfirmasi publikasi S4 EP1–4 pada platform yang tercantum, review preview dan keputusan Eric. Planner dibaca ulang 31 Des sekitar 19.05 WIB: EP4 IG/FB/TT/YT PUBLISHED; EP5 terjadwal empat platform 1 Jan 18.30 WIB. Pemeriksaan 2 Jan ~05.36 WIB: EP5 IG/FB/TT/YT PUBLISHED; tautan TikTok mengikuti ID final dari Planner. Tayang dikonfirmasi dari status provider, bukan asumsi dari jadwal. Tanggal di bawah adalah tanggal IG atau platform yang punya bukti, bukan jaminan hari upload sama di semua kanal.
+Sumber: snapshot Metricool 31 Desember 09.03 WIB (IG, FB, TikTok, YouTube; cutoff sinkronisasi native tidak diketahui), konfirmasi publikasi S4 EP1–4 pada platform yang tercantum, review preview dan keputusan Eric. Planner dibaca ulang 31 Des sekitar 19.05 WIB: EP4 IG/FB/TT/YT PUBLISHED; EP5 terjadwal empat platform 1 Jan 18.30 WIB. Pemeriksaan 2 Jan ~05.36 WIB: EP5 IG/FB/TT/YT PUBLISHED; tautan TikTok mengikuti ID final dari Planner. Pemeriksaan 2 Jan pukul 19.05 WIB juga mengonfirmasi SW03 tayang di IG/FB/TT/YT. Tayang dikonfirmasi dari status provider, bukan asumsi dari jadwal. Tanggal di bawah adalah tanggal IG atau platform yang punya bukti, bukan jaminan hari upload sama di semua kanal.
 
 ## Tayang terkonfirmasi
 
@@ -38,6 +38,7 @@ Tanggal Desember merujuk 2026; Januari merujuk 2027.
 | S4 EP5 | Tutup Buku (Finale) | 1 Jan 2027 | [IG](https://www.instagram.com/reel/Dhps8wpouBV/) · [FB](https://facebook.com/reel/1165236766326045) · [YT](https://www.youtube.com/shorts/oqySCB2f13Y) · [TT](https://www.tiktok.com/@kokbisa.gini/video/7725800229357817096) | [Buka](S4%20-%20Tutup%20Buku/master_prd_season_4_tutup_buku_ep_1_5.md) |
 | SW01 | Anak IT Dirotasi, Sekantor Mati Total! | 20 Des | [IG](https://www.instagram.com/reel/DhKzPoqAccV/) · [FB](https://www.facebook.com/reel/1713621350438731/) · [TT](https://www.tiktok.com/@kokbisa.gini/video/7721334096898690325) · [YT](https://www.youtube.com/watch?v=KmM6UYEAxxU) | [Buka](Spesial%20Weekend/prd_weekend_ep01_rotasi_it.md) |
 | SW02 | Curhat Anonim — Ikatan Dinas | 26 Des | [IG](https://www.instagram.com/reel/DhaP8wRicJv/) · [FB](https://www.facebook.com/reel/1041991998964980/) | [Buka](Spesial%20Weekend/master_prd_spesial_weekend_02.md) |
+| SW03 | Admin Gudang, Kerjaan Satu Gudang | 2 Jan | [IG](https://www.instagram.com/reel/DhsRrl8OC06/) · [FB](https://facebook.com/reel/1186561237428436) · [TT](https://www.tiktok.com/@kokbisa.gini/video/7726171497244478738) · [YT](https://www.youtube.com/shorts/3UTuWaNmeeI) | [Buka](Spesial%20Weekend/prd_curhat_anonim_admin_gudang.md) |
 | Q&A | Ijal Menjawab | 13 Des | [FB](https://www.facebook.com/reel/2214401272759687/) · [YT](https://www.youtube.com/watch?v=xvLKVEWOTok) | [Buka](qna/prd_reels_ijal_qna.md) |
 | Spesial | Hari Ibu | 22 Des | [IG](https://www.instagram.com/reel/DhPJv_LDUK8/) · [FB](https://www.facebook.com/reel/29819045554382393/) · [TT](https://www.tiktok.com/@kokbisa.gini/video/7721975761883761940) · [YT](https://www.youtube.com/watch?v=YVh6tQpKOkk) | — |
 | Legacy | Tidak Tidur 3 Hari Berturut-turut | 7 Des | [IG](https://www.instagram.com/reel/DgpJxCJBd5o/) · [YT](https://www.youtube.com/watch?v=rfl1k9pv0TA) | [Buka](CONTENT_ROADMAP.md) |
@@ -49,13 +50,15 @@ EP4 master final 108,885 detik; IG/FB/YT terkonfirmasi tayang 31 Des ~18.33 WIB.
 
 EP5 master final 105,579 detik; IG/FB/YT terkonfirmasi tayang pada 1 Jan. TikTok terkonfirmasi PUBLISHED pada pemeriksaan 2 Jan ~05.36 WIB ([Planner](https://app.metricool.com/planner/calendar?blogId=9263689&openWithPostUuid=7374017535367332656)), ID final `7725800229357817096`. Empat platform terkonfirmasi oleh status provider; waktu pemeriksaan bukan waktu publikasi TikTok. Jangan unggah ulang.
 
+SW03 master 113,77 detik; izin rilis empat platform diberikan Eric. Slot 2 Jan 18.30 WIB; IG/FB/YT PUBLISHED pada pemeriksaan 18.35 WIB, TikTok PUBLISHED pada pemeriksaan 19.05 WIB. ID TikTok final `7726171497244478738`; waktu pemeriksaan bukan waktu publikasi aktual. Jangan unggah ulang.
+
 ## Belum tayang / masih perlu konfirmasi
 
 | Konten | Tahap | Rencana / tindakan berikutnya | PRD atau indeks |
 |---|---|---|---|
-| Dunia Ijal — Mulai dari Nol P1: Kursi Ketiga | Render Premium selesai dan hasil pemutaran disetujui Eric pada 1 Jan 21.18 WIB; file master dan waktu render aktual belum diverifikasi terpisah. Belum terjadwal/tayang | Siapkan master dan cover untuk slot setelah Spesial Weekend; jadwalkan hanya dengan izin Eric | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) |
-| Dunia Ijal — Mulai dari Nol P2: Jabatan Apa? | Master Astra `ab63fbf` disetujui Eric, 110,8 detik. Belum tayang | Pertahankan visual, VO, timing dan Foley yang disetujui. Tunggu instruksi rilis | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) |
-| SW03 — Admin Gudang, Kerjaan Satu Gudang | VO/timing 113,77 detik terkunci; visual Premium dan koreksi motion/grip sudah diimplementasikan (`28f6563`); master final, persetujuan editorial dan tayang belum terverifikasi | Review master dan cover, consent/fakta dan jadwal bersama Eric sebelum publikasi | [PRD](Spesial%20Weekend/prd_curhat_anonim_admin_gudang.md) |
+| Dunia Ijal — Mulai dari Nol P1: Kursi Ketiga | Render Premium selesai dan hasil pemutaran disetujui Eric pada 1 Jan 21.18 WIB; file master dan waktu render aktual belum diverifikasi terpisah. Belum terjadwal/tayang | Master P1 dipertahankan; Eric memilih recut P1/P2 satu episode maksimal 120 detik dengan narator pembuka. Recut belum terverifikasi; jangan jadwalkan P1 terpisah tanpa instruksi baru | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) |
+| Dunia Ijal — Mulai dari Nol P2: Jabatan Apa? | Master Astra `ab63fbf` disetujui Eric, 110,8 detik. Belum tayang | Pertahankan master P2 sebagai sumber recut P1/P2; jangan jadwalkan P2 terpisah tanpa instruksi baru | [PRD](Dunia%20Ijal/Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) |
+| Dunia Ijal — Makan 20 Ribu, Bayar 60 Ribu | Master FlickerFix selesai, 105,515 detik, 3.165 frame; patch `46a8c19`, empat rentang flicker diuji, audio identik dengan master VO disetujui | Gunakan master lokal `out/DuniaIjal-Patungan-BedaPesanan-FlickerFix.mp4`, bukan versi sebelumnya. Belum terjadwal/tayang; menunggu izin rilis Eric | [PRD](Dunia%20Ijal/bank-ide/prd_patungan_beda_pesanan.md) |
 | Spesial Weekend — 3 kandidat | PRD lengkap, belum VO/produksi/tayang terverifikasi | Usulan SW04: Istri Mau Operasi; SW05: Kontrak Kreator; SW06: Dana Tertahan. Nomor kandidat belum dikunci. Review consent dan fakta sebelum rilis. | [Indeks SW](Spesial%20Weekend/README.md) |
 | IG Story Q&A | Ada PRD; bukti publikasi story spesifik belum dipetakan | Jangan anggap tayang hanya karena ada PRD | [PRD](Story/prd_story_ijal_qna.md) |
 | Kandidat Dunia Ijal lainnya | 34 naskah di bank ide, belum dipilih/ditayangkan | Seleksi berdasarkan riset dan kesiapan aset; revisi durasi lama bila dipilih | [Bank ide & skor](Dunia%20Ijal/README.md) |

@@ -26,7 +26,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
 |---|---|---:|---:|---|---|
 | [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 110,83s (3.325 frame, komposisi Premium) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Render Premium selesai dan hasil disetujui Eric; file master belum diverifikasi terpisah; belum terjadwal/tayang |
-| [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110s (estimasi, belum TTS) | 47 | Teras Ijal, laptop, rekap/CV fiktif, Premium | Dipilih Eric 2 Jan; naskah revisi siap VO, visual Astra vs Neon terisolasi, belum tayang |
+| [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110,8s (master Astra) | 47 | Teras Ijal, laptop, rekap/CV fiktif, Premium | Master Astra disetujui; Eric memilih recut P1/P2 menjadi satu episode maksimal 120s. Recut belum terverifikasi; belum tayang |
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 
@@ -83,7 +83,7 @@ Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan 
 | Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
 |---|---|---|---:|---:|---|---|
 | 1 | [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110s (estimasi revisi 2 Jan) | 47 | Laptop, meja, lowongan dan rekap latihan fiktif | Dipilih 2 Jan; lihat mini-arc aktif |
-| 2 | [Makan 20 Ribu, Bayar 60 Ribu](bank-ide/prd_patungan_beda_pesanan.md) | Lole + Mira + Sari, narator komedi | 110s (estimasi revisi 2 Jan) | 46 | Warung Premium, tiga pesanan, pedagang figuran, Foley V2.10A | Dipilih untuk disiapkan; PRD revisi, belum VO/visual/tayang |
+| 2 | [Makan 20 Ribu, Bayar 60 Ribu](bank-ide/prd_patungan_beda_pesanan.md) | Lole + Mira + Sari, narator komedi | 105,515s (master) | 46 | Warung Premium, tiga pesanan, pedagang figuran, Foley V2.10A | Master FlickerFix selesai (`46a8c19`); gunakan `out/DuniaIjal-Patungan-BedaPesanan-FlickerFix.mp4` setelah izin rilis; belum tayang |
 | 3 | [Jam 11 Malam, Tetangga Masih Karaoke](bank-ide/prd_speaker_tetangga_shift_pagi.md) | Ijal + Pak Bimo (kandidat) | 85s | 46 | Neighborhood malam, speaker, warga | Kandidat |
 | 4 | [Tas Orang, Bus Sendiri](bank-ide/prd_tas_di_halte.md) | Mas Dimas + warga | 82s | 45 | Halte V2, bus generik, dua warga | Kandidat |
 | 5 | [Foto Dulu, Izin Belakangan](bank-ide/prd_foto_dulu_izin_belakangan.md) | Ijal + Lole + warga | 79s | 45 | Neighborhood, HP, poster foto | Kandidat |

@@ -1,10 +1,10 @@
 # Spesial Weekend — bank naskah
 
-Per 2 Januari 2027, SW01–02 tayang terkonfirmasi; lihat [ledger tayang](../RELEASE_STATUS.md). **SW03 Admin Gudang** dipilih dan masuk produksi: VO/timing terkunci 113,77 detik; visual Premium dan koreksi motion/grip diimplementasikan (`28f6563`). Master akhir, persetujuan editorial, jadwal dan tayang belum terverifikasi. Tiga naskah lain tetap kandidat; nomor SW04–06 usulan editorial saja. PRD lama `master_prd_spesial_weekend_03.md` tetap di path historis untuk menjaga tautan, bukan slot #03.
+Per 2 Januari 2027 pukul 19.05 WIB, SW01–03 tayang terkonfirmasi; lihat [ledger tayang](../RELEASE_STATUS.md). **SW03 Admin Gudang** tayang empat platform dengan izin Eric; master 113,77 detik, visual Premium dan koreksi motion/grip (`28f6563`). Tiga naskah lain tetap kandidat; nomor SW04–06 usulan editorial saja. PRD lama `master_prd_spesial_weekend_03.md` tetap di path historis untuk menjaga tautan, bukan slot #03.
 
 | Prioritas | Judul | Skor editorial | Durasi | Kenapa | PRD |
 |---|---|---:|---:|---|---|
-| 1 · SW03 (produksi) | Admin Gudang, Kerjaan Satu Gudang | 47/50 | 110s | Twist dan payoff pernah dirasakan pekerja, ringan setelah finale S4 | [PRD](prd_curhat_anonim_admin_gudang.md) |
+| 1 · SW03 (tayang) | Admin Gudang, Kerjaan Satu Gudang | 47/50 | 113,77s (master) | Twist dan payoff pernah dirasakan pekerja, ringan setelah finale S4 | [PRD](prd_curhat_anonim_admin_gudang.md) |
 | 2 · usulan SW04 | Dua Huruf, Satu Titik: Istri Mau Operasi | 46/50 | 110s | Emosi kuat, empati keluarga, berbeda dari sindiran kerja | [PRD revisi](master_prd_spesial_weekend_03.md) |
 | 3 · usulan SW05 | Bangun Akun dari Nol, Kontrak Nggak Diperpanjang | 45/50 | 110s | POV pekerja kreatif, pemulihan dan evaluasi kerja | [PRD](prd_curhat_anonim_kontrak_kreator.md) |
 | 4 · usulan SW06 | Diberhentikan, Dana Tertahan, Malah Ditagih | 42/50 | 110s | Konflik berlapis, perlu verifikasi khusus dan risiko identifikasi | [PRD](prd_curhat_anonim_dana_tertahan.md) |
