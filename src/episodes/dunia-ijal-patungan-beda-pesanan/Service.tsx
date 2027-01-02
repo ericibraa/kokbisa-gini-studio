@@ -49,7 +49,8 @@ export function Service({ f }: { f: number }) {
   const thank = beat(f, 2722, 2731, 2737, 2749);
   return (
     <>
-      <F at={[0, -0.038, -0.229]} size={[2.82, 0.076, 1.11]} color="#e3c7a5" />
+      {/* Street bridge and pavers already provide the Y=0 ground here.
+          An additional coplanar service slab causes depth flicker. */}
       <Extra
         person="yuni"
         a={{
