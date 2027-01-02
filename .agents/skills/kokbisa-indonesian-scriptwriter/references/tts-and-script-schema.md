@@ -55,19 +55,23 @@ This reference documents the exact schema read by `scripts/generate_audio.py` (`
 }
 ```
 
-## 2. Verified Character Voices (`src/episodes/kar-voices.json`)
+## 2. Verified Character Voices (Single Source of Truth: `src/episodes/kar-voice-canon.json`)
 
-| Speaker | Voice ID | Typical Register |
-|---|---|---|
-| `Narator` | `id-id-podcaster-1` | Warm Indonesian storyteller (`"kamu"` or reflective 3rd-person) |
-| `Ijal` | `voice_8mhh7inxn16e` | Relatable young coworker (`"gua/lu"` to peers, polite `"saya"` to bosses) |
-| `Lole` | `id-id-assistant-1` | Close office buddy, witty & expressive |
-| `Raka` | `voice_e48gckywmef2` | Nervous/awkward/ambitious coworker |
-| `Mas Dimas` | `voice_n7za1a7s4hqu` | Relaxed, supportive team lead |
-| `Pak Hendra` | `voice_r2coi3z0snvd` | Formal, authoritative manager/HRD |
-| `Bu Sinta` | `voice_hrda1aespbf7` | Professional HR/senior figure |
-| `Direktur` | `voice_blku18o959lr` | Executive / upper management |
-| `Klien` | `voice_qgihk780suux` | External client voice |
+All canon voice IDs, canon genders, and strict model locks are defined in `src/episodes/kar-voice-canon.json` (kept aligned with `src/episodes/kar-voices.json` and `src/episodes/kar-voice-locks.json`). **Never guess an unlisted character's gender from their name.**
+
+| Speaker | Canon Gender | Voice ID | Strict Model Lock | Typical Register |
+|---|---|---|---|---|
+| `Narator` | `male` | `id-id-podcaster-1` | — | Warm Indonesian storyteller / lighthearted Dunia Ijal observer |
+| `Ijal` | `male` | `voice_8mhh7inxn16e` | — | Relatable young coworker (`"gua/lu"` to peers, polite `"saya"` to bosses) |
+| `Lole` | `male` | `id-id-assistant-1` | — | Close buddy, dry witty humor (canon **male** — never write `woman`/`female` in `style`) |
+| `Raka` | `male` | `voice_e48gckywmef2` | — | Nervous/awkward/ambitious coworker |
+| `Mas Dimas` | `male` | `voice_n7za1a7s4hqu` | — | Relaxed, supportive team lead |
+| `Pak Hendra` | `male` | `voice_r2coi3z0snvd` | — | Formal, authoritative manager/HRD |
+| `Bu Sinta` | `female` | `voice_hrda1aespbf7` | — | Professional HR/senior figure |
+| `Direktur` | `male` | `voice_blku18o959lr` | — | Executive / upper management |
+| `Klien` | `male` | `voice_qgihk780suux` | — | External client / Audit voice |
+| `Sari` | `female` | `Sulafat` | `gemini-3.8-flash-tts` | Warm, gentle, softly assertive friend (strict lock, no fallback) |
+| `Mira` | `female` | `Kore` | `gemini-3.8-flash-tts` | Crisp, confident, playful friend (strict lock, no fallback) |
 
 ## 3. Practical TTS Writing Rules
 
@@ -83,5 +87,8 @@ This reference documents the exact schema read by `scripts/generate_audio.py` (`
     - `950–1350ms`: reflective narrator pauses or dramatic scene shifts (`s2-ep05`).
     - `3400ms`: long mid-VO plot-twist pause so a diegetic UI/SFX event (such as incoming WA notification in `s2-ep01` Cold Open) lands before the second half of the narration.
   - `vo_delay_frames` (`10–36` frames at 30fps) lets the camera or silent opening beat establish before speech starts. Keep visual motion or UI action visible from frame `0` so swipe-away doesn't trigger during `vo_delay_frames`.
-- **Style & model direction:** always write `style` in descriptive English acting notes (emotion, age/persona, pace, word emphasis—e.g. `emphasizing setara orang mabuk ringan`). Keep `"gemini-3.8-flash-tts"` for delicate Cold Opens, key emotional beats, or tricky pronunciation (like `"Ja... Jall?"`), and `"gemini-3.8-flash-lite-tts"` as the fast baseline.
-- **Audio pipeline reminder:** after editing `script.json`, generate timing via `.venv/bin/python scripts/generate_audio.py --episode <slug> --use-cache`.
+- **Style & model direction:** write `style` in descriptive English focused on **acting, emotion, intonation, pacing, and word emphasis** (e.g. `Dry comedic beat before 'dua ekor', playful Jakarta cadence`). **Do not manually hardcode conflicting gender cues** — `scripts/generate_audio.py` automatically composes the canon gender anchor from `src/episodes/kar-voice-canon.json` and rejects gender contradictions, voice/model mismatches, or silent fallback attempts in preflight before spending any TTS quota.
+- **Audio pipeline & preflight reminder:**
+  - Always run offline preflight first (0 API quota): `.venv/bin/python scripts/generate_audio.py --episode <slug> --preflight-only` and `.venv/bin/python scripts/validate_voice_locks.py`.
+  - Generate timing via `.venv/bin/python scripts/generate_audio.py --episode <slug> --use-cache`.
+  - **Legacy isolation:** never edit or regenerate approved existing episodes/manifests/caches; new rules apply strictly to upcoming productions (`--legacy-metadata` exists only for archived legacy inspection).

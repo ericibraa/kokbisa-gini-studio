@@ -34,19 +34,19 @@ Pilih salah satu. [Wrapper lokal](../../../scripts/render-local.mjs) memberi nam
 
 ## Canon yang dibawa antarepisode
 
-[Rujukan hubungan dan fase karier](WORLD_AND_ASSET_ROADMAP.md#cast-canon-yang-dikunci) · [panduan visual](../../BRAND_AND_STYLE_GUIDE.md) · [sumber ID suara](../../../src/episodes/kar-voices.json). Cocokkan juga [voice lock](../../../src/episodes/kar-voice-locks.json). Gunakan kunci speaker persis. Verifikasi kembali nilai JSON di checkout aktif.
+[Rujukan hubungan dan fase karier](WORLD_AND_ASSET_ROADMAP.md#cast-canon-yang-dikunci) · [panduan visual](../../BRAND_AND_STYLE_GUIDE.md) · [single source of truth gender & suara](../../../src/episodes/kar-voice-canon.json) · [sumber ID suara](../../../src/episodes/kar-voices.json) · [voice lock](../../../src/episodes/kar-voice-locks.json). Gunakan kunci speaker persis. **Jangan menebak gender tokoh lain dari nama** — verifikasi di `kar-voice-canon.json` dan audio canon aktif.
 
-| Speaker | Kontinuitas dan arahan | ID suara |
-| --- | --- | --- |
-| Ijal | Analis PT Nusantara, hangat, punya batas. Kacamata amber, jambul tanda tanya, sweater ungu. Gua/lu dengan teman, sopan sesuai lawan bicara. | `voice_8mhh7inxn16e` |
-| Lole | Teman lama, suara perempuan, humor kering dan peka. Diterima di tempat baru, mulai Senin setelah tahun baru. | `id-id-assistant-1` |
-| Raka | Mengajukan resign sukarela. Pekerjaan berikutnya belum pasti. Beri ruang bagi ragu dan inisiatifnya. | `voice_e48gckywmef2` |
-| Mas Dimas | Team lead PT Nusantara, mentor santai. | `voice_n7za1a7s4hqu` |
-| Bu Sinta | HRD kantor lama, profesional. | `voice_hrda1aespbf7` |
-| Pak Hendra | Wewenang dinonaktifkan sementara. Status PHK belum ditetapkan. | `voice_r2coi3z0snvd` |
-| Sari | Hangat, lembut dan tegas. Ikat belakang, satu tahi lalat kiri, cardigan teal. | `Sulafat` |
-| Mira | Respons cepat dan percaya diri. Bob, kacamata dan blus koral. | `Kore` |
-| Narator | Hangat bila dibutuhkan. | `id-id-podcaster-1` |
+| Speaker | Gender canon | Kontinuitas dan arahan | ID suara |
+| --- | --- | --- | --- |
+| Ijal | Laki-laki | Analis PT Nusantara, hangat, punya batas. Kacamata amber, jambul tanda tanya, sweater ungu. Gua/lu dengan teman, sopan sesuai lawan bicara. | `voice_8mhh7inxn16e` |
+| Lole | Laki-laki | Teman lama, suara laki-laki canon, humor kering dan peka. Diterima di tempat baru, mulai Senin setelah tahun baru. | `id-id-assistant-1` |
+| Raka | Laki-laki | Mengajukan resign sukarela. Pekerjaan berikutnya belum pasti. Beri ruang bagi ragu dan inisiatifnya. | `voice_e48gckywmef2` |
+| Mas Dimas | Laki-laki | Team lead PT Nusantara, mentor santai. | `voice_n7za1a7s4hqu` |
+| Bu Sinta | Perempuan | HRD kantor lama, profesional. | `voice_hrda1aespbf7` |
+| Pak Hendra | Laki-laki | Wewenang dinonaktifkan sementara. Status PHK belum ditetapkan. | `voice_r2coi3z0snvd` |
+| Sari | Perempuan | Hangat, lembut dan tegas. Ikat belakang, satu tahi lalat kiri, cardigan teal. Strict `gemini-3.8-flash-tts`. | `Sulafat` |
+| Mira | Perempuan | Respons cepat dan percaya diri. Bob, kacamata dan blus koral. Strict `gemini-3.8-flash-tts`. | `Kore` |
+| Narator | Laki-laki | Hangat / observasional bila dibutuhkan. | `id-id-podcaster-1` |
 
 Gunakan [IjalCharacter3D](../../../src/shared/three/IjalCharacter3D.tsx) dan ekspor [OfficeCharacters3D](../../../src/shared/three/OfficeCharacters3D.tsx) seperti `LoleCharacter3D` dan `RakaCharacter3D`. Ikuti [Cast P1](../../../src/episodes/dunia-ijal-mulai-dari-nol-p1/Cast.tsx) untuk `season3Quality`, outfit dan ekspresi per rig. Jaga geometri wajah, mata, proporsi dan siluet saat mengganti pakaian. Bandingkan frontal serta tiga perempat dengan referensi di cahaya setara. Tokoh dan relasi usulan tetap kandidat. Preset suara Ibu/Bapak pada pilot Paket tidak menetapkan identitas pemilik Warung Pagi.
 
@@ -108,7 +108,9 @@ Eric menyetujui [Mas Dimas Premium V2.5E](V2_5E_DIMAS_PREMIUM.md). Pilih `cast.d
 ## Audio, subtitle dan acting
 
 - Cocokkan `src/episodes/<slug>/{script,timing}.json` dengan `public/<audioFile>`, SFX dan status persetujuan. Cek file dapat didekode, scene ID, speaker, kata, durasi dan jeda. Audio bisa ada hanya di mesin produksi. Jika hilang, cari salinan take yang disetujui dan catat gap. Teruskan blocking yang independen dengan timing berlabel sementara.
-- **Hanya VO baru yang ditugaskan.** Ikuti [skema dialog](../../../.agents/skills/kokbisa-indonesian-scriptwriter/references/tts-and-script-schema.md) dan [generator aktif](../../../scripts/generate_audio.py). Isi `speaker`, `voice`, `text`, `style` Inggris berisi niat, model bila ditentukan dan `pause_after_ms` antarbaris. Pisahkan chat/aksi dari ucapan. Audisi pertukaran paling sulit, cek pelafalan dan identitas bersama Eric. Perintah untuk slug baru ialah `.venv/bin/python scripts/generate_audio.py --episode "$SLUG" --use-cache`. Generator memproses seluruh slug. `--only` memaksa regenerasi ID, sedangkan cache yang hilang tetap bisa memicu sintesis. Hindari fallback suara tanpa persetujuan. Catat take, model dan suara efektif yang terverifikasi.
+- **Hanya VO baru yang ditugaskan.** Ikuti [skema dialog](../../../.agents/skills/kokbisa-indonesian-scriptwriter/references/tts-and-script-schema.md), [single source of truth canon](../../../src/episodes/kar-voice-canon.json) dan [generator aktif](../../../scripts/generate_audio.py). Isi `speaker`, `voice`, `text`, `style` Inggris berisi **niat, emosi, intonasi dan akting** (jangan menulis ulang/menebak gender — generator otomatis menyusun anchor gender dari `kar-voice-canon.json` untuk cast canon dan membiarkan tokoh baru non-canon tetap netral). Pisahkan chat/aksi dari ucapan.
+- **Preflight wajib sebelum API call (0 kuota):** Jalankan `.venv/bin/python scripts/generate_audio.py --episode "$SLUG" --preflight-only` dan `.venv/bin/python scripts/validate_voice_locks.py`. Generator juga otomatis memblokir sebelum API call bila ada konflik gender pada `style` (mis. `Lole` dengan `'woman'`), mismatch voice ID, pelanggaran model lock (`Sari`/`Mira` wajib `gemini-3.8-flash-tts`), atau fallback diam-diam.
+- **Isolasi episode legacy:** Jangan ubah atau regenerate VO, manifest, hash, atau cache episode existing yang sudah disetujui. Aturan preflight/komposisi canon baru berlaku untuk produksi berikutnya (arsip legacy hanya diakses eksplisit dengan `--legacy-metadata` bila perlu inspeksi). Perintah untuk slug baru: `.venv/bin/python scripts/generate_audio.py --episode "$SLUG" --use-cache`. Generator memproses seluruh slug; `--only` memaksa regenerasi ID. Catat take, model dan suara efektif yang terverifikasi.
 - **Dua jam lokal.** Di [direction P1](../../../src/episodes/dunia-ijal-mulai-dari-nol-p1/direction.ts), `local = f - scene.start`. Untuk speaker aktif pada `startFrame <= local < endFrame`, pakai `mouthEnvelopeBySpeaker[speaker]?.[local] ?? 0` sebagai `mouthOpen`. Di luar giliran, tutup mulut atau arahkan reaksi sengaja. Turn dan envelope sudah mencakup delay. Caption dalam ms relatif ke audio. [Video P1](../../../src/episodes/dunia-ijal-mulai-dari-nol-p1/Video.tsx) menempatkan `Audio` dan [FloatingCaptions](../../../src/shared/components/FloatingCaptions.tsx) bersama dalam `Sequence` dari `scene.start + scene.voDelayFrames` sepanjang `voDurationFrames`. Jangan tambahkan delay dua kali. Contoh P1 S1 mulai f0, audio f8, kata pertama 55 ms sekitar f10.
 - Hitung awal scene berikut dari durasi dikurangi overlap `transitionAfterFrames` bila digunakan. Pertahankan adegan hening. Periksa timeline master karena [pilot Paket](../../../src/standalone/paket-salah-alamat/Episode.tsx) menempatkan klip dengan cue terpisah. Saat memotong kamera, pertahankan jam aksi agar langkah dan grip berlanjut.
 - [Foley dan ambience V2.10A](V2_10A_FOLEY_AMBIENCE.md) menyediakan langkah dari footLock, properti dan lima suasana. Buat stem terpisah, beri ruang dialog dengan speakerTurns dan cek kembali sesudah AAC.

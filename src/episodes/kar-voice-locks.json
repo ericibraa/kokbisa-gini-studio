@@ -4,6 +4,7 @@
   "locks": {
     "Sari": {
       "voice": "Sulafat",
+      "gender": "female",
       "voice_type": "prebuilt_global",
       "effective_model": "gemini-3.8-flash-tts",
       "allow_model_fallback": false,
@@ -27,6 +28,7 @@
     },
     "Mira": {
       "voice": "Kore",
+      "gender": "female",
       "voice_type": "prebuilt_global",
       "effective_model": "gemini-3.8-flash-tts",
       "allow_model_fallback": false,

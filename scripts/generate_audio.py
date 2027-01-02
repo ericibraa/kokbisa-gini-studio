@@ -9,6 +9,7 @@ import re
 import socket
 import struct
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -19,6 +20,19 @@ import imageio_ffmpeg
 from dotenv import load_dotenv
 from google import genai
 from mutagen.mp3 import MP3
+
+_SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from voice_consistency import (  # noqa: E402
+    VoicePreflightError,
+    compose_canon_style,
+    get_canon_speaker_spec,
+    load_voice_canon,
+    preflight_validate_scenes,
+    validate_line_preflight,
+)
 
 socket.setdefaulttimeout(85)
 
@@ -321,6 +335,7 @@ def load_voice_locks() -> dict[str, dict[str, Any]]:
 
 
 _VOICE_LOCKS: dict[str, dict[str, Any]] = load_voice_locks()
+_VOICE_CANON: dict[str, dict[str, Any]] = load_voice_canon()
 
 
 def get_locked_voice_spec(speaker: str | None = None, voice: str | None = None) -> tuple[str, dict[str, Any]] | None:
@@ -470,11 +485,22 @@ def synthesize_line(
     rpm_delay: float = 22.0,
     line_cache_dir: str | None = None,
     speaker: str | None = None,
+    legacy_metadata: bool = False,
 ) -> tuple[str, list[dict[str, Any]], str]:
     lock_entry = get_locked_voice_spec(speaker=speaker, voice=voice)
-    strict_no_model_fallback = bool(lock_entry and not lock_entry[1].get("allow_model_fallback", True))
-    strict_no_voice_fallback = bool(lock_entry and not lock_entry[1].get("allow_voice_fallback", True))
-    strict_no_voice_clone = bool(lock_entry and not lock_entry[1].get("allow_voice_clone", True))
+    canon_entry = get_canon_speaker_spec(speaker, canon=_VOICE_CANON)
+    strict_no_model_fallback = bool(
+        (lock_entry and not lock_entry[1].get("allow_model_fallback", True))
+        or (not legacy_metadata and canon_entry and not canon_entry[1].get("allow_model_fallback", False))
+    )
+    strict_no_voice_fallback = bool(
+        (lock_entry and not lock_entry[1].get("allow_voice_fallback", True))
+        or (not legacy_metadata and canon_entry and not canon_entry[1].get("allow_voice_fallback", False))
+    )
+    strict_no_voice_clone = bool(
+        (lock_entry and not lock_entry[1].get("allow_voice_clone", True))
+        or (not legacy_metadata and canon_entry and not canon_entry[1].get("allow_voice_clone", False))
+    )
 
     if lock_entry is not None:
         locked_name, lock_spec = lock_entry
@@ -488,7 +514,26 @@ def synthesize_line(
                 f"got '{tts_model}'."
             )
 
-    line_fp, legacy_fp = compute_line_cache_fingerprints(text=text, style=style, voice=voice, tts_model=tts_model)
+    effective_style = style
+    if not legacy_metadata:
+        _, _, effective_style, preflight_errors = validate_line_preflight(
+            tag=tag,
+            speaker=speaker,
+            requested_voice=voice,
+            requested_model=tts_model,
+            style=style,
+            default_voice=voice,
+            default_model=tts_model,
+            allow_voice_fallback=_ALLOW_VOICE_FALLBACK,
+            allow_model_fallback=False,
+            canon=_VOICE_CANON,
+        )
+        if preflight_errors:
+            raise VoicePreflightError("\n".join(preflight_errors))
+
+    line_fp, legacy_fp = compute_line_cache_fingerprints(
+        text=text, style=effective_style, voice=voice, tts_model=tts_model
+    )
     cached_wav = os.path.join(line_cache_dir, f"{tag}_{line_fp}.wav") if line_cache_dir else ""
     cached_meta = os.path.join(line_cache_dir, f"{tag}_{line_fp}.json") if line_cache_dir else ""
     if cached_wav and cached_meta and os.path.isfile(cached_wav) and os.path.getsize(cached_wav) > 1000 and os.path.isfile(cached_meta):
@@ -500,8 +545,8 @@ def synthesize_line(
             print(f"  [LINE CACHE] Reusing {tag} ({line_fp}, model={tts_model})", flush=True)
             return cached_wav, meta["words"], meta["tr_text"]
 
-    # Legacy cache compatibility ONLY for non-locked cast (preserves existing production caches untouched)
-    if line_cache_dir and lock_entry is None:
+    # Legacy cache compatibility ONLY when explicitly operating in legacy mode on non-locked cast
+    if legacy_metadata and line_cache_dir and lock_entry is None:
         legacy_wav = os.path.join(line_cache_dir, f"{tag}_{legacy_fp}.wav")
         legacy_meta = os.path.join(line_cache_dir, f"{tag}_{legacy_fp}.json")
         if os.path.isfile(legacy_wav) and os.path.getsize(legacy_wav) > 1000 and os.path.isfile(legacy_meta):
@@ -530,7 +575,7 @@ def synthesize_line(
                                 "annotations": [
                                     {
                                         "type": "speech_metadata",
-                                        "style": style,
+                                        "style": effective_style,
                                     }
                                 ],
                             }
@@ -561,7 +606,7 @@ def synthesize_line(
                                     "annotations": [
                                         {
                                             "type": "speech_metadata",
-                                            "style": style,
+                                            "style": effective_style,
                                         }
                                     ],
                                 }
@@ -625,7 +670,14 @@ def synthesize_line(
             dst_f.write(src_f.read())
         with open(cached_meta, "w", encoding="utf-8") as mf:
             json.dump(
-                {"words": words_trimmed, "tr_text": tr_text, "voice": voice, "tts_model": tts_model},
+                {
+                    "words": words_trimmed,
+                    "tr_text": tr_text,
+                    "voice": voice,
+                    "tts_model": tts_model,
+                    "effective_style": effective_style,
+                    "raw_style": style,
+                },
                 mf,
                 ensure_ascii=False,
             )
@@ -774,6 +826,7 @@ def generate_scene(
     tts_model: str = "gemini-3.8-flash-lite-tts",
     rpm_delay: float = 22.0,
     line_cache_dir: str | None = None,
+    legacy_metadata: bool = False,
 ) -> dict[str, Any]:
     final_mp3 = os.path.join(audio_dir, f"{scene['id']}.mp3")
 
@@ -841,6 +894,7 @@ def generate_scene(
             rpm_delay=rpm_delay,
             line_cache_dir=line_cache_dir,
             speaker=speaker,
+            legacy_metadata=legacy_metadata,
         )
         transcript_parts.append(f"{speaker}: {tr_text}")
         concat_entries.append(f"file '{clean_wav}'")
@@ -951,13 +1005,51 @@ def main() -> None:
     parser.add_argument(
         "--allow-voice-fallback",
         action="store_true",
-        help="Allow custom voice_* IDs to rotate onto Key #2/#3 fallback clones if Key #1 fails",
+        help="Allow custom voice_* IDs to rotate onto Key #2/#3 fallback clones if Key #1 fails (blocked for canon cast unless --legacy-metadata)",
+    )
+    parser.add_argument(
+        "--preflight-only",
+        action="store_true",
+        help="Run offline canon voice/gender/model/fallback preflight checks without making any API call",
+    )
+    parser.add_argument(
+        "--legacy-metadata",
+        action="store_true",
+        help="Legacy isolation mode: bypass new canon style composition/preflight ONLY for archived legacy episodes",
     )
     args = parser.parse_args()
     episode_slug = args.episode
     only_ids = {s.strip() for s in args.only.split(",") if s.strip()}
 
     root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+    episode_dir = os.path.join(root_dir, "src", "episodes", episode_slug)
+    script_path = os.path.join(episode_dir, "script.json")
+    if not os.path.isfile(script_path):
+        raise FileNotFoundError(f"Missing episode script: {script_path}")
+
+    with open(script_path, "r", encoding="utf-8") as f:
+        scenes = json.load(f)
+
+    # Mandatory preflight validation BEFORE loading keys or making any Gemini API call
+    if not args.legacy_metadata:
+        validated = preflight_validate_scenes(
+            scenes,
+            default_voice=args.default_voice,
+            default_model=args.tts_model,
+            allow_voice_fallback=bool(args.allow_voice_fallback),
+            allow_model_fallback=False,
+            canon=_VOICE_CANON,
+        )
+        print(
+            f"[PREFLIGHT PASS] {episode_slug}: {len(validated)} line(s) passed canon voice/gender/model/fallback checks.",
+            flush=True,
+        )
+        if args.preflight_only:
+            return
+    elif args.preflight_only:
+        print(f"[PREFLIGHT SKIPPED] --legacy-metadata active for archived episode '{episode_slug}'.", flush=True)
+        return
+
     load_dotenv(os.path.join(root_dir, ".env"))
     global _API_KEYS, _ALLOW_VOICE_FALLBACK
     _API_KEYS = load_api_keys()
@@ -973,14 +1065,6 @@ def main() -> None:
         f"preset & transcribe -> Key #2..{len(_API_KEYS)} first.",
         flush=True,
     )
-
-    episode_dir = os.path.join(root_dir, "src", "episodes", episode_slug)
-    script_path = os.path.join(episode_dir, "script.json")
-    if not os.path.isfile(script_path):
-        raise FileNotFoundError(f"Missing episode script: {script_path}")
-
-    with open(script_path, "r", encoding="utf-8") as f:
-        scenes = json.load(f)
 
     # 90s request timeout prevents socket drops on valid TTS responses
     client = make_client(0, timeout_ms=90000)
@@ -1019,6 +1103,7 @@ def main() -> None:
                     tts_model=args.tts_model,
                     rpm_delay=args.rpm_delay,
                     line_cache_dir=line_cache_dir,
+                    legacy_metadata=bool(args.legacy_metadata),
                 )
             with open(cache_file, "w", encoding="utf-8") as cf:
                 json.dump({"_fingerprint": fp, "timing": scene_res}, cf, indent=2, ensure_ascii=False)

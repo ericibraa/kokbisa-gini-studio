@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "updated_at": "2027-01-02",
+  "policy": {
+    "single_source_of_truth": true,
+    "guess_gender_from_name": false,
+    "legacy_episodes_frozen": true,
+    "silent_fallback_allowed": false
+  },
+  "characters": {
+    "Narator": {
+      "voice": "id-id-podcaster-1",
+      "voice_type": "prebuilt_global",
+      "gender": "male",
+      "gender_style_prefix": "Adult Indonesian male narrator voice (canon Narator).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "src/episodes/kar-voices.json & approved Dunia Ijal / SW audio"
+    },
+    "Lole": {
+      "voice": "id-id-assistant-1",
+      "voice_type": "prebuilt_global",
+      "gender": "male",
+      "gender_style_prefix": "Young adult Indonesian male voice (canon Lole).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "Canon P1 audio (s2a_kursi_kosong.mp3), S1-S4 episodes & Eric confirmation"
+    },
+    "Ijal": {
+      "voice": "voice_8mhh7inxn16e",
+      "voice_type": "custom_key1",
+      "gender": "male",
+      "gender_style_prefix": "Young adult Indonesian male voice (canon Ijal).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/setup_kar_voices.py & S1-S4/P1/P2 canon audio"
+    },
+    "Raka": {
+      "voice": "voice_e48gckywmef2",
+      "voice_type": "custom_key1",
+      "gender": "male",
+      "gender_style_prefix": "Young adult Indonesian male voice (canon Raka).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/setup_kar_voices.py & S1-S4/P1/P2 canon audio"
+    },
+    "Mas Dimas": {
+      "voice": "voice_n7za1a7s4hqu",
+      "voice_type": "custom_key1",
+      "gender": "male",
+      "gender_style_prefix": "Adult Indonesian male voice (canon Mas Dimas).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/generate_audio.py _ROLE_BY_VOICE_ID & S2-S3 canon audio"
+    },
+    "Pak Hendra": {
+      "voice": "voice_r2coi3z0snvd",
+      "voice_type": "custom_key1",
+      "gender": "male",
+      "gender_style_prefix": "Mature adult Indonesian male voice (canon Pak Hendra).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/setup_kar_voices.py & S1-S4 canon audio"
+    },
+    "Bu Sinta": {
+      "voice": "voice_hrda1aespbf7",
+      "voice_type": "custom_key1",
+      "gender": "female",
+      "gender_style_prefix": "Composed adult Indonesian female voice (canon Bu Sinta).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/generate_audio.py _ROLE_BY_VOICE_ID & S2-S4 canon audio"
+    },
+    "Direktur": {
+      "voice": "voice_blku18o959lr",
+      "voice_type": "custom_key1",
+      "gender": "male",
+      "gender_style_prefix": "Mature authoritative Indonesian male voice (canon Direktur).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/setup_kar_voices.py & S1-S4 canon audio"
+    },
+    "Klien": {
+      "voice": "voice_qgihk780suux",
+      "voice_type": "custom_key1",
+      "gender": "male",
+      "gender_style_prefix": "Assertive adult Indonesian male voice (canon Klien).",
+      "strict_model_lock": null,
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "scripts/setup_kar_voices.py & KAR/S4 canon audio"
+    },
+    "Sari": {
+      "voice": "Sulafat",
+      "voice_type": "prebuilt_global",
+      "gender": "female",
+      "gender_style_prefix": "Warm, gentle young adult Indonesian female voice (canon Sari).",
+      "strict_model_lock": "gemini-3.8-flash-tts",
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "Approved audition Sari B (4edc90a) & src/episodes/kar-voice-locks.json"
+    },
+    "Mira": {
+      "voice": "Kore",
+      "voice_type": "prebuilt_global",
+      "gender": "female",
+      "gender_style_prefix": "Crisp, confident young adult Indonesian female voice (canon Mira).",
+      "strict_model_lock": "gemini-3.8-flash-tts",
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "verified_from": "Approved audition Mira D (4edc90a) & src/episodes/kar-voice-locks.json"
+    }
+  }
+}
