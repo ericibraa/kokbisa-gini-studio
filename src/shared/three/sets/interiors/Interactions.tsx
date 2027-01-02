@@ -72,20 +72,33 @@ export function Meal({ f }: { f: number }) {
     </group>
   );
 }
-export function Sale({ f, waiting }: { f: number; waiting: boolean }) {
-  const { giver, receiver, point, d, r, look } = transfer(f);
+export function Sale({
+  f,
+  waiting,
+  clerk,
+}: {
+  f: number;
+  waiting: boolean;
+  clerk?: (action: ReturnType<typeof transfer>) => React.ReactNode;
+}) {
+  const action = transfer(f);
+  const { giver, receiver, point, d, r, look } = action;
   return (
     <group position={checkout}>
-      <MasDimasCharacter3D
-        {...cast.dimas}
-        {...d.rig}
-        pose="idle"
-        torsoPitch={giver.pitch}
-        leftWrist={giver.target}
-        headYaw={-0.49 + 0.19 * look}
-        headPitch={0.22 * beat(f, 0, 17, 33, 69)}
-        feeling={{ smile: 0.38 + 0.37 * look }}
-      />
+      {clerk ? (
+        clerk(action)
+      ) : (
+        <MasDimasCharacter3D
+          {...cast.dimas}
+          {...d.rig}
+          pose="idle"
+          torsoPitch={giver.pitch}
+          leftWrist={giver.target}
+          headYaw={-0.49 + 0.19 * look}
+          headPitch={0.22 * beat(f, 0, 17, 33, 69)}
+          feeling={{ smile: 0.38 + 0.37 * look }}
+        />
+      )}
       {!waiting && (
         <RakaCharacter3D
           {...cast.raka}
@@ -99,7 +112,7 @@ export function Sale({ f, waiting }: { f: number; waiting: boolean }) {
           feeling={{ smile: 0.12 + 0.57 * progress(f, 141, 182) }}
         />
       )}
-      <Palm actor={giver} skin="#d39b6e" />
+      {!clerk && <Palm actor={giver} skin="#d39b6e" />}
       {!waiting && <Palm actor={receiver} skin="#d8a070" />}
       <group position={point} scale={0.618}>
         <Tea />
