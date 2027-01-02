@@ -1,14 +1,4 @@
-import {
-  actor,
-  alley,
-  departure,
-  device,
-  local,
-  slip,
-  menuX,
-  table,
-  type Friend,
-} from "./stage";
+import { actor, device, local, slip, menuX, table, type Friend } from "./stage";
 import type { Shot, Point } from "../../shared/three/universe/ShotCamera";
 const add = (a: Point, b: Point): Point => [
   a[0] + b[0],
@@ -24,11 +14,6 @@ export function cameras(f: number): [Shot, ...Shot[]] {
     framing: Shot["framing"] = "medium",
     to?: Point,
   ): Shot {
-    if (start >= departure) {
-      target = local(alley, -Math.PI / 2, target);
-      from = [-from[2], from[1], from[0]];
-      if (to) to = [-to[2], to[1], to[0]];
-    }
     return {
       start,
       target: add(table, target),
@@ -39,31 +24,6 @@ export function cameras(f: number): [Shot, ...Shot[]] {
       drift: 0.00055,
     };
   }
-  function face(start: number, n: Friend, size = 1, shift = 0) {
-    const { at } = actor(n, f);
-    const d: Point =
-      f >= departure
-        ? [n === "Mira" ? -0.81 : 0.34, 0.062, 1.73]
-        : n === "Lole"
-          ? [shift, 0.117, 1.68]
-          : [n === "Sari" ? 1.017 : -1.017, 0.102, 0.127 + shift * 0.35];
-    return cut(
-      start,
-      add(at, [0, 1.214, 0]),
-      d.map((v) => v * size) as Point,
-      n === "Lole" || f >= departure ? 44 : 63,
-      "closeUp",
-    );
-  }
-  const l = (a: number, s = 1, x = 0) => face(a, "Lole", s, x);
-  const m = (a: number, s = 1, x = 0) => face(a, "Mira", s, x);
-  const s = (a: number, k = 1, x = 0) => face(a, "Sari", k, x);
-  const all = (a: number, r = 1) =>
-    cut(a, [0, 0.991, -0.19], [r * 0.97, 1.71, 4.7], 60, "wide", [
-      r * 0.49,
-      1.23,
-      4.62,
-    ]);
   function phone(start: number, n: Friend) {
     const { at, yaw } = actor(n, f);
     const { center, tilt } = device(n, f);
@@ -84,82 +44,177 @@ export function cameras(f: number): [Shot, ...Shot[]] {
       "wide",
       [0.01, 2.29, 0.22],
     );
-  const exit = actor("Lole", f).at;
-  const road = (a: number) =>
+  // Keep Sari screen-left throughout the table conversation.
+  const tableWide = (start: number) =>
     cut(
-      a,
-      [0, 0.885, exit[2] - 0.11],
-      [0.08, 0.58, 4.71],
-      52,
-      "tracking",
-      [-0.31, 0.35, 4.88],
-    );
-  return [
-    l(0, 1.06, -0.21),
-    bill(46),
-    phone(93, "Lole"),
-    l(142, 1.07, 0.39),
-    cut(
-      200,
-      [0, 1.11, -0.614],
-      [-2.1, 2.29, 5.32],
-      56,
+      start,
+      [0, 1.05, -0.265],
+      [0.12, 0.99, 4.48],
+      59,
       "wide",
-      [-0.64, 1.63, 4.97],
+      [-0.29, 0.69, 4.21],
+    );
+  const pair = (start: number, side: number) =>
+    cut(
+      start,
+      [side * 0.42, 1.09, -0.394],
+      [-side * 1.22, 0.42, 2.88],
+      56,
+      "twoShot",
+      [-side * 0.98, 0.29, 2.73],
+    );
+  const reverse = (start: number, side: number) =>
+    cut(
+      start,
+      [side * 0.81, 1.12, -0.047],
+      [-side * 1.31, 0.17, 0.244],
+      61,
+      "medium",
+      [-side * 1.26, 0.143, -0.165],
+    );
+  const shoulder = (start: number, side: number) =>
+    cut(
+      start,
+      [side * 0.01, 1.157, -0.74],
+      [side * 0.615, 0.29, 1.73],
+      47,
+      "ots",
+      [side * 0.55, 0.21, 1.65],
+    );
+  const lole = (start: number, x: number, d = 1.76) =>
+    cut(start, [0, 1.172, -0.81], [x, 0.104, d], 46, "closeUp");
+  const track = (
+    start: number,
+    name: Friend,
+    delta: Point,
+    from: Point,
+    fov: number,
+    to?: Point,
+  ) => cut(start, add(actor(name, f).at, delta), from, fov, "tracking", to);
+  return [
+    lole(0, 0.27, 1.65),
+    bill(35),
+    phone(62, "Lole"),
+    lole(91, 0.043, 1.72),
+    pair(154, 1),
+    cut(
+      205,
+      [0, 1.56, -0.47],
+      [-1.46, 1.31, 6.14],
+      58,
+      "wide",
+      [-0.49, 0.69, 5.65],
     ),
-    s(253, 1.145),
-    m(286, 1.145),
-    l(340, 1.17, 0.35),
-    cut(389, [menuX(f), 0.718, -0.025], [0.02, 1.01, 0.26], 54, "ots"),
-    l(442, 1.26, -0.26),
-    s(492, 1.18),
-    cut(526, [menuX(f), 0.718, -0.025], [0.49, 1.17, 0.28], 55, "ots"),
-    cut(554, [-0.089, 1.088, -2.39], [-0.212, 0.406, 1.158], 49),
-    m(604, 1.15),
-    all(680, -1),
-    dishes(780),
-    s(813, 1.15),
-    cut(846, [0.69, 1.057, -0.27], [-1.71, 1.04, 1.22], 48),
-    l(878, 1.21, -0.22),
-    dishes(950),
-    dishes(995),
-    m(1043, 1.24),
-    phone(1101, "Mira"),
-    m(1160, 1.12),
-    phone(1190, "Mira"),
-    l(1238, 1.06, -0.21),
-    phone(1327, "Lole"),
-    s(1399, 1.16),
-    m(1441, 1.125),
-    s(1486, 1.16),
-    bill(1541),
-    l(1593, 1.1, 0.272),
-    dishes(1656),
-    bill(1695),
-    all(1741, 1),
-    m(1790, 1.13),
-    l(1863, 1.28, -0.41),
-    l(1948, 1.04, 0.174),
-    m(2014, 1.13),
-    s(2065, 1.18),
-    bill(2103),
-    s(2158, 1.15, -0.22),
-    l(2238, 1.32, -0.27),
-    m(2340, 1.15),
-    all(2402, -1),
-    bill(2454),
-    m(2553, 1.17),
-    phone(2606, "Lole"),
-    l(2661, 1.14, 0.28),
-    phone(2690, "Sari"),
-    phone(2730, "Mira"),
-    cut(2776, [0.101, 1.16, -2.238], [0.033, 0.164, 1.127], 46),
-    all(2816),
-    road(2866),
-    m(2917, 1.16),
-    l(2965, 1.16, 0.18),
-    l(3021, 1.28),
-    s(3072, 1.19),
-    road(3114),
+    pair(250, -1),
+    pair(292, 1),
+    lole(339, -0.25, 1.96),
+    cut(391, [menuX(f), 0.718, -0.025], [0.02, 1.01, 0.26], 54, "ots"),
+    shoulder(437, -1),
+    reverse(494, -1),
+    cut(532, [menuX(f), 0.718, -0.025], [0.42, 1.17, 0.28], 55, "ots"),
+    cut(565, [-0.089, 1.088, -2.39], [-0.212, 0.406, 1.158], 49),
+    reverse(609, 1),
+    tableWide(673),
+    cut(731, [0.69, 1.057, -0.27], [-1.93, 1.046, 1.16], 48),
+    dishes(757),
+    cut(
+      785,
+      [0.05, 1.04, -0.54],
+      [0.314, 0.241, 1.25],
+      48,
+      "closeUp",
+      [0.235, 0.14, 1.18],
+    ),
+    pair(819, -1),
+    lole(858, -0.31, 2.03),
+    cut(911, [0, 0.997, -0.56], [0.09, 0.79, 1.42], 52),
+    dishes(952),
+    dishes(978),
+    reverse(1026, 1),
+    phone(1085, "Mira"),
+    pair(1128, 1),
+    phone(1189, "Mira"),
+    lole(1226, 0.52, 1.91),
+    shoulder(1287, 1),
+    phone(1350, "Lole"),
+    reverse(1399, 1),
+    pair(1466, -1),
+    cut(1526, [-0.207, 0.77, -0.242], [0.124, 0.88, 0.39], 55, "ots"),
+    cut(
+      1583,
+      [0, 1.125, -0.741],
+      [-0.448, 0.224, 1.813],
+      47,
+      "ots",
+      [-0.337, 0.308, 1.76],
+    ),
+    pair(1652, 1),
+    cut(1716, [0.02, 0.969, -0.156], [-0.54, 1.79, 3.95], 61, "wide"),
+    reverse(1776, 1),
+    pair(1845, 1),
+    lole(1909, 0.38, 2.02),
+    pair(1980, -1),
+    reverse(2050, -1),
+    cut(2113, [-0.49, 1.008, -0.201], [0.91, 1.031, 1.39], 55),
+    pair(2166, -1),
+    lole(2237, -0.12, 2.16),
+    cut(2301, [0.834, 1.23, 0], [-1.208, 0.134, -0.136], 57, "closeUp"),
+    tableWide(2374),
+    bill(2443),
+    pair(2540, 1),
+    phone(2603, "Lole"),
+    lole(2646, 0.34, 2.08),
+    cut(2690, [0.101, 1.16, -2.238], [0.033, 0.164, 1.127], 46),
+    pair(2745, -1),
+    tableWide(2786),
+    cut(
+      2837,
+      [-0.12, 0.76, 0.22],
+      [0.32, 1.28, 4.99],
+      57,
+      "wide",
+      [-0.36, 1.76, 4.69],
+    ),
+    track(
+      2881,
+      "Mira",
+      [-0.04, 1.26, 0],
+      [-1.26, 0.1, 2.12],
+      47,
+      [-1.35, 0.21, 2.09],
+    ),
+    cut(
+      2937,
+      [-0.57, 0.983, 1.66],
+      [-0.33, 2.8, 3.52],
+      80,
+      "wide",
+      [-0.53, 2.47, 3.37],
+    ),
+    track(
+      2971,
+      "Lole",
+      [0, 1.19, 0],
+      [-1.06, 0.27, 2.14],
+      51,
+      [-2.17, 0.21, 0.65],
+    ),
+    track(
+      3034,
+      "Lole",
+      [0, 1.217, -0.09],
+      [-1.945, 0.18, -0.19],
+      46,
+      [-2.16, 0.18, 0.11],
+    ),
+    track(3061, "Lole", [0, 1.125, 0], [-4.73, 0.5, 0.46], 55),
+    track(
+      3115,
+      "Lole",
+      [0.58, 1.26, 0],
+      [-4.65, 1.37, 1.68],
+      62,
+      [-5.31, 2.49, 1.04],
+    ),
   ];
 }

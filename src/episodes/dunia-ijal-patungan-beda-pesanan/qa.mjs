@@ -16,8 +16,18 @@ const hook = registerHooks({
     );
   },
 });
-const { actor, drink, device, paid, walks, departure, friends, price } =
-  await import("./stage.ts");
+const {
+  chairAt,
+  standStart,
+  actor,
+  serving,
+  device,
+  paid,
+  walks,
+  departure,
+  friends,
+  price,
+} = await import("./stage.ts");
 const { cameras } = await import("./camera.ts");
 hook.deregister();
 const read = (name) => readFileSync(new URL(name + ".json", import.meta.url));
@@ -51,7 +61,16 @@ for (const [i, s] of timing.scenes.entries()) {
   }
   frames += s.durationInFrames;
 }
-assert.equal(frames, 3169);
+assert.equal(frames, 3165);
+assert.equal(frames, manifest.total_duration_frames);
+assert.equal(manifest.closing_laughs.length, 3);
+for (const a of manifest.closing_laughs) {
+  verify(readFileSync(a.file), a.sha256);
+  const s = timing.scenes.at(-1);
+  const start = frames - s.durationInFrames + a.start_frame_in_scene;
+  assert.ok(start + a.duration_frames <= frames);
+  dialogue.push([start, start + a.duration_frames]);
+}
 assert.equal(
   friends.reduce((n, a) => n + price[a], 0),
   180,
@@ -63,7 +82,7 @@ const cues = [
   ...ambience("warung", 995, 1484, -1),
   ...ambience("warung", 1577, 1880, -3),
   ...ambience("morning", 2041, 2355, -6),
-  ...ambience("warung", 2390, 2865),
+  ...ambience("warung", 2390, departure - 1),
   ...ambience("morning", departure, frames),
 ];
 const add = (sound, frame, db, pan = 0, distance = 1, end = frames) =>
@@ -75,13 +94,13 @@ for (const frame of [
   add("cloth", frame, -17);
 for (const t of [461, 545, 637, 1514, 2103, 2252, 2355])
   add("cash", t, -18, -0.24);
-for (const t of [780, 853, 969]) add("glass", t, -11, 0.29);
+for (const t of [731, 770, 785, 843, 969]) add("glass", t, -11, 0.29);
 for (const t of [1055, 1139, 1199, 1491, 1912, 2440, ...Object.values(paid)])
   add("box", t, -16, 0.1, 1, t + 4);
 add("rooster", 217, -16, 0.4, 3.5);
 for (const [i, n] of friends.entries()) {
-  add("chair", 2785 + i * 4, -20, [0, -0.6, 0.6][i], 1, 2814 + i * 4);
-  add("wood", 2815 + i * 4, -17);
+  add("chair", standStart[i], -20, [0, -0.6, 0.6][i], 1, standStart[i] + 53);
+  add("wood", standStart[i] + 30, -17);
   for (const t of landings(walks[i], 1, frames - departure - 1))
     add("paving", departure + t, -9, [0, -0.55, 0.55][i], 1.7);
   let last = [];
@@ -92,7 +111,7 @@ for (const [i, n] of friends.entries()) {
       z -= pose.feet.root[2];
       const X = at[0] + x * Math.cos(yaw) + z * Math.sin(yaw),
         Z = at[2] + z * Math.cos(yaw) - x * Math.sin(yaw);
-      if (f && f !== departure && last[j].lift < 1e-6 && lift < 1e-6)
+      if (f && last[j].lift < 1e-6 && lift < 1e-6)
         assert.ok(
           Math.hypot(X - last[j].X, Z - last[j].Z) < 0.0001,
           n + " slide " + f,
@@ -101,7 +120,7 @@ for (const [i, n] of friends.entries()) {
     });
   }
 }
-assert.ok(Math.abs(drink(853)[1] - 0.075 - 0.71) < 1e-6);
+assert.deepEqual(serving(770), [0.368, 0.71, 0]);
 for (let f = 0; f < frames; f++) {
   const roots = [];
   for (const n of friends) {
@@ -111,6 +130,19 @@ for (let f = 0; f < frames; f++) {
         Math.hypot(r[0] - at[0], r[2] - at[2]) > 0.77,
         "Blocking " + n + " " + f,
       );
+    if (f >= departure) {
+      assert.ok(
+        Math.hypot(at[0], at[2]) > 0.82,
+        "table contact " + n + " " + f,
+      );
+      for (const c of friends) {
+        const { at: r } = chairAt(c, f);
+        assert.ok(
+          Math.hypot(r[0] - at[0], r[2] - at[2]) > 0.48,
+          "chair " + c + " " + n + " " + f,
+        );
+      }
+    }
     roots.push(at);
     const { center, palm, grip } = device(n, f);
     if (center[1] > 0.72701) {
@@ -136,4 +168,4 @@ if (process.argv.includes("--build")) {
   writeFileSync(dest, wav);
 }
 assert.ok(readFileSync(dest).equals(wav));
-console.log({ frames, turns: dialogue.length, shots: list.length, peak });
+console.log({ frames, audioCues: dialogue.length, shots: list.length, peak });

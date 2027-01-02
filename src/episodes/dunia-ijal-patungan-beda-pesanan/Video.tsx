@@ -13,11 +13,12 @@ import { Neighborhood } from "../../shared/three/sets/lane/Neighborhood";
 import { FloatingCaptions } from "../../shared/components/FloatingCaptions";
 import { displayFont } from "../../shared/lib/fonts";
 import { cameras } from "./camera";
-import { Diner } from "./Friends";
+import { Diner, closing } from "./Friends";
 import { Service } from "./Service";
 import { Food } from "./Order";
 import { Chair } from "../dunia-ijal-mulai-dari-nol-p1/Props";
-import { actor, friends, table, departure, alley, type Friend } from "./stage";
+import { chairAt, friends, table, type Friend } from "./stage";
+import { DiningRoom } from "./DiningRoom";
 import timing from "./timing.json";
 
 export const frames = timing.totalDurationInFrames;
@@ -25,11 +26,73 @@ const scenes = timing.scenes.map((s, i) => ({
   ...s,
   start: timing.scenes.slice(0, i).reduce((n, t) => n + t.durationInFrames, 0),
 }));
-const areas = ["home", "terrace", "corner", "frontage"] as const;
+const areas = ["home", "terrace", "frontage"] as const;
+// A spinning clock bridges the first skip in meal time. The face covers the cut.
+function LunchClock({ f }: { f: number }) {
+  const t = f - 785;
+  if (Math.abs(t) > 11) return null;
+  const k = Math.min(1, (12 - Math.abs(t)) / 11);
+  return (
+    <AbsoluteFill
+      style={{
+        justifyContent: "center",
+        alignItems: "center",
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          boxSizing: "content-box",
+          width: 480,
+          height: 480,
+          borderRadius: "50%",
+          background: "#fff2c8",
+          border: "30px solid #126553",
+          boxShadow: "0 8px 32px #53281488",
+          transform: "scale(" + k * k * k * k * 7 + ")",
+          position: "relative",
+        }}
+      >
+        {Array.from({ length: 12 }, (_, i) => (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: 231,
+              top: 20,
+              width: 18,
+              height: 44,
+              borderRadius: 9,
+              background: "#93512c",
+              transformOrigin: "9px 220px",
+              transform: "rotate(" + 30 * i + "deg)",
+            }}
+          />
+        ))}
+        {[1, 5].map((i) => (
+          <div
+            key={i}
+            style={{
+              position: "absolute",
+              left: 225,
+              bottom: "50%",
+              width: 30,
+              height: i === 1 ? 109 : 161,
+              borderRadius: 15,
+              background: i === 1 ? "#193a39" : "#c7451e",
+              transformOrigin: "bottom",
+              transform: "rotate(" + (t + 13) * i * 5 + "deg)",
+            }}
+          />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+}
 function Card({ f }: { f: number }) {
   const hook = f < 88;
-  const back = f >= 200 && f < 286;
-  if (!hook && !back && (f < 995 || f >= 1075)) return null;
+  const back = f >= 205 && f < 286;
+  if (!hook && !back && (f < 978 || f >= 1075)) return null;
   const end = hook ? 88 : back ? 286 : 1075;
   return (
     <div
@@ -102,12 +165,7 @@ export function Patungan() {
         }
       >
         <ShotCamera shots={list} duration={frames} />
-        <Neighborhood
-          areas={areas}
-          openShop
-          quality="siang"
-          profile="production"
-        >
+        <Neighborhood areas={areas} quality="siang" profile="production">
           <group position={table}>
             <pointLight
               position={[0.4, 2.74, 1.59]}
@@ -116,16 +174,14 @@ export function Patungan() {
               distance={5}
               decay={1.6}
             />
+            <DiningRoom />
             <Service f={f} />
             <Food f={f} />
             {friends.map((name) => {
-              const { chair, yaw } = actor(name, Math.min(f, departure - 1));
+              const { at: chair, yaw } = chairAt(name, f);
               return <Chair key={name} at={chair} yaw={yaw} />;
             })}
-            <group
-              position={f >= departure ? alley : [0, 0, 0]}
-              rotation={[0, f >= departure ? -Math.PI / 2 : 0, 0]}
-            >
+            <group>
               {friends.map((name) => (
                 <Diner key={name} name={name} f={f} speech={speech(name)} />
               ))}
@@ -133,6 +189,7 @@ export function Patungan() {
           </group>
         </Neighborhood>
       </StudioCanvas3D>
+      <LunchClock f={f} />
       <Card f={f} />
       {scenes.map((s) => (
         <Sequence
@@ -160,6 +217,17 @@ export function Patungan() {
               filter: "drop-shadow(0 6px 14px rgba(0,0,0,.86))",
             }}
           />
+        </Sequence>
+      ))}
+      {closing.map((a) => (
+        <Sequence
+          key={a.id}
+          name={a.id}
+          layout="none"
+          from={a.start}
+          durationInFrames={a.duration_frames}
+        >
+          <Audio src={staticFile(a.file.slice(7))} volume={0.64} />
         </Sequence>
       ))}
       <Audio

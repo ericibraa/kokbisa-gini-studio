@@ -16,11 +16,35 @@ import {
   device,
   side,
   slip,
+  spoon,
+  serving,
   menuX,
   type Friend,
 } from "./stage";
 import { Mobile } from "./Order";
 
+import manifest from "./vo_manifest.json";
+// Peak of each three-frame RMS window of the approved solo laughs.
+const chuckles: Record<Friend, number[]> = {
+  Mira: [
+    0.96, 0.52, 0.41, 0.27, 1, 1, 0.84, 0.49, 0.35, 0.0, 1, 0.54, 0.19, 0.09, 0,
+  ],
+  Sari: [
+    0.43, 1, 1, 0.61, 0.43, 0.09, 0.32, 1, 1, 0.16, 0.0, 0.78, 0.61, 0.27, 0.06,
+    0.06, 0,
+  ],
+  Lole: [
+    0.77, 0.44, 1, 0.68, 0.93, 0.63, 0.21, 0.0, 0.3, 0.28, 0.53, 1, 0.67, 0.19,
+    0.22, 0.21, 0.11, 0.09, 0,
+  ],
+};
+export const closing = manifest.closing_laughs.map((a) => ({
+  ...a,
+  start:
+    manifest.total_duration_frames -
+    manifest.audio_files.at(-1)!.scene_duration_frames +
+    a.start_frame_in_scene,
+}));
 const lole = productionCast("premium").lole;
 const looks: Record<Friend, number[][]> = {
   Lole: [
@@ -36,7 +60,8 @@ const looks: Record<Friend, number[][]> = {
     [596, 0.73, 0],
     [708, 0.38, 0.29],
     [780, 0, 0.86],
-    [817, -0.76, 0.04],
+    [795, 0, 0.46],
+    [816, -0.68, 0.12],
     [881, 0.04, 0.66],
     [918, -0.55, 0.09],
     [992, 0, 0.69],
@@ -64,8 +89,11 @@ const looks: Record<Friend, number[][]> = {
     [2674, 0.68, 0.07],
     [2747, -0.57, 0],
     [2820, 0.1, 0.58],
-    [2866, 0.76, 0],
-    [2974, 0.44, 0.02],
+    [2820, -0.6, 0.22],
+    [2871, 0.54, 0.08],
+    [2915, 0.51, 0.08],
+    [2974, 0.69, 0.06],
+
     [3013, -0.64, 0.02],
     [3052, 0.64, 0],
     [3115, -0.56, 0],
@@ -106,7 +134,12 @@ const looks: Record<Friend, number[][]> = {
     [2633, -0.34, 0.74],
     [2727, 0.72, 0.03],
     [2815, 0, 0.48],
-    [2866, 0.71, 0],
+    [2820, -0.72, 0.04],
+    [2880, 0.72, 0.01],
+    [2920, 0.94, 0.02],
+    [2962, 0.19, 0.04],
+    [2998, 0.8, 0.02],
+    [3006, 0.74, 0.01],
     [3040, 0.82, 0.02],
     [3130, 0.2, 0],
   ],
@@ -120,7 +153,8 @@ const looks: Record<Friend, number[][]> = {
     [604, -0.21, 0.72],
     [642, -0.72, 0.09],
     [701, 0.07, 0],
-    [773, -0.89, 0.36],
+    [730, -0.74, 0.22],
+    [760, -0.26, 0.8],
     [834, -0.65, 0.77],
     [936, 0.15, 0.76],
     [1050, 0.31, 0.8],
@@ -176,9 +210,24 @@ export function Diner({
     [eye, lower] = look(name, f + 6);
   const relief = p(f, 2410, 2480),
     delay = L ? 12 : S ? 6 : 0;
-  const laugh = b(3056 + delay, 3082 + delay, 3133 + delay, 3188);
-  const ripple = laugh * Math.sin(f * 0.39 + delay);
-  const pause = b(1255, 1325, 1690, 1815) + 0.66 * b(1906, 1952, 1997, 2032);
+  const cue = closing.find((a) => a.speaker === name)!;
+  const elapsed = f - cue.start;
+  const laugh = beat(
+    elapsed,
+    -4,
+    5,
+    cue.duration_frames - 12,
+    cue.duration_frames + 9,
+  );
+  const envelope = chuckles[name],
+    i = Math.floor(elapsed / 3);
+  const level =
+    (envelope[i] ?? 0) * (1 - p(elapsed, 3 * i, 3 * i + 3)) +
+    (envelope[i + 1] ?? 0) * p(elapsed, 3 * i, 3 * i + 3);
+  const chuckle = laugh * (0.13 + 0.66 * level);
+  const meal = spoon(f);
+  const ripple = laugh * Math.sin(f * 0.39 + delay) * (0.54 + level);
+  const pause = b(1240, 1295, 1950, 2054) + 0.58 * b(2180, 2230, 2300, 2380);
   const nod = L
     ? b(464, 476, 480, 493) +
       b(1336, 1355, 1362, 1379) +
@@ -196,7 +245,9 @@ export function Diner({
     : 0;
   const tender = S
     ? b(1254, 1338, 1677, 1738)
-    : b(1413, 1434, 1514, 1568) + b(1790, 1841, 1945, 2012);
+    : b(1386, 1410, 1514, 1568) +
+      b(1732, 1784, 1945, 2012) +
+      0.8 * b(2223, 2295, 2520, 2570);
   const paper = L
     ? b(2222, 2241, 2375, 2402)
     : S
@@ -209,7 +260,7 @@ export function Diner({
       : b(593, 622, 657, 733);
   const give = !S && !L ? b(643, 677, 707, 734) + b(2541, 2575, 2593, 2615) : 0;
   const no = L
-    ? b(845, 872, 902, 936) + 0.64 * b(1973, 2014, 2047, 2080)
+    ? b(832, 861, 897, 939) + 0.64 * b(1973, 2014, 2047, 2080)
     : S
       ? b(2150, 2173, 2227, 2258)
       : b(1393, 1425, 1464, 1500);
@@ -220,6 +271,7 @@ export function Diner({
     0.102 * point +
     (S ? 0.205 * b(502, 527, 554, 588) : 0) +
     0.152 * paper +
+    0.078 * tender +
     0.083 * nod +
     0.056 * ripple +
     0.037 * speech;
@@ -241,6 +293,7 @@ export function Diner({
     const free = !holds;
     if (holds) {
       v = blend(v, [palm[0] - pose.feet.root[0], palm[1], palm[2]], grip);
+      if (L) v = blend(v, meal.palm, meal.grip);
       v[1] += 0.107 * Math.sin(grip * Math.PI);
     }
     if (free) {
@@ -268,10 +321,21 @@ export function Diner({
         v = blend(v, edge, paper);
       }
       if (!L && !S) {
-        const take = b(824, 852, 892, 928);
-        v = blend(v, [-0.306, 0.81, 0.358], take);
+        v = blend(
+          v,
+          [-0.16, 0.94, 0.234],
+          b(1732, 1783, 1822, 1867) + b(2284, 2334, 2378, 2421),
+        );
+        const take = b(734, 751, 774, 793);
+        const [x, y, z] = serving(f);
+        v = blend(v, [z - 0.059, y + 0.034, 0.85 - x - 0.134], take);
       }
       if (L) {
+        v = blend(
+          v,
+          [-0.112, 0.891, 0.245],
+          b(1278, 1327, 1386, 1447) + b(1894, 1933, 1961, 1999),
+        );
         v = blend(v, [-0.285, 1.082, 0.29], two);
       }
     }
@@ -288,18 +352,25 @@ export function Diner({
   };
   const arms = { leftArmOverride: arm(-1), rightArmOverride: arm(1) };
   const smile =
-    0.24 + 0.13 * Math.sin(0.046 * f) + 0.38 * relief + 0.42 * laugh;
+    0.22 +
+    0.1 * Math.sin(0.046 * f) +
+    0.32 * relief +
+    0.42 * laugh -
+    (L ? 0 : 0.23 * pause);
   const female = {
     ...pose.clay,
     ...arms,
     headYaw: yawHead,
     lean: lean / 0.24,
-    smile: Math.min(1, smile + 0.18 * (1 - tender) - 0.18 * tender),
+    smile: Math.max(
+      0,
+      Math.min(1, smile + 0.105 * (1 - tender) - 0.25 * tender),
+    ),
     sad: tender * 0.34,
     gaze: [eye * 0.21, -0.207 * lower] as [number, number],
-    mouthOpen: Math.max(speech, laugh * 0.39 + ripple * 0.16),
+    mouthOpen: Math.max(speech, chuckle),
   };
-  const surprise = 1 - p(f, 58, 148) + 0.44 * b(1211, 1243, 1282, 1325);
+  const surprise = 1 - p(f, 111, 178) + 0.44 * b(1211, 1243, 1282, 1325);
   return (
     <>
       <group position={[at[0], 0, at[2]]} rotation={[0, yaw, 0]}>
@@ -320,26 +391,35 @@ export function Diner({
               headYaw={yawHead}
               headPitch={
                 0.198 * down +
+                0.05 * b(815, 821, 836, 851) * Math.sin(0.61 * f) +
                 0.071 * nod -
                 0.07 * surprise -
                 0.078 * laugh +
                 0.044 * ripple
               }
-              mouthOpen={speech}
+              mouthOpen={Math.max(
+                speech,
+                meal.bite * 0.91,
+                chuckle,
+                f < 6 || (f >= 104 && f < 125) ? 0.48 * surprise : 0,
+              )}
               feeling={{
-                smile: Math.max(0, smile - 0.26 * pause),
-                sad: 0.49 * pause,
+                smile: Math.max(0, smile - 0.41 * pause - 0.37 * surprise),
+                sad: 0.41 * pause,
                 surprise,
                 laugh,
                 deadpan: 0.65 * b(2962, 2981, 3041, 3069),
               }}
               acting={{
                 headRoll:
-                  0.045 * Math.sin(f * 0.046) - 0.092 * pause + 0.071 * shake,
+                  0.045 * Math.sin(f * 0.046) -
+                  0.092 * pause +
+                  0.071 * shake -
+                  0.073 * b(1911, 1947, 1980, 2033),
                 eyeGaze: [eye * 0.76, -lower * 0.81],
                 browLift: [
-                  0.017 * surprise - 0.009 * pause,
-                  0.019 * surprise + 0.012 * pause,
+                  0.032 * surprise - 0.009 * pause,
+                  0.038 * surprise + 0.012 * pause,
                 ],
               }}
               {...arms}

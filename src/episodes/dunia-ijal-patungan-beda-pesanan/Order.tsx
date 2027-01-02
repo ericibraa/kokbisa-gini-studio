@@ -10,7 +10,7 @@ import { beat } from "../../shared/three/motion";
 import {
   clock,
   device,
-  drink,
+  serving,
   friends,
   paid,
   present,
@@ -18,6 +18,7 @@ import {
   service,
   side,
   slip,
+  spoon,
   menuX,
   type Friend,
 } from "./stage";
@@ -37,7 +38,7 @@ function Ticket({
   shop?: boolean;
 }) {
   const t = clock(f);
-  const lines = menu ? ["Nasi telur", "Paket teh", "Komplit"] : friends;
+  const lines = menu ? ["Nasi telur", "Lauk + es teh", "Komplit"] : friends;
   const row = menu
     ? f < 492
       ? 0
@@ -99,7 +100,7 @@ function Ticket({
           c.fillStyle = done ? "#bee4c8" : "#ffda76";
           c.fillRect(14, y - 88, 692, 121);
         }
-        text((done ? "✓ " : "") + label, 35, y, menu ? 55 : 65, ink);
+        text((done ? "✓ " : "") + label, 35, y, menu ? 48 : 65, ink);
         text(money(price[friends[i]]), 687, y, menu ? 52 : 63, ink, "right");
       });
       c.fillStyle = ink;
@@ -179,7 +180,11 @@ export function Mobile({ name, f }: { name: Friend; f: number }) {
       };
       text(title, 122, 72, "#ffffff");
       text(
-        title === "Kalkulator" ? "180.000  ÷  3" : "Warung Pagi",
+        title === "Kalkulator"
+          ? value === 180
+            ? "Total nota"
+            : "180.000  ÷  3"
+          : "Warung Pagi",
         267,
         58,
         "#a3ddc7",
@@ -240,12 +245,14 @@ export function Mobile({ name, f }: { name: Friend; f: number }) {
   );
 }
 
-function Plate({
+export function Plate({
   name,
   leftovers,
+  portion = 1,
 }: {
   name: Friend | "extra";
   leftovers: boolean;
+  portion?: number;
 }) {
   const egg = name === "Lole",
     extra = name === "extra",
@@ -272,7 +279,7 @@ function Plate({
         />
       ))}
       {!leftovers && (
-        <>
+        <group scale={portion}>
           {!extra && (
             <F
               kind="orb"
@@ -323,7 +330,54 @@ function Plate({
               </group>
             ))
           )}
-        </>
+        </group>
+      )}
+    </group>
+  );
+}
+function Spoon({ f }: { f: number }) {
+  const {
+    tip,
+    handle: [x, y, z],
+  } = spoon(f);
+  const len = Math.hypot(x, y, z);
+  return (
+    <group position={[tip[0], tip[1], tip[2] - 0.84]}>
+      <F
+        kind="orb"
+        at={[0, 0, 0]}
+        size={[0.048, 0.012, 0.035]}
+        color="#9aaeba"
+      />
+      <group
+        rotation={[
+          0,
+          Math.atan2(-z, x),
+          Math.atan2(y, Math.hypot(x, z)),
+          "YXZ",
+        ]}
+      >
+        <F
+          at={[len * 0.58, 0, 0]}
+          size={[len * 1.21, 0.014, 0.024]}
+          color="#b0c3c9"
+        />
+      </group>
+      {f >= 785 && f < 813 && (
+        <group scale={Math.min(1, (813 - f) / 5)}>
+          <F
+            kind="orb"
+            at={[0, 0.022, 0]}
+            size={[0.038, 0.021, 0.03]}
+            color={ivory}
+          />
+          <F
+            kind="orb"
+            at={[0.006, 0.04, 0]}
+            size={[0.022, 0.012, 0.019]}
+            color={honey}
+          />
+        </group>
       )}
     </group>
   );
@@ -357,25 +411,32 @@ export function Food({ f }: { f: number }) {
               [0.02, 0.099],
             ][i];
             return (
-              <group key={n} position={[x, 0.71, z]}>
-                <Plate name={n} leftovers={now} />
+              <group
+                key={n}
+                position={n === "Mira" && !now ? serving(f) : [x, 0.71, z]}
+              >
+                <Plate
+                  name={n}
+                  leftovers={now || (f >= 785 && n === "Lole")}
+                  portion={f >= 785 ? 0.65 : 1}
+                />
               </group>
             );
           })}
+          {(now || f >= 785) && <Spoon f={f} />}
           <Mug
             at={[-0.212, 0.785, 0.353]}
             angle={2.61}
             color="#ea8a30"
             fill={now ? 0.62 : 1}
           />
-          {!(f >= service && f < 853) && (
-            <Mug
-              at={drink(853)}
-              angle={Math.PI / 2}
-              color="#20ada1"
-              fill={now ? 0.5 : 1}
-            />
-          )}
+
+          <Mug
+            at={[0.245, 0.785, 0.345]}
+            angle={Math.PI / 2}
+            color="#20ada1"
+            fill={now ? 0.5 : 1}
+          />
           {now && (
             <group
               position={bill}
