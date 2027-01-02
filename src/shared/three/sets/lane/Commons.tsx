@@ -20,7 +20,7 @@ const jade = "#17665b",
   sun = "#ffbc41";
 
 // Repeating battens, net cord and road furniture share a draw per run.
-function Row({
+export function Row({
   at,
   size,
   delta,
@@ -61,7 +61,7 @@ function Row({
     </instancedMesh>
   );
 }
-function Sign({
+export function Sign({
   at,
   label,
   bg,
@@ -95,7 +95,7 @@ function Sign({
     </group>
   );
 }
-function Roof({ w, d }: { w: number; d: number }) {
+export function Roof({ w, d }: { w: number; d: number }) {
   return (
     <>
       {sides.map((s) => (
@@ -409,7 +409,7 @@ function Pitch() {
     </>
   );
 }
-function Avenue() {
+function Avenue({ living }: { living: boolean }) {
   const length = road.end - road.start;
   return (
     <>
@@ -454,7 +454,14 @@ function Avenue() {
             color="#f8da95"
           />
           {range(4).map((i) => (
-            <group key={i} position={[14 + s * 2.56, 0, 9.85 + i * 7.9]}>
+            <group
+              key={i}
+              position={[
+                14 + s * 2.56,
+                0,
+                living && s === -1 && i === 3 ? 32.1 : 9.85 + i * 7.9,
+              ]}
+            >
               <Form
                 kind="rod"
                 at={[0, 2.65, 0]}
@@ -494,7 +501,7 @@ function Avenue() {
           ))}
         </group>
       ))}
-      {range(5).map((i) => (
+      {(living ? [3, 4] : range(5)).map((i) => (
         <group key={i} position={[4 + i * 5.4, 0, 39]}>
           <Form
             at={[0, 1.7, 0]}
@@ -508,10 +515,14 @@ function Avenue() {
     </>
   );
 }
-export const Commons = memo(function Commons() {
+export const Commons = memo(function Commons({
+  court,
+}: {
+  court?: React.ReactNode;
+}) {
   return (
     <>
-      <Avenue />
+      <Avenue living={!!court} />
       {/* The side wall of the existing orange veranda faces the new route. */}
       <group position={[12.63, 0, 11.15]} rotation={[0, Math.PI / 2, 0]}>
         <Form at={[0, 0.28, 0.023]} size={[4.52, 0.56, 0.049]} color={teak} />
@@ -547,9 +558,7 @@ export const Commons = memo(function Commons() {
       <Plot lot={lots.post}>
         <Post />
       </Plot>
-      <Plot lot={lots.court}>
-        <Pitch />
-      </Plot>
+      <Plot lot={lots.court}>{court ?? <Pitch />}</Plot>
       <Plot lot={lots.balcony}>
         <Balcony />
       </Plot>

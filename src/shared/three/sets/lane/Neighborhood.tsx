@@ -1,3 +1,4 @@
+import { Badminton, NeighborLane } from "./NeighborLane";
 import { Commons } from "./Commons";
 import type { QualityProfile } from "./quality";
 import { DetailedPackaging } from "./Packaging";
@@ -296,7 +297,7 @@ function Morning({
   );
 }
 
-export type Area = "commons" | "home" | "terrace" | "corner" | "frontage";
+export type Area = "living" | "commons" | "home" | "terrace" | "corner" | "frontage";
 const all: Area[] = ["home", "terrace", "corner"];
 const Block = memo(function Block({
   areas,
@@ -316,7 +317,8 @@ const Block = memo(function Block({
   openShop?: boolean;
 }) {
   // The extension dresses the existing corner veranda and joins both frontages.
-  const commons = areas.includes("commons");
+  const living = areas.includes("living");
+  const commons = living || areas.includes("commons");
   const frontage = commons || areas.includes("frontage");
   const corner = commons || areas.includes("corner");
   return (
@@ -329,7 +331,8 @@ const Block = memo(function Block({
         close={areas.length === 1 && areas[0] === "corner"}
       />
       <Street commons={commons} polished={!!quality} expanded={frontage} />
-      {commons && <Commons />}
+      {commons && <Commons court={living ? <Badminton /> : undefined} />}
+      {living && <NeighborLane />}
       {frontage && <Frontage commons={commons} />}
       {areas.includes("home") && (
         <Parcel lot={lots.home}>

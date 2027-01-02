@@ -1,5 +1,5 @@
 import { profiles, type QualityProfile } from "./quality";
-import { useMemo } from "react";
+import { createContext, useContext, useMemo } from "react";
 import { Object3D } from "three";
 import type { Point } from "../../universe/ShotCamera";
 
@@ -43,6 +43,8 @@ export const daylight = {
 } satisfies Record<string, { offset: Point } & Record<string, unknown>>;
 export type Daytime = keyof typeof daylight;
 
+export const ShadowFocus = createContext<Point | null>(null);
+
 export function Sunlight({
   commons,
   time,
@@ -57,11 +59,12 @@ export function Sunlight({
   close: boolean;
 }) {
   const p = daylight[time];
+  const focus = useContext(ShadowFocus);
   const target = useMemo(() => {
     const obj = new Object3D();
-    obj.position.set(...((commons ? [13, 1, 13] : close ? [10, 1, 0.3] : [1, 1, 3]) as Point));
+    obj.position.set(...(focus ?? (commons ? [13, 1, 13] : close ? [10, 1, 0.3] : [1, 1, 3]) as Point));
     return obj;
-  }, [close, commons]);
+  }, [close, commons, focus]);
   const config = profiles[profile];
   const resolution = close ? config.counterMap : config.streetMap;
   const span = commons ? 20 : close ? 4.6 : 16;
