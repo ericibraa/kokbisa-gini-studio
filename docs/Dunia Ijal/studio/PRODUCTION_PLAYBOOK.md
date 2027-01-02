@@ -162,6 +162,15 @@ export function Kunjungan({profile = "production"}: {profile?: QualityProfile}) 
 - Saat handoff, simpan satu benda. Ikuti titik telapak lewat transform dunia, alihkan ke grip penerima atau permukaan, cek satu frame sebelum, saat dan sesudah lepas. Di `salePose`, uang berpindah pada 39–42% durasi dan teh pada 71–74%. Konter lokal Y=0,816. Cek tangan, baki, arah mata dan isi meja lintas cut.
 - [Profil](../../../src/shared/three/sets/lane/quality.ts) `production` untuk kerja umum, `cinematic` untuk detail penting. Pilih setelah melihat hasil di HP. Wide dengan ekspresi jauh bisa membutuhkan cinematic. Pertahankan profil yang sama pada set dan [lensa](../../../src/shared/three/universe/MiniatureLens.tsx). Fokus adalah jarak sepanjang arah kamera. Uji `pagi`, `siang` atau `sore` sesuai waktu cerita. Tanpa `quality` aset legacy tetap aktif. [Perbandingan V2.2 dan biaya](IMPLEMENTATION_STATUS.md#v22--revisi-cahaya-dan-profil-produksi).
 
+## Standar directing dan self-review Neon (acuan P2 Astra)
+
+Untuk produksi visual baru oleh Neon, terapkan prinsip dan gate verifikasi dari [standar directing Neon](NEON_DIRECTING_STANDARD.md) (hasil perbandingan benchmark P2 Astra `ab63fbf` vs Neon `938b4c7`). Ikuti kontrak teknis dan alasan directing-nya—bukan menyalin daftar shot—agar kreativitas tetap bebas namun hasil setara standar Astra:
+
+- **Single source of truth:** Pusatkan `planSteps`/`footLock`/`diningStance`, koordinat prop dinamis, dan array event `taps` di satu modul `blocking.ts` yang dibaca bersama oleh prop, IK karakter, kamera, dan skrip Foley.
+- **Kontrak rig & IK tanpa snap:** Cek satuan eyeline per rig (`RakaCharacter3D.gaze` = offset meter `±0.01`; `IjalCharacter3D.eyeGaze` = normalized `-1..1`), isi `headRoll`/`browLift` + reaksi pendengar, dan jangan memutus `leftArmOverride`/`rightArmOverride` ke `undefined` di tengah adegan.
+- **Kamera & insert layar HP:** Jaga konsistensi `profile`, aturan sumbu 180° (pindah sisi lewat insert lurus), `drift` halus pada close-up, serta UI layar mobile-first (4–5 baris besar kontras tinggi dengan kursor/sorotan tersinkron `taps` dan `camera.near` yang aman).
+- **Foley + QA deterministik (`--check`):** Gabungkan verifikasi SHA-256 manifest VO, `landings()`, zero foot-sliding (`< 0.0001m`), prop clearance, dan sintesis stem Foley (ambience dinamis + kontak tersinkron `taps`) dalam satu skrip yang mendukung `--check`.
+
 ## Gate review dan latihan
 
 - [ ] Cerita utuh, hook dan payoff jelas, dialog terdengar wajar, durasi sesuai brief. Periksa sekali tanpa audio untuk melihat apakah pilihan tokoh terbaca.
