@@ -270,6 +270,8 @@ import { CastReview } from "./shared/three/CastReview";
 import { SariReview } from "./shared/three/SariReview";
 import { CommonsPreview } from "./shared/three/universe/CommonsPreview";
 import { LivingKampung, livingFrames } from "./shared/three/universe/LivingKampung";
+import { Interiors } from "./shared/three/universe/Interiors";
+import { frames as interiorFrames } from "./shared/three/sets/interiors/blocking";
 import { MotionPreview } from "./shared/three/MotionPreview";
 import { GaitPreview } from "./shared/three/GaitPreview";
 import { gaitFrames, motionFrames } from "./shared/three/motionStudy";
@@ -552,6 +554,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Shared-Sari-V26A" component={SariReview} width={1920} height={1080} fps={30} durationInFrames={475} />
         <Composition id="Universe-Kampung-V26B" component={CommonsPreview} width={1080} height={1920} fps={30} durationInFrames={worldFrames} />
         <Composition id="Universe-Living-Kampung-V29A" component={LivingKampung} width={1920} height={1080} fps={30} durationInFrames={livingFrames} />
+        <Composition id="Universe-Interiors-V29B" component={Interiors} width={1920} height={1080} fps={30} durationInFrames={interiorFrames} />
         <Composition id="Universe-Motion-V26C" component={MotionPreview} width={1920} height={1080} fps={30} durationInFrames={motionFrames} />
         <Composition id="Universe-Gait-V26C" component={GaitPreview} width={1920} height={1080} fps={30} durationInFrames={gaitFrames} />
         <Still id="Shared-Lole-Canon-V25D" component={LoleLock} width={1600} height={900} />

@@ -252,6 +252,13 @@ function Market() {
           />
         </group>
       ))}
+      <MarketApron />
+    </>
+  );
+}
+export function MarketApron() {
+  return (
+    <>
       {range(3).map((i) => (
         <group key={i} position={[-1.98 + i * 0.43, 0, 0.55]}>
           <Form
@@ -272,7 +279,7 @@ function Market() {
     </>
   );
 }
-function Courtyard() {
+export function Courtyard() {
   return (
     <>
       <Form at={[0, 1.55, -2.25]} size={[5.3, 3.1, 4.5]} color="#f6cb9c" />

@@ -106,7 +106,7 @@ export function Courtyard() {
   );
 }
 
-export function CourtyardHouse({ compact = false, patio, insideGate }: { compact?: boolean; patio?: boolean; insideGate?: boolean }) {
+export function CourtyardHouse({ compact = false, patio, insideGate, openShell = false }: { openShell?: boolean; compact?: boolean; patio?: boolean; insideGate?: boolean }) {
   return (
     <>
       {range(5).map((i) => (
@@ -117,7 +117,7 @@ export function CourtyardHouse({ compact = false, patio, insideGate }: { compact
           color={i % 2 ? "#d5b597" : "#e6caaa"}
         />
       ))}
-      <Form at={[0, 1.56, -3.31]} size={[5.6, 3.11, 3]} color={sage} />
+      {!openShell && <Form at={[0, 1.56, -3.31]} size={[5.6, 3.11, 3]} color={sage} />}
       <Gable />
       <group position={[0, 3.18, -0.98]} rotation={[0.26, 0, 0]}>
         <Form at={[0, 0, 0]} size={[4.54, 0.14, 1.93]} color={tile} />
@@ -136,12 +136,12 @@ export function CourtyardHouse({ compact = false, patio, insideGate }: { compact
       <Form at={[0, 0.15, -1.05]} size={[5.52, 0.3, 1.79]} color="#d9986c" />
       <Form at={[0, 0.07, -0.035]} size={[1.85, 0.14, 0.39]} color="#d58755" />
       <Form at={[0, 0.27, -0.18]} size={[5.55, 0.065, 0.13]} color={ivory} />
-      <Form at={[0, 1.52, -1.72]} size={[1.36, 2.52, 0.18]} color={ivory} />
-      <Form at={[0, 1.44, -1.59]} size={[1.15, 2.26, 0.11]} color={teak} />
+      {!openShell && <Form at={[0, 1.52, -1.72]} size={[1.36, 2.52, 0.18]} color={ivory} />}
+      {!openShell && <Form at={[0, 1.44, -1.59]} size={[1.15, 2.26, 0.11]} color={teak} />}
       {sides.map((s) => (
         <group key={s}>
-          <Form at={[s * 0.26, 0.8, -1.512]} size={[0.42, 0.71, 0.056]} color="#b77445" />
-          <Glazing at={[s * 0.26, 1.81, -1.52]} w={0.41} h={1.03} />
+          {!openShell && <Form at={[s * 0.26, 0.8, -1.512]} size={[0.42, 0.71, 0.056]} color="#b77445" />}
+          {!openShell && <Glazing at={[s * 0.26, 1.81, -1.52]} w={0.41} h={1.03} />}
           <Form at={[s * 1.69, 1.62, -1.74]} size={[1.45, 1.68, 0.17]} color={ivory} />
           <Glazing at={[s * 1.69, 1.62, -1.64]} w={1.27} h={1.52} />
           <Form at={[s * 1.69, 1.62, -1.609]} size={[0.075, 1.58, 0.08]} color={ivory} />
@@ -179,7 +179,7 @@ export function CourtyardHouse({ compact = false, patio, insideGate }: { compact
       ))}
       <Form at={[0, 2.89, -0.395]} size={[4.02, 0.16, 0.21]} color={teak} />
       <Form kind="orb" at={[0.425, 1.24, -1.448]} size={[0.074, 0.074, 0.074]} color="#ffc342" />
-      <Form at={[0, 0.313, -1.16]} size={[1.12, 0.026, 0.5]} color="#ae5842" />
+      <Form at={[0, openShell ? 0.288 : 0.313, -1.16]} size={[1.12, 0.026, 0.5]} color="#ae5842" />
       <Slippers />
       <group position={[-1.21, 2.04, -0.39]}>
         {sides.map((s) => (
