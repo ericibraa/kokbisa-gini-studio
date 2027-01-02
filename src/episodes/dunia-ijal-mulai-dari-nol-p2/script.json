@@ -1,0 +1,249 @@
+[
+  {
+    "id": "s01_junior",
+    "name": "S1 — Junior? (Hook & Tab Senior)",
+    "vo_delay_frames": 15,
+    "tail_padding_frames": 24,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Disbelief with a brief dry half-laugh masking insecurity while reading a job listing on his laptop; conversational and relatable, not contemptuous or yelling.",
+        "text": "Junior? Lah, kemarin gua punya anak buah, Jal.",
+        "pause_after_ms": 850
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Genuinely curious close friend with understated dry humor as he sets down two mugs and sits, light conversational contrast between kerjaan and jabatan.",
+        "text": "Emang lu nyari kerjaan, apa nyari jabatan?",
+        "pause_after_ms": 750
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Defensive, slightly lower voice, a little awkward as he clicks over to the senior tab; clear and audible on phone speakers.",
+        "text": "Ya masa turun sejauh itu?",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s02_cv_lama",
+    "name": "S2 — CV Lama (Memimpin Semua Proyek)",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Specific, gentle, practical friend looking at a CV; natural Jakarta pronunciation of CV (ce-ve), subtle warm emphasis on 'sendiri' without judging or lecturing.",
+        "text": "Gua liat CV lu dulu. Ini, memimpin semua proyek. Lu sendiri ngerjain bagian mana?",
+        "pause_after_ms": 600
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Slightly hesitant deflection, trying to answer quickly with a brief awkward pause after 'Ya...'.",
+        "text": "Ya... laporan akhirnya gua yang kirim.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Calm, steady, one precise everyday question without interrogation tone.",
+        "text": "Yang nyusun datanya?",
+        "pause_after_ms": 950
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Drops his guard into honest, slightly softer admission after a beat; brief pause after 'Tim.', clearly audible and natural everyday speech.",
+        "text": "Tim. Gua lebih sering ngecek rekap sama bikin rangkuman.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s03_buktinya",
+    "name": "S3 — Buktinya (Latihan Rekap Stok)",
+    "vo_delay_frames": 24,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Trusting, practical close friend inviting a concrete demonstration, easygoing warmth.",
+        "text": "Kalau itu kerjaan lu, coba tunjukin contohnya yang bisa lu jelasin sendiri.",
+        "pause_after_ms": 1100
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Focused, steady tempo following mental arithmetic as he points at numbers on screen; subtle competence and quiet confidence returning on 'Harusnya tiga belas. Ini malah dua belas.'",
+        "text": "Nih, stok awal dua belas, masuk lima, keluar empat. Harusnya tiga belas. Ini malah dua belas.",
+        "pause_after_ms": 750
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Small genuine recognition with a warm approving nod in his voice, understated and never preachy.",
+        "text": "Nah, lu tahu salahnya di mana.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s04_harga_diri",
+    "name": "S4 — Harga Diri (Revisi CV & Gaji)",
+    "vo_delay_frames": 36,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Quietly disappointed yet clear-eyed and honest while looking at his revised CV; natural everyday delivery, not self-pitying.",
+        "text": "Ternyata yang bisa gua tulis nggak sebanyak yang udah ada di CV.",
+        "pause_after_ms": 650
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Grounded, warm reassurance like a real friend over coffee; natural emphasis on 'beneran punya lu', never sounding like a motivational speaker.",
+        "text": "Bukan berarti lu nggak bisa apa-apa. Cuma sekarang lu tahu bagian mana yang beneran punya lu.",
+        "pause_after_ms": 1050
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Quietly worried and realistic about the financial cost, soft trailing cadence on 'juga, ya', still clearly audible.",
+        "text": "Gajinya mungkin nggak segede dulu juga, ya.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s05_pilih_posisi",
+    "name": "S5 — Pilih Posisi (Tutup Tab Senior)",
+    "vo_delay_frames": 28,
+    "tail_padding_frames": 36,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Increasingly purposeful and practical while reading job requirements; honest about still needing to learn charts without sounding defeated.",
+        "text": "Ini dua kerjaan gua bisa. Yang bikin grafik, gua masih mesti belajar.",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Matter-of-fact, encouraging, slight verbal shrug, casual and non-pressuring.",
+        "text": "Kalau persyaratannya cocok, coba. Yang belum bisa, ya pelajari.",
+        "pause_after_ms": 1200
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Opens up honestly after closing the senior tab; vulnerable and mildly embarrassed about his peers knowing, grounded and clearly audible, never melodramatic.",
+        "text": "Gua takut temen gua tahu, Jal. Dulu gua yang nyuruh-nyuruh.",
+        "pause_after_ms": 550
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Warm, dry affectionate callback with a gentle smile in his voice, effortless comedic clarity.",
+        "text": "Yang ngelamar kan lu, bukan temen lu.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s06_kirim",
+    "name": "S6 — Kirim Lamaran (Apply & Lega)",
+    "vo_delay_frames": 42,
+    "tail_padding_frames": 30,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Calm resolve growing into genuine relief right before clicking send; steady everyday Jakarta cadence.",
+        "text": "Ya udah. Kalau nanti ditanya, gua nggak perlu ngarang-ngarang lagi.",
+        "pause_after_ms": 1350
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Quiet relief exhaling on 'Udah kekirim.', then self-driven, grounded determination on 'Besok gua belajar bikin grafik deh.'",
+        "text": "Udah kekirim. Besok gua belajar bikin grafik deh.",
+        "pause_after_ms": 550
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Warm teasing friend gesturing lightly toward the coffee mugs, upbeat and relaxed.",
+        "text": "Sip. Sekarang baru kopi.",
+        "pause_after_ms": 0
+      }
+    ]
+  },
+  {
+    "id": "s07_kopi",
+    "name": "S7 — Kopi Dingin (Callback Hangat)",
+    "vo_delay_frames": 30,
+    "tail_padding_frames": 60,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-lite-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Mild mock annoyance and fond surprise checking his cooled coffee mug, casual everyday timing.",
+        "text": "Lah, kopi gua udah dingin.",
+        "pause_after_ms": 520
+      },
+      {
+        "speaker": "Raka",
+        "voice": "voice_e48gckywmef2",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his mid-20s with a natural Jakarta accent. Playful, self-aware, noticeably lighter and warmer than the opening; affectionate comedic timing on 'Yang ini jangan masuk CV, ya.'",
+        "text": "Sini, gua bikinin lagi. Yang ini jangan masuk CV, ya.",
+        "pause_after_ms": 480
+      },
+      {
+        "speaker": "Ijal",
+        "voice": "voice_8mhh7inxn16e",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Indonesian male in his early 20s with a natural Jakarta accent. Short genuine amused reaction with a light natural chuckle right before 'Bisa aja lu.', warm close-friend closure.",
+        "text": "Bisa aja lu.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "slug": "dunia-ijal-mulai-dari-nol-p2",
+  "episode_title": "Dunia Ijal — Mulai dari Nol • Part 2: Jabatan Apa?",
+  "created_at": "2027-01-02T15:03:42.167225+07:00",
+  "fps": 30,
+  "total_duration_frames": 3324,
+  "total_duration_sec": 110.8,
+  "canon_voices": {
+    "Raka": {
+      "voice_id": "voice_e48gckywmef2",
+      "key_slot": 1
+    },
+    "Ijal": {
+      "voice_id": "voice_8mhh7inxn16e",
+      "key_slot": 1
+    }
+  },
+  "effective_models": [
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-flash-lite-tts"
+  ],
+  "silent_voice_fallback_used": false,
+  "script_sha256": "52a83c12efdc887b0b04d2ddfb56248990f7d4434f70eb7abf559d48362c1b46",
+  "timing_sha256": "2ed1fc91007375e3803e622264bead0362b6b50a0cf8a0ac94c5aaedb82fbe87",
+  "audio_files": [
+    {
+      "scene_id": "s01_junior",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s01_junior.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s01_junior.mp3",
+      "bytes": 265238,
+      "duration_sec": 11.0237,
+      "duration_frames": 370,
+      "peak_db": "-4.7 dB",
+      "sha256": "6ae9d4f65efb7b005adf4d93ce09631f00e74572b6a8434877f74ba7740d110e"
+    },
+    {
+      "scene_id": "s02_cv_lama",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s02_cv_lama.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s02_cv_lama.mp3",
+      "bytes": 390625,
+      "duration_sec": 16.2482,
+      "duration_frames": 548,
+      "peak_db": "-4.8 dB",
+      "sha256": "9fdfeb71a44837eeb08206340aaf400229f8c148cd58376ad5874d4e42be04e4"
+    },
+    {
+      "scene_id": "s03_buktinya",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s03_buktinya.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s03_buktinya.mp3",
+      "bytes": 354890,
+      "duration_sec": 14.7592,
+      "duration_frames": 497,
+      "peak_db": "-4.7 dB",
+      "sha256": "2b98f2c09c7d474e441a34fb6155126490921d7c690ab6c7a9fd60365313e9b7"
+    },
+    {
+      "scene_id": "s04_harga_diri",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s04_harga_diri.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s04_harga_diri.mp3",
+      "bytes": 337963,
+      "duration_sec": 14.0539,
+      "duration_frames": 488,
+      "peak_db": "-4.8 dB",
+      "sha256": "284ac3f637524ebb81aa1c5dd46dc77583ea262d1943aa5c7e083184b818bc09"
+    },
+    {
+      "scene_id": "s05_pilih_posisi",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s05_pilih_posisi.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s05_pilih_posisi.mp3",
+      "bytes": 426988,
+      "duration_sec": 17.7633,
+      "duration_frames": 597,
+      "peak_db": "-4.7 dB",
+      "sha256": "a97cf224ef4bada425987f296ce66e468d3992083953f467e5369af062184f73"
+    },
+    {
+      "scene_id": "s06_kirim",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s06_kirim.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s06_kirim.mp3",
+      "bytes": 351128,
+      "duration_sec": 14.6024,
+      "duration_frames": 511,
+      "peak_db": "-4.7 dB",
+      "sha256": "0fa11fd50aac0d07d9184f910118e383c148f507db18148b37b1546ff5de5310"
+    },
+    {
+      "scene_id": "s07_kopi",
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s07_kopi.mp3",
+      "abs_path": "/home/hotds-eric/Documents/Projects/kokbisa-gini-studio/public/episodes/dunia-ijal-mulai-dari-nol-p2/audio/s07_kopi.mp3",
+      "bytes": 178720,
+      "duration_sec": 7.4188,
+      "duration_frames": 313,
+      "peak_db": "-4.8 dB",
+      "sha256": "480274ce9ba2ba6567ae188b76f6d061021dc8e183d0be477bf44672c7d2204b"
+    }
+  ]
+}

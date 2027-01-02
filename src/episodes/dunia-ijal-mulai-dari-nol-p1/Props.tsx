@@ -126,7 +126,7 @@ export function Phone({ f, familyPitch }: { f: number; familyPitch?: number }) {
   );
 }
 
-function Chair({ at, yaw }: { at: Point; yaw: number }) {
+export function Chair({ at, yaw }: { at: Point; yaw: number }) {
   return (
     <group position={at} rotation={[0, yaw, 0]}>
       <Contact x={0} z={0} w={0.65} d={0.61} />
@@ -163,7 +163,7 @@ function Chair({ at, yaw }: { at: Point; yaw: number }) {
   );
 }
 const top = 0.71;
-function Mug({
+export function Mug({
   at,
   color,
   angle,
@@ -263,6 +263,28 @@ export function Patio({
           yaw={((1 - i) * Math.PI) / 2}
         />
       ))}
+      <RoundTable />
+      <Mug at={cup} angle={Math.PI} color="#f1a32c" fill={p(f, 422, 445)} />
+      <group position={teal} rotation={[-tilt, 0, 0]}>
+        <Mug at={[0, 0, 0]} angle={tealAngle} color="#119b99" />
+      </group>
+      <Mug at={red} angle={redAngle} color="#de6051" />
+      <Thermos jug={jug} tip={tip} />
+      {f >= 421 && f <= 448 && (
+        <Form
+          kind="rod"
+          at={[1.788, 0.902, 0.851]}
+          size={[0.011, 0.247, 0.011]}
+          color="#703620"
+        />
+      )}
+    </>
+  );
+}
+
+export function RoundTable() {
+  return (
+    <>
       <Contact x={2} z={0.956} w={1.1} d={0.91} />
       <Form
         kind="rod"
@@ -288,51 +310,39 @@ export function Patio({
         size={[0.515, 0.044, 0.515]}
         color="#dfa46b"
       />
-      <Mug at={cup} angle={Math.PI} color="#f1a32c" fill={p(f, 422, 445)} />
-      <group position={teal} rotation={[-tilt, 0, 0]}>
-        <Mug at={[0, 0, 0]} angle={tealAngle} color="#119b99" />
-      </group>
-      <Mug at={red} angle={redAngle} color="#de6051" />
-      <group position={jug} rotation={[1.04 * tip, 0, 0]}>
-        <Form
-          at={[0, 0, 0]}
-          kind="rod"
-          size={[0.079, 0.32, 0.079]}
-          color={blue}
-        />
-        <Form
-          at={[0, 0.119, 0]}
-          kind="rod"
-          size={[0.083, 0.045, 0.083]}
-          color={ivory}
-        />
-        <Form
-          at={[0, 0.17, 0.034]}
-          size={[0.11, 0.041, 0.17]}
-          color="#da6740"
-        />
-        <Form
-          at={[0, 0.005, -0.102]}
-          size={[0.047, 0.174, 0.04]}
-          color="#da6740"
-        />
-        {sides.map((s) => (
-          <Form
-            key={s}
-            at={[0, 0.085 * s, -0.084]}
-            size={[0.047, 0.03, 0.075]}
-            color="#da6740"
-          />
-        ))}
-      </group>
-      {f >= 421 && f <= 448 && (
-        <Form
-          kind="rod"
-          at={[1.788, 0.902, 0.851]}
-          size={[0.011, 0.247, 0.011]}
-          color="#703620"
-        />
-      )}
     </>
+  );
+}
+
+export function Thermos({ jug, tip }: { jug: Point; tip: number }) {
+  return (
+    <group position={jug} rotation={[1.04 * tip, 0, 0]}>
+      <Form
+        at={[0, 0, 0]}
+        kind="rod"
+        size={[0.079, 0.32, 0.079]}
+        color={blue}
+      />
+      <Form
+        at={[0, 0.119, 0]}
+        kind="rod"
+        size={[0.083, 0.045, 0.083]}
+        color={ivory}
+      />
+      <Form at={[0, 0.17, 0.034]} size={[0.11, 0.041, 0.17]} color="#da6740" />
+      <Form
+        at={[0, 0.005, -0.102]}
+        size={[0.047, 0.174, 0.04]}
+        color="#da6740"
+      />
+      {sides.map((s) => (
+        <Form
+          key={s}
+          at={[0, 0.085 * s, -0.084]}
+          size={[0.047, 0.03, 0.075]}
+          color="#da6740"
+        />
+      ))}
+    </group>
   );
 }

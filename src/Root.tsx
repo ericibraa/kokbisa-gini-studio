@@ -7,6 +7,7 @@ import { duration as s4Ep4Frames, episode as s4Ep4 } from "./data/s4_ep4";
 import { BukanKeponakanLagiThumbnail } from "./episodes/s4-ep03-bukan-keponakan-lagi/Thumbnail";
 import { BukanKeponakanLagi } from "./episodes/s4-ep03-bukan-keponakan-lagi/Video";
 import { episode as s4Ep3 } from "./data/s4_ep3";
+import {JabatanApa,frames as jabatanFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p2/Video";
 import {KursiKetiga,PremiumQA,duration as kursiFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p1/Video";
 import React from "react";
 import { episode as s4Ep1 } from "./data/s4_ep1";
@@ -412,6 +413,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Standalone">
+        <Composition id="DuniaIjal-MulaiDariNol-P2" component={JabatanApa} width={1080} height={1920} fps={30} durationInFrames={jabatanFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-P1" component={KursiKetiga} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-P1-Premium-QA" component={PremiumQA} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
         <Composition id="Paket-Salah-Alamat" component={PaketSalahAlamat} width={1080} height={1920} fps={30} durationInFrames={1020} />
