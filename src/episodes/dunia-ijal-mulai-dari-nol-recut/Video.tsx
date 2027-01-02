@@ -1,4 +1,5 @@
-import { AbsoluteFill, Sequence } from "remotion";
+import { Audio } from "@remotion/media";
+import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import { Arrival, Overnight } from "./Bridges";
 import { PremiumQA } from "../dunia-ijal-mulai-dari-nol-p1/Video";
 import { JabatanApa } from "../dunia-ijal-mulai-dari-nol-p2/Video";
@@ -12,6 +13,11 @@ const clips = edit.map((clip, index) => ({
 }));
 export const recutFrames = clips.reduce((n, c) => n + c.duration, 0);
 const morning = clips.find((c) => c.part === 3)!.from;
+
+// P2 frame 3263 ends "Bisa aja lu." Leave one frame before the chuckle.
+const ending = clips[clips.length - 1];
+const laughFrom = ending.from + (3264 - ending.start);
+const laughFrames = 60;
 
 export function MulaiDariNolRecut() {
   return (
@@ -35,6 +41,19 @@ export function MulaiDariNolRecut() {
           )}
         </Sequence>
       ))}
+      <Sequence
+        layout="none"
+        name="Tawa Ijal • Kopi dingin"
+        from={laughFrom}
+        durationInFrames={laughFrames}
+      >
+        <Audio
+          src={staticFile(
+            "episodes/dunia-ijal-mulai-dari-nol-p1/audio/sfx_laugh_ijal.mp3",
+          )}
+          volume={(t) => 0.68 * Math.min(1, t / 2, (laughFrames - t) / 6)}
+        />
+      </Sequence>
       <Sequence
         name="Pergantian hari"
         from={morning + 21}

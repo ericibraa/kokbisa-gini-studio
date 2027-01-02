@@ -21,6 +21,7 @@ const sources = ["full", "p1", "p2"].map((name, i) => {
   return data;
 });
 for (const asset of [
+  "episodes/dunia-ijal-mulai-dari-nol-p1/audio/sfx_laugh_ijal.mp3",
   "shared/foley/birds-0.wav",
   "shared/foley/night-0.wav",
   "episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-premium.wav",
