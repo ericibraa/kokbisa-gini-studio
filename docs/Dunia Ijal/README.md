@@ -6,7 +6,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 
 | Folder | Isi |
 |---|---|
-| [Mulai dari Nol](Mulai%20dari%20Nol/) | Mini-arc aktif: P1 master siap review rilis, P2 dipilih untuk produksi |
+| [Mulai dari Nol](Mulai%20dari%20Nol/) | Mini-arc aktif: P1 master siap review rilis, P2 master Astra disetujui Eric, belum tayang |
 | [bank-ide](bank-ide/) | 34 kandidat lain; belum dipilih/ditayangkan |
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |

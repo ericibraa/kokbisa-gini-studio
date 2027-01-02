@@ -1,8 +1,10 @@
 # DUNIA IJAL — Mulai dari Nol • Part 2: Jabatan Apa?
 
-**Status:** Dipilih Eric untuk produksi, 2 Januari 2027 — revisi editorial Queenly. Belum TTS, belum implementasi/tayang.  
-**Slug:** `dunia-ijal-mulai-dari-nol-p2` | **Composition ID usulan:** `DuniaIjal-MulaiDariNol-P2` | 1080×1920, 30 fps.  
-**Target:** 110 detik (3.300 frame estimasi), ideal 105–115s, batas 90–120s. Timing final mengikuti audio aktual, ekspresi, aksi dan transisi.  
+**Master approved · Belum tayang** — Eric menyetujui versi Astra `ab63fbf`. Integrasi ke `main` melalui `ebe2433` pada 2 Januari 2027. Visual, VO, timing dan Foley terkunci.
+
+**Slug:** `dunia-ijal-mulai-dari-nol-p2` | **Composition ID:** `DuniaIjal-MulaiDariNol-P2` | 1080×1920, 30 fps.
+
+**Durasi master** 110,8 detik (3.324 frame). Brief dan estimasi di bawah mendokumentasikan proses produksi awal.
 **POV:** Raka; drama keseharian dengan humor persahabatan. **Skor editorial 47/50** (relatability 10, originality 9, emotional impact 10, discussion potential 9, production feasibility 9; penilaian kreatif, bukan prediksi views).
 
 ## 1. Creative brief
