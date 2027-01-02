@@ -6,7 +6,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 
 | Folder | Isi |
 |---|---|
-| [Mulai dari Nol](Mulai%20dari%20Nol/) | Mini-arc aktif: P1 master siap review rilis, P2 master Astra disetujui Eric, belum tayang |
+| [Mulai dari Nol](Mulai%20dari%20Nol/) | Satu episode gabungan P1/P2, 119,80s (review); kedua master sumber tetap tersedia |
 | [bank-ide](bank-ide/) | Bank ide dan naskah siap dipilih; status per judul |
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |
@@ -21,12 +21,13 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 
 [Paket Salah Alamat](pilot-internal/prd_paket_salah_alamat.md) • Komedi keseharian 34 detik • Master benchmark internal (bukan episode pembuka publik) • [Catatan produksi dan reproduksi](studio/IMPLEMENTATION_STATUS.md#phase-6b--paket-salah-alamat)
 
-## Sedang produksi — mini-arc Mulai dari Nol
+## Sedang produksi — Mulai dari Nol (satu episode)
 
 | Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
 |---|---|---:|---:|---|---|
+| [Mulai dari Nol — satu episode](Mulai%20dari%20Nol/prd_mulai_dari_nol_full.md) | Raka + Ijal + Lole | 119,80s (3.594 frame) | — | Recut native Premium dan Astra, VO asli | Review gabungan; intro narator belum tersedia (timeout), belum tayang |
 | [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 110,83s (3.325 frame, komposisi Premium) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Render Premium selesai dan hasil disetujui Eric; file master belum diverifikasi terpisah; belum terjadwal/tayang |
-| [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110,8s (master Astra) | 47 | Teras Ijal, laptop, rekap/CV fiktif, Premium | Master Astra disetujui; Eric memilih recut P1/P2 menjadi satu episode maksimal 120s. Recut belum terverifikasi; belum tayang |
+| [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110,8s (master Astra) | 47 | Teras Ijal, laptop, rekap/CV fiktif, Premium | Master Astra disetujui; Eric memilih recut P1/P2 menjadi satu episode maksimal 120s. Review gabungan tersedia, P2 sumber saja; belum tayang |
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
 

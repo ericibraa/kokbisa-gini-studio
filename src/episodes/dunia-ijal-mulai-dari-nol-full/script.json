@@ -1,0 +1,19 @@
+[
+  {
+    "id": "intro_narator",
+    "name": "Opening Dunia Ijal (narator)",
+    "vo_delay_frames": 3,
+    "tail_padding_frames": 8,
+    "transition_after_frames": 0,
+    "lines": [
+      {
+        "speaker": "Narator",
+        "voice": "id-id-podcaster-1",
+        "tts_model": "gemini-3.8-flash-tts",
+        "style": "Warm conversational Indonesian male narrator. Lighthearted but empathetic slice-of-life opening, natural Jakarta rhythm, clear warm emphasis on 'mulai dari nol', no theatrical delivery and no long pauses.",
+        "text": "Ini Dunia Ijal. Tahun baru, Raka mulai dari nol.",
+        "pause_after_ms": 0
+      }
+    ]
+  }
+]

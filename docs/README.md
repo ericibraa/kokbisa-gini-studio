@@ -11,7 +11,7 @@ Satu pintu untuk **naskah, status tayang, dan produksi**, tanpa mencari satu per
 | [S3 — Posisi Berbalik](S3%20-%20Posisi%20Berbalik/) | 5/5 | — |
 | [S4 — Tutup Buku](S4%20-%20Tutup%20Buku/) | EP1–5 (empat platform) | — |
 | [Spesial Weekend](Spesial%20Weekend/README.md) | SW01–03 (SW03 empat platform) | 3 kandidat PRD (usulan SW04–06) |
-| [Dunia Ijal](Dunia%20Ijal/README.md) | Belum ada yang terverifikasi | Mulai dari Nol P1/P2 (master individual disetujui; recut gabungan direncanakan), Patungan (master FlickerFix siap, izin rilis belum ada), bank 34 PRD dan pilot internal terpisah |
+| [Dunia Ijal](Dunia%20Ijal/README.md) | Belum ada yang terverifikasi | Mulai dari Nol (review gabungan 119,80s; P1/P2 dipertahankan sebagai sumber), Patungan (master FlickerFix siap, izin rilis belum ada), bank 34 PRD dan pilot internal terpisah |
 | [Q&A / Story](RELEASE_STATUS.md#tayang-terkonfirmasi) | Reels Q&A di FB/YT | Story Q&A belum terverifikasi |
 
 **[Buka peta status lengkap — per episode & link tayang](RELEASE_STATUS.md)**. Tayang berarti ada bukti minimal satu platform; lihat tabel detail untuk tiap platform, bukan asumsi semua kanal.
@@ -32,7 +32,7 @@ docs/
 ├── Spesial Weekend/
 ├── Dunia Ijal/
 │   ├── README.md              # indeks PRD, status & skor riset
-│   ├── Mulai dari Nol/        # Part 1 dan kandidat Part 2
+│   ├── Mulai dari Nol/        # Review satu episode dan dua master sumber
 │   ├── bank-ide/              # naskah hasil riset harian, belum dipilih
 │   ├── pilot-internal/        # benchmark Paket Salah Alamat
 │   └── studio/                # V2.3, canon, roadmap aset, workflow, QA

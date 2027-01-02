@@ -29,7 +29,7 @@ function Lens({ insert }: { insert: boolean }) {
   camera.updateProjectionMatrix();
   return null;
 }
-export function JabatanApa() {
+export function JabatanApa({ hideHook = false }: { hideHook?: boolean } = {}) {
   const f = useCurrentFrame(),
     { width, height } = useVideoConfig();
   const list = shots(f),
@@ -85,7 +85,7 @@ export function JabatanApa() {
           <Cast f={f} raka={mouth("Raka")} ijal={mouth("Ijal")} />
         </Neighborhood>
       </StudioCanvas3D>
-      {f < 107 && (
+      {!hideHook && f < 107 && (
         <div
           style={{
             position: "absolute",
