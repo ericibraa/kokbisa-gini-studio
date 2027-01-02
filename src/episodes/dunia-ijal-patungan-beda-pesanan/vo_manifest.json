@@ -1,0 +1,94 @@
+{
+  "slug": "dunia-ijal-patungan-beda-pesanan",
+  "fps": 30,
+  "total_duration_frames": 3169,
+  "total_duration_sec": 105.63,
+  "silent_voice_fallback_used": false,
+  "voices": {
+    "Lole": {
+      "voice": "id-id-assistant-1",
+      "effective_model": "gemini-3.8-flash-tts"
+    },
+    "Sari": {
+      "voice": "Sulafat",
+      "effective_model": "gemini-3.8-flash-tts",
+      "strict_lock": true
+    },
+    "Mira": {
+      "voice": "Kore",
+      "effective_model": "gemini-3.8-flash-tts",
+      "strict_lock": true
+    },
+    "Narator": {
+      "voice": "id-id-podcaster-1",
+      "effective_model": "gemini-3.8-flash-tts"
+    }
+  },
+  "script_sha256": "b97a5d12f50ff5e22afdbacc1836d322f1ea010886c74309ae2bcc9c1b8b2349",
+  "timing_sha256": "dc6443a3c10ec30ebe692d512048fd86da02f45c45b3e1e86a211f812a732363",
+  "audio_files": [
+    {
+      "scene_id": "s01_hook",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s01_hook.mp3",
+      "sha256": "27a8cab56501b7c79ab7668680d86d5f0c2ac1b39fb44bb5a176b4b62533484e",
+      "bytes": 102861,
+      "vo_duration_frames": 128,
+      "scene_duration_frames": 200,
+      "peak_db": "-4.6 dB"
+    },
+    {
+      "scene_id": "s02_pesan",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s02_pesan.mp3",
+      "sha256": "58596c12ad55627adf51a7af320a4511b8d3f2c110cef124f8c72fcfe1d267d1",
+      "bytes": 406299,
+      "vo_duration_frames": 508,
+      "scene_duration_frames": 580,
+      "peak_db": "-4.8 dB"
+    },
+    {
+      "scene_id": "s03_makan",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s03_makan.mp3",
+      "sha256": "927fef244e892d6aea4d15ea2b0460f1f9a83c027074c7dfd4dc4b1527722e0c",
+      "bytes": 344232,
+      "vo_duration_frames": 430,
+      "scene_duration_frames": 502,
+      "peak_db": "-4.7 dB"
+    },
+    {
+      "scene_id": "s04_sungkan",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s04_sungkan.mp3",
+      "sha256": "c7b7e79c08af2c1ee4c409f978509a8d282141faf881dd61757e63148cd3afc9",
+      "bytes": 325424,
+      "vo_duration_frames": 406,
+      "scene_duration_frames": 481,
+      "peak_db": "-4.7 dB"
+    },
+    {
+      "scene_id": "s05_jujur",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s05_jujur.mp3",
+      "sha256": "411942d41288c90a5eef0ff50c1a7d55f34ba517a5b35e87fb42cd96e0afcd69",
+      "bytes": 437019,
+      "vo_duration_frames": 546,
+      "scene_duration_frames": 615,
+      "peak_db": "-4.7 dB"
+    },
+    {
+      "scene_id": "s06_bayar",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s06_bayar.mp3",
+      "sha256": "26d4f4fca82eaad8bf9b512cdfabce655132c07aba3d6a0088ba16e5850a186c",
+      "bytes": 325424,
+      "vo_duration_frames": 406,
+      "scene_duration_frames": 488,
+      "peak_db": "-4.8 dB"
+    },
+    {
+      "scene_id": "s07_ending",
+      "file": "public/episodes/dunia-ijal-patungan-beda-pesanan/audio/s07_ending.mp3",
+      "sha256": "8eb151c000a3842f58cc62b85c4fa01ce52e27d447b2a059e864a2bb907ba50c",
+      "bytes": 139223,
+      "vo_duration_frames": 174,
+      "scene_duration_frames": 303,
+      "peak_db": "-4.8 dB"
+    }
+  ]
+}
