@@ -7,7 +7,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | Folder | Isi |
 |---|---|
 | [Mulai dari Nol](Mulai%20dari%20Nol/) | Mini-arc aktif: P1 master siap review rilis, P2 master Astra disetujui Eric, belum tayang |
-| [bank-ide](bank-ide/) | 34 kandidat lain; belum dipilih/ditayangkan |
+| [bank-ide](bank-ide/) | Bank ide dan naskah siap dipilih; status per judul |
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |
 
@@ -83,7 +83,7 @@ Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan 
 | Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
 |---|---|---|---:|---:|---|---|
 | 1 | [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110s (estimasi revisi 2 Jan) | 47 | Laptop, meja, lowongan dan rekap latihan fiktif | Dipilih 2 Jan; lihat mini-arc aktif |
-| 2 | [Makan 20 Ribu, Bayar 60 Ribu](bank-ide/prd_patungan_beda_pesanan.md) | Lole + Mira (kandidat) | 76s | 46 | Warung meja makan, satu rekan & penjual | Kandidat |
+| 2 | [Makan 20 Ribu, Bayar 60 Ribu](bank-ide/prd_patungan_beda_pesanan.md) | Lole + Mira + Sari, narator komedi | 110s (estimasi revisi 2 Jan) | 46 | Warung Premium, tiga pesanan, pedagang figuran, Foley V2.10A | Dipilih untuk disiapkan; PRD revisi, belum VO/visual/tayang |
 | 3 | [Jam 11 Malam, Tetangga Masih Karaoke](bank-ide/prd_speaker_tetangga_shift_pagi.md) | Ijal + Pak Bimo (kandidat) | 85s | 46 | Neighborhood malam, speaker, warga | Kandidat |
 | 4 | [Tas Orang, Bus Sendiri](bank-ide/prd_tas_di_halte.md) | Mas Dimas + warga | 82s | 45 | Halte V2, bus generik, dua warga | Kandidat |
 | 5 | [Foto Dulu, Izin Belakangan](bank-ide/prd_foto_dulu_izin_belakangan.md) | Ijal + Lole + warga | 79s | 45 | Neighborhood, HP, poster foto | Kandidat |
