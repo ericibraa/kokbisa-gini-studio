@@ -13,7 +13,7 @@ Raka baru mengajukan resign, cemas ditanya kerjaan, datang ke rumah Ijal. Ia men
 ## Timeline recut / naskah VO yang dipertahankan
 
 ### 0.00–4.67s · Pembuka Dunia Ijal
-Establishing LivingKampung: kucing dan gang hidup, judul Dunia Ijal, narator natural.
+Establishing LivingKampung: aerial drone shot mulai dari atas atap dan gang, bergerak turun mendekati Ijal dan aktivitas warga; kucing hanya unsur latar. Judul Dunia Ijal, narator tetap.
 
 - **Narator:** Ini Dunia Ijal. Tahun baru, Raka mulai dari nol.
 
@@ -87,10 +87,16 @@ Sumber P2 frame 2500–3324 (end-exclusive).
 - Jalankan `node src/episodes/dunia-ijal-mulai-dari-nol-full/qa.mjs`; seluruh potongan harus berada di luar turn yang sedang diucapkan. QA map: 25 turn sumber + 1 narator, 10 segmen sumber, 3582 frame, tanpa potongan turn.
 - Narator memakai `vo_manifest.json` dengan SHA-256; audio tetap di folder lokal sesuai workflow repo. Jangan regenerate dialogue sumber.
 - Periksa hook, kontinuitas pintu/gang → meja, label keesokan pagi, stok 12+5−4, status lamaran terkirim, payoff kopi, subtitle, suara masing-masing karakter, serta flicker di permukaan dan kursi di frame berurutan.
-- Original P1/P2 dan review text-only 119,808 detik (commit `86eeef1`) tetap disimpan. Review baru `out/DuniaIjal-MulaiDariNol-Full-Narator.mp4` menggantikan review lama untuk evaluasi. Jangan publikasi atau jadwalkan tanpa izin Eric.
+- Original P1/P2 dan review text-only 119,808 detik (commit `86eeef1`) tetap disimpan. Review terbaru `out/DuniaIjal-MulaiDariNol-Full-Drone.mp4` menggantikan versi close-up kucing `out/DuniaIjal-MulaiDariNol-Full-Narator.mp4` sesuai arahan Eric. Audio, durasi dan frame setelah pembuka tetap. Jangan publikasi atau jadwalkan tanpa izin Eric.
 
 ### QA render narator 2 Januari 2027
 
 - H.264 1080×1920, 3.582 frame, AAC, kontainer 119,403 detik, 60.830.577 byte. Semua 26 turn termasuk narator terkonfirmasi cocok dengan sumber audio (korelasi minimum 0,975, narator 1,0); peak mono 0,622. Tidak melakukan klaim penilaian pendengaran subjektif.
 - Sampling 25 frame mencakup pengenalan kampung, transisi ke Raka, datang ke rumah Ijal, pergantian hari, rekap, status lamaran dan payoff. Empat rentang 8 frame berturutan di jalan/kursi/teras stabil pada sampel.
 - Review lengkap dengan narator, menunggu persetujuan Eric; belum dijadwalkan.
+
+### QA revisi opening drone
+
+- Arahan Eric 20.43 WIB: jangan buka dengan close-up kucing; mulai aerial Kampung Ijal. Satu shot oblique turun dari atas dua sisi rumah menuju gang, 140 frame. Default demo LivingKampung tidak berubah.
+- Export `DuniaIjal-MulaiDariNol-Full-Drone.mp4`: 3.582 frame, durasi 119,403 detik, 61.507.602 byte. Audio PCM hasil decode identik SHA-256 dengan versi narator sebelumnya; sepuluh sampel frame 140–3578 identik setelah downsample, lint/TypeScript/QA lulus.
+- Review terbaru, belum disetujui tayang.

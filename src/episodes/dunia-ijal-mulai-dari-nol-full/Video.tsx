@@ -56,11 +56,8 @@ export function MulaiDariNolFull() {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
-      <Sequence
-        durationInFrames={introFrames}
-        name="Pembuka Dunia Ijal"
-      >
-        <LivingKampung />
+      <Sequence durationInFrames={introFrames} name="Pembuka Dunia Ijal">
+        <LivingKampung droneOpeningFrames={introFrames} />
         <Audio src={staticFile("shared/foley/birds-0.wav")} volume={0.13} />
         <Sequence
           layout="none"

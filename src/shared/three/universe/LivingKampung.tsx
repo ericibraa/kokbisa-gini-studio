@@ -153,7 +153,9 @@ function Life({ f }: { f: number }) {
   );
 }
 
-export function LivingKampung() {
+export function LivingKampung({
+  droneOpeningFrames,
+}: { droneOpeningFrames?: number } = {}) {
   const f = useCurrentFrame(),
     { width, height } = useVideoConfig();
   const [x, , z] = animalPose("cat", tabby, f).position;
@@ -168,89 +170,105 @@ export function LivingKampung() {
       toneMappingExposure={1.08}
     >
       <ShotCamera
-        duration={livingFrames}
-        shots={[
-          {
-            start: 0,
-            framing: "tracking",
-            target: [x, 0.34, z],
-            from: [1.34, 0.39, 1.12],
-            to: [0.67, 0.18, 1.19],
-            fov: 39,
-          },
-          {
-            start: 58,
-            framing: "wide",
-            target: [2.42, 1.19, 2.48],
-            from: [4.89, 1.64, 3.24],
-            to: [4.38, 0.63, 3.12],
-            fov: 49,
-          },
-          {
-            start: 112,
-            framing: "wide",
-            target: [10.65, 1.31, 2.9],
-            from: [5.44, 2.54, 3.9],
-            to: [4.71, 1.37, 3.59],
-            fov: 53,
-          },
-          {
-            start: 164,
-            framing: "tracking",
-            target: [12.5, 1.34, bike.z + 1.25],
-            from: [3.78, 1.55, 3.8],
-            to: [3.83, 0.94, 3.3],
-            fov: 54,
-          },
-          {
-            start: 231,
-            framing: "twoShot",
-            target: [17, 1.27, 16],
-            from: [-3.35, 0.27, -1.02],
-            to: [-3.1, 0.13, -0.06],
-            fov: 51,
-          },
-          {
-            start: 276,
-            framing: "wide",
-            target: [20.77, 0.91, 24],
-            from: [-6.41, 5.84, -3.54],
-            to: [-5.11, 3.36, -4.21],
-            fov: 58,
-          },
-          {
-            start: 350,
-            framing: "wide",
-            target: [8.4, 1.32, 34.48],
-            from: [6.78, 1.52, 1.14],
-            to: [4.36, 0.14, 1.11],
-            fov: 52,
-          },
-          {
-            start: 402,
-            framing: "tracking",
-            target: [u, 0.34, v],
-            from: [-1.36, 0.47, 1.05],
-            to: [-0.66, 0.19, 1.07],
-            fov: 38,
-          },
-          {
-            start: 470,
-            framing: "wide",
-            target: [3.61, 0.92, 34.16],
-            from: [-2.68, 0.41, -0.29],
-            to: [-4.68, 1.62, 0.16],
-            fov: 52,
-          },
-          {
-            start: 540,
-            framing: "wide",
-            target: [5.5, 0.8, 32.8],
-            from: [-5.4, 8.7, 3.1],
-            to: [-6.3, 13.4, 6.6],
-            fov: 50,
-          },
-        ]}
+        duration={droneOpeningFrames ?? livingFrames}
+        shots={
+          droneOpeningFrames
+            ? [
+                {
+                  start: 0,
+                  framing: "wide",
+                  target: [0.4, 1.25, 3.75],
+                  from: [13.7, 11, 1.0],
+                  to: [8.1, 5.7, 0.8],
+                  endTarget: [0.0, 1.1, 3.7],
+                  fov: 57,
+                  endFov: 50,
+                  easing: "easeInOut",
+                },
+              ]
+            : [
+                {
+                  start: 0,
+                  framing: "tracking",
+                  target: [x, 0.34, z],
+                  from: [1.34, 0.39, 1.12],
+                  to: [0.67, 0.18, 1.19],
+                  fov: 39,
+                },
+                {
+                  start: 58,
+                  framing: "wide",
+                  target: [2.42, 1.19, 2.48],
+                  from: [4.89, 1.64, 3.24],
+                  to: [4.38, 0.63, 3.12],
+                  fov: 49,
+                },
+                {
+                  start: 112,
+                  framing: "wide",
+                  target: [10.65, 1.31, 2.9],
+                  from: [5.44, 2.54, 3.9],
+                  to: [4.71, 1.37, 3.59],
+                  fov: 53,
+                },
+                {
+                  start: 164,
+                  framing: "tracking",
+                  target: [12.5, 1.34, bike.z + 1.25],
+                  from: [3.78, 1.55, 3.8],
+                  to: [3.83, 0.94, 3.3],
+                  fov: 54,
+                },
+                {
+                  start: 231,
+                  framing: "twoShot",
+                  target: [17, 1.27, 16],
+                  from: [-3.35, 0.27, -1.02],
+                  to: [-3.1, 0.13, -0.06],
+                  fov: 51,
+                },
+                {
+                  start: 276,
+                  framing: "wide",
+                  target: [20.77, 0.91, 24],
+                  from: [-6.41, 5.84, -3.54],
+                  to: [-5.11, 3.36, -4.21],
+                  fov: 58,
+                },
+                {
+                  start: 350,
+                  framing: "wide",
+                  target: [8.4, 1.32, 34.48],
+                  from: [6.78, 1.52, 1.14],
+                  to: [4.36, 0.14, 1.11],
+                  fov: 52,
+                },
+                {
+                  start: 402,
+                  framing: "tracking",
+                  target: [u, 0.34, v],
+                  from: [-1.36, 0.47, 1.05],
+                  to: [-0.66, 0.19, 1.07],
+                  fov: 38,
+                },
+                {
+                  start: 470,
+                  framing: "wide",
+                  target: [3.61, 0.92, 34.16],
+                  from: [-2.68, 0.41, -0.29],
+                  to: [-4.68, 1.62, 0.16],
+                  fov: 52,
+                },
+                {
+                  start: 540,
+                  framing: "wide",
+                  target: [5.5, 0.8, 32.8],
+                  from: [-5.4, 8.7, 3.1],
+                  to: [-6.3, 13.4, 6.6],
+                  fov: 50,
+                },
+              ]
+        }
       />
       <ShadowFocus.Provider value={f < 164 ? south : f < 350 ? middle : north}>
         <Neighborhood areas={areas} quality="pagi" profile="production">
