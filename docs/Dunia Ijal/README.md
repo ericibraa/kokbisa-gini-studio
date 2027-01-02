@@ -7,7 +7,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | Folder | Isi |
 |---|---|
 | [Mulai dari Nol](Mulai%20dari%20Nol/) | Mini-arc yang sedang disiapkan: P1 produksi, P2 kandidat |
-| [bank-ide](bank-ide/) | 29 kandidat lain; belum dipilih/ditayangkan |
+| [bank-ide](bank-ide/) | 34 kandidat lain; belum dipilih/ditayangkan |
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |
 
@@ -28,6 +28,18 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 | [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 110,83s (3.325 frame, komposisi Premium) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Render Premium selesai dan hasil disetujui Eric; file master belum diverifikasi terpisah; belum terjadwal/tayang |
 
 Calon rilis sesudah finale S4, bukan demo. Tersedia **Brief A Gemini (VO)** dan **Brief B Codex (visual)** dalam satu PRD. `Janjian dari Tahun Lalu` tetap alternatif; jangan produksi dua cerita pertemuan yang serupa secara beruntun.
+
+## 2 Januari 2027
+
+| Prioritas | Naskah | POV | Durasi | Skor /50 | Kebutuhan | Status |
+|---|---|---|---:|---:|---|---|
+| 1 | [Pinjam Pompa Lima Menit, Baliknya Jadi Suling](bank-ide/prd_pompa_pinjam_rusak.md) | Ijal + Pak Wawan (kandidat) + Lole | 110s | 46 | Teras/gang, Premium, rig/VO warga, pompa/selang, sepeda, servis | Kandidat |
+| 2 | [Pos Ronda Kosong, Kok Ada yang Ngetuk?](bank-ide/prd_pos_ronda_kosong_ada_yang_ngetuk.md) | Ijal + Mas Dimas + Pak Darto (kandidat) | 111s | 45 | Pos ronda V2.6B, malam, jejak, panel, rig/VO warga | Kandidat |
+| 3 | [Katanya Buang Barang, Kok Kardusnya Nambah?](bank-ide/prd_kardusnya_nambah.md) | Lole + Ijal + Mas Dimas | 110s | 46 | Teras/gang Premium, kardus nested, flap, botol, ornamen | Kandidat |
+| 4 | [Katanya Main Santai, Kok Jadi Sidang Skor?](bank-ide/prd_main_santai_jadi_sidang_skor.md) | Ijal + Raka + Lole | 110s | 44 | Commons pitch, garis/net portable, raket/kok, kamera dan gerak olahraga | Kandidat |
+| 5 | [Beli Teh Lima Ribu, Kok Duitnya Utuh Lagi?](bank-ide/prd_kembalian_lebih_balik_warung.md) | Niko (kandidat) + Ijal + Bu Narti (kandidat) | 110s | 44 | Warung Pagi/gang, uang prop, rig/VO kandidat, kontak handoff | Kandidat |
+
+**Rekomendasi:** Pinjam Pompa Lima Menit paling kuat untuk komedi sosial dan tanggung jawab konkret, dengan pengakuan serta perbaikan sebagai payoff; Pos Ronda memperluas genre misteri/suspense dan memanfaatkan lingkungan V2.6B, meskipun butuh rig warga dan lighting malam. Kardusnya Nambah alternatif paling ringan dari sisi cast dan terkait momentum bersih-bersih tahun baru. Pembuka/eskalasi/payoff berbeda: pompa bocor dan pilihan jujur; ketukan/jejak dan pertolongan; akumulasi kardus/jebol dan memilah; sengketa skor dan satu rally kooperatif; kelebihan kembalian dan balik ke warung. Jangan produksi Pompa dan Kembalian berurutan karena sama-sama menyangkut tanggung jawab personal. Kelima PRD memiliki dialog utuh, estimasi 110–111s (bukan hasil TTS), brief Gemini/Codex, QA, sumber dan status kandidat. V2.6C motion track tersedia opt-in; prop/gerak spesifik tetap harus diuji. Voice Sari/Mira belum dikunci, tidak dipakai sebagai canon baru. Sumber publik adalah konteks, bukan survei atau prediksi performa; keterbatasan akses komentar lengkap tidak memungkinkan klaim agregat. Prioritas bukan jadwal, tidak menggeser Mulai dari Nol atau Spesial Weekend tanpa pilihan Eric.
 
 ## 1 Januari 2027
 
