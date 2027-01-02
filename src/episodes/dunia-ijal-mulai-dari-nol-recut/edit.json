@@ -1,16 +1,15 @@
 [
   {"part":1,"start":0,"end":87,"name":"Takut ditanya kerjaan"},
   {"part":0,"start":0,"end":140,"name":"Dunia Ijal • Tahun baru"},
-  {"part":1,"start":806,"end":877,"name":"Panggilan di pagar"},
-  {"part":1,"start":1317,"end":1628,"name":"Pesan keluarga dan jawaban Lole"},
+  {"part":1,"start":805,"end":1628,"name":"Dari pagar ke kursi • Lole membuka obrolan"},
   {"part":1,"start":1888,"end":2137,"name":"Ngopi tanpa laporan pencapaian"},
   {"part":1,"start":2554,"end":2715,"name":"Lepas dari koneksi keluarga"},
   {"part":1,"start":2878,"end":3065,"name":"Besok lihat CV"},
+  {"part":3,"start":0,"end":54,"name":"Malam berganti pagi"},
   {"part":2,"start":3,"end":249,"name":"Kerjaan atau jabatan?"},
   {"part":2,"start":385,"end":894,"name":"Apa yang Raka kerjakan sendiri?"},
-  {"part":2,"start":1077,"end":1310,"name":"Selisih satu di rekap stok"},
-  {"part":2,"start":1412,"end":1579,"name":"Raka menulis ulang CV"},
-  {"part":2,"start":1910,"end":2097,"name":"Dua kemampuan dan satu PR"},
+  {"part":2,"start":1077,"end":1314,"name":"Selisih satu di rekap stok"},
+  {"part":2,"start":1880,"end":2097,"name":"Dua kemampuan dan satu PR"},
   {"part":2,"start":2253,"end":2893,"name":"Takut teman tahu • Kirim lamaran"},
   {"part":2,"start":2982,"end":3324,"name":"Kopi dingin"}
 ]

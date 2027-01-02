@@ -1,5 +1,5 @@
 import { AbsoluteFill, Sequence } from "remotion";
-import { MulaiDariNolFull } from "../dunia-ijal-mulai-dari-nol-full/Video";
+import { Arrival, Overnight } from "./Bridges";
 import { PremiumQA } from "../dunia-ijal-mulai-dari-nol-p1/Video";
 import { JabatanApa } from "../dunia-ijal-mulai-dari-nol-p2/Video";
 import { displayFont } from "../../shared/lib/fonts";
@@ -11,7 +11,7 @@ const clips = edit.map((clip, index) => ({
   duration: clip.end - clip.start,
 }));
 export const recutFrames = clips.reduce((n, c) => n + c.duration, 0);
-const morning = clips.find((c) => c.part === 2)!.from;
+const morning = clips.find((c) => c.part === 3)!.from;
 
 export function MulaiDariNolRecut() {
   return (
@@ -24,9 +24,10 @@ export function MulaiDariNolRecut() {
           durationInFrames={c.duration}
           trimBefore={c.start}
         >
-          {/* Part zero borrows only the narrated drone opening. Each source owns its sync. */}
           {c.part === 0 ? (
-            <MulaiDariNolFull />
+            <Arrival />
+          ) : c.part === 3 ? (
+            <Overnight />
           ) : c.part === 1 ? (
             <PremiumQA />
           ) : (
@@ -34,7 +35,11 @@ export function MulaiDariNolRecut() {
           )}
         </Sequence>
       ))}
-      <Sequence name="Pergantian hari" from={morning} durationInFrames={94}>
+      <Sequence
+        name="Pergantian hari"
+        from={morning + 21}
+        durationInFrames={33}
+      >
         <div
           style={{
             position: "absolute",

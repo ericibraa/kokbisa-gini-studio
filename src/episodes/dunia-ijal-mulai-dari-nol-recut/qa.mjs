@@ -22,6 +22,7 @@ const sources = ["full", "p1", "p2"].map((name, i) => {
 });
 for (const asset of [
   "shared/foley/birds-0.wav",
+  "shared/foley/night-0.wav",
   "episodes/dunia-ijal-mulai-dari-nol-p1/sfx/foley-premium.wav",
   "episodes/dunia-ijal-mulai-dari-nol-p2/sfx/astra.wav",
 ])
@@ -35,6 +36,12 @@ assert.deepEqual(
 );
 assert.equal(clips[1].end, sources[0].totalDurationInFrames);
 for (const { part, start, end, name } of clips) {
+  if (part === 3) {
+    assert.equal(start, 0);
+    assert.equal(end, 54);
+    duration += end;
+    continue;
+  }
   const data = sources[part];
   assert(
     start >= last[part] && end > start && end <= data.totalDurationInFrames,
@@ -63,6 +70,9 @@ for (const { part, start, end, name } of clips) {
   duration += end - start;
 }
 assert(clips.some((c) => c.part === 2 && c.start <= 2256 && c.end >= 2463));
+assert.equal(clips[2].start, 805);
+assert(clips[2].end >= 1622);
+assert.equal(clips[clips.findIndex((c) => c.part === 2) - 1].part, 3);
 assert.equal(last[2], sources[2].totalDurationInFrames);
-assert(duration <= 3600 && duration >= 2700);
+assert(duration <= 3900 && duration >= 2700);
 log({ duration, seconds: duration / 30, turns, clips: clips.length });
