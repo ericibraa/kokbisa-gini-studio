@@ -8,6 +8,7 @@ import { BukanKeponakanLagiThumbnail } from "./episodes/s4-ep03-bukan-keponakan-
 import { BukanKeponakanLagi } from "./episodes/s4-ep03-bukan-keponakan-lagi/Video";
 import { episode as s4Ep3 } from "./data/s4_ep3";
 import {KursiKetiga,PremiumQA,duration as kursiFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p1/Video";
+import { MulaiDariNolP2, p2Duration } from "./episodes/dunia-ijal-mulai-dari-nol-p2/Video";
 import React from "react";
 import { episode as s4Ep1 } from "./data/s4_ep1";
 import { CatatanTambahanThumbnail } from "./episodes/s4-ep02-catatan-tambahan/Thumbnail";
@@ -414,6 +415,7 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Standalone">
         <Composition id="DuniaIjal-MulaiDariNol-P1" component={KursiKetiga} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-P1-Premium-QA" component={PremiumQA} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
+        <Composition id="DuniaIjal-MulaiDariNol-P2" component={MulaiDariNolP2} width={1080} height={1920} fps={30} durationInFrames={p2Duration} />
         <Composition id="Paket-Salah-Alamat" component={PaketSalahAlamat} width={1080} height={1920} fps={30} durationInFrames={1020} />
         <Still id="Paket-Salah-Alamat-Cover" component={PaketCover} width={1080} height={1920} />
         <Composition
