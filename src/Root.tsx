@@ -270,6 +270,8 @@ import { CastReview } from "./shared/three/CastReview";
 import { SariReview } from "./shared/three/SariReview";
 import { CommonsPreview } from "./shared/three/universe/CommonsPreview";
 import { LivingKampung, livingFrames } from "./shared/three/universe/LivingKampung";
+import { FoleyStudy } from "./shared/audio/FoleyStudy";
+import { passFrames } from "./shared/audio/foleyCuts";
 import { Interiors } from "./shared/three/universe/Interiors";
 import { PopulationPreview, populationSchema } from "./shared/three/universe/PopulationPreview";
 import { frames as interiorFrames } from "./shared/three/sets/interiors/blocking";
@@ -555,6 +557,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Shared-Sari-V26A" component={SariReview} width={1920} height={1080} fps={30} durationInFrames={475} />
         <Composition id="Universe-Kampung-V26B" component={CommonsPreview} width={1080} height={1920} fps={30} durationInFrames={worldFrames} />
         <Composition id="Universe-Living-Kampung-V29A" component={LivingKampung} width={1920} height={1080} fps={30} durationInFrames={livingFrames} />
+        <Composition id="Universe-Foley-V210A" component={FoleyStudy} width={1920} height={1080} fps={30} durationInFrames={passFrames * 2} />
         <Composition id="Universe-Interiors-V29B" component={Interiors} width={1920} height={1080} fps={30} durationInFrames={interiorFrames} />
         <Composition id="Universe-Population-V29C" component={PopulationPreview} schema={populationSchema} defaultProps={{density: "ramai" as const}} width={1920} height={1080} fps={30} durationInFrames={590} />
         <Composition id="Universe-Motion-V26C" component={MotionPreview} width={1920} height={1080} fps={30} durationInFrames={motionFrames} />
