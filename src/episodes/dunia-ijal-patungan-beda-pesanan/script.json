@@ -3,14 +3,14 @@
     "id": "s01_hook",
     "name": "S1 — Hook (Pesan 20 Ribu, Bayar 60 Ribu?)",
     "vo_delay_frames": 6,
-    "tail_padding_frames": 66,
+    "tail_padding_frames": 100,
     "transition_after_frames": 0,
     "lines": [
       {
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Quiet disbelief and stunned confusion while staring at a phone calculator; conversational, clearly audible, natural rising contrast between 'dua puluh ribu' and 'enam puluh'. Not shouting or over-dramatic.",
+        "style": "Natural Jakarta cadence, relaxed slightly mischievous dry-humored young buddy tone (tengil natural, matching canon P1 Lole). Stunned disbelief staring at a phone calculator; clearly pronounce 'Loh, gua makan dua puluh ribu' with crisp rising contrast against 'enam puluh?'. Audible and grounded, not shouting.",
         "text": "Loh, gua makan dua puluh ribu. Kok jadinya enam puluh?",
         "pause_after_ms": 0
       }
@@ -35,7 +35,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian man with a natural Jakarta accent (canon male Lole voice, never female). Easygoing, practical, lightly determined while pointing at the simplest dish on a warung menu; relaxed friendly politeness to the seller.",
+        "style": "Natural Jakarta accent, easygoing slightly mischievous dry-humored buddy tone (tengil natural). Practical and lightly determined while pointing at the simplest dish on a warung menu; relaxed friendly politeness to the seller.",
         "text": "Gua nasi telur aja, Bu.",
         "pause_after_ms": 650
       },
@@ -43,7 +43,7 @@
         "speaker": "Sari",
         "voice": "Sulafat",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Warm, gentle, natural young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Softly grounded, matter-of-fact and unhurried while pointing at her lunch set; friendly and calm, never cutesy or monotone.",
+        "style": "Warm, gentle, natural fluent everyday Jakarta Indonesian. Softly grounded, matter-of-fact and unhurried while pointing at her lunch set; friendly and calm, never cutesy or monotone.",
         "text": "Gua yang paket ini, sama es teh.",
         "pause_after_ms": 650
       },
@@ -51,7 +51,7 @@
         "speaker": "Mira",
         "voice": "Kore",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Cheerful, spontaneous, genuinely generous and inviting while ordering a full spread to share; breezy friendly warmth, not boastful.",
+        "style": "Bold, crisp, slightly husky-voiced confident Jakarta Indonesian cadence. Cheerful, spontaneous, genuinely generous and inviting while ordering a full spread to share; breezy friendly warmth, not boastful.",
         "text": "Gua yang komplit, deh. Lauknya kalau mau, ambil aja.",
         "pause_after_ms": 0
       }
@@ -68,7 +68,7 @@
         "speaker": "Sari",
         "voice": "Sulafat",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Warm, gentle, natural young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Thoughtful, soft friendly invitation across the lunch table; light rising intonation on 'nyobain?', warm and caring.",
+        "style": "Warm, gentle, natural fluent everyday Jakarta Indonesian. Thoughtful, soft friendly invitation across the lunch table; pronounce 'Le' as 'Leh' (rhyming with 'teh'), light rising intonation on 'nyobain?', warm and caring.",
         "text": "Le, mau nyobain?",
         "pause_after_ms": 550
       },
@@ -76,7 +76,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian man with a natural Jakarta accent (canon male Lole voice, never female). Light, cheerful, polite refusal while happily eating his own simple meal; breezy and comfortable, zero awkwardness yet.",
+        "style": "Natural Jakarta accent, easygoing buddy tone. Light, cheerful, polite refusal while happily eating his own simple meal; breezy and comfortable, zero awkwardness yet.",
         "text": "Enggak, cukup ini aja. Gua udah kenyang.",
         "pause_after_ms": 1150
       },
@@ -92,7 +92,7 @@
         "speaker": "Mira",
         "voice": "Kore",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Casual, practical, breezy and completely unaware of any issue while tapping her phone calculator; quick matter-of-fact suggestion.",
+        "style": "Bold, crisp, slightly husky-voiced confident Jakarta Indonesian cadence. Casual, practical, breezy and completely unaware of any issue while tapping her phone calculator; quick matter-of-fact suggestion.",
         "text": "Total seratus delapan puluh. Kita bagi tiga aja, ya?",
         "pause_after_ms": 0
       }
@@ -102,14 +102,14 @@
     "id": "s04_sungkan",
     "name": "S4 — Sungkan & Ruang Bicara",
     "vo_delay_frames": 30,
-    "tail_padding_frames": 45,
+    "tail_padding_frames": 79,
     "transition_after_frames": 0,
     "lines": [
       {
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Hesitant, slightly awkward pause after 'Oh...', trying to hide discomfort and sound agreeable while holding back reluctance; clearly audible.",
+        "style": "Natural Jakarta accent, relaxed grounded buddy voice (matching canon P1 Lole tenor register, tengil natural). Brief awkward hesitation after 'Oh...', trying to sound casual while hiding reluctance; steady conversational tone, clearly audible.",
         "text": "Oh... iya, enam puluh.",
         "pause_after_ms": 950
       },
@@ -117,7 +117,7 @@
         "speaker": "Mira",
         "voice": "Kore",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Genuine spontaneous concern on noticing her friend hesitate; quick caring check-in, warm and practical, NOT mocking or condescending.",
+        "style": "Bold, crisp, slightly husky-voiced confident Jakarta Indonesian cadence. Genuine spontaneous concern on noticing her friend hesitate; quick caring check-in, warm and practical, NOT mocking. Pronounce the nickname 'Le' clearly as Indonesian 'Leh' with an open 'eh' vowel (rhyming with 'teh'), never 'Li' or 'Lee'.",
         "text": "Kenapa, Le? Kurang duit?",
         "pause_after_ms": 850
       },
@@ -125,7 +125,7 @@
         "speaker": "Sari",
         "voice": "Sulafat",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Warm, gentle, natural young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Calm, observant curiosity as she gently slides the receipt to the center; steady warm tone giving Lole safe space without accusing Mira.",
+        "style": "Warm, gentle, natural fluent everyday Jakarta Indonesian. Calm, observant curiosity as she gently slides the receipt to the center; pronounce 'Lole' clearly as 'Lo-le'; steady warm tone giving Lole safe space without accusing Mira.",
         "text": "Bentar, tadi Lole pesen apa aja?",
         "pause_after_ms": 850
       },
@@ -133,7 +133,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Starts slightly reserved with a soft steady breath, then becomes clear, honest, and matter-of-fact pointing at her plate and receipt.",
+        "style": "Natural Jakarta accent, grounded conversational buddy voice (matching canon P1 Lole tenor register, tengil natural). Starts slightly reserved with a steady breath, then speaks clearly, honestly, and matter-of-factly pointing at his plate and receipt.",
         "text": "Gua cuma nasi sama telur. Yang dua puluh ribu itu.",
         "pause_after_ms": 0
       }
@@ -143,14 +143,14 @@
     "id": "s05_jujur",
     "name": "S5 — Miskomunikasi Terbuka & Jujur",
     "vo_delay_frames": 24,
-    "tail_padding_frames": 45,
+    "tail_padding_frames": 80,
     "transition_after_frames": 0,
     "lines": [
       {
         "speaker": "Mira",
         "voice": "Kore",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Genuine surprised realization as she checks the plates and receipt; honest, unguarded, lightly sheepish 'Oh' with zero defensiveness.",
+        "style": "Bold, crisp, slightly husky-voiced confident Jakarta Indonesian cadence. Genuine surprised realization as she checks the plates and receipt; honest, unguarded, lightly sheepish 'Oh' with zero defensiveness.",
         "text": "Oh, gua kira tadi lu ikut makan lauk gua.",
         "pause_after_ms": 750
       },
@@ -158,7 +158,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Vulnerable yet direct, grounded, and warm while looking her friend in the eye; sincere reassurance on the second sentence without melodrama or guilt-tripping.",
+        "style": "Natural Jakarta accent, grounded warm buddy voice (matching canon P1 Lole tenor register, tengil natural). Honest, direct, and relaxed while reassuring a close friend; sincere on the second sentence without melodrama or guilt-tripping.",
         "text": "Enggak, Mir. Gua lagi ngatur pengeluaran. Bukan berarti gua nggak mau makan bareng kalian.",
         "pause_after_ms": 800
       },
@@ -166,7 +166,7 @@
         "speaker": "Sari",
         "voice": "Sulafat",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Warm, gentle, natural young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Calm, neutral, warm support with zero lecturing; matter-of-factly clarifying her own portion so Lole feels zero pressure.",
+        "style": "Warm, gentle, natural fluent everyday Jakarta Indonesian. Calm, neutral, warm support with zero lecturing; matter-of-factly clarifying her own portion so Lole feels zero pressure.",
         "text": "Punya gua enam puluh. Jadi mau dibagi rata atau enggak, gua sama aja.",
         "pause_after_ms": 750
       },
@@ -174,7 +174,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Clear, calm, friendly self-advocacy with a gentle polite lift at the end; comfortable and respectful.",
+        "style": "Natural Jakarta accent, grounded friendly buddy voice (matching canon P1 Lole tenor register, tengil natural). Clear, calm, comfortable self-advocacy with a light polite upward inflection on 'ya?'.",
         "text": "Gua bayar sesuai pesenan aja, ya?",
         "pause_after_ms": 0
       }
@@ -191,7 +191,7 @@
         "speaker": "Mira",
         "voice": "Kore",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Warm, unforced realization and crisp recalculation, ending with a genuine lighthearted apology and relief; friendly and breezy.",
+        "style": "Bold, crisp, slightly husky-voiced confident Jakarta Indonesian cadence. Warm, unforced realization and crisp recalculation, ending with a genuine lighthearted apology and relief; pronounce 'Le' as Indonesian 'Leh'.",
         "text": "Iya, bener juga. Dua puluh lu, enam puluh Sari, seratus gua. Sorry ya, Le.",
         "pause_after_ms": 750
       },
@@ -199,7 +199,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Relaxed, smiling, lightly amused with genuine relief; conversational chuckle in the voice on 'awkward banget'.",
+        "style": "Natural Jakarta accent, relaxed slightly mischievous buddy voice (tengil natural). Smiling, lightly amused with genuine relief; conversational chuckle on 'awkward banget'.",
         "text": "Santai. Gua kira bakal awkward banget ngomongnya.",
         "pause_after_ms": 650
       },
@@ -207,7 +207,7 @@
         "speaker": "Sari",
         "voice": "Sulafat",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Warm, gentle, natural young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Easy, affectionate friendship with a warm genuine smile in her voice.",
+        "style": "Warm, gentle, natural fluent everyday Jakarta Indonesian. Easy, affectionate friendship with a warm genuine smile.",
         "text": "Yang penting besok makan bareng lagi.",
         "pause_after_ms": 0
       }
@@ -224,7 +224,7 @@
         "speaker": "Mira",
         "voice": "Kore",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Amused, playful, genuinely inviting while walking out with her friends; snappy cheerful cadence.",
+        "style": "Bold, crisp, slightly husky-voiced confident Jakarta Indonesian cadence. Amused, playful, genuinely inviting while walking out with friends; snappy cheerful cadence.",
         "text": "Besok sepakat dulu sebelum pesen, deh.",
         "pause_after_ms": 650
       },
@@ -232,7 +232,7 @@
         "speaker": "Lole",
         "voice": "id-id-assistant-1",
         "tts_model": "gemini-3.8-flash-tts",
-        "style": "Young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Dry playful mock-serious setup with a tiny comedic beat before 'ayam dua ekor, ya', breaking into a warm amused grin at the end.",
+        "style": "Natural Jakarta accent, dry playful mischievous buddy voice (tengil natural). Mock-serious comedic setup with a tiny beat before 'ayam dua ekor, ya', breaking into a warm amused grin at the end.",
         "text": "Kalau bagi rata lagi, gua pesen ayam dua ekor, ya.",
         "pause_after_ms": 0
       }
