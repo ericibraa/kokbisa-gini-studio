@@ -1,6 +1,15 @@
-# Dunia Ijal · Playbook produksi V2.3
+# Dunia Ijal · Playbook produksi V2.9D
 
 Mulai dari [brief episode](PRODUCTION_BRIEF.md), satu PRD pilihan Eric di [bank naskah](../README.md), lalu bagian yang relevan di sini. Prinsip ini sama untuk Astra, Sol, Neon, Carbon, Helium dan tim manusia. Sutradara bebas memilih POV, ritme, teknik dan akhir cerita. Ukur hasilnya dari apa yang penonton pahami, rasakan dan lihat di ponsel.
+
+## Pilih aset sebelum membuat yang baru
+
+Berlaku untuk semua model dan tim produksi. Mulai dengan [katalog produksi V2.9D](V2_9D_PRODUCTION_CATALOG.md) dan [indeks ekspor serta bunyi](V2_9D_ASSET_INDEX.md). Gunakan kembali aset yang sesuai sebagai pilihan pertama. Perlakukan komposisi demo sebagai referensi kemampuan dan titik uji. Sutradara tetap menentukan kamera, sudut pandang, tempo, kemunculan karakter dan cara menyampaikan cerita.
+
+1. Tulis maksud adegan dan keadaan yang berubah. Catat posisi, prop, pose, arah layar, cahaya dan suara pada masuk serta keluar adegan.
+2. Pilih set, rig, interaksi dan bunyi terdekat dengan [checklist per scene](V2_9D_PRODUCTION_CATALOG.md#checklist-satu-adegan). Buka ID dan frame rujukan. Verifikasi ekspor serta media lokal di checkout aktif. Cek apakah contoh memasang kamera, lampu, pembeli atau pemilik sendiri.
+3. Coba atur ulang blocking, cue, isi layar atau adapter. Buat aset baru untuk celah fungsi, identitas, geografi atau keterbacaan yang masih tersisa. Catat alasan dan uji interaksi berisiko tinggi. Pertahankan default legacy dan master yang disetujui.
+4. Saat pindah model, teruskan pilihan lewat [checkpoint brief](PRODUCTION_BRIEF.md#checkpoint-lintas-model). Sertakan path, ekspor, versi, ID dan frame acuan, perubahan lokal serta hasil yang belum terverifikasi. Perbarui katalog bila aset bersama atau kontraknya berubah.
 
 ## Dari cerita ke master
 
@@ -12,19 +21,20 @@ Mulai dari [brief episode](PRODUCTION_BRIEF.md), satu PRD pilihan Eric di [bank 
 
 ### Ekspor lokal cepat
 
-Setelah preview disetujui, jalankan dari root repo:
+Setelah Eric menyetujui ekspor penuh, gunakan ID komposisi yang sudah diverifikasi.
 
 ```sh
-npm run render -- <ID-komposisi>
-npm run render -- <ID-komposisi> out/nama.mp4
-npm run render:safe -- <ID-komposisi>
+npm run render -- "$ID"
+npm run render:safe -- "$ID"
 ```
 
-Shortcut default menggunakan konfigurasi `render:turbo` yang sudah ada (Vulkan, Chrome Headless Shell, concurrency 4). Fallback eksplisit `render:safe` memakai Swangle dan concurrency 2. Nama otomatis memakai ID dan timestamp dalam direktori `out/`; kedua mode menolak overwrite. Gunakan `--qa` sebelum ID untuk ekspor pengembangan, bukan master produksi. Untuk P1 Premium, pastikan audio lokal terkunci dan `foley-premium.wav` tersedia (jika belum, jalankan `python3 scripts/kursi_foley.py --premium`). Shortcut tidak membuat ulang VO atau aset lain. Konfigurasi Studio/legacy tidak berubah. QA master tetap wajib; uji shortcut dengan stub CLI memeriksa pemilihan mode, nama unik, output kustom, penolakan overwrite, kode keluar dan foley yang hilang. GPU laptop tidak diuji ulang dalam perubahan shortcut ini.
+Pilih salah satu. [Wrapper lokal](../../../scripts/render-local.mjs) memberi nama unik di `out/` atau menerima path MP4 baru setelah ID. Wrapper menolak overwrite. Jalur pertama memakai Vulkan Headless Shell c4. Jalur aman memakai Swangle Headless Shell c2. Untuk P1 Premium, verifikasi take lokal dan `foley-premium.wav` sebelum ekspor.
+
+**Untuk sampel pendek**, ikuti [contoh rentang eksplisit](V2_9D_PRODUCTION_CATALOG.md#menjaga-turbo-dan-kontinuitas). Flag `--qa` pada wrapper hanya meneruskan `--is-production=false`. Tanpa pembatas frame, seluruh komposisi tetap dirender. Gunakan Alt+P hanya untuk iterasi di Studio yang mendukungnya. Review akhir menggunakan Full Quality. Simpan hasil QA di subfolder unik dalam `out/` proyek utama agar Eric mudah menemukannya. Jangan menimpa master.
 
 ## Canon yang dibawa antarepisode
 
-[Rujukan hubungan dan fase karier](WORLD_AND_ASSET_ROADMAP.md#cast-canon-yang-dikunci) · [panduan visual](../../BRAND_AND_STYLE_GUIDE.md) · [sumber ID suara](../../../src/episodes/kar-voices.json). Gunakan kunci speaker persis. Verifikasi kembali nilai JSON di checkout aktif.
+[Rujukan hubungan dan fase karier](WORLD_AND_ASSET_ROADMAP.md#cast-canon-yang-dikunci) · [panduan visual](../../BRAND_AND_STYLE_GUIDE.md) · [sumber ID suara](../../../src/episodes/kar-voices.json). Cocokkan juga [voice lock](../../../src/episodes/kar-voice-locks.json). Gunakan kunci speaker persis. Verifikasi kembali nilai JSON di checkout aktif.
 
 | Speaker | Kontinuitas dan arahan | ID suara |
 | --- | --- | --- |
@@ -34,6 +44,8 @@ Shortcut default menggunakan konfigurasi `render:turbo` yang sudah ada (Vulkan, 
 | Mas Dimas | Team lead PT Nusantara, mentor santai. | `voice_n7za1a7s4hqu` |
 | Bu Sinta | HRD kantor lama, profesional. | `voice_hrda1aespbf7` |
 | Pak Hendra | Wewenang dinonaktifkan sementara. Status PHK belum ditetapkan. | `voice_r2coi3z0snvd` |
+| Sari | Hangat, lembut dan tegas. Ikat belakang, satu tahi lalat kiri, cardigan teal. | `Sulafat` |
+| Mira | Respons cepat dan percaya diri. Bob, kacamata dan blus koral. | `Kore` |
 | Narator | Hangat bila dibutuhkan. | `id-id-podcaster-1` |
 
 Gunakan [IjalCharacter3D](../../../src/shared/three/IjalCharacter3D.tsx) dan ekspor [OfficeCharacters3D](../../../src/shared/three/OfficeCharacters3D.tsx) seperti `LoleCharacter3D` dan `RakaCharacter3D`. Ikuti [Cast P1](../../../src/episodes/dunia-ijal-mulai-dari-nol-p1/Cast.tsx) untuk `season3Quality`, outfit dan ekspresi per rig. Jaga geometri wajah, mata, proporsi dan siluet saat mengganti pakaian. Bandingkan frontal serta tiga perempat dengan referensi di cahaya setara. Tokoh dan relasi usulan tetap kandidat. Preset suara Ibu/Bapak pada pilot Paket tidak menetapkan identitas pemilik Warung Pagi.
@@ -89,6 +101,10 @@ Jaga skala dan blocking sesuai shot. Untuk pose duduk di bangku rendah, uji `pla
 
 Eric menyetujui [Mas Dimas Premium V2.5E](V2_5E_DIMAS_PREMIUM.md). Pilih `cast.dimas` atau `season3Quality bodyVariant="premium"`. Untuk bangku rendah, pakai `plantFeet` dan animasikan `sitProgress` dari 0 ke 1 lalu kembali ke 0. Jaga posisi pangkal rig tetap di titik kaki. Pilih `holdingTumbler` untuk genggaman biasa. Untuk serah terima dengan Raka, lihat kontrak target pergelangan di laporan V2.5F.
 
+### Sari, Mira dan figuran
+
+`SariCharacter3D` dan `MiraCharacter3D` memakai FemaleClayRig dengan profil independen, di luar empat preset productionCast. Gunakan parent untuk transform dan spread `p.clay` untuk gerak. [Contoh dua rig](V2_9D_PRODUCTION_CATALOG.md#gerak-dan-kontak). [Suara pilihan Eric](../VOICE_LOCK_SARI_MIRA.md) terkunci ke `gemini-3.8-flash-tts` tanpa fallback model, suara atau clone. Ikuti manifest terkini walaupun laporan studi lama masih mencatat audisi tertunda. Nama figuran V2.9C tidak memberi izin memakai suara cast utama.
+
 ## Audio, subtitle dan acting
 
 - Cocokkan `src/episodes/<slug>/{script,timing}.json` dengan `public/<audioFile>`, SFX dan status persetujuan. Cek file dapat didekode, scene ID, speaker, kata, durasi dan jeda. Audio bisa ada hanya di mesin produksi. Jika hilang, cari salinan take yang disetujui dan catat gap. Teruskan blocking yang independen dengan timing berlabel sementara.
@@ -98,6 +114,8 @@ Eric menyetujui [Mas Dimas Premium V2.5E](V2_5E_DIMAS_PREMIUM.md). Pilih `cast.d
 - **Mix.** Mulai dengan VO, lalu ambience yang berlanjut melewati cut. Bedakan jarak gang, teras dan ruang tertutup. Tempel langkah pada sol yang mendarat, ketukan mug pada kontak, derit kursi saat beban berpindah. Sisakan jeda untuk respons. Tawa mengikuti niat dan napas, boleh hanya senyum. Lihat [foley pilot](../../../scripts/paket_foley.py) dan [reaksi pilot](../../../src/episodes/paket-salah-alamat/reactions.json) sebagai referensi. Turunkan latar saat suku kata tertutup, cek puncak, clipping dan kejelasan mono di speaker HP. Pertahankan sumber VO.
 
 ## Peta dan pilihan aset
+
+Untuk produksi baru, pilih [gang dan warga](V2_9D_PRODUCTION_CATALOG.md#kampung-warga-dan-hewan) atau [interior dan perdagangan](V2_9D_PRODUCTION_CATALOG.md#interior-dan-perdagangan) sesuai kebutuhan. Area living menyertakan perluasan kampung. Home dan Market memakai koordinat lokal. StaffedSale memasang Ratih dan Raka. Saat butuh jalan kosong, nonaktifkan juga aktivitas di luar Population. Detail fondasi dan alur lama tetap tersedia di bawah.
 
 | Kebutuhan | Titik mulai dan kontrak |
 | --- | --- |
@@ -139,7 +157,7 @@ export function Kunjungan({profile = "production"}: {profile?: QualityProfile}) 
 ```
 
 - [ShotCamera](../../../src/shared/three/universe/ShotCamera.tsx) menghitung `from` dan `to` relatif terhadap target dalam sumbu dunia. FOV vertikal. Urutkan `start`. Potong ketika perhatian berpindah. Jika harga membuat Ijal ragu, tahan tatapannya, beri insert uang saat penonton ingin tahu alasannya, lalu kembali ke respons penjual. Bila dua ekspresi terbaca bersama, pertahankan two-shot. Jaga arah layar, eyeline dan garis aksi. Cek tiang, atap, near plane dan latar reverse saat kamera bergerak.
-- Gunakan [beat](../../../src/shared/three/universe/acting.ts) untuk aksen yang punya awal, puncak, tahan dan lepas. Arahkan mata ke lawan bicara atau benda, susulkan kepala dan badan. Pakai `eyeGaze`, `headYaw`, `headPitch`, `browLift` sesuai rig. Beri pendengar reaksi. Untuk [walkToStop](../../../src/shared/three/universe/blocking.ts), teruskan posisi, yaw ke rotasi Y, `walkPhaseOverride` dan `walkVelocityOverride` bersama. Periksa kaki tumpu saat berhenti atau duduk.
+- Gunakan [beat](../../../src/shared/three/universe/acting.ts) untuk aksen yang punya awal, puncak, tahan dan lepas. Arahkan mata ke lawan bicara atau benda, susulkan kepala dan badan. Pakai `eyeGaze`, `headYaw`, `headPitch`, `browLift` sesuai rig. Beri pendengar reaksi. Untuk langkah dengan tumpuan terkunci pilih [motionTrack](V2_6C_MOTION_LIBRARY.md). Untuk [walkToStop](../../../src/shared/three/universe/blocking.ts), teruskan posisi, yaw ke rotasi Y, `walkPhaseOverride` dan `walkVelocityOverride` bersama. Periksa kaki tumpu saat berhenti atau duduk.
 - Saat handoff, simpan satu benda. Ikuti titik telapak lewat transform dunia, alihkan ke grip penerima atau permukaan, cek satu frame sebelum, saat dan sesudah lepas. Di `salePose`, uang berpindah pada 39–42% durasi dan teh pada 71–74%. Konter lokal Y=0,816. Cek tangan, baki, arah mata dan isi meja lintas cut.
 - [Profil](../../../src/shared/three/sets/lane/quality.ts) `production` untuk kerja umum, `cinematic` untuk detail penting. Pilih setelah melihat hasil di HP. Wide dengan ekspresi jauh bisa membutuhkan cinematic. Pertahankan profil yang sama pada set dan [lensa](../../../src/shared/three/universe/MiniatureLens.tsx). Fokus adalah jarak sepanjang arah kamera. Uji `pagi`, `siang` atau `sore` sesuai waktu cerita. Tanpa `quality` aset legacy tetap aktif. [Perbandingan V2.2 dan biaya](IMPLEMENTATION_STATUS.md#v22--revisi-cahaya-dan-profil-produksi).
 
