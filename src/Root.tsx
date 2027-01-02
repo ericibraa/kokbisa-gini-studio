@@ -8,6 +8,7 @@ import { BukanKeponakanLagiThumbnail } from "./episodes/s4-ep03-bukan-keponakan-
 import { BukanKeponakanLagi } from "./episodes/s4-ep03-bukan-keponakan-lagi/Video";
 import { episode as s4Ep3 } from "./data/s4_ep3";
 import {Patungan,frames as patunganFrames} from "./episodes/dunia-ijal-patungan-beda-pesanan/Video";
+import { MulaiDariNolRecut, recutFrames } from "./episodes/dunia-ijal-mulai-dari-nol-recut/Video";
 import { MulaiDariNolFull, fullFrames } from "./episodes/dunia-ijal-mulai-dari-nol-full/Video";
 import {JabatanApa,frames as jabatanFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p2/Video";
 import {KursiKetiga,PremiumQA,duration as kursiFrames} from "./episodes/dunia-ijal-mulai-dari-nol-p1/Video";
@@ -417,6 +418,7 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Standalone">
         <Composition id="DuniaIjal-Patungan-BedaPesanan" component={Patungan} width={1080} height={1920} fps={30} durationInFrames={patunganFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-Full" component={MulaiDariNolFull} width={1080} height={1920} fps={30} durationInFrames={fullFrames} />
+        <Composition id="DuniaIjal-MulaiDariNol-Recut" component={MulaiDariNolRecut} width={1080} height={1920} fps={30} durationInFrames={recutFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-P2" component={JabatanApa} width={1080} height={1920} fps={30} durationInFrames={jabatanFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-P1" component={KursiKetiga} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
         <Composition id="DuniaIjal-MulaiDariNol-P1-Premium-QA" component={PremiumQA} width={1080} height={1920} fps={30} durationInFrames={kursiFrames} />
