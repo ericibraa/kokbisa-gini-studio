@@ -304,7 +304,83 @@ def transcribe_wav(
 _VOICE_FALLBACK_CACHE_PATH = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "episodes", ".kar-voices-fallback.json")
 )
+_VOICE_LOCKS_PATH = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "episodes", "kar-voice-locks.json")
+)
 _VOICE_FALLBACK_LOCK = threading.Lock()
+
+
+def load_voice_locks() -> dict[str, dict[str, Any]]:
+    """Load strict production voice lock definitions (voice ID + effective model + no-fallback rules)."""
+    if not os.path.isfile(_VOICE_LOCKS_PATH):
+        return {}
+    with open(_VOICE_LOCKS_PATH, "r", encoding="utf-8") as fh:
+        raw = json.load(fh)
+    locks = raw.get("locks", {}) if isinstance(raw, dict) else {}
+    return locks if isinstance(locks, dict) else {}
+
+
+_VOICE_LOCKS: dict[str, dict[str, Any]] = load_voice_locks()
+
+
+def get_locked_voice_spec(speaker: str | None = None, voice: str | None = None) -> tuple[str, dict[str, Any]] | None:
+    """Return (locked_speaker_name, spec) if speaker or voice matches a strict production lock."""
+    if speaker and speaker in _VOICE_LOCKS:
+        return speaker, _VOICE_LOCKS[speaker]
+    if voice:
+        for spk_name, spec in _VOICE_LOCKS.items():
+            if spec.get("voice") == voice:
+                return spk_name, spec
+    return None
+
+
+def resolve_locked_line_config(
+    speaker: str | None,
+    requested_voice: str | None,
+    requested_model: str | None,
+    default_voice: str,
+    default_model: str,
+) -> tuple[str, str, tuple[str, dict[str, Any]] | None]:
+    """Resolve (voice, tts_model, lock_entry) enforcing strict locks for locked cast without altering legacy cast."""
+    lock_entry = get_locked_voice_spec(speaker=speaker, voice=requested_voice)
+    if lock_entry is None:
+        return (requested_voice or default_voice), (requested_model or default_model), None
+
+    locked_name, spec = lock_entry
+    locked_voice = str(spec["voice"])
+    locked_model = str(spec["effective_model"])
+
+    if requested_voice and requested_voice != locked_voice:
+        raise RuntimeError(
+            f"[VOICE LOCK] Speaker '{locked_name}' is locked to voice='{locked_voice}', "
+            f"cannot synthesize with requested voice='{requested_voice}'."
+        )
+    if requested_model and requested_model != locked_model:
+        raise RuntimeError(
+            f"[VOICE LOCK] Speaker '{locked_name}' ({locked_voice}) is locked to model='{locked_model}', "
+            f"cannot synthesize with requested tts_model='{requested_model}'."
+        )
+    return locked_voice, locked_model, lock_entry
+
+
+def compute_line_cache_fingerprints(
+    text: str,
+    style: str,
+    voice: str,
+    tts_model: str,
+) -> tuple[str, str]:
+    """Return (model_aware_fp, legacy_fp) for line-level VO caching."""
+    model_aware_fp = hashlib.sha256(
+        json.dumps(
+            {"text": text, "style": style, "voice": voice, "tts_model": tts_model},
+            sort_keys=True,
+            ensure_ascii=False,
+        ).encode("utf-8")
+    ).hexdigest()[:12]
+    legacy_fp = hashlib.sha256(
+        json.dumps({"text": text, "style": style, "voice": voice}, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    return model_aware_fp, legacy_fp
 
 
 def _load_voice_fallback_cache() -> dict[tuple[int, str], str]:
@@ -393,17 +469,46 @@ def synthesize_line(
     tts_model: str = "gemini-3.8-flash-lite-tts",
     rpm_delay: float = 22.0,
     line_cache_dir: str | None = None,
+    speaker: str | None = None,
 ) -> tuple[str, list[dict[str, Any]], str]:
-    line_fp = hashlib.sha256(
-        json.dumps({"text": text, "style": style, "voice": voice}, sort_keys=True, ensure_ascii=False).encode("utf-8")
-    ).hexdigest()[:12]
+    lock_entry = get_locked_voice_spec(speaker=speaker, voice=voice)
+    strict_no_model_fallback = bool(lock_entry and not lock_entry[1].get("allow_model_fallback", True))
+    strict_no_voice_fallback = bool(lock_entry and not lock_entry[1].get("allow_voice_fallback", True))
+    strict_no_voice_clone = bool(lock_entry and not lock_entry[1].get("allow_voice_clone", True))
+
+    if lock_entry is not None:
+        locked_name, lock_spec = lock_entry
+        if voice != lock_spec["voice"]:
+            raise RuntimeError(
+                f"[VOICE LOCK] {tag} ({locked_name}) requires voice='{lock_spec['voice']}', got '{voice}'."
+            )
+        if tts_model != lock_spec["effective_model"]:
+            raise RuntimeError(
+                f"[VOICE LOCK] {tag} ({locked_name}/{voice}) requires model='{lock_spec['effective_model']}', "
+                f"got '{tts_model}'."
+            )
+
+    line_fp, legacy_fp = compute_line_cache_fingerprints(text=text, style=style, voice=voice, tts_model=tts_model)
     cached_wav = os.path.join(line_cache_dir, f"{tag}_{line_fp}.wav") if line_cache_dir else ""
     cached_meta = os.path.join(line_cache_dir, f"{tag}_{line_fp}.json") if line_cache_dir else ""
     if cached_wav and cached_meta and os.path.isfile(cached_wav) and os.path.getsize(cached_wav) > 1000 and os.path.isfile(cached_meta):
         with open(cached_meta, "r", encoding="utf-8") as mf:
             meta = json.load(mf)
-        print(f"  [LINE CACHE] Reusing {tag} ({line_fp})", flush=True)
-        return cached_wav, meta["words"], meta["tr_text"]
+        cached_model = meta.get("tts_model")
+        cached_voice = meta.get("voice")
+        if (cached_model in (None, tts_model)) and (cached_voice in (None, voice)):
+            print(f"  [LINE CACHE] Reusing {tag} ({line_fp}, model={tts_model})", flush=True)
+            return cached_wav, meta["words"], meta["tr_text"]
+
+    # Legacy cache compatibility ONLY for non-locked cast (preserves existing production caches untouched)
+    if line_cache_dir and lock_entry is None:
+        legacy_wav = os.path.join(line_cache_dir, f"{tag}_{legacy_fp}.wav")
+        legacy_meta = os.path.join(line_cache_dir, f"{tag}_{legacy_fp}.json")
+        if os.path.isfile(legacy_wav) and os.path.getsize(legacy_wav) > 1000 and os.path.isfile(legacy_meta):
+            with open(legacy_meta, "r", encoding="utf-8") as mf:
+                meta = json.load(mf)
+            print(f"  [LINE CACHE] Reusing legacy {tag} ({legacy_fp})", flush=True)
+            return legacy_wav, meta["words"], meta["tr_text"]
 
     raw_wav = os.path.join(tmp_dir, f"{tag}_raw.wav")
     clean_wav = os.path.join(tmp_dir, f"{tag}_clean.wav")
@@ -437,7 +542,12 @@ def synthesize_line(
             )
         except Exception as exc:
             err_s = str(exc)
-            if eff_voice.startswith("voice_") and any(tok in err_s for tok in ("403", "404", "NOT_FOUND", "PERMISSION_DENIED", "not found")):
+            if (
+                not strict_no_voice_fallback
+                and not strict_no_voice_clone
+                and eff_voice.startswith("voice_")
+                and any(tok in err_s for tok in ("403", "404", "NOT_FOUND", "PERMISSION_DENIED", "not found"))
+            ):
                 eff_voice = resolve_voice_for_key(key_idx, eff_voice)
                 return c.interactions.create(
                     model=chosen_model,
@@ -463,12 +573,22 @@ def synthesize_line(
                 )
             raise
 
-    tts_keys = tts_candidate_keys(voice, allow_voice_fallback=_ALLOW_VOICE_FALLBACK)
+    tts_keys = tts_candidate_keys(
+        voice,
+        allow_voice_fallback=(False if strict_no_voice_fallback else _ALLOW_VOICE_FALLBACK),
+    )
     print(f"  -> Synthesizing {tag} (model={tts_model}, voice={voice}, keys={[k + 1 for k in tts_keys]})...", flush=True)
     alt_model = "gemini-3.8-flash-tts" if tts_model == "gemini-3.8-flash-lite-tts" else "gemini-3.8-flash-lite-tts"
     try:
         inter = call_with_retry(f"{tag} TTS", tts_model, rpm_delay, lambda k: _do_tts(tts_model, k), candidate_keys=tts_keys)
     except Exception as exc:
+        if strict_no_model_fallback:
+            locked_label = lock_entry[0] if lock_entry else (speaker or voice)
+            raise RuntimeError(
+                f"[VOICE LOCK BLOCKED] {tag} ({locked_label}: voice='{voice}', model='{tts_model}') "
+                f"failed across key(s) {[k + 1 for k in tts_keys]}. Model/voice fallback is disabled; "
+                f"stopping without silent substitution. Root error: {exc}"
+            ) from exc
         if is_key_switchable_error(str(exc)) or "exhausted" in str(exc) or isinstance(exc, TimeoutError):
             print(f"  [Fallback] {tag} failed/quota on {tts_model}; switching cleanly to {alt_model}", flush=True)
             inter = call_with_retry(f"{tag} TTS fallback", alt_model, rpm_delay, lambda k: _do_tts(alt_model, k), candidate_keys=tts_keys)
@@ -504,7 +624,11 @@ def synthesize_line(
         with open(clean_wav, "rb") as src_f, open(cached_wav, "wb") as dst_f:
             dst_f.write(src_f.read())
         with open(cached_meta, "w", encoding="utf-8") as mf:
-            json.dump({"words": words_trimmed, "tr_text": tr_text}, mf, ensure_ascii=False)
+            json.dump(
+                {"words": words_trimmed, "tr_text": tr_text, "voice": voice, "tts_model": tts_model},
+                mf,
+                ensure_ascii=False,
+            )
         return cached_wav, words_trimmed, tr_text
 
     return clean_wav, words_trimmed, tr_text
@@ -696,9 +820,14 @@ def generate_scene(
 
     for idx, line in enumerate(lines):
         speaker = line["speaker"]
-        voice = line.get("voice", default_voice)
         pause_after_ms = int(line.get("pause_after_ms", 0))
-        line_model = line.get("tts_model", tts_model)
+        voice, line_model, _ = resolve_locked_line_config(
+            speaker=speaker,
+            requested_voice=line.get("voice"),
+            requested_model=line.get("tts_model"),
+            default_voice=default_voice,
+            default_model=tts_model,
+        )
         tag = f"{scene['id']}_L{idx}"
 
         clean_wav, line_words, tr_text = synthesize_line(
@@ -711,6 +840,7 @@ def generate_scene(
             tts_model=line_model,
             rpm_delay=rpm_delay,
             line_cache_dir=line_cache_dir,
+            speaker=speaker,
         )
         transcript_parts.append(f"{speaker}: {tr_text}")
         concat_entries.append(f"file '{clean_wav}'")

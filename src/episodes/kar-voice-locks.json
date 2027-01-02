@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "updated_at": "2027-01-02",
+  "locks": {
+    "Sari": {
+      "voice": "Sulafat",
+      "voice_type": "prebuilt_global",
+      "effective_model": "gemini-3.8-flash-tts",
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "cross_key_consistent": true,
+      "approved_audition": {
+        "candidate_id": "sari_b_sulafat",
+        "choice": "Sari B",
+        "commit": "4edc90a",
+        "verified_keys": [2],
+        "peaks_db": ["-1.8 dB", "-1.7 dB", "-1.7 dB"]
+      },
+      "audio_processing": {
+        "ffmpeg_af": "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11",
+        "sample_rate": 44100,
+        "channels": 1,
+        "mp3_bitrate": "192k"
+      },
+      "style_anchor": "Warm, gentle, natural young adult Indonesian woman speaking fluent everyday Jakarta Indonesian. Softly grounded, friendly, with calm assertive firmness when setting boundaries; never cutesy or monotone."
+    },
+    "Mira": {
+      "voice": "Kore",
+      "voice_type": "prebuilt_global",
+      "effective_model": "gemini-3.8-flash-tts",
+      "allow_model_fallback": false,
+      "allow_voice_fallback": false,
+      "allow_voice_clone": false,
+      "cross_key_consistent": true,
+      "approved_audition": {
+        "candidate_id": "mira_d_kore",
+        "choice": "Mira D",
+        "commit": "4edc90a",
+        "verified_keys": [3],
+        "peaks_db": ["-2.3 dB", "-1.8 dB", "-1.8 dB"]
+      },
+      "audio_processing": {
+        "ffmpeg_af": "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11",
+        "sample_rate": 44100,
+        "channels": 1,
+        "mp3_bitrate": "192k"
+      },
+      "style_anchor": "Bold, crisp, slightly husky-voiced confident young Jakarta Indonesian woman. Snappy, spontaneous, playfully expressive cadence and sharp witty timing; distinctly edgier than Sari and distinct from Lole."
+    }
+  }
+}
