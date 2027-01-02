@@ -6,7 +6,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 
 | Folder | Isi |
 |---|---|
-| [Mulai dari Nol](Mulai%20dari%20Nol/) | Satu episode gabungan P1/P2, 119,80s (review); kedua master sumber tetap tersedia |
+| [Mulai dari Nol](Mulai%20dari%20Nol/) | Satu episode gabungan P1/P2, 119,40s (review narator); kedua master sumber tetap tersedia |
 | [bank-ide](bank-ide/) | Bank ide dan naskah siap dipilih; status per judul |
 | [studio](studio/) | Playbook, canon, roadmap aset, phase dan QA teknis |
 | [pilot-internal](pilot-internal/) | Paket Salah Alamat, benchmark internal bukan rilis publik |
@@ -25,7 +25,7 @@ Universe episodik pasca-S4: cerita satu video tuntas atau mini-arc pendek, cast 
 
 | Naskah | POV | Durasi | Skor editorial /50 | Kebutuhan | Status |
 |---|---|---:|---:|---|---|
-| [Mulai dari Nol — satu episode](Mulai%20dari%20Nol/prd_mulai_dari_nol_full.md) | Raka + Ijal + Lole | 119,80s (3.594 frame) | — | Recut native Premium dan Astra, VO asli | Review gabungan; intro narator belum tersedia (timeout), belum tayang |
+| [Mulai dari Nol — satu episode](Mulai%20dari%20Nol/prd_mulai_dari_nol_full.md) | Raka + Ijal + Lole | 119,40s (3.582 frame) | — | Recut native Premium dan Astra, VO asli | Review gabungan dengan narator; belum tayang |
 | [Mulai dari Nol • Part 1: Kursi Ketiga](Mulai%20dari%20Nol/prd_mulai_dari_nol_p1_kursi_ketiga.md) | Raka + Ijal + Lole | 110,83s (3.325 frame, komposisi Premium) | 46 | Teras/halaman rumah Ijal, tiga kursi dan properti kopi, acting V2 | Render Premium selesai dan hasil disetujui Eric; file master belum diverifikasi terpisah; belum terjadwal/tayang |
 | [Mulai dari Nol • Part 2: Jabatan Apa?](Mulai%20dari%20Nol/prd_mulai_dari_nol_p2_jabatan_apa.md) | Raka + Ijal | 110,8s (master Astra) | 47 | Teras Ijal, laptop, rekap/CV fiktif, Premium | Master Astra disetujui; Eric memilih recut P1/P2 menjadi satu episode maksimal 120s. Review gabungan tersedia, P2 sumber saja; belum tayang |
 

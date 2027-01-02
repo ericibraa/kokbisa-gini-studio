@@ -1,10 +1,10 @@
 # Dunia Ijal — Mulai dari Nol (single episode)
 
-**Review cut, belum disetujui tayang.** P1/P2 adalah sumber produksi, bukan dua rilis terpisah. Keputusan Eric 2 Januari 2027: satukan cerita maksimal 120 detik; jangan regenerate dialog.
+**Review cut dengan narator, belum disetujui tayang.** P1/P2 adalah sumber produksi, bukan dua rilis terpisah. Keputusan Eric 2 Januari 2027: satukan cerita maksimal 120 detik; jangan regenerate dialog.
 
-- Composition ID: `DuniaIjal-MulaiDariNol-Full` · 1080×1920 · 30 fps · 3.594 frame (119,80 detik).
-- Narator pembuka: satu kalimat di `src/episodes/dunia-ijal-mulai-dari-nol-full/script.json`, memakai voice dan model terkunci. Preflight lulus, tetapi permintaan TTS timeout 75 detik; tidak ada file audio narator. Review sementara menggunakan judul konteks dan pembuka asli Raka; tidak mengklaim narator sudah direkam.
-- Visual: reuse Premium P1 dan Astra P2 pada frame sumber secara presisi. Tidak mempercepat percakapan; kamera, lip-sync, subtitle dan Foley mengikuti clock sumber. P2 hideHook hanya opt-in agar tidak ada hook kedua.
+- Composition ID: `DuniaIjal-MulaiDariNol-Full` · 1080×1920 · 30 fps · 3.582 frame (119.40 detik).
+- Narator pembuka: satu kalimat, voice canon `id-id-podcaster-1` dan model `gemini-3.8-flash-tts`. Key 4 sukses setelah transport timeout pada key sebelumnya; tanpa fallback voice/model. MP3 4,28 detik, transkrip tepat, tidak clipping. Dialog P1/P2 tidak digenerate ulang.
+- Visual: reuse LivingKampung V2.9A, Premium P1 dan Astra P2 pada frame sumber secara presisi. Tidak mempercepat percakapan; kamera, lip-sync, subtitle dan Foley mengikuti clock sumber. P2 hideHook hanya opt-in agar tidak ada hook kedua.
 
 ## Alur dan payoff
 
@@ -12,49 +12,49 @@ Raka baru mengajukan resign, cemas ditanya kerjaan, datang ke rumah Ijal. Ia men
 
 ## Timeline recut / naskah VO yang dipertahankan
 
-### 0.00–3.17s · Raka takut ditanya kerjaan
+### 0.00–4.67s · Pembuka Dunia Ijal
+Establishing LivingKampung: kucing dan gang hidup, judul Dunia Ijal, narator natural.
+
+- **Narator:** Ini Dunia Ijal. Tahun baru, Raka mulai dari nol.
+
+### 4.67–7.83s · Raka takut ditanya kerjaan
 Sumber P1 frame 0–95 (end-exclusive).
 
 - **Raka:** Gua harus bilang apa kalau ditanya kerjaan?
 
-### 3.17–5.20s · Gang Kenanga — perjalanan menuju rumah Ijal
-Sumber P1 frame 231–292 (end-exclusive).
-
-
-### 5.20–10.63s · Ijal menyambut Raka
-Sumber P1 frame 805–968 (end-exclusive).
+### 7.83–10.23s · Ijal menyambut Raka
+Sumber P1 frame 805–877 (end-exclusive).
 
 - **Ijal:** Woy, Rak! Sini, sini!
-- **Raka:** Eh... gua bentar doang, ya.
 
-### 10.63–16.47s · Pertanyaan keluarga
+### 10.23–16.07s · Pertanyaan keluarga
 Sumber P1 frame 1315–1490 (end-exclusive).
 
 - **Raka:** Tadi di grup keluarga ditanya, habis keluar mau kerja di mana. Gua belum bales.
 
-### 16.47–20.73s · Ngopi bukan laporan pencapaian
+### 16.07–20.33s · Ngopi bukan laporan pencapaian
 Sumber P1 frame 2011–2139 (end-exclusive).
 
 - **Ijal:** Rak, kita ngajak lu ngopi, bukan minta laporan pencapaian.
 
-### 20.73–26.23s · Raka memilih jalannya sendiri
+### 20.33–25.83s · Raka memilih jalannya sendiri
 Sumber P1 frame 2552–2717 (end-exclusive).
 
 - **Raka:** Dulu gua kebanyakan ngandelin koneksi keluarga. Sekarang gua mau cari kerja sendiri.
 
-### 26.23–32.80s · Minta bantuan CV
+### 25.83–32.40s · Minta bantuan CV
 Sumber P1 frame 2871–3068 (end-exclusive).
 
 - **Raka:** Eh, besok lu kosong enggak? Gua mau minta tolong liat CV gua.
 - **Ijal:** Boleh. Tapi sekarang ngopi dulu.
 
-### 32.80–41.20s · Keesokan pagi — junior atau jabatan?
+### 32.40–40.80s · Keesokan pagi — junior atau jabatan?
 Sumber P2 frame 0–252 (end-exclusive).
 
 - **Raka:** Junior? Lah, kemarin gua punya anak buah, Jal.
 - **Ijal:** Emang lu nyari kerjaan, apa nyari jabatan?
 
-### 41.20–81.50s · CV lama, bukti rekap, revisi CV
+### 40.80–81.10s · CV lama, bukti rekap, revisi CV
 Sumber P2 frame 370–1579 (end-exclusive).
 
 - **Ijal:** Gua liat CV lu dulu. Ini, memimpin semua proyek. Lu sendiri ngerjain bagian mana?
@@ -66,13 +66,13 @@ Sumber P2 frame 370–1579 (end-exclusive).
 - **Ijal:** Nah, lu tahu salahnya di mana.
 - **Raka:** Ternyata yang bisa gua tulis nggak sebanyak yang udah ada di CV.
 
-### 81.50–92.33s · Syarat junior yang sesuai
+### 81.10–91.93s · Syarat junior yang sesuai
 Sumber P2 frame 1903–2228 (end-exclusive).
 
 - **Raka:** Ini dua kerjaan gua bisa. Yang bikin grafik, gua masih mesti belajar.
 - **Ijal:** Kalau persyaratannya cocok, coba. Yang belum bisa, ya pelajari.
 
-### 92.33–119.80s · Kirim lamaran dan payoff kopi
+### 91.93–119.40s · Kirim lamaran dan payoff kopi
 Sumber P2 frame 2500–3324 (end-exclusive).
 
 - **Raka:** Ya udah. Kalau nanti ditanya, gua nggak perlu ngarang-ngarang lagi.
@@ -84,14 +84,13 @@ Sumber P2 frame 2500–3324 (end-exclusive).
 
 ## QA dan handoff
 
-- Jalankan `node src/episodes/dunia-ijal-mulai-dari-nol-full/qa.mjs`; seluruh potongan harus berada di luar turn yang sedang diucapkan. Lulus: 26 turn, 11 segmen, 3594 frame; tanpa potongan turn.
+- Jalankan `node src/episodes/dunia-ijal-mulai-dari-nol-full/qa.mjs`; seluruh potongan harus berada di luar turn yang sedang diucapkan. QA map: 25 turn sumber + 1 narator, 10 segmen sumber, 3582 frame, tanpa potongan turn.
+- Narator memakai `vo_manifest.json` dengan SHA-256; audio tetap di folder lokal sesuai workflow repo. Jangan regenerate dialogue sumber.
 - Periksa hook, kontinuitas pintu/gang → meja, label keesokan pagi, stok 12+5−4, status lamaran terkirim, payoff kopi, subtitle, suara masing-masing karakter, serta flicker di permukaan dan kursi di frame berurutan.
-- Original P1/P2 tidak dihapus. Video review `out/DuniaIjal-MulaiDariNol-Full-Review.mp4`; jangan publikasikan atau jadwalkan tanpa izin Eric.
-- Bila intro narator berhasil dibuat kemudian, sesuaikan ulang edit map agar durasi tidak melampaui 3600 frame; hindari memotong kalimat atau mengubah playback rate. Jaga hook pada 3–5 detik pertama.
+- Original P1/P2 dan review text-only 119,808 detik (commit `86eeef1`) tetap disimpan. Review baru `out/DuniaIjal-MulaiDariNol-Full-Narator.mp4` menggantikan review lama untuk evaluasi. Jangan publikasi atau jadwalkan tanpa izin Eric.
 
-### Review render 2 Januari 2027
+### QA render narator 2 Januari 2027
 
-- File 60.281.551 byte, H.264 1080×1920, 30 fps, 3.594 frame, AAC, durasi kontainer 119,808 detik.
-- Seluruh 26 turn audio terkonfirmasi cocok dengan sumber VO (korelasi potongan sampel minimum 0,97); peak mono 0,622. Bukan penilaian kualitas VO melalui pendengaran langsung.
-- 42 frame sampling mencakup hook, seluruh sambungan, revisi CV, bukti rekap, klik/apply, ending; empat rentang delapan frame berturutan pada area kursi/teras diperiksa, tidak terlihat flicker seperti Patungan.
-- Review text-based opening ini lengkap dan tidak berstatus master narator final. Menunggu review Eric.
+- H.264 1080×1920, 3.582 frame, AAC, kontainer 119,403 detik, 60.830.577 byte. Semua 26 turn termasuk narator terkonfirmasi cocok dengan sumber audio (korelasi minimum 0,975, narator 1,0); peak mono 0,622. Tidak melakukan klaim penilaian pendengaran subjektif.
+- Sampling 25 frame mencakup pengenalan kampung, transisi ke Raka, datang ke rumah Ijal, pergantian hari, rekap, status lamaran dan payoff. Empat rentang 8 frame berturutan di jalan/kursi/teras stabil pada sampel.
+- Review lengkap dengan narator, menunggu persetujuan Eric; belum dijadwalkan.

@@ -1,0 +1,18 @@
+{
+  "slug": "dunia-ijal-mulai-dari-nol-full",
+  "canon_voice": "id-id-podcaster-1",
+  "tts_model": "gemini-3.8-flash-tts",
+  "key_slot": 4,
+  "no_voice_or_model_fallback": true,
+  "source": "new intro only; all remaining dialogue reused unchanged",
+  "script_sha256": "6315f56d31740105e5dc85c4c4992ebacd29e04074394278d80d830760cb81be",
+  "timing_sha256": "8728cc4137b2743fd86e0c13d6ad9723fd579a412ed3c174c24a2247e57caffb",
+  "audio_files": [
+    {
+      "file": "public/episodes/dunia-ijal-mulai-dari-nol-full/audio/intro_narator.mp3",
+      "bytes": 103488,
+      "duration_sec": 4.2841,
+      "sha256": "0a77d71f61f8010bee5f074b16aef68509553f4a13bc84a2b43a46a983866782"
+    }
+  ]
+}
